@@ -123,5 +123,6 @@
   "referenceAppRefs": "{count} 处引用",
   "groupTerminal": "终端台账",
   "cardTerminal": "终端台账",
-  "cardTerminalDesc": "维护本通道商户下的通道终端，并绑定商户终端"
+  "cardTerminalDesc": "维护本通道商户下的通道终端，并绑定商户终端",
+  "configStatus": "对接配置"
 }

@@ -123,5 +123,6 @@
   "referenceAppRefs": "{count} 處引用",
   "groupTerminal": "終端台帳",
   "cardTerminal": "終端台帳",
-  "cardTerminalDesc": "維護本通道商戶下的通道終端，並綁定商戶終端"
+  "cardTerminalDesc": "維護本通道商戶下的通道終端，並綁定商戶終端",
+  "configStatus": "對接配置"
 }

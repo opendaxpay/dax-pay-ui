@@ -1,6 +1,8 @@
 <script lang="ts" setup>
   import type { WorkbenchTile, WorkbenchTileGroup } from '@daxpay/ui-biz/components/workbench-tile';
 
+  import type { AppPayConfigCheckResult } from '#/api/payment/check/app-pay-config-check.api';
+
   import { computed, onMounted, ref } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
 
@@ -10,6 +12,7 @@
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
 
+  import { AppPayConfigCheckApi } from '#/api/payment/check/app-pay-config-check.api';
   import { DashboardDeviceApi, type MchDeviceCountResult } from '#/api/payment/dashboard/device-dashboard.api';
   import { MchAppInfoApi, type MchAppInfoResult } from '#/api/payment/merchant/mch-app-info.api';
   import RouteQueryMissingState from '#/components/route/RouteQueryMissingState.vue';
@@ -18,6 +21,7 @@
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
   import { normalizeRouteQueryValue, useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
+  import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
 
   import MchAppDeviceConfigModal from './MchAppDeviceConfigModal.vue';
   import MchAppInfoEdit from './MchAppInfoEdit.vue';
@@ -50,6 +54,8 @@
   const appInfo = ref<MchAppInfoResult>({});
   // 设备计数(「收款设备」磁贴台数角标, 加载失败时缺省不展示)
   const deviceCounts = ref<MchDeviceCountResult>({});
+  // 支付配置三块检查结果(路由/网关聚合/收银台, 加载失败时整体不渲染角标)
+  const payConfigCheck = ref<AppPayConfigCheckResult>();
   const appEditRef = ref<InstanceType<typeof MchAppInfoEdit>>();
   const deviceConfigRef = ref<InstanceType<typeof MchAppDeviceConfigModal>>();
   // 页签标题动态化为「{应用名} · 应用配置」
@@ -220,6 +226,23 @@
   }
 
   /**
+   * 加载支付配置三块检查结果(三卡共用一次调用, 失败时整体缺省不渲染角标)
+   */
+  function loadPayConfigCheck() {
+    if (!appId.value) {
+      return;
+    }
+    AppPayConfigCheckApi.check(appId.value)
+      .then(({ data }) => {
+        payConfigCheck.value = data;
+      })
+      .catch(() => {
+        // 角标为辅助信息, 拉取失败保持缺省不展示
+        payConfigCheck.value = undefined;
+      });
+  }
+
+  /**
    * 返回应用列表
    */
   function handleBack() {
@@ -358,6 +381,7 @@
     }
     loadAppInfo();
     loadDeviceCounts();
+    loadPayConfigCheck();
   });
 </script>
 
@@ -388,7 +412,26 @@
         </template>
 
         <!-- 功能分组磁贴 -->
-        <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect" />
+        <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect">
+          <template #badge="{ card }">
+            <!-- 支付配置三卡右上角: 配置完整性角标(共用一次检查调用, 任一加载失败/缺失时该卡不渲染) -->
+            <ConfigStatusBadge
+              v-if="card.key === 'payRoute' && payConfigCheck?.payRoute"
+              :configured="payConfigCheck.payRoute.configured"
+              :missing-fields="payConfigCheck.payRoute.missingFields"
+            />
+            <ConfigStatusBadge
+              v-else-if="card.key === 'gatewayPayConfig' && payConfigCheck?.gatewayPayConfig"
+              :configured="payConfigCheck.gatewayPayConfig.configured"
+              :missing-fields="payConfigCheck.gatewayPayConfig.missingFields"
+            />
+            <ConfigStatusBadge
+              v-else-if="card.key === 'cashier' && payConfigCheck?.cashier"
+              :configured="payConfigCheck.cashier.configured"
+              :missing-fields="payConfigCheck.cashier.missingFields"
+            />
+          </template>
+        </WorkbenchTileGrid>
       </a-card>
     </a-spin>
 

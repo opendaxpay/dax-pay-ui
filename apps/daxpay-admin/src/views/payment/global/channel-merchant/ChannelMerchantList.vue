@@ -26,6 +26,8 @@
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
   import { useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
+  import { translateFields } from '#/views/payment/shared/channelConfigField';
+  import CredentialStatusTag from '#/views/payment/shared/CredentialStatusTag.vue';
 
   import ChannelMerchantReferenceDrawer from './ChannelMerchantReferenceDrawer.vue';
 
@@ -419,6 +421,21 @@
               }}
             </a-tag>
             <span v-else>-</span>
+          </template>
+        </vxe-column>
+        <!-- 对接配置: 行级配置完整性胶囊(configured=null 表示该产品未实现检查, 不渲染) -->
+        <vxe-column
+          field="configStatus"
+          :title="$t('payment.merchant.channelMerchant.configStatus')"
+          :min-width="100"
+          align="center"
+        >
+          <template #default="{ row }">
+            <CredentialStatusTag
+              compact
+              :configured="row.configured ?? undefined"
+              :missing="translateFields(row.missingFields)"
+            />
           </template>
         </vxe-column>
         <vxe-column

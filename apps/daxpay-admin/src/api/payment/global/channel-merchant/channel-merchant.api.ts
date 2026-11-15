@@ -80,6 +80,10 @@ export interface ChannelMerchantResult extends BaseEntity {
   mchNo?: string;
   /** 商户名称 */
   mchName?: string;
+  /** 配置完整性: true 已配齐 / false 待配置(见 missingFields); null/undefined 表示该产品未实现检查, 前端不渲染状态 */
+  configured?: boolean | null;
+  /** 缺失字段码列表(前端经 payment.common.channelConfigField 词条翻译, 未实现检查时为 null) */
+  missingFields?: null | string[];
 }
 
 /**

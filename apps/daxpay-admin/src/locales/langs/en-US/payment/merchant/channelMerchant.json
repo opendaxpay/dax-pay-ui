@@ -4,6 +4,7 @@
   "channelMerchantNo": "Channel Merchant No.",
   "channelMerchantName": "Channel Merchant Name",
   "product": "Payment Product",
+  "configStatus": "Integration Config",
   "manage": "Manage",
   "manageTitleAlipay": "Alipay ISV Merchant Management",
   "manageTitleAlipayDirect": "Alipay Direct Merchant Management",

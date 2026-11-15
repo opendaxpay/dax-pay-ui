@@ -8,6 +8,7 @@
     "cardMchInfoDesc": "Số người bán, tên, trạng thái và thông tin cơ bản khác",
     "cardChannelMerchant": "Người bán kênh",
     "cardChannelMerchantDesc": "Cấu hình và quản lý số người bán trên các kênh thanh toán",
+    "channelMerchantPending": "{n} chưa cấu hình",
     "cardApp": "Quản lý ứng dụng",
     "cardAppDesc": "Tạo và quản lý ứng dụng người bán",
     "cardCredentialConfig": "Thông tin xác thực API",

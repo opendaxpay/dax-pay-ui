@@ -12,6 +12,7 @@
   import AllocReceiverDrawer from '#/views/payment/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import DyChannelAppCapability from '#/views/payment/douyin/channel/DyChannelAppCapability.vue';
+  import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
 
   import DouyinDirectChannelMerchantBasicInfo from './DouyinDirectChannelMerchantBasicInfo.vue';
   import DouyinDirectKeyConfigEdit from './DouyinDirectKeyConfigEdit.vue';
@@ -38,7 +39,7 @@
   interface FunctionGroup {
     group: string;
     color: string;
-    cards: { description: string; icon: string; key: string; title: string }[];
+    cards: { checkFields?: string[]; description: string; icon: string; key: string; title: string }[];
   }
 
   /** 功能卡片配置（按组分组的卡片布局） */
@@ -58,6 +59,8 @@
           title: $t('payment.channel.douyinManage.cardDirectKeyConfig'),
           icon: 'ant-design:key-outlined',
           description: $t('payment.channel.douyinManage.cardDirectKeyConfigDesc'),
+          // 对接配置角标检查字段: 商户号 + 密钥对
+          checkFields: ['mchNo', 'privateKey', 'serialNumber', 'encryptKey'],
         },
         {
           key: 'editMerchantName',
@@ -171,6 +174,13 @@
               :styles="{ body: { padding: '16px' } }"
               @click="handleCardClick(card)"
             >
+              <!-- 对接配置角标: 未配置检查字段或检查未实现(configured=null)时不渲染 -->
+              <div v-if="card.checkFields && channelMerchant?.configured != null" class="absolute right-3 top-3 z-10">
+                <ConfigStatusBadge
+                  :configured="!(channelMerchant.missingFields ?? []).some((f) => card.checkFields!.includes(f))"
+                  :missing-fields="(channelMerchant.missingFields ?? []).filter((f) => card.checkFields!.includes(f))"
+                />
+              </div>
               <div class="flex flex-col items-center text-center">
                 <div
                   class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"

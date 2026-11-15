@@ -4,6 +4,7 @@
   "channelMerchantNo": "채널 판매자 번호",
   "channelMerchantName": "채널 판매자 이름",
   "product": "결제상품",
+  "configStatus": "연동 설정",
   "manage": "관리하다",
   "manageTitleAlipay": "Alipay ISV 가맹점 관리",
   "manageTitleAlipayDirect": "Alipay 직거래 가맹점 관리",

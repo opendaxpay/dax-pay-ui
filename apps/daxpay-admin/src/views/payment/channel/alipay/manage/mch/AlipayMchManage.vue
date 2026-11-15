@@ -11,6 +11,7 @@
   import TerminalManageCard from '#/views/payment/device/terminal/channel/TerminalManageCard.vue';
   import AllocReceiverDrawer from '#/views/payment/global/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/global/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
+  import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
 
   import AlipayChannelMerchantBasicInfo from './AlipayChannelMerchantBasicInfo.vue';
   import AlipayMchAppCapability from './AlipayMchAppCapability.vue';
@@ -21,18 +22,18 @@
 
   defineOptions({ name: 'AlipayMchManage' });
 
+  const emit = defineEmits<{
+    (e: 'success'): void;
+  }>();
+
   /** 功能卡片分组配置 */
   interface FunctionGroup {
     group: string;
     color: string;
     /** 是否在本组末尾追加终端台账卡 */
     terminal?: boolean;
-    cards: { key: string; title: string; icon: string; description: string; route?: string }[];
+    cards: { checkFields?: string[]; description: string; icon: string; key: string; route?: string; title: string }[];
   }
-
-  const emit = defineEmits<{
-    (e: 'success'): void;
-  }>();
 
   const router = useRouter();
   const loading = ref(false);
@@ -60,6 +61,18 @@
           title: $t('payment.merchant.channelMerchant.cardBasicInfo'),
           icon: 'ant-design:info-circle-outlined',
           description: $t('payment.merchant.channelMerchant.cardBasicInfoDesc'),
+          // 直连支付宝: 商户配置字段全集随基本信息卡展示(本通道无独立密钥卡)
+          checkFields: [
+            'mchNo',
+            'appId',
+            'noCapabilityBound',
+            'privateKey',
+            'publicKey',
+            'platformPublicKey',
+            'merchantCert',
+            'platformRootCert',
+            'certSerialNo',
+          ],
         },
         {
           key: 'editMerchantName',
@@ -104,6 +117,8 @@
           title: $t('payment.channel.alipayMchManage.cardCapabilityBinding'),
           icon: 'ant-design:api-outlined',
           description: $t('payment.channel.alipayMchManage.cardCapabilityBindingDesc'),
+          // 支付应用配置卡仅判能力绑定
+          checkFields: ['noCapabilityBound'],
         },
         {
           key: 'transferApp',
@@ -209,6 +224,15 @@
               :styles="{ body: { padding: '16px' } }"
               @click="handleCardClick(card)"
             >
+              <!-- 卡片配置完整性角标: 行级 missingFields 与卡片字段集求交集(该卡未配 checkFields 则不渲染) -->
+              <ConfigStatusBadge
+                corner
+                v-if="
+                  card.checkFields && channelMerchant.configured !== undefined && channelMerchant.configured !== null
+                "
+                :configured="!(channelMerchant.missingFields ?? []).some((f) => card.checkFields!.includes(f))"
+                :missing-fields="(channelMerchant.missingFields ?? []).filter((f) => card.checkFields!.includes(f))"
+              />
               <div class="flex flex-col items-center text-center">
                 <div
                   class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"

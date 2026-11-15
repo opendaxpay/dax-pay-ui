@@ -39,4 +39,20 @@ export interface MchBaseCountResult {
   publicKeyConfigured?: boolean;
   /** 通信密钥是否已配置(磁贴待配置 tooltip 缺失明细用) */
   secretKeyConfigured?: boolean;
+  /** 启用但配置不完整的通道商户数(未实现检查器的产品不计入, 「通道商户」磁贴状态标签用) */
+  channelMerchantUnconfiguredCount?: number;
+  /** 配置不完整的通道商户摘要列表(磁贴待配置 tooltip 列名单用) */
+  channelMerchantUnconfiguredList?: ChannelMerchantUnconfiguredItem[];
+}
+
+/**
+ * 配置不完整的通道商户摘要项
+ */
+export interface ChannelMerchantUnconfiguredItem {
+  /** 所属支付产品 */
+  product?: string;
+  /** 通道商户号 */
+  channelMchNo?: string;
+  /** 通道商户名称 */
+  channelMerchantName?: string;
 }

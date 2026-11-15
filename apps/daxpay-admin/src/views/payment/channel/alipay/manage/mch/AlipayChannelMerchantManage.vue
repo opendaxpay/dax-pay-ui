@@ -10,11 +10,16 @@
   import TerminalManageCard from '#/views/payment/device/terminal/channel/TerminalManageCard.vue';
   import AllocReceiverDrawer from '#/views/payment/global/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/global/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
+  import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
 
   import AlipayAppAuthTokenUpdate from './AlipayAppAuthTokenUpdate.vue';
   import AlipayChannelMerchantBasicInfo from './AlipayChannelMerchantBasicInfo.vue';
 
   defineOptions({ name: 'AlipayChannelMerchantManage' });
+
+  const emit = defineEmits<{
+    (e: 'success'): void;
+  }>();
 
   /** 功能卡片分组配置 */
   interface FunctionGroup {
@@ -22,12 +27,8 @@
     color: string;
     /** 是否在本组末尾追加终端台账卡 */
     terminal?: boolean;
-    cards: { key: string; title: string; icon: string; description: string }[];
+    cards: { checkFields?: string[]; description: string; icon: string; key: string; title: string }[];
   }
-
-  const emit = defineEmits<{
-    (e: 'success'): void;
-  }>();
 
   const mchNo = ref('');
   const channelMchNo = ref('');
@@ -50,6 +51,18 @@
           title: $t('payment.merchant.channelMerchant.cardBasicInfo'),
           icon: 'ant-design:info-circle-outlined',
           description: $t('payment.merchant.channelMerchant.cardBasicInfoDesc'),
+          // 支付宝服务商: 商户配置字段全集随基本信息卡展示(本通道无独立密钥卡)
+          checkFields: [
+            'isvAppId',
+            'mchNo',
+            'authToken',
+            'privateKey',
+            'publicKey',
+            'platformPublicKey',
+            'merchantCert',
+            'platformRootCert',
+            'certSerialNo',
+          ],
         },
         {
           key: 'authOperation',
@@ -150,6 +163,13 @@
           :styles="{ body: { padding: '16px' } }"
           @click="handleCardClick(card)"
         >
+          <!-- 卡片配置完整性角标: 行级 missingFields 与卡片字段集求交集(该卡未配 checkFields 则不渲染) -->
+          <ConfigStatusBadge
+            corner
+            v-if="card.checkFields && channelMerchant.configured !== undefined && channelMerchant.configured !== null"
+            :configured="!(channelMerchant.missingFields ?? []).some((f) => card.checkFields!.includes(f))"
+            :missing-fields="(channelMerchant.missingFields ?? []).filter((f) => card.checkFields!.includes(f))"
+          />
           <div class="flex flex-col items-center text-center">
             <div
               class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"

@@ -14,6 +14,7 @@
   import ChannelMerchantNameEditModal from '#/views/payment/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import CommonChannelMerchantBasicInfo from '#/views/payment/channel-merchant/detail/CommonChannelMerchantBasicInfo.vue';
   import WechatDirectKeyConfigDrawer from '#/views/payment/channel-merchant/detail/WechatDirectKeyConfigDrawer.vue';
+  import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
   import WxChannelAppCapability from '#/views/payment/wx/channel/WxChannelAppCapability.vue';
 
   defineOptions({ name: 'WechatDirectMchManage' });
@@ -37,7 +38,7 @@
   interface FunctionGroup {
     group: string;
     color: string;
-    cards: { description: string; icon: string; key: string; title: string }[];
+    cards: { checkFields?: string[]; description: string; icon: string; key: string; title: string }[];
   }
 
   /** 功能卡片配置（按组分组的卡片布局） */
@@ -57,6 +58,8 @@
           title: $t('payment.merchant.channelMerchant.cardDirectKeyConfig'),
           icon: 'ant-design:key-outlined',
           description: $t('payment.merchant.channelMerchant.cardDirectKeyConfigDesc'),
+          // 对接配置角标检查字段: 商户号 + API 密钥 + 证书
+          checkFields: ['mchNo', 'apiKey', 'privateKey', 'certSerialNo', 'publicKey', 'merchantCert'],
         },
         {
           key: 'editMerchantName',
@@ -168,6 +171,13 @@
             :styles="{ body: { padding: '16px' } }"
             @click="handleCardClick(card)"
           >
+            <!-- 对接配置角标: 未配置检查字段或检查未实现(configured=null)时不渲染 -->
+            <div v-if="card.checkFields && channelMerchant?.configured != null" class="absolute right-3 top-3 z-10">
+              <ConfigStatusBadge
+                :configured="!(channelMerchant.missingFields ?? []).some((f) => card.checkFields!.includes(f))"
+                :missing-fields="(channelMerchant.missingFields ?? []).filter((f) => card.checkFields!.includes(f))"
+              />
+            </div>
             <div class="flex flex-col items-center text-center">
               <div
                 class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"

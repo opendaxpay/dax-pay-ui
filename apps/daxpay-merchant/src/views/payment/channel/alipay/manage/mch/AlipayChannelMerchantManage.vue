@@ -14,6 +14,7 @@
   import AllocReceiverDrawer from '#/views/payment/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import CommonChannelMerchantBasicInfo from '#/views/payment/channel-merchant/detail/CommonChannelMerchantBasicInfo.vue';
+  import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
 
   defineOptions({ name: 'AlipayChannelMerchantManage' });
 
@@ -35,7 +36,7 @@
   interface FunctionGroup {
     group: string;
     color: string;
-    cards: { description: string; icon: string; key: string; title: string }[];
+    cards: { checkFields?: string[]; description: string; icon: string; key: string; title: string }[];
   }
 
   const canViewAuth = computed(() => hasPermission(PermCodes.Merchant.AlipayIsvAuth.VIEW));
@@ -51,6 +52,18 @@
           title: $t('payment.merchant.channelMerchant.cardBasicInfo'),
           icon: 'ant-design:info-circle-outlined',
           description: $t('payment.merchant.channelMerchant.cardBasicInfoDesc'),
+          // 支付宝服务商: 商户配置字段全集随基本信息卡展示(本通道无独立密钥卡)
+          checkFields: [
+            'isvAppId',
+            'mchNo',
+            'authToken',
+            'privateKey',
+            'publicKey',
+            'platformPublicKey',
+            'merchantCert',
+            'platformRootCert',
+            'certSerialNo',
+          ],
         },
         ...(canViewAuth.value
           ? [
@@ -148,6 +161,13 @@
             :styles="{ body: { padding: '16px' } }"
             @click="handleCardClick(card)"
           >
+            <!-- 对接配置角标: 未配置检查字段或检查未实现(configured=null)时不渲染 -->
+            <div v-if="card.checkFields && channelMerchant?.configured != null" class="absolute right-3 top-3 z-10">
+              <ConfigStatusBadge
+                :configured="!(channelMerchant.missingFields ?? []).some((f) => card.checkFields!.includes(f))"
+                :missing-fields="(channelMerchant.missingFields ?? []).filter((f) => card.checkFields!.includes(f))"
+              />
+            </div>
             <div class="flex flex-col items-center text-center">
               <div
                 class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"

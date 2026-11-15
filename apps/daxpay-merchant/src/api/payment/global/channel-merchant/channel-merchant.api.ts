@@ -82,6 +82,10 @@ export interface ChannelMerchantResult extends BaseEntity {
   mchNo?: string;
   /** 商户名称 */
   mchName?: string;
+  /** 对接配置是否齐备（null=该产品未实现检查，前端不渲染） */
+  configured?: boolean | null;
+  /** 对接配置缺失字段码 */
+  missingFields?: null | string[];
 }
 
 /**

@@ -1,4 +1,8 @@
 {
+  "channelMerchantIncomplete": {
+    "title": "通道商戶配置不完整",
+    "description": "部分通道商戶存在未配置的必填對接欄位"
+  },
   "platformWebsite": {
     "title": "站點資訊",
     "description": "系統名稱、Logo、ICP 備案等站點展示資訊未配置"

@@ -8,6 +8,7 @@
     "cardMchInfoDesc": "Merchant No., name, status and other basic info",
     "cardChannelMerchant": "Channel Merchant",
     "cardChannelMerchantDesc": "Merchant No. configuration and management across payment channels",
+    "channelMerchantPending": "{n} Pending",
     "cardApp": "App Management",
     "cardAppDesc": "Merchant app creation and management",
     "cardCredentialConfig": "API Credentials",

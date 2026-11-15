@@ -4,6 +4,7 @@
   "channelMerchantNo": "Số người bán kênh",
   "channelMerchantName": "Tên người bán kênh",
   "product": "Sản phẩm thanh toán",
+  "configStatus": "Cấu hình tích hợp",
   "manage": "Quản lý",
   "manageTitleAlipay": "Quản lý người bán ISV của Alipay",
   "manageTitleAlipayDirect": "Quản lý người bán trực tiếp Alipay",

@@ -64,6 +64,28 @@
   });
 
   /**
+   * 通道商户配置状态(「通道商户」磁贴状态标签)
+   *
+   * undefined=无通道商户或计数未加载(不渲染); false=存在配置不完整的通道商户; true=全部配齐。
+   */
+  const channelMerchantConfigured = computed<boolean | undefined>(() => {
+    if (!baseCounts.value.channelMerchantCount) {
+      return undefined;
+    }
+    return (baseCounts.value.channelMerchantUnconfiguredCount ?? 0) > 0 ? false : true;
+  });
+
+  /** 配置不完整的通道商户数(「N 待配置」文案用, 计数未加载时按 0 处理) */
+  const channelMerchantUnconfiguredCount = computed(() => baseCounts.value.channelMerchantUnconfiguredCount ?? 0);
+
+  /** 配置不完整的通道商户名称列表(状态标签 tooltip 展示, 名称缺失回退通道商户号) */
+  const channelMerchantUnconfiguredNames = computed(() =>
+    (baseCounts.value.channelMerchantUnconfiguredList ?? []).map(
+      (item) => item.channelMerchantName || item.channelMchNo || '',
+    ),
+  );
+
+  /**
    * 功能卡片配置: 五组制(基础/支付/收银与设备/接入/危险)
    *
    * 收银与设备组收纳收款端实体(码牌/商户终端/虚拟设备), 与支付通路配置分离;
@@ -446,12 +468,24 @@
         <!-- 功能分组磁贴 -->
         <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect">
           <template #badge="{ card }">
-            <!-- 对接配置磁贴右上角: 配置状态标签(紧凑形态; 计数未加载/失败时不渲染) -->
+            <!-- 对接配置磁贴右上角: 待配置标签(紧凑形态; 已配置/计数未加载/失败时都不渲染) -->
             <CredentialStatusTag
-              v-if="card.key === 'credentialConfig'"
+              v-if="card.key === 'credentialConfig' && baseCounts.credentialConfigured === false"
               compact
               :configured="baseCounts.credentialConfigured"
               :missing="credentialMissing"
+            />
+            <!-- 通道商户磁贴右上角: 有配置不完整 → 「N 待配置」(tooltip 列名单); 全部配齐/无通道商户不渲染 -->
+            <CredentialStatusTag
+              v-else-if="card.key === 'channelMerchant' && channelMerchantConfigured === false"
+              compact
+              :configured="channelMerchantConfigured"
+              :missing="channelMerchantUnconfiguredNames"
+              :pending-text="
+                $t('payment.merchant.workbench.workbench.channelMerchantPending', {
+                  n: channelMerchantUnconfiguredCount,
+                })
+              "
             />
           </template>
         </WorkbenchTileGrid>

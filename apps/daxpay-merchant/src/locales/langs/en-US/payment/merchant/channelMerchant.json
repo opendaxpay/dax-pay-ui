@@ -123,5 +123,6 @@
   "referenceAppRefs": "{count} refs",
   "groupTerminal": "Terminal Ledger",
   "cardTerminal": "Terminal Ledger",
-  "cardTerminalDesc": "Manage channel terminals under this channel merchant and bind merchant terminals"
+  "cardTerminalDesc": "Manage channel terminals under this channel merchant and bind merchant terminals",
+  "configStatus": "Integration Config"
 }

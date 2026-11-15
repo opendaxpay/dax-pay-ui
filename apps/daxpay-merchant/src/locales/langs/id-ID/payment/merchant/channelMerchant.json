@@ -123,5 +123,6 @@
   "referenceAppRefs": "{count} referensi",
   "groupTerminal": "Buku Terminal",
   "cardTerminal": "Buku Terminal",
-  "cardTerminalDesc": "Kelola terminal saluran di pedagang saluran ini dan ikatkan terminal pedagang"
+  "cardTerminalDesc": "Kelola terminal saluran di pedagang saluran ini dan ikatkan terminal pedagang",
+  "configStatus": "Konfigurasi Integrasi"
 }

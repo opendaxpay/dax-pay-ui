@@ -1,4 +1,8 @@
 {
+  "channelMerchantIncomplete": {
+    "title": "チャネル加盟店の設定未完了",
+    "description": "一部のチャネル加盟店に未設定の必須連携項目があります"
+  },
   "platformWebsite": {
     "title": "サイト情報",
     "description": "システム名、ロゴ、ICP備案などのサイト表示情報が未設定です"

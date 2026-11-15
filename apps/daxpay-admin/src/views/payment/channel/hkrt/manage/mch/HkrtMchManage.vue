@@ -11,6 +11,7 @@
   import { HkrtChannelMerchantApi } from '#/api/payment/channel/hkrt/channel-merchant.api';
   import TerminalManageCard from '#/views/payment/device/terminal/channel/TerminalManageCard.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/global/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
+  import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
   import WxChannelAppCapability from '#/views/payment/wx/channel/WxChannelAppCapability.vue';
 
   import HkrtChannelMerchantBasicInfo from './HkrtChannelMerchantBasicInfo.vue';
@@ -18,18 +19,18 @@
 
   defineOptions({ name: 'HkrtMchManage' });
 
+  const emit = defineEmits<{
+    (e: 'success'): void;
+  }>();
+
   /** 功能卡片分组配置 */
   interface FunctionGroup {
     group: string;
     color: string;
     /** 是否在本组末尾追加终端台账卡 */
     terminal?: boolean;
-    cards: { key: string; title: string; icon: string; description: string }[];
+    cards: { checkFields?: string[]; description: string; icon: string; key: string; title: string }[];
   }
-
-  const emit = defineEmits<{
-    (e: 'success'): void;
-  }>();
 
   const router = useRouter();
   const mchNo = ref('');
@@ -60,6 +61,8 @@
           title: $t('payment.channel.hkrtIsv.cardMchConfig'),
           icon: 'ant-design:setting-outlined',
           description: $t('payment.channel.hkrtIsv.cardMchConfigDesc'),
+          // 商户配置判定字段码全集
+          checkFields: ['mchNo', 'termNo', 'partnerId', 'accessKey'],
         },
         {
           key: 'editMerchantName',
@@ -173,6 +176,13 @@
           :styles="{ body: { padding: '16px' } }"
           @click="handleCardClick(card)"
         >
+          <!-- 卡片配置完整性角标: 行级 missingFields 与卡片字段集求交集(该卡未配 checkFields 则不渲染) -->
+          <ConfigStatusBadge
+            corner
+            v-if="card.checkFields && channelMerchant.configured !== undefined && channelMerchant.configured !== null"
+            :configured="!(channelMerchant.missingFields ?? []).some((f) => card.checkFields!.includes(f))"
+            :missing-fields="(channelMerchant.missingFields ?? []).filter((f) => card.checkFields!.includes(f))"
+          />
           <div class="flex flex-col items-center text-center">
             <div
               class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"

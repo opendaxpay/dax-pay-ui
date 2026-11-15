@@ -4,6 +4,7 @@
   "channelMerchantNo": "ช่องทางร้านค้าหมายเลข",
   "channelMerchantName": "ชื่อผู้ค้าช่องทาง",
   "product": "สินค้าชำระเงิน",
+  "configStatus": "การตั้งค่าเชื่อมต่อ",
   "manage": "จัดการ",
   "manageTitleAlipay": "การจัดการผู้ค้า Alipay ISV",
   "manageTitleAlipayDirect": "การจัดการร้านค้าโดยตรงของ Alipay",

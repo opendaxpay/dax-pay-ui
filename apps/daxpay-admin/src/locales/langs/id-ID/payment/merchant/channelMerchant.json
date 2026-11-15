@@ -4,6 +4,7 @@
   "channelMerchantNo": "Nomor Pedagang Saluran.",
   "channelMerchantName": "Nama Pedagang Saluran",
   "product": "Produk Pembayaran",
+  "configStatus": "Konfigurasi Integrasi",
   "manage": "Mengelola",
   "manageTitleAlipay": "Manajemen Pedagang ISV Alipay",
   "manageTitleAlipayDirect": "Manajemen Pedagang Langsung Alipay",

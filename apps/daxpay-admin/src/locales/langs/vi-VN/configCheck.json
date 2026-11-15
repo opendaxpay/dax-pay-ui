@@ -1,4 +1,8 @@
 {
+  "channelMerchantIncomplete": {
+    "title": "Cấu hình merchant kênh chưa hoàn tất",
+    "description": "Một số merchant kênh còn trường tích hợp bắt buộc chưa cấu hình"
+  },
   "platformWebsite": {
     "title": "Thông Tin Trang Web",
     "description": "Tên hệ thống, logo, đăng ký ICP và thông tin hiển thị trang khác chưa được cấu hình"

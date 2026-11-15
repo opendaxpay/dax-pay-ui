@@ -123,5 +123,6 @@
   "referenceAppRefs": "{count} rujukan",
   "groupTerminal": "Lejar Terminal",
   "cardTerminal": "Lejar Terminal",
-  "cardTerminalDesc": "Urus terminal saluran di pedagang saluran ini dan ikatkan terminal pedagang"
+  "cardTerminalDesc": "Urus terminal saluran di pedagang saluran ini dan ikatkan terminal pedagang",
+  "configStatus": "Konfigurasi Integrasi"
 }

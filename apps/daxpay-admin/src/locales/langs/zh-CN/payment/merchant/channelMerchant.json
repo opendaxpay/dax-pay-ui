@@ -4,6 +4,7 @@
   "channelMerchantNo": "通道商户号",
   "channelMerchantName": "通道商户名称",
   "product": "支付产品",
+  "configStatus": "对接配置",
   "manage": "管理",
   "manageTitleAlipay": "支付宝服务商商户管理",
   "manageTitleAlipayDirect": "支付宝直连商户管理",

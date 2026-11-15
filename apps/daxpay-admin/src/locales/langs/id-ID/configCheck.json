@@ -1,4 +1,8 @@
 {
+  "channelMerchantIncomplete": {
+    "title": "Konfigurasi Merchant Kanal Belum Lengkap",
+    "description": "Beberapa merchant kanal memiliki kolom integrasi wajib yang belum dikonfigurasi"
+  },
   "platformWebsite": {
     "title": "Informasi Situs",
     "description": "Nama sistem, logo, pendaftaran ICP dan info tampilan situs lainnya belum dikonfigurasi"

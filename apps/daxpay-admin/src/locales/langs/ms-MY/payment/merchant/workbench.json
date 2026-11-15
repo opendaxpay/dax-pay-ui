@@ -8,6 +8,7 @@
     "cardMchInfoDesc": "No. Pedagang, nama, status dan maklumat asas lain",
     "cardChannelMerchant": "Peniaga Saluran",
     "cardChannelMerchantDesc": "Konfigurasi dan pengurusan No. Pedagang merentas saluran pembayaran",
+    "channelMerchantPending": "{n} Belum Dikonfigurasi",
     "cardApp": "Pengurusan Apl",
     "cardAppDesc": "Penciptaan dan pengurusan apl pedagang",
     "cardCredentialConfig": "Bukti Kelayakan API",

@@ -20,6 +20,8 @@
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
 
+  import { translateFields } from '../shared/channelConfigField';
+  import CredentialStatusTag from '../shared/CredentialStatusTag.vue';
   import ChannelMerchantReferenceDrawer from './ChannelMerchantReferenceDrawer.vue';
 
   defineOptions({ name: 'ChannelMerchantList' });
@@ -286,6 +288,21 @@
               }}
             </a-tag>
             <span v-else>-</span>
+          </template>
+        </vxe-column>
+        <!-- 对接配置(configured=null 表示该产品未实现检查, 组件内不渲染) -->
+        <vxe-column
+          field="configured"
+          :title="$t('payment.merchant.channelMerchant.configStatus')"
+          :min-width="100"
+          align="center"
+        >
+          <template #default="{ row }">
+            <CredentialStatusTag
+              compact
+              :configured="row.configured ?? undefined"
+              :missing="translateFields(row.missingFields)"
+            />
           </template>
         </vxe-column>
         <vxe-column

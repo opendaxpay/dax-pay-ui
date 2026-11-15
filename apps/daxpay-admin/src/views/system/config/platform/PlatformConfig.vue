@@ -1,10 +1,13 @@
 <script setup lang="ts">
   import type { ConfigSubForm } from '../config-sub-form';
 
-  import { computed, ref } from 'vue';
+  import type { ConfigCheckItem } from '#/api/payment/check/config-check.api';
+
+  import { computed, onMounted, ref } from 'vue';
 
   import { PageShell } from '@daxpay/ui-biz/components/page-shell';
 
+  import { ConfigCheckApi } from '#/api/payment/check/config-check.api';
   import { useEditingGuard } from '#/hooks/useEditingGuard';
   import { useQueryTab } from '#/hooks/useQueryTab';
   import { $t } from '#/locales';
@@ -93,6 +96,34 @@
   const activeTab = computed(() => {
     return tabs.find((tab) => tab.key === activeKey.value) ?? tabs[0]!;
   });
+
+  // 配置检查未完成项(页签侧状态点用; 加载失败时保持 undefined, 不展示状态点)
+  const checkItems = ref<ConfigCheckItem[]>();
+
+  // 本页菜单 path(后端 routeName 存菜单 path 而非组件名, 见 config-check.api 注释)
+  const PLATFORM_ROUTE_NAME = '/system/config/platform';
+
+  /** 页签 key → 该页签的未配置项(routeName 匹配本页且 routeQuery.tab 指向该页签) */
+  const tabCheckItemMap = computed(() => {
+    const map: Record<string, ConfigCheckItem> = {};
+    for (const item of checkItems.value ?? []) {
+      if (item.routeName === PLATFORM_ROUTE_NAME && item.routeQuery?.tab) {
+        map[item.routeQuery.tab] = item;
+      }
+    }
+    return map;
+  });
+
+  onMounted(() => {
+    ConfigCheckApi.items()
+      .then(({ data }) => {
+        checkItems.value = data.items;
+      })
+      .catch(() => {
+        // 状态点为辅助信息, 拉取失败保持缺省不展示
+        checkItems.value = undefined;
+      });
+  });
 </script>
 
 <template>
@@ -118,7 +149,16 @@
           :class="{ 'config-tab-item--active': activeKey === tab.key }"
           @click="guardTabChange(tab.key, handleTabChange)"
         >
-          <div class="config-tab-item__label">{{ tab.label }}</div>
+          <div class="config-tab-item__label">
+            {{ tab.label }}
+            <!-- 配置状态点: 橙=该页签存在未配置项(悬停展示标题), 绿=已配置(未启用类配置不产生检查项, 统一绿点) -->
+            <span
+              v-if="tabCheckItemMap[tab.key]"
+              class="config-tab-item__dot bg-warning"
+              :title="$t(tabCheckItemMap[tab.key]!.titleKey)"
+            ></span>
+            <span v-else-if="checkItems" class="config-tab-item__dot bg-success"></span>
+          </div>
           <div class="config-tab-item__desc">{{ tab.description }}</div>
         </button>
       </div>
@@ -155,3 +195,15 @@
     <MqttConfigForm v-if="activeKey === 'mqtt'" ref="subForm" />
   </PageShell>
 </template>
+
+<style scoped>
+  /* 页签配置状态点(6px 圆点, 颜色走主题语义色) */
+  .config-tab-item__dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 6px;
+    border-radius: 9999px;
+    vertical-align: middle;
+  }
+</style>

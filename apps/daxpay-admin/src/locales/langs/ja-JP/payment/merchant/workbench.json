@@ -8,6 +8,7 @@
     "cardMchInfoDesc": "加盟店番号、名前、ステータス、その他の基本情報",
     "cardChannelMerchant": "チャネルマーチャント",
     "cardChannelMerchantDesc": "決済チャネル全体にわたる加盟店番号の設定と管理",
+    "channelMerchantPending": "{n} 件未設定",
     "cardApp": "アプリ管理",
     "cardAppDesc": "販売者向けアプリの作成と管理",
     "cardCredentialConfig": "API認証情報",

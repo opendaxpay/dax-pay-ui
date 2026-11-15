@@ -9,11 +9,16 @@
 
   import TerminalManageCard from '#/views/payment/device/terminal/channel/TerminalManageCard.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/global/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
+  import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
 
   import UnionChannelMerchantBasicInfo from './UnionChannelMerchantBasicInfo.vue';
   import UnionKeyConfigEdit from './UnionKeyConfigEdit.vue';
 
   defineOptions({ name: 'UnionMchManage' });
+
+  const emit = defineEmits<{
+    (e: 'success'): void;
+  }>();
 
   /** 功能卡片分组配置 */
   interface FunctionGroup {
@@ -21,12 +26,8 @@
     color: string;
     /** 是否在本组末尾追加终端台账卡 */
     terminal?: boolean;
-    cards: { key: string; title: string; icon: string; description: string }[];
+    cards: { checkFields?: string[]; description: string; icon: string; key: string; title: string }[];
   }
-
-  const emit = defineEmits<{
-    (e: 'success'): void;
-  }>();
 
   const loading = ref(false);
   const mchNo = ref('');
@@ -53,6 +54,8 @@
           title: $t('payment.channel.unionManage.cardKeyConfig'),
           icon: 'ant-design:key-outlined',
           description: $t('payment.channel.unionManage.cardKeyConfigDesc'),
+          // 密钥配置判定字段码全集
+          checkFields: ['mchNo', 'merchantCert', 'platformCert', 'platformRootCert'],
         },
         {
           key: 'editMerchantName',
@@ -131,6 +134,15 @@
               :styles="{ body: { padding: '16px' } }"
               @click="handleCardClick(card)"
             >
+              <!-- 卡片配置完整性角标: 行级 missingFields 与卡片字段集求交集(该卡未配 checkFields 则不渲染) -->
+              <ConfigStatusBadge
+                corner
+                v-if="
+                  card.checkFields && channelMerchant.configured !== undefined && channelMerchant.configured !== null
+                "
+                :configured="!(channelMerchant.missingFields ?? []).some((f) => card.checkFields!.includes(f))"
+                :missing-fields="(channelMerchant.missingFields ?? []).filter((f) => card.checkFields!.includes(f))"
+              />
               <div class="flex flex-col items-center text-center">
                 <div
                   class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"

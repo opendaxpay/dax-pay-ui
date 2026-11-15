@@ -1,4 +1,8 @@
 {
+  "channelMerchantIncomplete": {
+    "title": "채널 가맹점 구성 미완료",
+    "description": "일부 채널 가맹점에 필수 연동 항목이 구성되지 않았습니다"
+  },
   "platformWebsite": {
     "title": "사이트 정보",
     "description": "시스템 이름, 로고, ICP 신고 등 사이트 표시 정보가 설정되지 않았습니다"

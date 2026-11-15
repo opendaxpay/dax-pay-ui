@@ -1,4 +1,8 @@
 {
+  "channelMerchantIncomplete": {
+    "title": "Konfigurasi Peniaga Saluran Tidak Lengkap",
+    "description": "Sesetengah peniaga saluran mempunyai medan integrasi wajib yang belum dikonfigurasi"
+  },
   "platformWebsite": {
     "title": "Maklumat Tapak",
     "description": "Nama sistem, logo, pendaftaran ICP dan maklumat paparan tapak lain belum dikonfigurasi"

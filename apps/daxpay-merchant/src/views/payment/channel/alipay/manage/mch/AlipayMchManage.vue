@@ -11,6 +11,7 @@
   // 分账接收方管理抽屉(通道侧绑定)
   import AllocReceiverDrawer from '#/views/payment/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
+  import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
 
   import AlipayChannelMerchantBasicInfo from './AlipayChannelMerchantBasicInfo.vue';
   import AlipayMchAppCapability from './AlipayMchAppCapability.vue';
@@ -42,7 +43,7 @@
   interface FunctionGroup {
     group: string;
     color: string;
-    cards: { description: string; icon: string; key: string; title: string }[];
+    cards: { checkFields?: string[]; description: string; icon: string; key: string; title: string }[];
   }
 
   /** 功能卡片配置（按组分组的卡片布局） */
@@ -56,6 +57,18 @@
           title: $t('payment.merchant.channelMerchant.cardBasicInfo'),
           icon: 'ant-design:info-circle-outlined',
           description: $t('payment.merchant.channelMerchant.cardBasicInfoDesc'),
+          // 直连支付宝: 商户配置字段全集随基本信息卡展示(本通道无独立密钥卡)
+          checkFields: [
+            'mchNo',
+            'appId',
+            'noCapabilityBound',
+            'privateKey',
+            'publicKey',
+            'platformPublicKey',
+            'merchantCert',
+            'platformRootCert',
+            'certSerialNo',
+          ],
         },
         {
           key: 'editMerchantName',
@@ -99,6 +112,8 @@
           title: $t('payment.merchant.alipayDirectApp.cardCapabilityBinding'),
           icon: 'ant-design:api-outlined',
           description: $t('payment.merchant.alipayDirectApp.cardCapabilityBindingDesc'),
+          // 支付应用配置卡仅判能力绑定
+          checkFields: ['noCapabilityBound'],
         },
         {
           key: 'transferApp',
@@ -195,6 +210,13 @@
             :styles="{ body: { padding: '16px' } }"
             @click="handleCardClick(card)"
           >
+            <!-- 对接配置角标: 未配置检查字段或检查未实现(configured=null)时不渲染 -->
+            <div v-if="card.checkFields && channelMerchant?.configured != null" class="absolute right-3 top-3 z-10">
+              <ConfigStatusBadge
+                :configured="!(channelMerchant.missingFields ?? []).some((f) => card.checkFields!.includes(f))"
+                :missing-fields="(channelMerchant.missingFields ?? []).filter((f) => card.checkFields!.includes(f))"
+              />
+            </div>
             <div class="flex flex-col items-center text-center">
               <div
                 class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"

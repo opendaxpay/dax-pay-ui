@@ -1,4 +1,8 @@
 {
+  "channelMerchantIncomplete": {
+    "title": "Channel Merchant Config Incomplete",
+    "description": "Some channel merchants have required integration fields not configured"
+  },
   "platformWebsite": {
     "title": "Site Information",
     "description": "System name, logo, ICP filing and other site display info are not configured"

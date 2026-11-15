@@ -123,5 +123,6 @@
   "referenceAppRefs": "{count} 件の参照",
   "groupTerminal": "端末台帳",
   "cardTerminal": "端末台帳",
-  "cardTerminalDesc": "このチャネル加盟店のチャネル端末を管理し、マーチャント端末を紐付けます"
+  "cardTerminalDesc": "このチャネル加盟店のチャネル端末を管理し、マーチャント端末を紐付けます",
+  "configStatus": "連携設定"
 }
