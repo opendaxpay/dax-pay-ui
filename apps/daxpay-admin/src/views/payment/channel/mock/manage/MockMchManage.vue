@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+  import type { WorkbenchTile, WorkbenchTileGroup } from '@daxpay/ui-biz/components/workbench-tile';
+
   import type { MockDirectCredentialResult } from '#/api/payment/channel/mock/direct-credential.api';
   import type { ChannelMerchantResult } from '#/api/payment/global/channel-merchant/channel-merchant.api';
 
@@ -6,7 +8,7 @@
 
   import { $t } from '@vben/locales';
 
-  import { IconifyIcon } from '@vben-core/icons';
+  import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
   import { MockDirectCredentialApi } from '#/api/payment/channel/mock/direct-credential.api';
   import { PermCodes } from '#/constants/perm-codes';
@@ -56,23 +58,17 @@
   // 对接配置含密钥保存入口, 写操作按 manage 门控(仅 VIEW 用户不显示磁贴)
   const canManageCredential = computed(() => hasPermission(PermCodes.Channel.Merchant.MANAGE));
 
-  // 工作台磁贴
-  interface MockMchWorkbenchCard {
+  /** 通道商户工作台磁贴: 通用磁贴 + 对接配置状态标签字段 */
+  interface ChannelWorkbenchTile extends WorkbenchTile {
     /** 配置状态(右上角状态标签; undefined 不渲染) */
     configured?: boolean;
-    description: string;
-    icon: string;
-    key: string;
     /** 待配置时 tooltip 列出的缺失项 */
     missing?: string[];
-    title: string;
   }
 
-  // 工作台磁贴分组
-  interface MockMchWorkbenchGroup {
-    cards: MockMchWorkbenchCard[];
-    color: string;
-    group: string;
+  /** 通道商户工作台分组: 通用分组 + 自定义磁贴类型 */
+  interface ChannelWorkbenchGroup extends Omit<WorkbenchTileGroup, 'cards'> {
+    cards: ChannelWorkbenchTile[];
   }
 
   /** 对接配置状态(商户私钥与平台公钥均非空即已配置; 未加载时 undefined, 标签不渲染) */
@@ -96,7 +92,7 @@
   });
 
   /** 功能磁贴分组(基础管理 + 交易配置) */
-  const functionCards = computed<MockMchWorkbenchGroup[]>(() => [
+  const functionCards = computed<ChannelWorkbenchGroup[]>(() => [
     {
       // 国际化: 基础管理
       group: $t('payment.channel.mock.manage.groupBasic'),
@@ -155,6 +151,21 @@
     },
   ]);
 
+  /** 全部磁贴(网格只回传 key, 这里按 key 反查磁贴配置) */
+  const allTiles = computed(() => functionCards.value.flatMap((g) => g.cards));
+
+  /** 对接配置状态标签数据(按卡片 key 索引, 供磁贴 #badge 插槽使用) */
+  const badgeByKey = computed(() => {
+    const map: Record<string, undefined | { configured: boolean; missing: string[] }> = {};
+    allTiles.value.forEach((card) => {
+      if (card.configured === undefined) {
+        return;
+      }
+      map[card.key] = { configured: card.configured, missing: card.missing ?? [] };
+    });
+    return map;
+  });
+
   /** 初始化(由详情分发组件在通道商户加载完成后调用) */
   function init(no: string, channelNo: string, merchant: ChannelMerchantResult) {
     mchNo.value = no;
@@ -200,74 +211,22 @@
       });
   }
 
-  /** 分组主题色(左侧竖条) */
-  function getGroupColorClass(color: string) {
-    const map: Record<string, string> = {
-      blue: 'bg-blue-500',
-      purple: 'bg-purple-500',
-    };
-    return map[color] || 'bg-gray-500';
-  }
-
-  /** 图标底色(按分组) */
-  function getIconBgClass(color: string) {
-    const map: Record<string, string> = {
-      blue: 'bg-primary/10 text-primary',
-      purple: 'bg-purple-500/10 text-purple-500',
-    };
-    return map[color] || 'bg-muted text-muted-foreground';
-  }
-
   defineExpose({ init });
 </script>
 
 <template>
   <div>
-    <div class="py-4">
-      <div v-for="group in functionCards" :key="group.group" class="card-group">
-        <div class="mb-4 flex items-center gap-3 px-2">
-          <div class="h-6 w-1.5 rounded-full shadow-sm" :class="getGroupColorClass(group.color)"></div>
-          <span class="text-xl font-extrabold tracking-tight text-foreground">{{ group.group }}</span>
-        </div>
-        <div class="card-grid">
-          <a-card
-            v-for="card in group.cards"
-            :key="card.key"
-            hoverable
-            class="isv-card group relative overflow-hidden rounded-2xl border-none bg-card shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
-            :styles="{ body: { padding: '16px' } }"
-            @click="handleCardSelect(card.key)"
-          >
-            <!-- 右上角配置状态标签(仅带配置状态的磁贴, 未加载时不渲染; 宽度封顶避开中央图标) -->
-            <div v-if="card.configured !== undefined" class="absolute right-2 top-2 z-10 max-w-[calc(50%_-_40px)]">
-              <CredentialStatusTag compact :configured="card.configured" :missing="card.missing" />
-            </div>
-            <div class="flex flex-col items-center text-center">
-              <div
-                class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"
-                :class="getIconBgClass(group.color)"
-              >
-                <IconifyIcon :icon="card.icon" class="h-7 w-7" />
-              </div>
-              <div
-                class="mb-1.5 text-base font-bold text-foreground transition-colors duration-300 group-hover:text-primary"
-              >
-                {{ card.title }}
-              </div>
-              <a-tooltip :title="card.description" placement="bottom">
-                <div class="line-clamp-1 text-xs leading-relaxed text-muted-foreground">
-                  {{ card.description }}
-                </div>
-              </a-tooltip>
-            </div>
-            <div
-              class="absolute bottom-0 left-0 h-1.5 w-0 transition-all duration-300 group-hover:w-full"
-              :class="getGroupColorClass(group.color)"
-            ></div>
-          </a-card>
-        </div>
-      </div>
-    </div>
+    <!-- 功能分组磁贴: 统一走工作台磁贴网格(组标题/卡片几何与其它工作台一致) -->
+    <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect">
+      <!-- 右上角配置状态标签(仅带配置状态的磁贴, 未加载时不渲染; 宽度封顶避开中央图标) -->
+      <template #badge="{ card }">
+        <CredentialStatusTag
+          compact
+          :configured="badgeByKey[card.key]?.configured"
+          :missing="badgeByKey[card.key]?.missing ?? []"
+        />
+      </template>
+    </WorkbenchTileGrid>
 
     <!-- 基本信息抽屉 -->
     <MockMchBasicInfo ref="basicInfoRef" :channel-mch-no="channelMchNo" :channel-merchant="channelMerchant" />
@@ -284,18 +243,3 @@
     <ChannelTerminalPanel ref="terminalListRef" :mch-no="mchNo" :channel-mch-no="channelMchNo" />
   </div>
 </template>
-
-<style scoped>
-  /* 磁贴高度随内容(约 156px), 只封顶不垫高: 用 min-height 撑高会把内容顶在上方、底部留一片空白 */
-  .isv-card {
-    max-height: 200px;
-  }
-
-  .line-clamp-1 {
-    display: -webkit-box;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-  }
-</style>
