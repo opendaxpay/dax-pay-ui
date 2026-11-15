@@ -1,15 +1,28 @@
 <script lang="ts" setup>
+  import type { WorkbenchTile, WorkbenchTileGroup } from '@daxpay/ui-biz/components/workbench-tile';
+
   import { computed, ref } from 'vue';
   import { useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
-  import { IconifyIcon } from '@vben-core/icons';
+  import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
   import LeshuaIsvConfigEdit from '#/views/payment/channel/leshua/config/LeshuaIsvConfigEdit.vue';
   import PlatformAppCapability from '#/views/payment/wx/platform/PlatformAppCapability.vue';
 
   defineOptions({ name: 'LeshuaManage' });
+
+  /** 通道商户工作台磁贴: 通用磁贴 + 跳转路由 */
+  interface ChannelWorkbenchTile extends WorkbenchTile {
+    /** 卡片跳转路由(不带时由 key 分支处理) */
+    route?: string;
+  }
+
+  /** 通道商户工作台分组: 通用分组 + 自定义磁贴类型 */
+  interface ChannelWorkbenchGroup extends Omit<WorkbenchTileGroup, 'cards'> {
+    cards: ChannelWorkbenchTile[];
+  }
 
   const router = useRouter();
   const mchKeyEditRef = ref<InstanceType<typeof LeshuaIsvConfigEdit> | null>(null);
@@ -22,7 +35,7 @@
    * 乐刷为聚合服务商模式, 密钥全局唯一; 微信 JSAPI/小程序支付需关联微信应用,
    * 按能力配置产品级平台默认应用(通道商户未单独配置时兜底)
    */
-  const functionCards = computed(() => [
+  const functionCards = computed<ChannelWorkbenchGroup[]>(() => [
     {
       group: $t('payment.channel.leshuaIsv.groupConfig'),
       color: 'blue',
@@ -59,28 +72,20 @@
     },
   ]);
 
-  function getIconBgClass(color: string) {
-    const map: Record<string, string> = {
-      green: 'bg-success/10 text-success',
-      blue: 'bg-primary/10 text-primary',
-    };
-    return map[color] || 'bg-muted text-muted-foreground';
-  }
-
-  function getGroupColorClass(color: string) {
-    const map: Record<string, string> = {
-      green: 'bg-emerald-500',
-      blue: 'bg-blue-500',
-    };
-    return map[color] || 'bg-gray-500';
-  }
+  /** 全部磁贴(网格只回传 key, 这里按 key 反查以复用 route 等字段) */
+  const allTiles = computed(() => functionCards.value.flatMap((g) => g.cards));
 
   /** 初始化（由分发页调用, 平台为唯一服务商, 无需服务商号） */
   function init(isSandbox: boolean) {
     sandbox.value = isSandbox;
   }
 
-  function handleCardClick(card: { key: string; route?: string }) {
+  /** 卡片点击(网格只回传 key, 这里按 key 反查磁贴配置) */
+  function handleCardSelect(key: string) {
+    const card = allTiles.value.find((c) => c.key === key);
+    if (!card) {
+      return;
+    }
     if (card.key === 'mchKey') {
       mchKeyEditRef.value?.init(sandbox.value);
       return;
@@ -101,50 +106,9 @@
 
 <template>
   <div class="py-4">
-    <div v-for="group in functionCards" :key="group.group" class="card-group">
-      <div class="mb-4 flex items-center gap-3 px-2">
-        <div class="h-6 w-1.5 rounded-full shadow-sm" :class="getGroupColorClass(group.color)"></div>
-        <span class="text-xl font-extrabold tracking-tight text-foreground">{{ group.group }}</span>
-      </div>
-      <div class="card-grid">
-        <a-card
-          v-for="card in group.cards"
-          :key="card.key"
-          hoverable
-          class="isv-card group relative overflow-hidden rounded-2xl border-none bg-card shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
-          :styles="{ body: { padding: '16px' } }"
-          @click="handleCardClick(card)"
-        >
-          <div class="flex flex-col items-center text-center">
-            <div
-              class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"
-              :class="getIconBgClass(group.color)"
-            >
-              <IconifyIcon :icon="card.icon" class="h-7 w-7" />
-            </div>
-            <div
-              class="mb-1.5 text-base font-bold text-foreground group-hover:text-primary transition-colors duration-300"
-              >{{ card.title }}</div
-            >
-            <a-tooltip :title="card.description" placement="bottom">
-              <div class="line-clamp-1 text-xs leading-relaxed text-muted-foreground">{{ card.description }}</div>
-            </a-tooltip>
-          </div>
-          <div
-            class="absolute bottom-0 left-0 h-1.5 w-0 transition-all duration-300 group-hover:w-full"
-            :class="getGroupColorClass(group.color)"
-          ></div>
-        </a-card>
-      </div>
-    </div>
+    <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect" />
     <LeshuaIsvConfigEdit ref="mchKeyEditRef" />
 
     <PlatformAppCapability ref="capabilityRef" />
   </div>
 </template>
-
-<style scoped>
-  .isv-card {
-    max-height: 200px;
-  }
-</style>

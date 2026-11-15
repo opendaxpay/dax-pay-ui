@@ -7,6 +7,7 @@
   import { IconifyIcon } from '@vben-core/icons';
 
   import { PageTitleBar } from '@daxpay/ui-biz/components/page-title-bar';
+  import { WorkbenchTileGrid, type WorkbenchTileGroup } from '@daxpay/ui-biz/components/workbench-tile';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
 
   import {
@@ -276,6 +277,33 @@
     });
   }
 
+  /**
+   * 危险操作分组: 复用工作台磁贴网格渲染, 与通道管理组件内的功能分组共用同一套网格几何(220px 轨道 + 同 gap),
+   * 避免另写一套 grid 后与功能卡片左边缘错位; 删除入口从列表操作列移入此处, 权限在模板侧按 MANAGE 门控
+   */
+  const dangerGroups = computed<WorkbenchTileGroup[]>(() => [
+    {
+      group: $t('payment.merchant.channelMerchant.groupDanger'),
+      color: 'red',
+      cards: [
+        {
+          key: 'deleteChannelMerchant',
+          title: $t('payment.merchant.channelMerchant.cardDelete'),
+          icon: 'ant-design:delete-outlined',
+          description: $t('payment.merchant.channelMerchant.cardDeleteDesc'),
+          danger: true,
+        },
+      ],
+    },
+  ]);
+
+  /** 危险操作卡片点击(网格卡片按 key 分发) */
+  function handleDangerSelect(key: string) {
+    if (key === 'deleteChannelMerchant') {
+      handleDeleteChannelMerchant();
+    }
+  }
+
   /** 触发当前激活组件的 init */
   function runPendingInit() {
     const inst = activeRef.value;
@@ -415,63 +443,14 @@
           <a-empty :description="$t('payment.merchant.channelMerchant.detailNotSupportYet')" />
         </div>
 
-        <!-- 危险操作分组: 删除入口从列表操作列移入此处(与工作台功能卡片同款图标形式) -->
-        <div v-if="hasPermission(PermCodes.Channel.Merchant.MANAGE)" class="mt-10 border-t border-border pt-10">
-          <div class="mb-6 flex items-center gap-3 px-2">
-            <div class="h-6 w-1.5 rounded-full shadow-sm bg-red-500"></div>
-            <span class="text-xl font-extrabold tracking-tight text-foreground">{{
-              $t('payment.merchant.channelMerchant.groupDanger')
-            }}</span>
-          </div>
-          <div class="card-grid">
-            <a-card
-              hoverable
-              class="group relative overflow-hidden rounded-2xl border-none bg-card shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
-              :styles="{ body: { padding: '16px' } }"
-              @click="handleDeleteChannelMerchant"
-            >
-              <div class="flex flex-col items-center text-center">
-                <div
-                  class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md bg-red-500/10 text-red-500"
-                >
-                  <IconifyIcon icon="ant-design:delete-outlined" class="h-7 w-7" />
-                </div>
-                <div
-                  class="mb-1.5 text-base font-bold text-foreground transition-colors duration-300 group-hover:text-red-500"
-                  >{{ $t('payment.merchant.channelMerchant.cardDelete') }}</div
-                >
-                <a-tooltip :title="$t('payment.merchant.channelMerchant.cardDeleteDesc')" placement="bottom">
-                  <div
-                    class="card-desc line-clamp-1 text-xs leading-relaxed text-muted-foreground transition-colors duration-300 group-hover:text-foreground"
-                  >
-                    {{ $t('payment.merchant.channelMerchant.cardDeleteDesc') }}
-                  </div>
-                </a-tooltip>
-              </div>
-              <div
-                class="absolute bottom-0 left-0 h-1.5 w-0 transition-all duration-300 group-hover:w-full bg-red-500"
-              ></div>
-            </a-card>
-          </div>
-        </div>
+        <!-- 危险操作分组: 复用工作台磁贴网格(页面内其它分组同款几何), 删除入口从列表操作列移入此处 -->
+        <WorkbenchTileGrid
+          v-if="hasPermission(PermCodes.Channel.Merchant.MANAGE)"
+          class="mt-10"
+          :groups="dangerGroups"
+          @select="handleDangerSelect"
+        />
       </a-spin>
     </a-card>
   </div>
 </template>
-
-<style scoped>
-  .card-desc {
-    display: -webkit-box;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-  }
-
-  .line-clamp-1 {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-  }
-</style>

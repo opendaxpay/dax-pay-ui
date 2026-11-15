@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+  import type { WorkbenchTile, WorkbenchTileGroup } from '@daxpay/ui-biz/components/workbench-tile';
+
   import type { MockCredentialResult } from '#/api/payment/channel/mock/credential.api';
 
   import { computed, ref } from 'vue';
@@ -6,7 +8,7 @@
 
   import { $t } from '@vben/locales';
 
-  import { IconifyIcon } from '@vben-core/icons';
+  import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
   import { MockCredentialApi } from '#/api/payment/channel/mock/credential.api';
   import { MockIsvInfoApi, type MockIsvInfoResult } from '#/api/payment/channel/mock/isv-info.api';
@@ -53,23 +55,17 @@
   // 通道级全局接入密钥查询结果(接入密钥磁贴状态标签用; null=未加载/加载失败/无权查看)
   const credentialInfo = ref<MockCredentialResult | null>(null);
 
-  // 工作台磁贴
-  interface MockWorkbenchCard {
+  // 工作台磁贴: 通用磁贴 + 接入密钥配置状态角标
+  interface MockWorkbenchTile extends WorkbenchTile {
     /** 配置状态(右上角状态标签; undefined 不渲染) */
     configured?: boolean;
-    description: string;
-    icon: string;
-    key: string;
     /** 待配置时 tooltip 列出的缺失项 */
     missing?: string[];
-    title: string;
   }
 
-  // 工作台磁贴分组
-  interface MockWorkbenchGroup {
-    cards: MockWorkbenchCard[];
-    color: string;
-    group: string;
+  // 工作台磁贴分组: 通用分组 + 自定义磁贴类型
+  interface MockWorkbenchGroup extends Omit<WorkbenchTileGroup, 'cards'> {
+    cards: MockWorkbenchTile[];
   }
 
   /** 接入密钥配置状态(两密钥均非空即已配置; 未加载时 undefined, 标签不渲染) */
@@ -166,6 +162,22 @@
     return groups.filter((group) => group.cards.length > 0);
   });
 
+  /** 磁贴角标数据(按卡片 key 索引, 供磁贴 #badge 插槽使用; 仅带配置状态的磁贴入表) */
+  const badgeByKey = computed(() => {
+    const map: Record<string, MockWorkbenchTile> = {};
+    functionCards.value.forEach((group) => {
+      group.cards.forEach((card) => {
+        if (card.configured !== undefined) {
+          map[card.key] = card;
+        }
+      });
+    });
+    return map;
+  });
+
+  /** 全部磁贴(网格只回传 key, 这里按 key 反查磁贴配置) */
+  const allTiles = computed(() => functionCards.value.flatMap((g) => g.cards));
+
   /** 初始化(由分发页调用; 加载接入密钥配置状态, 服务商形态另加载全局服务商状态) */
   function init(isSandbox: boolean) {
     sandbox.value = isSandbox;
@@ -197,8 +209,12 @@
     });
   }
 
-  /** 磁贴点击分发 */
-  function handleCardClick(card: { key: string }) {
+  /** 磁贴点击分发(网格只回传 key, 这里按 key 反查磁贴配置) */
+  function handleCardSelect(key: string) {
+    const card = allTiles.value.find((c) => c.key === key);
+    if (!card) {
+      return;
+    }
     if (card.key === 'credential') {
       credentialRef.value?.show();
       return;
@@ -233,72 +249,21 @@
     });
   }
 
-  /** 分组主题色(左侧竖条) */
-  function getGroupColorClass(color: string) {
-    const map: Record<string, string> = {
-      blue: 'bg-blue-500',
-      green: 'bg-emerald-500',
-    };
-    return map[color] || 'bg-gray-500';
-  }
-
-  /** 图标底色(按分组) */
-  function getIconBgClass(color: string) {
-    const map: Record<string, string> = {
-      blue: 'bg-primary/10 text-primary',
-      green: 'bg-success/10 text-success',
-    };
-    return map[color] || 'bg-muted text-muted-foreground';
-  }
-
   defineExpose({ init });
 </script>
 
 <template>
   <div class="py-4">
-    <div v-for="group in functionCards" :key="group.group" class="card-group">
-      <div class="mb-4 flex items-center gap-3 px-2">
-        <div class="h-6 w-1.5 rounded-full shadow-sm" :class="getGroupColorClass(group.color)"></div>
-        <span class="text-xl font-extrabold tracking-tight text-foreground">{{ group.group }}</span>
-      </div>
-      <div class="card-grid">
-        <a-card
-          v-for="card in group.cards"
-          :key="card.key"
-          hoverable
-          class="isv-card group relative overflow-hidden rounded-2xl border-none bg-card shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
-          :styles="{ body: { padding: '16px' } }"
-          @click="handleCardClick(card)"
-        >
-          <!-- 右上角配置状态标签(仅带配置状态的磁贴, 未加载时不渲染; 宽度封顶避开中央图标) -->
-          <div v-if="card.configured !== undefined" class="absolute right-2 top-2 z-10 max-w-[calc(50%_-_40px)]">
-            <CredentialStatusTag compact :configured="card.configured" :missing="card.missing" />
-          </div>
-          <div class="flex flex-col items-center text-center">
-            <div
-              class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"
-              :class="getIconBgClass(group.color)"
-            >
-              <IconifyIcon :icon="card.icon" class="h-7 w-7" />
-            </div>
-            <div
-              class="mb-1.5 text-base font-bold text-foreground transition-colors duration-300 group-hover:text-primary"
-            >
-              {{ card.title }}
-            </div>
-            <a-tooltip :title="card.description" placement="bottom">
-              <div class="line-clamp-1 text-xs leading-relaxed text-muted-foreground">
-                {{ card.description }}
-              </div>
-            </a-tooltip>
-          </div>
-          <div
-            class="absolute bottom-0 left-0 h-1.5 w-0 transition-all duration-300 group-hover:w-full"
-            :class="getGroupColorClass(group.color)"
-          ></div>
-        </a-card>
-      </div>
-    </div>
+    <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect">
+      <!-- 右上角配置状态标签(仅带配置状态的磁贴, 未加载时不渲染) -->
+      <template #badge="{ card }">
+        <CredentialStatusTag
+          compact
+          :configured="badgeByKey[card.key]?.configured"
+          :missing="badgeByKey[card.key]?.missing"
+        />
+      </template>
+    </WorkbenchTileGrid>
     <!-- 全局接入密钥抽屉(保存成功后刷新磁贴配置状态) -->
     <MockCredentialConfig
       ref="credentialRef"
@@ -309,18 +274,3 @@
     />
   </div>
 </template>
-
-<style scoped>
-  /* 磁贴高度随内容(约 156px), 只封顶不垫高 */
-  .isv-card {
-    max-height: 200px;
-  }
-
-  .line-clamp-1 {
-    display: -webkit-box;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-  }
-</style>

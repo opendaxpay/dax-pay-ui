@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+  import type { WorkbenchTile, WorkbenchTileGroup } from '@daxpay/ui-biz/components/workbench-tile';
+
   import type { ProductBindingCheckResult } from '#/api/payment/check/product-binding-check.api';
 
   import { computed, ref } from 'vue';
@@ -8,11 +10,26 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
+
   import { ProductBindingCheckApi } from '#/api/payment/check/product-binding-check.api';
   import WechatIsvConfigEdit from '#/views/payment/channel/wechat/config/WechatIsvConfigEdit.vue';
   import PlatformAppCapability from '#/views/payment/wx/platform/PlatformAppCapability.vue';
 
   defineOptions({ name: 'WechatIsvManage' });
+
+  /** 通道商户工作台磁贴: 通用磁贴 + 配置检查动作标识/跳转路由 */
+  interface ChannelWorkbenchTile extends WorkbenchTile {
+    /** 配置检查动作标识(绑定检查结果按 action 匹配) */
+    checkAction?: string;
+    /** 卡片跳转路由(不带时由 key 分支处理) */
+    route?: string;
+  }
+
+  /** 通道商户工作台分组: 通用分组 + 自定义磁贴类型 */
+  interface ChannelWorkbenchGroup extends Omit<WorkbenchTileGroup, 'cards'> {
+    cards: ChannelWorkbenchTile[];
+  }
 
   const router = useRouter();
   const mchKeyEditRef = ref<InstanceType<typeof WechatIsvConfigEdit> | null>(null);
@@ -22,7 +39,7 @@
   const checkResult = ref<null | ProductBindingCheckResult>(null);
 
   /** 功能卡片配置 */
-  const functionCards = computed(() => [
+  const functionCards = computed<ChannelWorkbenchGroup[]>(() => [
     {
       group: $t('payment.channel.wechatManage.groupConfig'),
       color: 'blue',
@@ -63,6 +80,9 @@
     },
   ]);
 
+  /** 全部磁贴(网格只回传 key, 这里按 key 反查以复用 checkAction/route 等字段) */
+  const allTiles = computed(() => functionCards.value.flatMap((g) => g.cards));
+
   /** 根据动作标识获取卡片配置状态: true=全部已配置, false=有未配置, null=无检查项 */
   function getCardStatus(action?: string): boolean | null {
     if (!action || !checkResult.value) {
@@ -75,21 +95,14 @@
     return items.every((i) => i.configured);
   }
 
-  function getIconBgClass(color: string) {
-    const map: Record<string, string> = {
-      green: 'bg-success/10 text-success',
-      blue: 'bg-primary/10 text-primary',
-    };
-    return map[color] || 'bg-muted text-muted-foreground';
-  }
-
-  function getGroupColorClass(color: string) {
-    const map: Record<string, string> = {
-      green: 'bg-emerald-500',
-      blue: 'bg-blue-500',
-    };
-    return map[color] || 'bg-gray-500';
-  }
+  /** 卡片配置状态(按卡片 key 索引, 供磁贴 #badge 插槽使用; null=无检查项) */
+  const cardStatusByKey = computed<Record<string, boolean | null>>(() => {
+    const map: Record<string, boolean | null> = {};
+    allTiles.value.forEach((card) => {
+      map[card.key] = getCardStatus(card.checkAction);
+    });
+    return map;
+  });
 
   /** 加载绑定检查结果 */
   async function loadCheck() {
@@ -107,7 +120,12 @@
     await loadCheck();
   }
 
-  function handleCardClick(card: { key: string; route?: string }) {
+  /** 卡片点击(网格只回传 key, 这里按 key 反查磁贴配置) */
+  function handleCardSelect(key: string) {
+    const card = allTiles.value.find((c) => c.key === key);
+    if (!card) {
+      return;
+    }
     if (card.key === 'mchKey') {
       mchKeyEditRef.value?.init();
       return;
@@ -132,74 +150,28 @@
 
 <template>
   <div class="py-4">
-    <div v-for="group in functionCards" :key="group.group" class="card-group">
-      <div class="mb-4 flex items-center gap-3 px-2">
-        <div class="h-6 w-1.5 rounded-full shadow-sm" :class="getGroupColorClass(group.color)"></div>
-        <span class="text-xl font-extrabold tracking-tight text-foreground">
-          {{ group.group }}
-        </span>
-      </div>
-      <div class="card-grid">
-        <a-card
-          v-for="card in group.cards"
-          :key="card.key"
-          hoverable
-          class="isv-card group relative overflow-hidden rounded-2xl border-none bg-card shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
-          :styles="{ body: { padding: '16px' } }"
-          @click="handleCardClick(card)"
+    <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect">
+      <!-- 卡片配置状态徽标 -->
+      <template #badge="{ card }">
+        <a-tooltip
+          v-if="cardStatusByKey[card.key] !== null"
+          :title="
+            cardStatusByKey[card.key]
+              ? $t('productBindingCheck.summary.allDone')
+              : $t('productBindingCheck.summary.pending')
+          "
         >
-          <!-- 卡片配置状态徽标 -->
-          <div v-if="getCardStatus(card.checkAction) !== null" class="absolute right-3 top-3 z-10">
-            <a-tooltip
-              :title="
-                getCardStatus(card.checkAction)
-                  ? $t('productBindingCheck.summary.allDone')
-                  : $t('productBindingCheck.summary.pending')
-              "
-            >
-              <IconifyIcon
-                :icon="
-                  getCardStatus(card.checkAction)
-                    ? 'ant-design:check-circle-filled'
-                    : 'ant-design:exclamation-circle-filled'
-                "
-                :class="getCardStatus(card.checkAction) ? 'h-5 w-5 text-success' : 'h-5 w-5 text-warning'"
-              />
-            </a-tooltip>
-          </div>
-          <div class="flex flex-col items-center text-center">
-            <div
-              class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"
-              :class="getIconBgClass(group.color)"
-            >
-              <IconifyIcon :icon="card.icon" class="h-7 w-7" />
-            </div>
-            <div
-              class="mb-1.5 text-base font-bold text-foreground group-hover:text-primary transition-colors duration-300"
-            >
-              {{ card.title }}
-            </div>
-            <a-tooltip :title="card.description" placement="bottom">
-              <div class="line-clamp-1 text-xs leading-relaxed text-muted-foreground">
-                {{ card.description }}
-              </div>
-            </a-tooltip>
-          </div>
-          <div
-            class="absolute bottom-0 left-0 h-1.5 w-0 transition-all duration-300 group-hover:w-full"
-            :class="getGroupColorClass(group.color)"
-          ></div>
-        </a-card>
-      </div>
-    </div>
+          <IconifyIcon
+            :icon="
+              cardStatusByKey[card.key] ? 'ant-design:check-circle-filled' : 'ant-design:exclamation-circle-filled'
+            "
+            :class="cardStatusByKey[card.key] ? 'h-5 w-5 text-success' : 'h-5 w-5 text-warning'"
+          />
+        </a-tooltip>
+      </template>
+    </WorkbenchTileGrid>
     <WechatIsvConfigEdit ref="mchKeyEditRef" @saved="handleSaved" />
 
     <PlatformAppCapability ref="capabilityRef" @ok="handleSaved" />
   </div>
 </template>
-
-<style scoped>
-  .isv-card {
-    max-height: 200px;
-  }
-</style>

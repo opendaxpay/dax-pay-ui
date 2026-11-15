@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+  import type { TileColor, WorkbenchTile, WorkbenchTileGroup } from '@daxpay/ui-biz/components/workbench-tile';
+
   import type { MchStoreInfoResult, StoreOverviewResult } from '#/api/payment/merchant/store.api';
 
   import { computed, onMounted, ref } from 'vue';
@@ -6,9 +8,8 @@
 
   import { $t } from '@vben/locales';
 
-  import { IconifyIcon } from '@vben-core/icons';
-
   import { PageTitleBar } from '@daxpay/ui-biz/components/page-title-bar';
+  import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
 
   import { VirtualDeviceApi } from '#/api/payment/device/virtual.api';
@@ -34,29 +35,6 @@
    * 开源版裁剪(对照 plus): 无云音箱/云打印与打印模板域。
    */
   defineOptions({ name: 'StoreWorkbench' });
-
-  type GroupColor = 'blue' | 'gray' | 'orange' | 'purple';
-
-  type WorkbenchCard = {
-    /** 当前生效态强调(默认门店已默认时主色系) */
-    active?: boolean;
-    /** 数量标签(可选, 存量语义中性灰, undefined 不渲染) */
-    count?: number;
-    /** 数量单位(如「台」「张」) */
-    countUnit?: string;
-    /** 危险操作卡(删除等)红色系 */
-    danger?: boolean;
-    description: string;
-    icon: string;
-    key: string;
-    title: string;
-  };
-
-  type WorkbenchGroup = {
-    cards: WorkbenchCard[];
-    color: GroupColor;
-    group: string;
-  };
 
   const route = useRoute();
   const router = useRouter();
@@ -101,10 +79,10 @@
   /**
    * 功能卡片(收银与设备 + 快捷绑定 + 默认设置 + 门店管理, 数量标签来自 overview/设备分页)
    */
-  const functionCards = computed((): WorkbenchGroup[] => {
+  const functionCards = computed((): WorkbenchTileGroup[] => {
     const o = overview.value;
     // 收银与设备(本店绑定的收款设备与码牌)
-    const cashierCards: WorkbenchCard[] = [];
+    const cashierCards: WorkbenchTile[] = [];
     if (hasPermission(PermCodes.Device.Virtual.VIEW)) {
       cashierCards.push({
         key: 'device',
@@ -138,7 +116,7 @@
       });
     }
     // 快捷绑定卡(弹窗内选商户名下未分配门店的收款设备/码牌/商户终端绑到本店)
-    const bindCards: WorkbenchCard[] = [];
+    const bindCards: WorkbenchTile[] = [];
     if (hasPermission(PermCodes.Device.Virtual.MANAGE)) {
       bindCards.push({
         key: 'bindDevice',
@@ -164,7 +142,7 @@
       });
     }
     // 默认设置组(一级操作: 默认应用/默认终端, 当前值直接写在卡片描述上)
-    const defaultCards: WorkbenchCard[] = [];
+    const defaultCards: WorkbenchTile[] = [];
     if (canManageStore.value) {
       defaultCards.push({
         key: 'defaultApp',
@@ -199,7 +177,7 @@
       });
     }
     // 门店编辑入口卡片化(顶栏不放「编辑」按钮, 对齐商户工作台管理操作先例)
-    const manageCards: WorkbenchCard[] = hasPermission(PermCodes.Merchant.Store.MANAGE)
+    const manageCards: WorkbenchTile[] = hasPermission(PermCodes.Merchant.Store.MANAGE)
       ? [
           {
             key: 'storeInfo',
@@ -231,19 +209,19 @@
         ? [
             {
               group: $t('payment.merchant.store.workbench.groupCashier'),
-              color: 'orange' as GroupColor,
+              color: 'orange' as TileColor,
               cards: cashierCards,
             },
           ]
         : []),
       ...(bindCards.length > 0
-        ? [{ group: $t('payment.merchant.store.workbench.groupBind'), color: 'purple' as GroupColor, cards: bindCards }]
+        ? [{ group: $t('payment.merchant.store.workbench.groupBind'), color: 'purple' as TileColor, cards: bindCards }]
         : []),
       ...(defaultCards.length > 0
         ? [
             {
               group: $t('payment.merchant.store.workbench.groupDefault'),
-              color: 'blue' as GroupColor,
+              color: 'blue' as TileColor,
               cards: defaultCards,
             },
           ]
@@ -252,7 +230,7 @@
         ? [
             {
               group: $t('payment.merchant.store.workbench.groupManage'),
-              color: 'gray' as GroupColor,
+              color: 'gray' as TileColor,
               cards: manageCards,
             },
           ]
@@ -260,36 +238,8 @@
     ];
   });
 
-  /**
-   * 组标题竖条颜色
-   */
-  function getGroupColorClass(color: GroupColor) {
-    const map: Record<GroupColor, string> = {
-      blue: 'bg-blue-500',
-      gray: 'bg-gray-500',
-      orange: 'bg-orange-500',
-      purple: 'bg-purple-500',
-    };
-    return map[color];
-  }
-
-  /**
-   * 图标背景色
-   */
-  function getIconBgClass(color: GroupColor) {
-    const map: Record<GroupColor, string> = {
-      blue: 'bg-primary/10 text-primary',
-      gray: 'bg-muted text-muted-foreground',
-      orange: 'bg-orange-500/10 text-orange-500',
-      purple: 'bg-purple-500/10 text-purple-500',
-    };
-    return map[color];
-  }
-
-  /** 数量标签文案(数字 + 单位, 如「1 台」) */
-  function countText(card: WorkbenchCard) {
-    return card.countUnit ? `${card.count} ${card.countUnit}` : String(card.count);
-  }
+  /** 全部磁贴(网格只回传 key, 这里按 key 反查磁贴配置) */
+  const allTiles = computed(() => functionCards.value.flatMap((g) => g.cards));
 
   /**
    * 加载门店详情(标题与页签用)
@@ -440,7 +390,11 @@
    * 卡片点击分发: 对象卡跳对应列表页并预置商户+门店筛选, 快捷绑定卡开弹窗,
    * 默认应用/默认终端卡开设置弹窗, 门店信息卡开编辑抽屉, 删除卡经二次确认后删除门店
    */
-  function handleCardClick(card: WorkbenchCard) {
+  function handleCardSelect(key: string) {
+    const card = allTiles.value.find((c) => c.key === key);
+    if (!card) {
+      return;
+    }
     const routeMap: Record<string, string> = {
       device: '/device/virtual',
       qrcode: '/device/qrcode',
@@ -554,90 +508,8 @@
           </PageTitleBar>
         </template>
 
-        <!-- 功能分组磁贴 -->
-        <div class="space-y-10 py-2">
-          <div v-for="group in functionCards" :key="group.group">
-            <div class="mb-5 flex items-center gap-3 px-2">
-              <div class="h-5 w-1.5 rounded-full shadow-sm" :class="getGroupColorClass(group.color)" />
-              <span class="text-lg font-extrabold tracking-tight text-foreground">{{ group.group }}</span>
-            </div>
-
-            <div class="card-grid">
-              <a-card
-                v-for="card in group.cards"
-                :key="card.key"
-                hoverable
-                class="tile-card group relative overflow-hidden rounded-2xl border-none bg-card shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
-                :styles="{ body: { padding: '24px 20px' } }"
-                @click="handleCardClick(card)"
-              >
-                <div class="flex flex-col items-center text-center">
-                  <div
-                    class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"
-                    :class="
-                      card.danger
-                        ? 'bg-destructive/10 text-destructive'
-                        : card.active
-                          ? 'bg-primary/10 text-primary'
-                          : getIconBgClass(group.color)
-                    "
-                  >
-                    <IconifyIcon :icon="card.icon" class="h-7 w-7" />
-                  </div>
-
-                  <div
-                    class="mb-1.5 flex items-center justify-center gap-1.5 text-base font-bold transition-colors duration-300"
-                    :class="
-                      card.danger
-                        ? 'text-destructive'
-                        : card.active
-                          ? 'text-primary'
-                          : 'text-foreground group-hover:text-primary'
-                    "
-                  >
-                    <span class="truncate">{{ card.title }}</span>
-                    <!-- 数量标签(标题右侧, 仅计数就绪时渲染; 存量语义用中性灰, 不用红点角标) -->
-                    <span
-                      v-if="card.count !== undefined"
-                      class="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs leading-none font-medium text-muted-foreground"
-                    >
-                      {{ countText(card) }}
-                    </span>
-                  </div>
-                  <a-tooltip :title="card.description" placement="bottom">
-                    <div
-                      class="card-desc line-clamp-1 text-xs leading-relaxed transition-colors duration-300"
-                      :class="
-                        card.danger
-                          ? 'text-destructive/80 group-hover:text-destructive'
-                          : card.active
-                            ? 'text-primary/80 group-hover:text-primary'
-                            : 'text-muted-foreground group-hover:text-foreground'
-                      "
-                    >
-                      {{ card.description }}
-                    </div>
-                  </a-tooltip>
-                </div>
-
-                <div
-                  class="absolute bottom-0 left-0 h-1.5 transition-all duration-300"
-                  :class="
-                    card.danger
-                      ? 'w-0 bg-destructive group-hover:w-full'
-                      : card.active
-                        ? 'w-full bg-primary'
-                        : ['w-0 group-hover:w-full', getGroupColorClass(group.color)]
-                  "
-                />
-              </a-card>
-            </div>
-          </div>
-
-          <div v-if="functionCards.length === 0" class="py-16 text-center text-sm text-muted-foreground">
-            {{ $t('payment.merchant.store.workbench.noActions') }}
-          </div>
-        </div>
+        <!-- 功能分组磁贴: 统一走工作台磁贴网格(组标题/卡片几何与其它工作台一致) -->
+        <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect" />
       </a-card>
     </a-spin>
 
@@ -665,24 +537,3 @@
     <StoreTerminalDefaultModal ref="terminalDefaultRef" @ok="handleRefresh" />
   </div>
 </template>
-
-<style scoped>
-  .tile-card {
-    max-height: 200px;
-  }
-
-  .card-desc {
-    display: -webkit-box;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-  }
-
-  .line-clamp-1 {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-  }
-</style>
