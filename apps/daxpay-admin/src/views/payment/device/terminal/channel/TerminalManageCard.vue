@@ -38,7 +38,7 @@
     <a-card
       hoverable
       class="isv-card group relative overflow-hidden rounded-2xl border-none bg-card shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
-      :styles="{ body: { padding: '16px' } }"
+      :styles="{ body: { padding: '24px 20px' } }"
       @click="openTerminalPanel"
     >
       <!-- 内容需包一层: a-card 内部还有 .ant-card-body, 弹性/居中类必须加在包裹层上才对图标与文字生效 -->

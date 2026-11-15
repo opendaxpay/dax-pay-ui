@@ -22,6 +22,8 @@
   defineSlots<{
     /** 磁贴右上角徽章(作用域参数为当前磁贴) */
     badge?: (props: { card: WorkbenchTile }) => any;
+    /** 组末尾自定义扩展卡(作用域参数为当前分组; 仅 group.extra 为 true 时渲染) */
+    extra?: (props: { group: WorkbenchTileGroup }) => any;
   }>();
 
   export type TileColor = 'blue' | 'gray' | 'green' | 'orange' | 'purple' | 'red';
@@ -49,6 +51,11 @@
   export type WorkbenchTileGroup = {
     cards: WorkbenchTile[];
     color: TileColor;
+    /**
+     * 组末尾追加自定义扩展卡: 由调用方通过 #extra 插槽渲染(如终端台账卡等非 WorkbenchTile 形态的既有卡片组件),
+     * 仅传 true 时渲染; 卡片本身仍占网格一个 220px 轨道
+     */
+    extra?: boolean;
     group: string;
   };
 
@@ -168,10 +175,12 @@
             "
           />
         </a-card>
+        <!-- 组末尾自定义扩展卡(如终端台账卡): 仍占一个 220px 轨道 -->
+        <slot v-if="group.extra" name="extra" :group="group" />
       </div>
     </div>
 
-    <div v-if="groups.length === 0 || groups.every((g) => g.cards.length === 0)" class="py-16 text-center text-sm text-muted-foreground">
+    <div v-if="groups.length === 0 || groups.every((g) => g.cards.length === 0 && !g.extra)" class="py-16 text-center text-sm text-muted-foreground">
       {{ $t('common.noData') }}
     </div>
   </div>
