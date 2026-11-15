@@ -55,6 +55,7 @@
   "noEnabledProduct": "ไม่มีผลิตภัณฑ์การชำระเงินที่เปิดใช้งาน",
   "noEnabledProductInMode": "ไม่มีผลิตภัณฑ์การชำระเงินที่เปิดใช้งานในโหมดนี้",
   "pleaseSelectMch": "โปรดเลือกผู้ค้าก่อน",
+  "selectedMch": "เลือกแล้ว: {name} ({mchNo})",
   "modeFilterIsv": "ไอเอสวี",
   "modeFilterDirect": "ไดเรกต์",
   "createNotSupportYet": "ยังไม่รองรับการเปิดใช้งานออนไลน์สำหรับช่องทางนี้",

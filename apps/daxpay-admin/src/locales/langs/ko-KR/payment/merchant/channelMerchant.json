@@ -55,6 +55,7 @@
   "noEnabledProduct": "활성화된 결제 제품이 없습니다.",
   "noEnabledProductInMode": "이 모드에서는 활성화된 결제 제품이 없습니다",
   "pleaseSelectMch": "먼저 가맹점을 선택해주세요",
+  "selectedMch": "선택됨: {name} ({mchNo})",
   "modeFilterIsv": "ISV",
   "modeFilterDirect": "직접 연결",
   "createNotSupportYet": "이 채널의 온라인 개설은 아직 지원되지 않습니다",

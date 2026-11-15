@@ -55,6 +55,7 @@
   "noEnabledProduct": "Tiada produk pembayaran yang didayakan",
   "noEnabledProductInMode": "Tiada produk pembayaran yang didayakan dalam mod ini",
   "pleaseSelectMch": "Sila pilih peniaga dahulu",
+  "selectedMch": "Dipilih: {name} ({mchNo})",
   "modeFilterIsv": "ISV",
   "modeFilterDirect": "Terus",
   "createNotSupportYet": "Saluran ini belum menyokong pembukaan secara dalam talian",

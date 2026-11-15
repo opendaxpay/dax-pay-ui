@@ -46,6 +46,13 @@
   // 加载状态
   const loading = ref(false);
 
+  /**
+   * 标题栏商户上下文: 选商户步尚未确认选择, 名称改由底部「已选」行反馈(带商户号), 不预占标题
+   */
+  const titleMchName = computed(() =>
+    currentStep.value === -1 || merchantLoading.value ? '' : merchantInfo.value.mchName || '',
+  );
+
   // Step0: 选中的支付产品
   const selectedProduct = ref<null | PayProductResult>(null);
 
@@ -226,11 +233,11 @@
   <div class="m-3">
     <a-card variant="borderless" class="rounded-xl shadow-sm">
       <template #title>
-        <!-- 国际化：创建通道商户 -->
+        <!-- 国际化：创建通道商户; 选商户步未确认时名称不预占标题 -->
         <PageTitleBar
           back
           :title="$t('payment.merchant.channelMerchant.createTitle')"
-          :name="merchantLoading ? '' : merchantInfo.mchName || ''"
+          :name="titleMchName"
           @back="handleBack"
         >
           <!-- 商户名加载中占位 -->
@@ -243,7 +250,19 @@
       <!-- Step -1: 选择商户(表格单选+服务端分页, 独立发起时) -->
       <div v-if="currentStep === -1">
         <MchPickerTable :mch-no="mchNo" @select="handleSelectMch" />
-        <div class="mt-6 flex justify-center border-t border-border pt-6">
+        <!-- 选商户步底部: 左「已选」实时反馈(名称+商户号), 右下一步 -->
+        <div class="mt-3 flex items-center justify-between border-t border-border pt-3">
+          <div class="text-xs text-muted-foreground">
+            <template v-if="mchNo">
+              {{
+                $t('payment.merchant.channelMerchant.selectedMch', {
+                  mchNo,
+                  name: merchantInfo.mchName || '-',
+                })
+              }}
+            </template>
+            <template v-else>{{ $t('payment.merchant.channelMerchant.pleaseSelectMch') }}</template>
+          </div>
           <a-button type="primary" :disabled="!mchNo" @click="handlePickerNext">
             {{ $t('payment.merchant.channelMerchant.nextStep') }}
           </a-button>

@@ -55,6 +55,7 @@
   "noEnabledProduct": "No enabled payment products",
   "noEnabledProductInMode": "No enabled payment products in this mode",
   "pleaseSelectMch": "Please select a merchant first",
+  "selectedMch": "Selected: {name} ({mchNo})",
   "modeFilterIsv": "ISV",
   "modeFilterDirect": "Direct",
   "createNotSupportYet": "Online onboarding for this channel is not supported yet",

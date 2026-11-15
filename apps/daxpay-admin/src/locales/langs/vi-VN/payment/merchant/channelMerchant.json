@@ -55,6 +55,7 @@
   "noEnabledProduct": "Không có sản phẩm thanh toán nào được kích hoạt",
   "noEnabledProductInMode": "Không có sản phẩm thanh toán nào được kích hoạt trong chế độ này",
   "pleaseSelectMch": "Vui lòng chọn người bán trước",
+  "selectedMch": "Đã chọn: {name} ({mchNo})",
   "modeFilterIsv": "ISV",
   "modeFilterDirect": "Trực tiếp",
   "createNotSupportYet": "Kênh này chưa hỗ trợ đăng ký trực tuyến",

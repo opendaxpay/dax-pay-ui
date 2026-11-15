@@ -55,6 +55,7 @@
   "noEnabledProduct": "Tidak ada produk pembayaran yang diaktifkan",
   "noEnabledProductInMode": "Tidak ada produk pembayaran yang diaktifkan dalam mode ini",
   "pleaseSelectMch": "Silakan pilih pedagang terlebih dahulu",
+  "selectedMch": "Dipilih: {name} ({mchNo})",
   "modeFilterIsv": "ISV",
   "modeFilterDirect": "Langsung",
   "createNotSupportYet": "Saluran ini belum mendukung pembukaan secara online",

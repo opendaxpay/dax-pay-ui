@@ -55,6 +55,7 @@
   "noEnabledProduct": "暫無已啟用的支付產品",
   "noEnabledProductInMode": "該模式下暫無已啟用的支付產品",
   "pleaseSelectMch": "請先選擇商戶",
+  "selectedMch": "已選: {name}（{mchNo}）",
   "modeFilterIsv": "服務商",
   "modeFilterDirect": "直連",
   "createNotSupportYet": "該通道暫未支援線上開通",
