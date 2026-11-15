@@ -1,16 +1,19 @@
 <script lang="ts" setup>
+  import type { WorkbenchTile, WorkbenchTileGroup } from '@daxpay/ui-biz/components/workbench-tile';
+
   import type { ChannelMerchantResult } from '#/api/payment/global/channel-merchant/channel-merchant.api';
 
-  import { ref } from 'vue';
+  import { computed, ref } from 'vue';
   import { useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
-  import { IconifyIcon } from '@vben-core/icons';
+  import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
   // 分账接收方管理抽屉(通道侧绑定)
   import AllocReceiverDrawer from '#/views/payment/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
+  import { channelConfigBadgeMap } from '#/views/payment/shared/channel-config-badge';
   import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
 
   import AlipayChannelMerchantBasicInfo from './AlipayChannelMerchantBasicInfo.vue';
@@ -39,15 +42,19 @@
   // 转账应用配置抽屉
   const transferAppRef = ref<InstanceType<typeof AlipayTransferConfig>>();
 
-  /** 功能卡片分组配置 */
-  interface FunctionGroup {
-    group: string;
-    color: string;
-    cards: { checkFields?: string[]; description: string; icon: string; key: string; title: string }[];
+  /** 通道商户工作台磁贴: 通用磁贴 + 配置角标字段集 */
+  interface ChannelWorkbenchTile extends WorkbenchTile {
+    /** 角标字段集: 与行级缺失字段求交集, 不配则本卡不展示角标 */
+    checkFields?: string[];
+  }
+
+  /** 通道商户工作台分组: 通用分组 + 自定义磁贴类型 */
+  interface ChannelWorkbenchGroup extends Omit<WorkbenchTileGroup, 'cards'> {
+    cards: ChannelWorkbenchTile[];
   }
 
   /** 功能卡片配置（按组分组的卡片布局） */
-  const functionCards: FunctionGroup[] = [
+  const functionCards: ChannelWorkbenchGroup[] = [
     {
       group: $t('payment.merchant.channelMerchant.groupBasic'),
       color: 'blue',
@@ -125,25 +132,11 @@
     },
   ];
 
-  /** 获取组主题颜色（底条） */
-  function getGroupColorClass(color: string) {
-    const map: Record<string, string> = {
-      blue: 'bg-blue-500',
-      green: 'bg-emerald-500',
-      purple: 'bg-purple-500',
-    };
-    return map[color] || 'bg-gray-500';
-  }
+  /** 配置角标数据(按卡片 key 索引, 供磁贴 #badge 插槽使用) */
+  const badgeByKey = computed(() => channelConfigBadgeMap(channelMerchant.value, functionCards));
 
-  /** 获取图标背景颜色 */
-  function getIconBgClass(color: string) {
-    const map: Record<string, string> = {
-      blue: 'bg-primary/10 text-primary',
-      green: 'bg-success/10 text-success',
-      purple: 'bg-purple-500/10 text-purple-500',
-    };
-    return map[color] || 'bg-muted text-muted-foreground';
-  }
+  /** 全部磁贴(网格只回传 key, 这里按 key 反查磁贴配置) */
+  const allTiles = computed(() => functionCards.flatMap((g) => g.cards));
 
   /** 初始化（商户端 mchNo 由后端上下文取） */
   function init(mchChannelNo: string, summary: ChannelMerchantResult) {
@@ -151,7 +144,12 @@
     channelMerchant.value = summary;
   }
 
-  function handleCardClick(card: { key: string }) {
+  /** 卡片点击(网格只回传 key, 这里按 key 反查磁贴配置) */
+  function handleCardSelect(key: string) {
+    const card = allTiles.value.find((c) => c.key === key);
+    if (!card) {
+      return;
+    }
     if (card.key === 'basicInfo') {
       basicInfoRef.value?.open();
       return;
@@ -195,56 +193,16 @@
 
 <template>
   <div>
-    <div class="py-4">
-      <div v-for="group in functionCards" :key="group.group" class="card-group">
-        <div class="mb-4 flex items-center gap-3 px-2">
-          <div class="h-6 w-1.5 rounded-full shadow-sm" :class="getGroupColorClass(group.color)"></div>
-          <span class="text-xl font-extrabold tracking-tight text-foreground">{{ group.group }}</span>
-        </div>
-        <div class="card-grid">
-          <a-card
-            v-for="card in group.cards"
-            :key="card.key"
-            hoverable
-            class="isv-card group relative overflow-hidden rounded-2xl border-none bg-card shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
-            :styles="{ body: { padding: '16px' } }"
-            @click="handleCardClick(card)"
-          >
-            <!-- 对接配置角标: 未配置检查字段或检查未实现(configured=null)时不渲染 -->
-            <div v-if="card.checkFields && channelMerchant?.configured != null" class="absolute right-3 top-3 z-10">
-              <ConfigStatusBadge
-                :configured="!(channelMerchant.missingFields ?? []).some((f) => card.checkFields!.includes(f))"
-                :missing-fields="(channelMerchant.missingFields ?? []).filter((f) => card.checkFields!.includes(f))"
-              />
-            </div>
-            <div class="flex flex-col items-center text-center">
-              <div
-                class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"
-                :class="getIconBgClass(group.color)"
-              >
-                <IconifyIcon :icon="card.icon" class="h-7 w-7" />
-              </div>
-              <div
-                class="mb-1.5 text-base font-bold text-foreground group-hover:text-primary transition-colors duration-300"
-              >
-                {{ card.title }}
-              </div>
-              <a-tooltip :title="card.description" placement="bottom">
-                <div
-                  class="card-desc line-clamp-1 text-xs leading-relaxed text-muted-foreground group-hover:text-foreground transition-colors duration-300"
-                >
-                  {{ card.description }}
-                </div>
-              </a-tooltip>
-            </div>
-            <div
-              class="absolute bottom-0 left-0 h-1.5 w-0 transition-all duration-300 group-hover:w-full"
-              :class="getGroupColorClass(group.color)"
-            ></div>
-          </a-card>
-        </div>
-      </div>
-    </div>
+    <!-- 功能分组磁贴: 统一走工作台磁贴网格(组标题/卡片几何与其它工作台一致) -->
+    <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect">
+      <!-- 卡片配置完整性角标: 行级 missingFields 与卡片字段集求交集(该卡未配 checkFields 则不渲染) -->
+      <template #badge="{ card }">
+        <ConfigStatusBadge
+          :configured="badgeByKey[card.key]?.configured"
+          :missing-fields="badgeByKey[card.key]?.missing ?? []"
+        />
+      </template>
+    </WorkbenchTileGrid>
 
     <AlipayChannelMerchantBasicInfo
       ref="basicInfoRef"
@@ -260,24 +218,3 @@
     <AlipayTransferConfig ref="transferAppRef" />
   </div>
 </template>
-
-<style scoped>
-  .isv-card {
-    max-height: 200px;
-  }
-
-  .card-desc {
-    display: -webkit-box;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-  }
-
-  .line-clamp-1 {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-line-clamp: 1;
-    -webkit-box-orient: vertical;
-  }
-</style>
