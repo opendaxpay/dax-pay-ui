@@ -40,6 +40,15 @@
     "directModeHint": "Atur pedagang saluran dan kemampuan H5/Mini hanya yang dibutuhkan; lewati perutean",
     "atLeastOneRequired": "Konfigurasi minimal satu lingkungan dan bentuk",
     "partialRowIncomplete": "Pedagang saluran dan kemampuan harus diisi bersama",
-    "methodModeHint": "Atur metode H5/Mini hanya yang dibutuhkan; pedagang saluran mengikuti perutean"
+    "methodModeHint": "Atur metode H5/Mini hanya yang dibutuhkan; pedagang saluran mengikuti perutean",
+    "unifiedLabel": "Pengaturan seragam",
+    "unifiedHint": "Pilih sekali lalu terapkan ke semua lingkungan, selanjutnya bisa disesuaikan",
+    "unifiedApplyAll": "Terapkan ke semua",
+    "unifiedMethodRequired": "Pilih metode pembayaran dahulu",
+    "unifiedMchCapabilityRequired": "Pilih pedagang saluran dan kemampuan dahulu",
+    "unifiedNoneSupported": "Tidak ada lingkungan yang mendukung metode ini, tidak ditulis",
+    "unifiedAppliedAll": "Diterapkan ke semua lingkungan, bisa disesuaikan lagi",
+    "unifiedAppliedPartial": "Diterapkan ke {applied}; {skipped} tidak mendukung metode ini, dilewati",
+    "unifiedEnvSeparator": ", "
   }
 }

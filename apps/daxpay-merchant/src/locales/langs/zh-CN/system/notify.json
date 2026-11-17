@@ -19,5 +19,8 @@
   "markRead": "标为已读",
   "confirmReadAll": "确认将所有通知标记为已读吗？",
   "markReadSuccess": "已标记为已读",
-  "readAllSuccess": "已全部标记为已读"
+  "readAllSuccess": "已全部标记为已读",
+  "categoryNotice": "系统公告",
+  "categoryMch": "商户",
+  "categoryTrade": "交易"
 }

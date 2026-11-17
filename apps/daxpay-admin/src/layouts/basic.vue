@@ -31,9 +31,11 @@
   // 通知项(公告 + 个人消息), 适配铃铛组件结构
   const notifications = computed<NotificationItem[]>(() =>
     notifyStore.list.map((item) => ({
+      bizCount: item.bizCount,
       date: formatDateTime(item.createTime),
       id: item.id!,
       isRead: item.isRead,
+      level: item.level ?? item.severity,
       link: item.link,
       message: item.message ?? '',
       severity: item.severity,

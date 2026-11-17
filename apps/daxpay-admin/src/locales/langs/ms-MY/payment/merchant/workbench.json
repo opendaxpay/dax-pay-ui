@@ -9,6 +9,7 @@
     "cardChannelMerchant": "Peniaga Saluran",
     "cardChannelMerchantDesc": "Konfigurasi dan pengurusan No. Pedagang merentas saluran pembayaran",
     "channelMerchantPending": "{n} Belum Dikonfigurasi",
+    "cardProductAuthDesc": "Buka/sekat secara jelas dan set semula warisan produk pembayaran yang tersedia untuk peniaga",
     "cardApp": "Pengurusan Apl",
     "cardAppDesc": "Penciptaan dan pengurusan apl pedagang",
     "cardCredentialConfig": "Bukti Kelayakan API",

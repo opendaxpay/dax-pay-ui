@@ -40,6 +40,15 @@
     "directModeHint": "Set channel merchant and capability only where needed; skip channel routing",
     "atLeastOneRequired": "Configure at least one environment and form",
     "partialRowIncomplete": "Channel merchant and capability must both be set",
-    "methodModeHint": "Set pay methods only for env/forms you need; channel merchant follows channel routing"
+    "methodModeHint": "Set pay methods only for env/forms you need; channel merchant follows channel routing",
+    "unifiedLabel": "Unified setup",
+    "unifiedHint": "Pick once and apply to all environments, then adjust individually",
+    "unifiedApplyAll": "Apply to all",
+    "unifiedMethodRequired": "Select a pay method first",
+    "unifiedMchCapabilityRequired": "Select channel merchant and capability first",
+    "unifiedNoneSupported": "No environment supports this pay method, nothing written",
+    "unifiedAppliedAll": "Applied to all environments, adjust individually as needed",
+    "unifiedAppliedPartial": "Applied to {applied}; {skipped} does not support this pay method, skipped",
+    "unifiedEnvSeparator": ", "
   }
 }

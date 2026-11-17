@@ -11,6 +11,10 @@
     "title": "Merchant Saluran",
     "description": "Belum ada merchant saluran yang diaktifkan dikonfigurasi"
   },
+  "channelMerchantIncomplete": {
+    "title": "Konfigurasi Merchant Saluran Belum Lengkap",
+    "description": "Beberapa merchant saluran memiliki kolom integrasi wajib yang belum dikonfigurasi"
+  },
   "payRoute": {
     "title": "Rute Pembayaran",
     "description": "Beberapa aplikasi belum mengonfigurasi strategi rute pembayaran"

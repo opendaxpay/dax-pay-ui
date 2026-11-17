@@ -19,5 +19,8 @@
   "markRead": "Mark as Read",
   "confirmReadAll": "Mark all notifications as read?",
   "markReadSuccess": "Marked as read",
-  "readAllSuccess": "All marked as read"
+  "readAllSuccess": "All marked as read",
+  "categoryNotice": "System Notice",
+  "categoryMch": "Merchant",
+  "categoryTrade": "Trade"
 }

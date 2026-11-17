@@ -40,6 +40,15 @@
     "directModeHint": "Chỉ chỉ định thương nhân kênh và năng lực H5/mini khi cần; bỏ qua định tuyến",
     "atLeastOneRequired": "Cần cấu hình ít nhất một môi trường và hình thái",
     "partialRowIncomplete": "Thương nhân kênh và năng lực phải điền đủ",
-    "methodModeHint": "Chỉ cấu hình phương thức H5/mini khi cần; thương nhân kênh theo định tuyến"
+    "methodModeHint": "Chỉ cấu hình phương thức H5/mini khi cần; thương nhân kênh theo định tuyến",
+    "unifiedLabel": "Thiết lập thống nhất",
+    "unifiedHint": "Chọn một lần rồi áp dụng cho tất cả môi trường, sau đó chỉnh riêng",
+    "unifiedApplyAll": "Áp dụng tất cả",
+    "unifiedMethodRequired": "Chọn phương thức thanh toán trước",
+    "unifiedMchCapabilityRequired": "Chọn thương nhân kênh và năng lực trước",
+    "unifiedNoneSupported": "Không môi trường nào hỗ trợ phương thức này, chưa ghi",
+    "unifiedAppliedAll": "Đã áp dụng cho tất cả môi trường, có thể chỉnh riêng",
+    "unifiedAppliedPartial": "Đã áp dụng cho {applied}; {skipped} không hỗ trợ phương thức này, bỏ qua",
+    "unifiedEnvSeparator": ", "
   }
 }

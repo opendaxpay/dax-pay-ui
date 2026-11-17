@@ -11,6 +11,10 @@
     "title": "Channel Merchant",
     "description": "No enabled channel merchant has been configured"
   },
+  "channelMerchantIncomplete": {
+    "title": "Channel Merchant Config Incomplete",
+    "description": "Some channel merchants have required integration fields not configured"
+  },
   "payRoute": {
     "title": "Payment Route",
     "description": "Some apps have not configured a payment route strategy"

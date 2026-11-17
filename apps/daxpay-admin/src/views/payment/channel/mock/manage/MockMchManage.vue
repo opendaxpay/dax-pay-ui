@@ -11,6 +11,7 @@
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
   import { MockDirectCredentialApi } from '#/api/payment/channel/mock/direct-credential.api';
+  import { ChannelTerminalApi } from '#/api/payment/device/terminal.api';
   import { PermCodes } from '#/constants/perm-codes';
   import { ProductEnum } from '#/enums/payment';
   import { usePermission } from '#/hooks/usePermission';
@@ -48,6 +49,8 @@
   const credentialDrawerRef = ref<InstanceType<typeof MockMchAccessConfig>>();
   // 终端台账抽屉(通道侧终端登记/报备/注销)
   const terminalListRef = ref<InstanceType<typeof ChannelTerminalPanel>>();
+  // 终端管理磁贴数量(加载成功后数字含 0, 加载失败保持缺省不展示)
+  const terminalCount = ref<number>();
   // 分账接收方抽屉(通道侧绑定档案)
   const allocReceiverRef = ref<InstanceType<typeof AllocReceiverDrawer>>();
 
@@ -146,6 +149,10 @@
           title: $t('payment.channel.mock.manage.cardTerminal'),
           icon: 'lucide:monitor-smartphone',
           description: $t('payment.channel.mock.manage.cardTerminalDesc'),
+          // 终端数量角标(0 常显)
+          count: terminalCount.value,
+          // 数量单位
+          countUnit: $t('payment.merchant.channelMerchant.countUnitTerminal'),
         },
       ],
     },
@@ -172,6 +179,23 @@
     channelMchNo.value = channelNo;
     channelMerchant.value = merchant;
     loadCredentialStatus();
+    // 切换通道商户时先清空终端数量, 避免展示上一个商户的数量
+    terminalCount.value = undefined;
+    loadTerminalCount();
+  }
+
+  /** 加载终端管理磁贴的终端数量(分页只取总数, 加载失败保持 undefined 不展示) */
+  function loadTerminalCount() {
+    if (!channelMchNo.value) {
+      return;
+    }
+    ChannelTerminalApi.page({ channelMchNo: channelMchNo.value, current: 1, size: 1 })
+      .then(({ data }) => {
+        terminalCount.value = Number(data?.total ?? 0);
+      })
+      .catch(() => {
+        // 数量为辅助信息, 拉取失败保持缺省不展示
+      });
   }
 
   /** 磁贴点击 */

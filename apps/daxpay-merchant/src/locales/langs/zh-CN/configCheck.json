@@ -11,6 +11,10 @@
     "title": "通道商户",
     "description": "尚未配置任何启用的通道商户"
   },
+  "channelMerchantIncomplete": {
+    "title": "通道商户配置不完整",
+    "description": "部分通道商户存在未配置的必填对接字段"
+  },
   "payRoute": {
     "title": "支付路由",
     "description": "部分应用尚未配置支付路由策略"

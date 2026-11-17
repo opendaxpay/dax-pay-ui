@@ -11,6 +11,10 @@
     "title": "채널 가맹점",
     "description": "활성화된 채널 가맹점이 설정되지 않았습니다"
   },
+  "channelMerchantIncomplete": {
+    "title": "채널 가맹점 구성 미완료",
+    "description": "일부 채널 가맹점에 필수 연동 항목이 구성되지 않았습니다"
+  },
   "payRoute": {
     "title": "결제 라우팅",
     "description": "일부 앱의 결제 라우팅 전략이 설정되지 않았습니다"

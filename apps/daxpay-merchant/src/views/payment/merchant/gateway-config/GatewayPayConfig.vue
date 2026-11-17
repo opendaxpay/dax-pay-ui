@@ -287,6 +287,120 @@
     return { total, ok, gapLabels };
   });
 
+  // ===== 统一设置快捷区(METHOD/DIRECT 编辑态): 选值后一键填充全部格子, 之后仍可逐格调整 =====
+  const unifiedMethod = ref('');
+  const unifiedChannelMchNo = ref('');
+  const unifiedCapability = ref('');
+  const unifiedCapabilityOptions = ref<LabelValue[]>([]);
+
+  /** 统一设置支付方式候选: 按渠道(环境)分组展示, 应用时按各环境支持性过滤写入 */
+  const unifiedMethodGroups = computed<{ label: string; options: LabelValue[] }[]>(() => {
+    const groups: { label: string; options: LabelValue[] }[] = [];
+    for (const sc of GW_CLIENT_ENVS) {
+      const list = methodOptions(sc.provider);
+      if (list.length > 0) {
+        groups.push({ label: clientEnvLabel(sc.clientEnv), options: list });
+      }
+    }
+    return groups;
+  });
+
+  /** 统一设置通道商户候选: 各环境候选合并去重(复用 DIRECT 编辑态已加载的 channelMchMap) */
+  const unifiedChannelMchOptions = computed<ChannelMchOption[]>(() => {
+    const merged: ChannelMchOption[] = [];
+    const seen = new Set<string>();
+    for (const list of Object.values(channelMchMap.value)) {
+      for (const item of list) {
+        if (!seen.has(item.value)) {
+          seen.add(item.value);
+          merged.push(item);
+        }
+      }
+    }
+    return merged;
+  });
+
+  /** 统一设置切换通道商户: 清空能力并加载该商户的能力候选(能力候选只依赖商户号) */
+  async function onUnifiedChannelMchChange(channelMchNo: any) {
+    unifiedChannelMchNo.value = channelMchNo || '';
+    unifiedCapability.value = '';
+    unifiedCapabilityOptions.value = [];
+    if (!unifiedChannelMchNo.value) {
+      return;
+    }
+    const { data } = await GatewayPayConfigApi.listDirectCapabilityCandidates(unifiedChannelMchNo.value);
+    unifiedCapabilityOptions.value = data || [];
+  }
+
+  /** 重置统一设置选择(进入编辑/切换模式/取消时) */
+  function resetUnifiedSelection() {
+    unifiedMethod.value = '';
+    unifiedChannelMchNo.value = '';
+    unifiedCapability.value = '';
+    unifiedCapabilityOptions.value = [];
+  }
+
+  /** 应用统一设置到全部环境与形态格子(METHOD 按环境支持性过滤, 不支持该方式的渠道跳过不写入) */
+  function applyUnifiedToAll() {
+    if (editLevel.value === GW_LEVEL.METHOD) {
+      // 请先选择支付方式
+      if (!unifiedMethod.value) {
+        message.warning($t('payment.merchant.gatewayConfig.gatewayConfig.unifiedMethodRequired'));
+        return;
+      }
+      const appliedEnvs: string[] = [];
+      const skippedEnvs: string[] = [];
+      for (const sc of GW_CLIENT_ENVS) {
+        // 该环境渠道目录不含此支付方式时不写入, 保留该环境已有配置
+        const supported = methodOptions(sc.provider).some((o) => o.value === unifiedMethod.value);
+        if (!supported) {
+          skippedEnvs.push(clientEnvLabel(sc.clientEnv));
+          continue;
+        }
+        appliedEnvs.push(clientEnvLabel(sc.clientEnv));
+        for (const pf of GW_PAY_FORMS) {
+          getRow(sc.clientEnv, pf).method = unifiedMethod.value;
+        }
+      }
+      if (appliedEnvs.length === 0) {
+        // 各环境均不支持该支付方式, 未写入
+        message.warning($t('payment.merchant.gatewayConfig.gatewayConfig.unifiedNoneSupported'));
+        return;
+      }
+      if (skippedEnvs.length > 0) {
+        // 部分环境应用成功, 其余不支持该方式已跳过
+        const envSeparator = $t('payment.merchant.gatewayConfig.gatewayConfig.unifiedEnvSeparator');
+        message.success(
+          $t('payment.merchant.gatewayConfig.gatewayConfig.unifiedAppliedPartial', {
+            applied: appliedEnvs.join(envSeparator),
+            skipped: skippedEnvs.join(envSeparator),
+          }),
+        );
+        return;
+      }
+      // 已应用到全部环境, 可再单独调整
+      message.success($t('payment.merchant.gatewayConfig.gatewayConfig.unifiedAppliedAll'));
+    } else {
+      // 请先选择通道商户与支付能力
+      if (!unifiedChannelMchNo.value || !unifiedCapability.value) {
+        message.warning($t('payment.merchant.gatewayConfig.gatewayConfig.unifiedMchCapabilityRequired'));
+        return;
+      }
+      // 能力候选复用统一设置已加载的一份, 回填各格保证下拉能显示 label
+      const options = unifiedCapabilityOptions.value;
+      for (const sc of GW_CLIENT_ENVS) {
+        for (const pf of GW_PAY_FORMS) {
+          const sd = getRow(sc.clientEnv, pf);
+          sd.channelMchNo = unifiedChannelMchNo.value;
+          sd.capability = unifiedCapability.value;
+          capabilityMap.value = { ...capabilityMap.value, [rowKey(sc.clientEnv, pf)]: options };
+        }
+      }
+      // 已应用到全部环境, 可再单独调整
+      message.success($t('payment.merchant.gatewayConfig.gatewayConfig.unifiedAppliedAll'));
+    }
+  }
+
   /**
    * DIRECT: 按商户+渠道列通道商户（不绑默认 JSAPI method，与路由直接指定一致）
    */
@@ -357,6 +471,7 @@
   async function startEdit() {
     editing.value = true;
     initSceneForm();
+    resetUnifiedSelection();
     if (editLevel.value === GW_LEVEL.METHOD) {
       await loadMethodDirectory();
     } else if (editLevel.value === GW_LEVEL.DIRECT) {
@@ -448,10 +563,12 @@
     editing.value = false;
     initSceneForm();
     editLevel.value = effectiveLevel.value as GwLevel;
+    resetUnifiedSelection();
   }
 
   watch(editLevel, async (level, prev) => {
     if (!editing.value || level === prev) return;
+    resetUnifiedSelection();
     if (level === GW_LEVEL.METHOD) {
       await loadMethodDirectory();
     } else if (level === GW_LEVEL.DIRECT) {
@@ -527,6 +644,54 @@
 
         <div class="mb-4">
           <a-alert :message="modeHint" type="info" show-icon />
+        </div>
+
+        <!-- 统一设置快捷区: METHOD/DIRECT 编辑态选值一键填充全部格子, 之后可逐格调整; AUTO 不显示 -->
+        <div
+          v-if="editing && editLevel !== GW_LEVEL.AUTO"
+          class="mb-5 flex flex-col gap-3 rounded-lg border border-border bg-muted/30 px-4 py-3 md:flex-row md:flex-wrap md:items-center"
+        >
+          <div class="flex shrink-0 flex-col">
+            <!-- 统一设置 -->
+            <span class="text-sm font-medium">
+              {{ $t('payment.merchant.gatewayConfig.gatewayConfig.unifiedLabel') }}
+            </span>
+            <!-- 选择后应用到全部环境, 可再单独调整 -->
+            <span class="text-xs text-muted-foreground">
+              {{ $t('payment.merchant.gatewayConfig.gatewayConfig.unifiedHint') }}
+            </span>
+          </div>
+          <div class="flex flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
+            <a-select
+              v-if="editLevel === GW_LEVEL.METHOD"
+              v-model:value="unifiedMethod"
+              :options="unifiedMethodGroups"
+              :placeholder="$t('payment.merchant.gatewayConfig.gatewayConfig.methodPlaceholder')"
+              allow-clear
+              class="w-full md:w-56"
+            />
+            <template v-else>
+              <ChannelMerchantSelect
+                :value="unifiedChannelMchNo"
+                :options="unifiedChannelMchOptions"
+                :placeholder="$t('payment.merchant.gatewayConfig.gatewayConfig.channelMerchantPlaceholder')"
+                root-class-name="w-full md:w-56"
+                @change="(val: any) => onUnifiedChannelMchChange(val)"
+              />
+              <a-select
+                v-model:value="unifiedCapability"
+                :options="unifiedCapabilityOptions"
+                :placeholder="$t('payment.merchant.gatewayConfig.gatewayConfig.capabilityPlaceholder')"
+                :disabled="!unifiedChannelMchNo"
+                allow-clear
+                class="w-full md:w-48"
+              />
+            </template>
+            <!-- 应用到全部 -->
+            <a-button type="primary" @click="applyUnifiedToAll">
+              {{ $t('payment.merchant.gatewayConfig.gatewayConfig.unifiedApplyAll') }}
+            </a-button>
+          </div>
         </div>
 
         <!-- 路由模式与覆盖摘要：移动端纵向堆叠（缺口列表独占行可换行），桌面横排 -->

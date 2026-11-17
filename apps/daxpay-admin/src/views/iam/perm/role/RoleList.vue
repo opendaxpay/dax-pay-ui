@@ -150,6 +150,18 @@
   }
 
   /**
+   * 执行行操作(下拉菜单与单项直出共用同一分发入口)
+   */
+  function handleActionClick(row: Role, key: string) {
+    if (key === 'edit' && !row.internal) {
+      handleEdit(row);
+    }
+    if (key === 'delete' && !row.internal) {
+      handleDelete(row);
+    }
+  }
+
+  /**
    * 更多操作：编辑、删除（低频/危险收纳，避免多语言下操作列溢出）
    */
   function getActionMenu(row: Role): MenuProps {
@@ -172,15 +184,31 @@
     }
     return {
       items,
-      onClick: ({ key }: { key: string }) => {
-        if (key === 'edit' && !row.internal) {
-          handleEdit(row);
-        }
-        if (key === 'delete' && !row.internal) {
-          handleDelete(row);
-        }
-      },
+      onClick: ({ key }: { key: string }) => handleActionClick(row, key),
     };
+  }
+
+  /** 菜单叶子项(排除分隔线与空项, 用于单项直出) */
+  type MenuLeaf = Exclude<NonNullable<MenuProps['items']>[number], null | { type: 'divider' }>;
+
+  /**
+   * 单项操作直出: 菜单只剩一项时不套下拉, 直接渲染按钮(内置角色为禁用的「编辑」)
+   */
+  function getSingleAction(row: Role): MenuLeaf | null {
+    const items = getActionMenu(row).items ?? [];
+    const actions = items.filter((item): item is MenuLeaf => !!item && item.type !== 'divider');
+    return actions.length === 1 ? (actions[0] ?? null) : null;
+  }
+
+  /**
+   * 执行单项操作(与下拉菜单共用同一分发入口)
+   */
+  function runSingleAction(row: Role) {
+    const action = getSingleAction(row);
+    if (!action?.key) {
+      return;
+    }
+    handleActionClick(row, String(action.key));
   }
 </script>
 
@@ -238,7 +266,7 @@
           <vxe-column field="remark" :title="$t('iam.role.remark')" :min-width="150" />
           <!-- 创建时间 -->
           <vxe-column field="createTime" :title="$t('common.createTime')" :min-width="160" formatter="formatDateTime" />
-          <!-- 操作：主列查看/分配权限 + 更多（编辑/删除），避免多语言文案溢出 -->
+          <!-- 操作：主列查看/分配权限 + 单项直出或更多（编辑/删除），避免多语言文案溢出 -->
           <vxe-column fixed="right" width="220" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
@@ -263,8 +291,19 @@
                 >
                   {{ $t('iam.role.assignPermission') }}
                 </a-button>
+                <!-- 单项直出, 不套下拉(内置角色仅剩禁用的「编辑」) -->
+                <a-button
+                  v-if="hasMoreActions() && getSingleAction(row)"
+                  type="link"
+                  size="small"
+                  :danger="!!getSingleAction(row)?.danger"
+                  :disabled="!!getSingleAction(row)?.disabled"
+                  @click="runSingleAction(row)"
+                >
+                  {{ getSingleAction(row)?.label }}
+                </a-button>
                 <!-- 更多：编辑 / 删除 -->
-                <a-dropdown v-if="hasMoreActions()" :menu="getActionMenu(row)">
+                <a-dropdown v-else-if="hasMoreActions() && getActionMenu(row).items?.length" :menu="getActionMenu(row)">
                   <a-button type="link" size="small">
                     {{ $t('common.more') }}
                     <IconifyIcon icon="ant-design:down-outlined" class="inline" />

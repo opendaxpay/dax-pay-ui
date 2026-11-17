@@ -1,0 +1,35 @@
+{
+  "productAuth": {
+    "rule": "승인 규칙",
+    "ruleDesc": "명시적으로 구성하지 않은 상품은 기본 허용되며 플랫폼 상품 마스터 스위치에만 영향을 받습니다. 명시적으로 차단하면 해당 가맹점은 이 상품을 새로 개통할 수 없습니다(채널 판매자 생성 시 거부). 기존 채널 판매자에는 영향이 없습니다. 상속 복원은 명시적 구성을 삭제하고 기본 허용으로 되돌립니다.",
+    "field": {
+      "channel": "소속 채널",
+      "name": "상품명",
+      "product": "상품 코드",
+      "source": "소스",
+      "enable": "사용 가능 여부",
+      "platformEnabled": "플랫폼 스위치"
+    },
+    "enableOn": "사용 가능",
+    "enableOff": "사용 불가",
+    "platformOn": "활성화",
+    "platformOff": "비활성화",
+    "productDisabled": "상품 비활성화",
+    "platformDisabledTip": "플랫폼 상품이 비활성화되어 개통할 수 없습니다",
+    "source": {
+      "platformDefault": "플랫폼 기본",
+      "platformOpen": "플랫폼 개통",
+      "platformBlock": "플랫폼 차단"
+    },
+    "action": {
+      "open": "개통",
+      "block": "차단",
+      "resetInherit": "상속 복원"
+    },
+    "confirmOpen": "이 상품을 개통하시겠습니까? 개통 후 해당 가맹점은 이 상품의 채널 판매자를 생성할 수 있습니다.",
+    "confirmBlock": "이 상품을 차단하시겠습니까? 해당 가맹점은 이 상품을 새로 개통할 수 없으며 기존 채널 판매자에는 영향이 없습니다.",
+    "confirmReset": "상속을 복원하시겠습니까? 명시적 구성이 삭제되고 이 상품은 기본 허용으로 되돌아갑니다.",
+    "resetSuccess": "상속이 복원되었습니다",
+    "empty": "결제상품이 없습니다"
+  }
+}

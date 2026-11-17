@@ -11,6 +11,10 @@
     "title": "Pedagang Saluran",
     "description": "Tiada pedagang saluran yang diaktifkan telah dikonfigurasi"
   },
+  "channelMerchantIncomplete": {
+    "title": "Konfigurasi Pedagang Saluran Tidak Lengkap",
+    "description": "Sesetengah pedagang saluran mempunyai medan integrasi wajib yang belum dikonfigurasi"
+  },
   "payRoute": {
     "title": "Laluan Pembayaran",
     "description": "Sesetengah aplikasi belum mengkonfigurasi strategi laluan pembayaran"

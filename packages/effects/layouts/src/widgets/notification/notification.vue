@@ -66,6 +66,13 @@ function handleClick(item: NotificationItem) {
   }
 }
 
+/**
+ * 是否重要通知(公告用 severity, 个人消息用 level)
+ */
+function isImportant(item: NotificationItem) {
+  return item.level === 'important' || item.severity === 'important';
+}
+
 function navigateTo(
   link: string,
   query?: Record<string, any>,
@@ -130,12 +137,24 @@ function navigateTo(
                 <Bell v-else class="size-5" />
               </span>
               <div class="flex min-w-0 flex-1 flex-col gap-1 pr-12 leading-none">
-                <p
-                  class="truncate font-semibold"
-                  :class="{ 'text-red-500': item.severity === 'important' }"
-                >
-                  {{ item.title }}
-                </p>
+                <div class="flex min-w-0 items-center gap-1">
+                  <span
+                    v-if="isImportant(item)"
+                    class="size-1.5 shrink-0 rounded-full bg-red-500"
+                  ></span>
+                  <p
+                    class="min-w-0 truncate font-semibold"
+                    :class="{ 'text-red-500': isImportant(item) }"
+                  >
+                    {{ item.title }}
+                  </p>
+                  <span
+                    v-if="(item.bizCount ?? 0) > 1"
+                    class="shrink-0 text-xs text-muted-foreground"
+                  >
+                    ×{{ item.bizCount }}
+                  </span>
+                </div>
                 <p class="line-clamp-2 text-xs text-muted-foreground">
                   {{ item.date }}
                 </p>

@@ -19,5 +19,8 @@
   "markRead": "읽음으로 표시",
   "confirmReadAll": "모든 알림을 읽음으로 표시하시겠습니까?",
   "markReadSuccess": "읽음으로 표시됨",
-  "readAllSuccess": "모두 읽음으로 표시됨"
+  "readAllSuccess": "모두 읽음으로 표시됨",
+  "categoryNotice": "시스템 공지",
+  "categoryMch": "가맹점",
+  "categoryTrade": "거래"
 }

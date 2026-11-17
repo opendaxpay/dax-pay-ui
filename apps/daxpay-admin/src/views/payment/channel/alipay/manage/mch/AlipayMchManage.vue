@@ -10,6 +10,7 @@
 
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
+  import { AlipayMchAppApi } from '#/api/payment/channel/alipay/mch-app.api';
   import TerminalManageCard from '#/views/payment/device/terminal/channel/TerminalManageCard.vue';
   import AllocReceiverDrawer from '#/views/payment/global/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/global/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
@@ -47,6 +48,8 @@
   const mchNo = ref('');
   const channelMchNo = ref('');
   const channelMerchant = ref<ChannelMerchantResult>({});
+  // 应用管理磁贴应用数量(加载失败保持缺省不展示)
+  const appCount = ref<number>();
   const basicInfoRef = ref<InstanceType<typeof AlipayChannelMerchantBasicInfo>>();
   const capabilityRef = ref<InstanceType<typeof AlipayMchAppCapability>>();
   const editNameRef = ref<InstanceType<typeof ChannelMerchantNameEditModal>>();
@@ -117,6 +120,10 @@
           title: $t('payment.channel.alipayMchManage.cardMchApp'),
           icon: 'ant-design:appstore-outlined',
           description: $t('payment.channel.alipayMchManage.cardMchAppDesc'),
+          // 应用数量角标(0 常显)
+          count: appCount.value,
+          // 数量单位
+          countUnit: $t('payment.merchant.channelMerchant.countUnitApp'),
           route: '/payment/global/channel-merchant/alipay-app-manage',
         },
         {
@@ -155,6 +162,9 @@
     mchNo.value = no;
     channelMchNo.value = mchChannelNo;
     channelMerchant.value = summary;
+    // 切换通道商户时先清空, 避免展示上一个商户的数量
+    appCount.value = undefined;
+    loadAppCount();
   }
 
   /** 卡片点击(网格只回传 key, 这里按 key 反查磁贴配置) */
@@ -199,6 +209,20 @@
         },
       });
     }
+  }
+
+  /** 加载应用管理磁贴的应用数量(加载成功后数字含 0, 加载失败保持 undefined 不展示) */
+  function loadAppCount() {
+    if (!mchNo.value || !channelMchNo.value) {
+      return;
+    }
+    AlipayMchAppApi.listByChannelMchNo(mchNo.value, channelMchNo.value)
+      .then(({ data }) => {
+        appCount.value = data?.length ?? 0;
+      })
+      .catch(() => {
+        // 数量为辅助信息, 拉取失败保持缺省不展示
+      });
   }
 
   defineExpose({ init });

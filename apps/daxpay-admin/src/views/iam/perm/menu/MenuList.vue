@@ -75,10 +75,26 @@
   }
 
   /**
+   * 执行行操作(下拉菜单与单项直出共用同一分发入口)
+   */
+  function handleActionClick(row: Menu, key: string) {
+    switch (key) {
+      case 'addChild': {
+        handleAddChild(row);
+        break;
+      }
+      case 'delete': {
+        handleDeleteConfirm(row);
+        break;
+      }
+    }
+  }
+
+  /**
    * 获取操作菜单配置
    */
   function getActionMenu(row: Menu) {
-    const items = [];
+    const items: { danger?: boolean; disabled?: boolean; key: string; label: string }[] = [];
     if (
       row.menuType &&
       ([MenuTypeEnum.CATALOG, MenuTypeEnum.MENU, MenuTypeEnum.SUBPAGE_GROUP] as string[]).includes(row.menuType)
@@ -89,19 +105,27 @@
 
     return {
       items,
-      onClick: ({ key }: { key: string }) => {
-        switch (key) {
-          case 'addChild': {
-            handleAddChild(row);
-            break;
-          }
-          case 'delete': {
-            handleDeleteConfirm(row);
-            break;
-          }
-        }
-      },
+      onClick: ({ key }: { key: string }) => handleActionClick(row, key),
     };
+  }
+
+  /**
+   * 单项操作直出: 菜单只剩一项时不套下拉, 直接渲染按钮(危险项保留 danger)
+   */
+  function getSingleAction(row: Menu) {
+    const items = getActionMenu(row).items ?? [];
+    return items.length === 1 ? (items[0] ?? null) : null;
+  }
+
+  /**
+   * 执行单项操作(与下拉菜单共用同一分发入口)
+   */
+  function runSingleAction(row: Menu) {
+    const action = getSingleAction(row);
+    if (!action?.key) {
+      return;
+    }
+    getActionMenu(row).onClick?.({ key: String(action.key) });
   }
 
   onMounted(() => {
@@ -459,8 +483,19 @@
                         >
                           {{ $t('iam.menu.managePermCode') }}
                         </a-button>
+                        <!-- 单项直出, 不套下拉 -->
+                        <a-button
+                          v-if="hasPermission(PermCodes.Iam.Menu.MANAGE) && getSingleAction(row)"
+                          type="link"
+                          size="small"
+                          :danger="!!getSingleAction(row)?.danger"
+                          :disabled="!!getSingleAction(row)?.disabled"
+                          @click.stop="runSingleAction(row)"
+                        >
+                          {{ getSingleAction(row)?.label }}
+                        </a-button>
                         <a-dropdown
-                          v-if="hasPermission(PermCodes.Iam.Menu.MANAGE)"
+                          v-else-if="hasPermission(PermCodes.Iam.Menu.MANAGE) && getActionMenu(row).items?.length"
                           :menu="getActionMenu(row)"
                           @click.stop
                         >

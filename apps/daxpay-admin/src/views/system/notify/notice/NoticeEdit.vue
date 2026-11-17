@@ -23,7 +23,7 @@
 
   const formRef = ref();
   // 公告表单(时间用 dayjs 对象, 提交时转 ISO 字符串)
-  const form = ref<Record<string, any>>({ severity: 'normal', isTop: false });
+  const form = ref<Record<string, any>>({ severity: 'normal', isTop: false, audience: 'ALL' });
   // 正文初始内容(用于关闭时检测是否有未保存修改)
   const loadedContent = ref('');
 
@@ -33,12 +33,20 @@
     content: [{ required: true, message: $t('system.notify.inputContent') }],
     severity: [{ required: true, message: $t('system.notify.severityRequired') }],
     isTop: [{ required: true, message: $t('system.notify.isTopRequired') }],
+    audience: [{ required: true, message: $t('system.notify.audienceRequired') }],
   };
 
   // 重要程度选项
   const severityOptions = [
     { label: $t('system.notify.severityNormal'), value: 'normal' },
     { label: $t('system.notify.severityImportant'), value: 'important' },
+  ];
+
+  // 发布范围选项(决定哪些端可见, 定向单个商户请用站内消息)
+  const audienceOptions = [
+    { label: $t('system.notify.audienceAll'), value: 'ALL' },
+    { label: $t('system.notify.audienceAdmin'), value: 'ADMIN' },
+    { label: $t('system.notify.audienceMerchant'), value: 'MERCHANT' },
   ];
 
   /**
@@ -60,6 +68,7 @@
         // 时间字符串转 dayjs 供 DatePicker 使用
         form.value = {
           ...data,
+          audience: data.audience ?? 'ALL',
           effectiveTime: data.effectiveTime ? dayjs(data.effectiveTime) : undefined,
           expireTime: data.expireTime ? dayjs(data.expireTime) : undefined,
         };
@@ -78,7 +87,7 @@
   function resetForm() {
     nextTick(() => {
       formRef.value?.resetFields();
-      form.value = { severity: 'normal', isTop: false };
+      form.value = { severity: 'normal', isTop: false, audience: 'ALL' };
       loadedContent.value = '';
     });
   }
@@ -110,6 +119,7 @@
         // dayjs 转 ISO 字符串
         const payload: NotifyNoticeParam = {
           ...form.value,
+          audience: form.value.audience ?? 'ALL',
           effectiveTime: form.value.effectiveTime ? dayjs(form.value.effectiveTime).toISOString() : undefined,
           expireTime: form.value.expireTime ? dayjs(form.value.expireTime).toISOString() : undefined,
         };
@@ -183,6 +193,20 @@
               </a-form-item>
             </a-col>
           </a-row>
+          <!-- 发布范围 -->
+          <a-form-item
+            :label="$t('system.notify.audience')"
+            name="audience"
+            :label-col="{ sm: { span: 2 } }"
+            :wrapper-col="{ sm: { span: 22 } }"
+            :extra="$t('system.notify.audienceHelp')"
+          >
+            <a-radio-group v-model:value="form.audience" :disabled="showable" button-style="solid">
+              <a-radio-button v-for="opt in audienceOptions" :key="opt.value" :value="opt.value">{{
+                opt.label
+              }}</a-radio-button>
+            </a-radio-group>
+          </a-form-item>
           <a-row :gutter="16">
             <!-- 生效时间 -->
             <a-col :md="12" :sm="24">

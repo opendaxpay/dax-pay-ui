@@ -40,6 +40,15 @@
     "directModeHint": "필요한 환경의 H5/미니만 채널 가맹점과 능력 지정(일부만 가능). 채널 라우팅을 건너뜁니다",
     "atLeastOneRequired": "환경×형태를 하나 이상 설정하세요",
     "partialRowIncomplete": "채널 가맹점과 결제 능력은 함께 입력해야 합니다",
-    "methodModeHint": "필요한 환경의 H5/미니만 결제 방식 지정(일부만 가능). 채널 가맹점은 채널 라우팅을 따릅니다"
+    "methodModeHint": "필요한 환경의 H5/미니만 결제 방식 지정(일부만 가능). 채널 가맹점은 채널 라우팅을 따릅니다",
+    "unifiedLabel": "일괄 설정",
+    "unifiedHint": "선택 후 전체 환경에 적용, 이후 개별 조정 가능",
+    "unifiedApplyAll": "전체 적용",
+    "unifiedMethodRequired": "결제 방식을 먼저 선택하세요",
+    "unifiedMchCapabilityRequired": "채널 가맹점과 결제 능력을 먼저 선택하세요",
+    "unifiedNoneSupported": "이 결제 방식을 지원하는 환경이 없어 입력하지 않았습니다",
+    "unifiedAppliedAll": "전체 환경에 적용되었습니다. 개별 조정 가능합니다",
+    "unifiedAppliedPartial": "{applied} 에 적용되었습니다. {skipped} 는 미지원이라 입력하지 않았습니다",
+    "unifiedEnvSeparator": ", "
   }
 }

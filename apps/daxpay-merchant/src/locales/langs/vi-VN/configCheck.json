@@ -11,6 +11,10 @@
     "title": "Merchant Kênh",
     "description": "Chưa có merchant kênh kích hoạt nào được cấu hình"
   },
+  "channelMerchantIncomplete": {
+    "title": "Cấu Hình Merchant Kênh Chưa Hoàn Tất",
+    "description": "Một số merchant kênh còn trường tích hợp bắt buộc chưa cấu hình"
+  },
   "payRoute": {
     "title": "Tuyến Thanh Toán",
     "description": "Một số ứng dụng chưa cấu hình chiến lược tuyến thanh toán"

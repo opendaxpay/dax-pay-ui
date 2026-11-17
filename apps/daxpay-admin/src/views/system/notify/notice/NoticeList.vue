@@ -5,7 +5,7 @@
 
   import { $t } from '@vben/locales';
 
-  import { NotifyNoticeApi } from '#/api/system/notify/notice.api';
+  import { type NotifyNotice, NotifyNoticeApi } from '#/api/system/notify/notice.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { FormEditType } from '#/enums/formEditType';
@@ -13,9 +13,23 @@
   import { usePermission } from '#/hooks/usePermission';
 
   import NoticeEdit from './NoticeEdit.vue';
+  import NoticeReadDrawer from './NoticeReadDrawer.vue';
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  /**
+   * 发布范围文案(ALL全员/ADMIN仅运营/MERCHANT仅商户, 空白视为全员)
+   */
+  function audienceText(audience?: string) {
+    if (audience === 'ADMIN') {
+      return $t('system.notify.audienceAdmin');
+    }
+    if (audience === 'MERCHANT') {
+      return $t('system.notify.audienceMerchant');
+    }
+    return $t('system.notify.audienceAll');
+  }
 
   const loading = ref(false);
 
@@ -45,6 +59,10 @@
 
   // 表格数据
   const tableData = ref<any[]>([]);
+
+  // 已读回执抽屉
+  const readDrawerVisible = ref(false);
+  const readNotice = ref<NotifyNotice | null>(null);
 
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
@@ -158,6 +176,14 @@
     pageConfig.value.pageSize = pageSize;
     queryPage();
   }
+
+  /**
+   * 查看已读回执(统计 + 明细分页)
+   */
+  function handleReadStat(row: NotifyNotice) {
+    readNotice.value = row;
+    readDrawerVisible.value = true;
+  }
 </script>
 
 <template>
@@ -184,6 +210,12 @@
           <vxe-column type="seq" :title="$t('common.seq')" width="60" align="center" />
           <!-- 标题 -->
           <vxe-column field="title" :title="$t('system.notify.titleField')" :min-width="220" />
+          <!-- 发布范围 -->
+          <vxe-column field="audience" :title="$t('system.notify.audience')" :min-width="110" align="center">
+            <template #default="{ row }">
+              <span>{{ audienceText(row.audience) }}</span>
+            </template>
+          </vxe-column>
           <!-- 重要程度 -->
           <vxe-column field="severity" :title="$t('system.notify.severity')" :min-width="100" align="center">
             <template #default="{ row }">
@@ -223,7 +255,7 @@
             formatter="formatDateTime"
           />
           <!-- 操作 -->
-          <vxe-column fixed="right" width="280" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" width="360" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>
@@ -262,6 +294,14 @@
                   @click="handleOffline(row)"
                   >{{ $t('system.notify.offline') }}</a-button
                 >
+                <!-- 已读回执 -->
+                <a-button
+                  v-if="hasPermission(PermCodes.System.Notify.PUBLISH)"
+                  type="link"
+                  size="small"
+                  @click="handleReadStat(row)"
+                  >{{ $t('system.notify.readStat') }}</a-button
+                >
                 <!-- 删除 -->
                 <a-button
                   v-if="hasPermission(PermCodes.System.Notify.MANAGE)"
@@ -287,5 +327,8 @@
     </div>
 
     <NoticeEdit ref="noticeEdit" @ok="queryPage" />
+
+    <!-- 已读回执抽屉(统计 + 明细分页) -->
+    <NoticeReadDrawer v-model:open="readDrawerVisible" :notice="readNotice" />
   </div>
 </template>

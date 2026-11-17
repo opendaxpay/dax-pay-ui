@@ -40,6 +40,15 @@
     "directModeHint": "按需为各环境的 H5、小程序指定通道商户和支付能力（可只配部分项），跳过通道路由",
     "atLeastOneRequired": "请至少配置一项环境与形态",
     "partialRowIncomplete": "通道商户与支付能力须同时填写",
-    "methodModeHint": "按需为各环境的 H5、小程序指定支付方式（可只配部分项），通道商户跟随通道路由"
+    "methodModeHint": "按需为各环境的 H5、小程序指定支付方式（可只配部分项），通道商户跟随通道路由",
+    "unifiedLabel": "统一设置",
+    "unifiedHint": "选择后应用到全部环境，可再单独调整",
+    "unifiedApplyAll": "应用到全部",
+    "unifiedMethodRequired": "请先选择支付方式",
+    "unifiedMchCapabilityRequired": "请先选择通道商户与支付能力",
+    "unifiedNoneSupported": "各环境均不支持该支付方式，未写入",
+    "unifiedAppliedAll": "已应用到全部环境，可再单独调整",
+    "unifiedAppliedPartial": "已应用到 {applied}；{skipped} 不支持该支付方式，未写入",
+    "unifiedEnvSeparator": "、"
   }
 }

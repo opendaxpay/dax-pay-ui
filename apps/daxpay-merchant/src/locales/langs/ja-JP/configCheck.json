@@ -11,6 +11,10 @@
     "title": "チャネルマーチャント",
     "description": "有効なチャネルマーチャントが設定されていません"
   },
+  "channelMerchantIncomplete": {
+    "title": "チャネルマーチャントの設定未完了",
+    "description": "一部のチャネルマーチャントに未設定の必須連携項目があります"
+  },
   "payRoute": {
     "title": "決済ルーティング",
     "description": "一部のアプリで決済ルーティング戦略が未設定です"

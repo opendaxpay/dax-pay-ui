@@ -9,6 +9,7 @@
     "cardChannelMerchant": "通道商户",
     "cardChannelMerchantDesc": "商户在各支付通道的商户号配置与管理",
     "channelMerchantPending": "{n} 待配置",
+    "cardProductAuthDesc": "商户可用支付产品的显式开通/封禁与恢复继承",
     "cardApp": "应用管理",
     "cardAppDesc": "商户应用创建与管理",
     "cardCredentialConfig": "对接配置",

@@ -104,6 +104,11 @@ export const PermCodes = {
       VIEW: 'merchant:wx-verify:view',
       MANAGE: 'merchant:wx-verify:manage',
     },
+    /** 商户支付产品授权 menuCode=merchant:product-config */
+    ProductConfig: {
+      VIEW: 'merchant:product-config:view',
+      MANAGE: 'merchant:product-config:manage',
+    },
   },
 
   /** 渠道（通道商户 / 通道应用均统一码，不按通道拆） */
@@ -300,6 +305,11 @@ export const PermCodes = {
       VIEW: 'system:notify:notice:view',
       MANAGE: 'system:notify:notice:manage',
       PUBLISH: 'system:notify:notice:publish',
+    },
+    /** 已发消息: 运营手工定向发送的站内消息台账 menuCode=system:notify:message */
+    NotifyMessage: {
+      VIEW: 'system:notify:message:view',
+      MANAGE: 'system:notify:message:manage',
     },
     MailRecord: {
       VIEW: 'system:notify:mail-record:view',

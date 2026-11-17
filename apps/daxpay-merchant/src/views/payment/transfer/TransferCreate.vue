@@ -714,7 +714,7 @@
                     :min="0.01"
                     :precision="2"
                     size="large"
-                    class="w-full"
+                    root-class="w-full transfer-amount-input"
                     :addon-after="$t('payment.transfer.amountUnit')"
                   />
                 </a-form-item>
@@ -809,7 +809,7 @@
                     :min="0.1"
                     :precision="2"
                     size="large"
-                    class="w-full"
+                    root-class="w-full transfer-amount-input"
                     :addon-after="$t('payment.transfer.amountUnit')"
                   />
                 </a-form-item>
@@ -936,7 +936,7 @@
                     :min="0.01"
                     :precision="2"
                     size="large"
-                    class="w-full"
+                    root-class="w-full transfer-amount-input"
                     :addon-after="$t('payment.transfer.amountUnit')"
                   />
                 </a-form-item>
@@ -1135,5 +1135,11 @@
   .payee-type-radio :deep(.ant-radio-button-wrapper) {
     height: 32px;
     line-height: 30px;
+  }
+
+  // antdv-next≥1.6: InputNumber 带前后缀(addon)时宽度类须经 root-class 挂外层根(SpaceCompact), 内层输入框撑满外层
+  .transfer-amount-input :deep(.ant-input-number) {
+    flex: 1 1 0%;
+    min-width: 0;
   }
 </style>

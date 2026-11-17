@@ -15,7 +15,14 @@ export const NotifyUserApi = {
   /**
    * 铃铛通知列表
    */
-  page(params?: { onlyUnread?: boolean }): Promise<Result<NotifyNoticeBrief[]>> {
+  page(params?: {
+    /** 业务事件码前缀(如 mch / trade, 为空不筛选, 仅对个人消息生效) */
+    bizTypePrefix?: string;
+    /** 消息级别筛选(normal普通/important重要, 为空不筛选) */
+    level?: string;
+    /** 是否只看未读 */
+    onlyUnread?: boolean;
+  }): Promise<Result<NotifyNoticeBrief[]>> {
     return defHttp.get({ url: '/notify/user/page', params });
   },
   /**
@@ -78,4 +85,16 @@ export interface NotifyNoticeBrief {
   link?: string;
   /** 创建时间 */
   createTime?: string;
+  /** 业务事件码(个人消息专用, 如 mch.enabled / trade.notice.exhausted) */
+  bizType?: string;
+  /** 业务单号(个人消息专用) */
+  bizNo?: string;
+  /** 业务主键ID(个人消息专用, 后端 Long) */
+  bizId?: string;
+  /** 消息级别(normal普通/important重要), 公告由 severity 映射 */
+  level?: string;
+  /** 接收方端(个人消息专用: admin运营/merchant商户) */
+  clientCode?: string;
+  /** 聚合计数(高频事件同一时间窗内的累计条数, 通常为 1) */
+  bizCount?: number;
 }

@@ -20,6 +20,15 @@
   const title = ref('');
   // 仅未读
   const onlyUnread = ref(false);
+  // 分类筛选(空=全部; notice=系统公告; 其余为个人消息业务事件码前缀)
+  const category = ref('');
+  // 分类选项(事件码前缀与后端 NotifyEventEnum 对齐)
+  const categoryOptions = [
+    { label: $t('system.notify.all'), value: '' },
+    { label: $t('system.notify.categoryNotice'), value: 'notice' },
+    { label: $t('system.notify.categoryMch'), value: 'mch' },
+    { label: $t('system.notify.categoryTrade'), value: 'trade' },
+  ];
 
   // 详情弹窗
   const detailOpen = ref(false);
@@ -34,13 +43,28 @@
   }
 
   /**
+   * 是否重要通知(公告用 severity, 个人消息用 level)
+   */
+  function isImportant(row: NotifyNoticeBrief) {
+    return row.level === 'important' || row.severity === 'important';
+  }
+
+  /**
    * 拉取通知列表
    */
   function fetchList() {
     loading.value = true;
-    NotifyUserApi.page({ onlyUnread: onlyUnread.value })
+    // 公告与个人消息同接口返回: 业务分类走 bizTypePrefix(后端仅作用于个人消息), 系统公告在前端按类型过滤
+    const bizTypePrefix = ['', 'notice'].includes(category.value) ? undefined : category.value;
+    NotifyUserApi.page({ bizTypePrefix, onlyUnread: onlyUnread.value })
       .then(({ data }) => {
         let records = data ?? [];
+        if (category.value === 'notice') {
+          records = records.filter((n) => n.type === 'notice');
+        } else if (category.value) {
+          // 前缀筛选只作用于个人消息, 公告需在前端剔除, 保证分类互斥
+          records = records.filter((n) => n.type !== 'notice');
+        }
         if (title.value) {
           const kw = title.value.trim();
           records = records.filter((n) => (n.title ?? '').includes(kw));
@@ -58,6 +82,7 @@
    * 重置筛选
    */
   function resetFilter() {
+    category.value = '';
     title.value = '';
     onlyUnread.value = false;
     fetchList();
@@ -112,6 +137,14 @@
   <div class="m-3 list-page-compact rounded-lg bg-background p-3">
     <!-- 筛选 -->
     <a-card>
+      <!-- 分类筛选(系统公告 + 个人消息业务域) -->
+      <div class="mb-3">
+        <a-radio-group v-model:value="category" button-style="solid" @change="fetchList">
+          <a-radio-button v-for="opt in categoryOptions" :key="opt.value" :value="opt.value">{{
+            opt.label
+          }}</a-radio-button>
+        </a-radio-group>
+      </div>
       <a-form layout="inline">
         <a-form-item :label="$t('system.notify.titleField')">
           <a-input
@@ -151,16 +184,22 @@
         <vxe-table :row-config="{ keyField: 'id' }" :data="list" :loading="loading">
           <!-- 序号 -->
           <vxe-column type="seq" :title="$t('common.seq')" width="60" align="center" />
-          <!-- 标题(点击查看正文, important 红色) -->
+          <!-- 标题(点击查看正文, important 红色 + 聚合计数) -->
           <vxe-column field="title" :title="$t('system.notify.titleField')" :min-width="220">
             <template #default="{ row }">
-              <a
-                class="block truncate cursor-pointer font-medium hover:underline"
-                :class="{ 'text-red-500': row.severity === 'important' }"
-                @click="handleView(row)"
-              >
-                {{ row.title }}
-              </a>
+              <div class="flex min-w-0 items-center gap-1">
+                <span v-if="isImportant(row)" class="size-1.5 shrink-0 rounded-full bg-red-500"></span>
+                <a
+                  class="block min-w-0 truncate cursor-pointer font-medium hover:underline"
+                  :class="{ 'text-red-500': isImportant(row) }"
+                  @click="handleView(row)"
+                >
+                  {{ row.title }}
+                </a>
+                <span v-if="(row.bizCount ?? 0) > 1" class="shrink-0 text-xs text-muted-foreground"
+                  >×{{ row.bizCount }}</span
+                >
+              </div>
             </template>
           </vxe-column>
           <!-- 类型 -->
@@ -172,7 +211,7 @@
           <!-- 重要程度 -->
           <vxe-column field="severity" :title="$t('system.notify.severity')" :width="100" align="center">
             <template #default="{ row }">
-              <a-tag v-if="row.severity === 'important'" color="red">{{ $t('system.notify.severityImportant') }}</a-tag>
+              <a-tag v-if="isImportant(row)" color="red">{{ $t('system.notify.severityImportant') }}</a-tag>
               <span v-else-if="row.type === 'notice'">{{ $t('system.notify.severityNormal') }}</span>
               <span v-else>-</span>
             </template>

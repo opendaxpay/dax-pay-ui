@@ -19,5 +19,8 @@
   "markRead": "Tandai sebagai Telah Dibaca",
   "confirmReadAll": "Tandai semua notifikasi sebagai sudah dibaca?",
   "markReadSuccess": "Ditandai sebagai telah dibaca",
-  "readAllSuccess": "Semua ditandai sebagai telah dibaca"
+  "readAllSuccess": "Semua ditandai sebagai telah dibaca",
+  "categoryNotice": "Pengumuman Sistem",
+  "categoryMch": "Pedagang",
+  "categoryTrade": "Transaksi"
 }

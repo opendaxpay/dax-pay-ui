@@ -9,6 +9,7 @@
     "cardChannelMerchant": "Pedagang Saluran",
     "cardChannelMerchantDesc": "Konfigurasi dan pengelolaan No. Merchant di seluruh saluran pembayaran",
     "channelMerchantPending": "{n} Belum Dikonfigurasi",
+    "cardProductAuthDesc": "Aktifkan/blokir eksplisit dan setel ulang warisan produk pembayaran yang tersedia untuk pedagang",
     "cardApp": "Manajemen Aplikasi",
     "cardAppDesc": "Pembuatan dan pengelolaan aplikasi pedagang",
     "cardCredentialConfig": "Kredensial API",

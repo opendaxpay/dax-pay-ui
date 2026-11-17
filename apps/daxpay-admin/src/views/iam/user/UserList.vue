@@ -596,8 +596,8 @@
                 >
                   {{ $t('common.edit') }}
                 </a-button>
-                <a-dropdown :menu="getActionMenu(row)">
-                  <!-- 更多 -->
+                <!-- 更多(0 项时不渲染空下拉) -->
+                <a-dropdown v-if="getActionMenu(row).items?.length" :menu="getActionMenu(row)">
                   <a-button type="link" size="small">
                     {{ $t('common.more') }}
                     <IconifyIcon icon="ant-design:down-outlined" class="inline" />

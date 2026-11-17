@@ -19,5 +19,8 @@
   "markRead": "Đánh dấu là đã đọc",
   "confirmReadAll": "Đánh dấu tất cả thông báo là đã đọc?",
   "markReadSuccess": "Đã đánh dấu là đã đọc",
-  "readAllSuccess": "Tất cả được đánh dấu là đã đọc"
+  "readAllSuccess": "Tất cả được đánh dấu là đã đọc",
+  "categoryNotice": "Thông báo hệ thống",
+  "categoryMch": "Thương nhân",
+  "categoryTrade": "Giao dịch"
 }

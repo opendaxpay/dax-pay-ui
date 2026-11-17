@@ -153,6 +153,18 @@
     aliasModalRef.value?.open(row, product.value);
   }
 
+  /**
+   * 执行行操作(下拉菜单与单项直出共用同一分发入口)
+   */
+  function handleActionClick(row: AllocReceiverResult, key: string) {
+    if (key === 'alias') {
+      openAliasModal(row);
+    }
+    if (key === 'delete') {
+      handleDelete(row);
+    }
+  }
+
   /** 行更多菜单(改别名对所有状态可用; 删除仅非绑定状态, 危险操作置底红色) */
   function getActionMenu(row: AllocReceiverResult): MenuProps {
     const items: MenuProps['items'] = [{ key: 'alias', label: $t('payment.channel.allocReceiver.aliasEdit') }];
@@ -161,15 +173,31 @@
     }
     return {
       items,
-      onClick: ({ key }: { key: string }) => {
-        if (key === 'alias') {
-          openAliasModal(row);
-        }
-        if (key === 'delete') {
-          handleDelete(row);
-        }
-      },
+      onClick: ({ key }: { key: string }) => handleActionClick(row, key),
     };
+  }
+
+  /** 菜单叶子项(排除分隔线与空项, 用于单项直出) */
+  type MenuLeaf = Exclude<NonNullable<MenuProps['items']>[number], null | { type: 'divider' }>;
+
+  /**
+   * 单项操作直出: 菜单只剩一项时不套下拉, 直接渲染按钮(危险项保留 danger)
+   */
+  function getSingleAction(row: AllocReceiverResult): MenuLeaf | null {
+    const items = getActionMenu(row).items ?? [];
+    const actions = items.filter((item): item is MenuLeaf => !!item && item.type !== 'divider');
+    return actions.length === 1 ? (actions[0] ?? null) : null;
+  }
+
+  /**
+   * 执行单项操作(与下拉菜单共用同一分发入口)
+   */
+  function runSingleAction(row: AllocReceiverResult) {
+    const action = getSingleAction(row);
+    if (!action?.key) {
+      return;
+    }
+    handleActionClick(row, String(action.key));
   }
 
   /** 打开重绑弹窗 */
@@ -324,8 +352,19 @@
               <a-button v-if="record.status !== 'bound'" type="link" size="small" @click="openBindModal(record)">
                 {{ $t('payment.channel.allocReceiver.bind') }}
               </a-button>
+              <!-- 单项直出, 不套下拉 -->
+              <a-button
+                v-if="getSingleAction(record)"
+                type="link"
+                size="small"
+                :danger="!!getSingleAction(record)?.danger"
+                :disabled="!!getSingleAction(record)?.disabled"
+                @click="runSingleAction(record)"
+              >
+                {{ getSingleAction(record)?.label }}
+              </a-button>
               <!-- 更多: 改别名(全状态可用) + 删除(仅非绑定状态, 危险操作置底) -->
-              <a-dropdown :menu="getActionMenu(record)">
+              <a-dropdown v-else-if="getActionMenu(record).items?.length" :menu="getActionMenu(record)">
                 <a-button type="link" size="small">
                   {{ $t('common.more') }}
                   <IconifyIcon icon="ant-design:down-outlined" class="inline" />

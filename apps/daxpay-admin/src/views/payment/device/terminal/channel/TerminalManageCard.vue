@@ -1,9 +1,11 @@
 <script lang="ts" setup>
-  import { ref } from 'vue';
+  import { onMounted, ref } from 'vue';
 
   import { $t } from '@vben/locales';
 
   import { IconifyIcon } from '@vben-core/icons';
+
+  import { ChannelTerminalApi } from '#/api/payment/device/terminal.api';
 
   import ChannelTerminalPanel from './ChannelTerminalPanel.vue';
 
@@ -11,7 +13,8 @@
    * 终端台账卡片(通道商户工作台磁贴)
    *
    * 卡片视觉与各通道商户管理页的功能磁贴同构, 点击打开通道终端台账抽屉;
-   * 宿主页面传入宿主上下文(系统商户号/通道商户号), 传参对齐 MockMchManage 用法。
+   * 宿主页面传入宿主上下文(系统商户号/通道商户号), 传参对齐 MockMchManage 用法;
+   * 卡片自治加载终端数量(0 常显, 加载失败缺省不展示), 宿主页面无需传数。
    */
   defineOptions({ name: 'TerminalManageCard' });
 
@@ -25,12 +28,31 @@
   // 终端台账抽屉
   const terminalPanelRef = ref<InstanceType<typeof ChannelTerminalPanel>>();
 
+  // 终端数量(加载成功后数字含 0, 加载失败保持 undefined 不展示)
+  const terminalCount = ref<number>();
+
+  /** 加载终端数量(分页只取总数, size=1 最小化返回体积) */
+  function loadTerminalCount() {
+    ChannelTerminalApi.page({ channelMchNo: props.channelMchNo, current: 1, size: 1 })
+      .then(({ data }) => {
+        terminalCount.value = Number(data?.total ?? 0);
+      })
+      .catch(() => {
+        // 数量为辅助信息, 拉取失败保持缺省不展示
+        terminalCount.value = undefined;
+      });
+  }
+
   /**
    * 打开终端台账抽屉
    */
   function openTerminalPanel() {
     terminalPanelRef.value?.open();
   }
+
+  onMounted(() => {
+    loadTerminalCount();
+  });
 </script>
 
 <template>
@@ -49,9 +71,17 @@
         >
           <IconifyIcon icon="lucide:monitor-smartphone" class="h-7 w-7" />
         </div>
-        <!-- 标题: 终端台账 -->
-        <div class="mb-1.5 text-base font-bold text-foreground transition-colors duration-300 group-hover:text-primary">
+        <!-- 标题: 终端台账 + 终端数量标签(仅加载成功后渲染, 数字含 0) -->
+        <div
+          class="mb-1.5 flex items-center justify-center gap-1.5 text-base font-bold text-foreground transition-colors duration-300 group-hover:text-primary"
+        >
           {{ $t('payment.merchant.channelMerchant.cardTerminal') }}
+          <span
+            v-if="terminalCount !== undefined"
+            class="shrink-0 rounded bg-muted px-1.5 py-0.5 text-xs leading-none font-medium text-muted-foreground"
+          >
+            {{ terminalCount }} {{ $t('payment.merchant.channelMerchant.countUnitTerminal') }}
+          </span>
         </div>
         <!-- 描述 -->
         <a-tooltip :title="$t('payment.merchant.channelMerchant.cardTerminalDesc')" placement="bottom">

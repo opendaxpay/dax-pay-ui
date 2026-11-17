@@ -145,8 +145,7 @@ export const useNotifyStore = defineStore('notify', () => {
     if (
       connecting ||
       (eventSource &&
-        (eventSource.readyState === EventSource.OPEN ||
-          eventSource.readyState === EventSource.CONNECTING))
+        (eventSource.readyState === EventSource.OPEN || eventSource.readyState === EventSource.CONNECTING))
     ) {
       return;
     }
@@ -184,9 +183,20 @@ export const useNotifyStore = defineStore('notify', () => {
         reconnectAttempts = 0;
         rescueAttempts = 0;
       };
-      // 收到推送即刷新未读数与铃铛列表
-      eventSource.onmessage! = () => {
-        refresh().catch(() => {});
+      // 收到推送按事件类型分发: 公告发布 {"type":"notice","event":"published"} 与
+      // 新个人消息 {"type":"message","event":"created"} 均重拉未读数与铃铛列表(载荷不含正文, 避免口径打架);
+      // 未知类型与解析失败保守刷新, 兼容后续新增事件
+      eventSource.onmessage! = (event: MessageEvent) => {
+        let shouldRefresh = true;
+        try {
+          const payload = JSON.parse(event.data);
+          shouldRefresh = !payload?.type || payload.type === 'notice' || payload.type === 'message';
+        } catch {
+          // 非 JSON 载荷保持旧行为: 直接刷新
+        }
+        if (shouldRefresh) {
+          refresh().catch(() => {});
+        }
       };
       // 出错先关闭, 再探活区分「会话失效」与「Cookie 缺失」后决定重连方式
       eventSource.onerror! = () => {

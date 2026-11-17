@@ -40,6 +40,15 @@
     "directModeHint": "必要な環境の H5/ミニだけチャネル加盟店と能力を指定（一部のみ可）。通道路由をスキップします",
     "atLeastOneRequired": "少なくとも1つの環境×形態を設定してください",
     "partialRowIncomplete": "チャネル加盟店と支払能力は両方必須です",
-    "methodModeHint": "必要な環境の H5/ミニだけ支払い方法を指定（一部のみ可）。チャネル加盟店は通道路由に従います"
+    "methodModeHint": "必要な環境の H5/ミニだけ支払い方法を指定（一部のみ可）。チャネル加盟店は通道路由に従います",
+    "unifiedLabel": "一括設定",
+    "unifiedHint": "選択後に全環境へ適用、その後個別に調整できます",
+    "unifiedApplyAll": "全環境に適用",
+    "unifiedMethodRequired": "支払い方法を選択してください",
+    "unifiedMchCapabilityRequired": "チャネル加盟店と支払能力を選択してください",
+    "unifiedNoneSupported": "この支払い方法に対応する環境がないため書き込まれません",
+    "unifiedAppliedAll": "全環境に適用しました。個別調整も可能です",
+    "unifiedAppliedPartial": "{applied} に適用しました。{skipped} は非対応のため書き込まれません",
+    "unifiedEnvSeparator": "、"
   }
 }

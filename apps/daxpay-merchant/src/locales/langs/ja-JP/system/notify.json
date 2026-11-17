@@ -19,5 +19,8 @@
   "markRead": "既読としてマーク",
   "confirmReadAll": "すべての通知を既読としてマークしますか?",
   "markReadSuccess": "既読としてマークされました",
-  "readAllSuccess": "すべて既読としてマークされています"
+  "readAllSuccess": "すべて既読としてマークされています",
+  "categoryNotice": "システム通知",
+  "categoryMch": "マーチャント",
+  "categoryTrade": "取引"
 }
