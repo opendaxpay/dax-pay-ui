@@ -172,8 +172,6 @@ export interface DeviceQrCodeParam {
   fixedAmount?: number;
   /** 状态 */
   status?: string;
-  /** 是否分账码牌(产品不支持分账时扫码支付自动降级普通收款) */
-  allocation?: boolean;
   /** 备注 */
   remark?: string;
 }
@@ -252,8 +250,6 @@ export interface DeviceQrCodeResult extends BaseEntity {
   fixedAmount?: number;
   /** 状态 enabled/disabled */
   status?: string;
-  /** 是否分账码牌(产品不支持分账时扫码支付自动降级普通收款) */
-  allocation?: boolean;
   /** 备注 */
   remark?: string;
 }

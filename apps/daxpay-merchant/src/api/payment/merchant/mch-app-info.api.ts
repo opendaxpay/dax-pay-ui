@@ -104,6 +104,8 @@ export interface MchAppInfoParam {
   status?: string;
   /** 是否默认应用 */
   defaultApp?: boolean;
+  /** 是否分账应用(该应用下扫码支付默认透传分账标识) */
+  allocation?: boolean;
 }
 
 /** 商户应用结果 */
@@ -120,4 +122,6 @@ export interface MchAppInfoResult extends BaseEntity {
   status?: string;
   /** 是否默认应用 */
   defaultApp?: boolean;
+  /** 是否分账应用(该应用下扫码支付默认透传分账标识) */
+  allocation?: boolean;
 }
