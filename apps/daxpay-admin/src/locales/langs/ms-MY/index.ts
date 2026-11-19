@@ -86,6 +86,7 @@ import mPaymentMerchantCredential from './payment/merchant/credential.json';
 import mPaymentMerchantForm from './payment/merchant/form.json';
 import mPaymentMerchantGatewayConfig from './payment/merchant/gatewayConfig.json';
 import mPaymentMerchantManage from './payment/merchant/manage.json';
+import mPaymentMerchantProductAuth from './payment/merchant/productAuth.json';
 import mPaymentMerchantRoute from './payment/merchant/route.json';
 import mPaymentMerchantStore from './payment/merchant/store.json';
 import mPaymentMerchantUser from './payment/merchant/user.json';
@@ -220,6 +221,7 @@ const entries: LocaleEntry[] = [
   [['payment', 'merchant', 'form'], mPaymentMerchantForm],
   [['payment', 'merchant', 'gatewayConfig'], mPaymentMerchantGatewayConfig],
   [['payment', 'merchant', 'manage'], mPaymentMerchantManage],
+  [['payment', 'merchant', 'productAuth'], mPaymentMerchantProductAuth],
   [['payment', 'merchant', 'route'], mPaymentMerchantRoute],
   [['payment', 'merchant', 'store'], mPaymentMerchantStore],
   [['payment', 'merchant', 'user'], mPaymentMerchantUser],
