@@ -5,8 +5,19 @@
   "stop": "Hentikan",
   "clear": "Kosongkan Perbualan",
   "emptyHint": "Helo, saya pembantu AI. Tanya apa sahaja tentang penggunaan platform",
-  "example1": "Bagaimana untuk mencipta aplikasi pedagang?",
-  "example2": "Bagaimana untuk mengkonfigurasi pemberitahuan callback pembayaran?",
-  "example3": "Bagaimana untuk menyelesaikan masalah pembayaran yang gagal?",
-  "error": "Perkhidmatan AI tidak tersedia buat sementara waktu, sila cuba lagi nanti"
+  "example1": "Bagaimana jumlah transaksi dan bayaran balik hari ini?",
+  "example2": "Tunjukkan butiran transaksi pembayaran mengikut nombor transaksi dana",
+  "example3": "Bagaimana untuk menyemak status pembayaran pesanan platform?",
+  "error": "Perkhidmatan AI tidak tersedia buat sementara waktu, sila cuba lagi nanti",
+  "sessions": "Sesi",
+  "newChat": "Sembang baharu",
+  "rename": "Namakan semula",
+  "delete": "Padam",
+  "deleteConfirm": "Sesi dan mesej tidak boleh dipulihkan selepas dipadam. Padam?",
+  "renameTitle": "Namakan semula sesi",
+  "regenerate": "Jana semula",
+  "copy": "Salin",
+  "copied": "Disalin",
+  "untitled": "Sesi tanpa tajuk",
+  "thinking": "Proses berfikir"
 }

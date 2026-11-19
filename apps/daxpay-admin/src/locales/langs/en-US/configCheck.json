@@ -39,6 +39,11 @@
     "title": "Cashier App",
     "description": "No cashier mini-program app is enabled, so QR code plates and mini-program cashier will not work"
   },
+  "platformAi": {
+    "title": "AI assistant configuration incomplete",
+    "description": "AI assistant is enabled but the endpoint, API key, or model is missing, so chat is unavailable"
+  },
+
   "mchApp": {
     "title": "Merchant App",
     "description": "No merchant app has been created or enabled"

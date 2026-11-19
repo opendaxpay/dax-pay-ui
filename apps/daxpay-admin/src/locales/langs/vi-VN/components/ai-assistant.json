@@ -5,8 +5,19 @@
   "stop": "Dừng",
   "clear": "Xóa hội thoại",
   "emptyHint": "Xin chào, tôi là trợ lý AI. Hãy hỏi tôi về cách sử dụng nền tảng",
-  "example1": "Làm thế nào để tạo ứng dụng thương nhân?",
-  "example2": "Làm thế nào để cấu hình thông báo callback thanh toán?",
-  "example3": "Làm thế nào để khắc phục sự cố thanh toán thất bại?",
-  "error": "Dịch vụ AI tạm thời không khả dụng, vui lòng thử lại sau"
+  "example1": "Doanh số giao dịch và hoàn tiền hôm nay thế nào?",
+  "example2": "Tra cứu chi tiết giao dịch thanh toán theo mã giao dịch vốn",
+  "example3": "Làm sao kiểm tra trạng thái thanh toán của đơn hàng nền tảng?",
+  "error": "Dịch vụ AI tạm thời không khả dụng, vui lòng thử lại sau",
+  "sessions": "Phiên",
+  "newChat": "Cuộc trò chuyện mới",
+  "rename": "Đổi tên",
+  "delete": "Xóa",
+  "deleteConfirm": "Phiên và tin nhắn không thể khôi phục sau khi xóa. Xóa chứ?",
+  "renameTitle": "Đổi tên phiên",
+  "regenerate": "Tạo lại",
+  "copy": "Sao chép",
+  "copied": "Đã sao chép",
+  "untitled": "Phiên chưa đặt tên",
+  "thinking": "Quá trình suy nghĩ"
 }

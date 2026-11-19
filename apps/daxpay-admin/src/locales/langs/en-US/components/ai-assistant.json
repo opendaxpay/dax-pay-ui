@@ -5,8 +5,19 @@
   "stop": "Stop",
   "clear": "Clear Chat",
   "emptyHint": "Hello, I am your AI assistant. Ask me anything about using the platform",
-  "example1": "How do I create a merchant application?",
-  "example2": "How do I configure payment callback notifications?",
-  "example3": "How can I troubleshoot a failed payment?",
-  "error": "The AI service is temporarily unavailable, please try again later"
+  "example1": "How are today's transaction volume and refunds?",
+  "example2": "Show me the details of a payment trade by trade number",
+  "example3": "How do I check the payment status of a platform order?",
+  "error": "The AI service is temporarily unavailable, please try again later",
+  "sessions": "Sessions",
+  "newChat": "New chat",
+  "rename": "Rename",
+  "delete": "Delete",
+  "deleteConfirm": "The session and its messages cannot be recovered after deletion. Delete it?",
+  "renameTitle": "Rename session",
+  "regenerate": "Regenerate",
+  "copy": "Copy",
+  "copied": "Copied",
+  "untitled": "Untitled session",
+  "thinking": "Thinking"
 }

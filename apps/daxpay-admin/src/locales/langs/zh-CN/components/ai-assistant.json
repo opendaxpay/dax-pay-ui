@@ -5,8 +5,19 @@
   "stop": "停止",
   "clear": "清空对话",
   "emptyHint": "你好，我是 AI 助手，可以为你解答平台使用相关问题",
-  "example1": "如何创建一个商户应用？",
-  "example2": "支付订单的回调通知怎么配置？",
-  "example3": "如何排查支付失败的问题？",
-  "error": "AI 服务暂时不可用，请稍后重试"
+  "example1": "今天平台的交易额和退款情况怎么样？",
+  "example2": "帮我查一下资金交易号的支付交易详情",
+  "example3": "平台订单的支付状态怎么查？",
+  "error": "AI 服务暂时不可用，请稍后重试",
+  "sessions": "会话",
+  "newChat": "新建对话",
+  "rename": "重命名",
+  "delete": "删除",
+  "deleteConfirm": "删除后会话与消息将无法恢复，确认删除？",
+  "renameTitle": "重命名会话",
+  "regenerate": "重新生成",
+  "copy": "复制",
+  "copied": "已复制",
+  "untitled": "未命名会话",
+  "thinking": "思考过程"
 }

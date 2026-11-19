@@ -39,6 +39,11 @@
     "title": "Aplikasi Kasir",
     "description": "Tidak ada aplikasi mini-program kasir yang diaktifkan, sehingga papan kode QR dan kasir mini-program tidak dapat digunakan"
   },
+  "platformAi": {
+    "title": "Konfigurasi Asisten AI tidak lengkap",
+    "description": "Asisten AI diaktifkan tetapi endpoint, kunci API, atau model belum lengkap, sehingga fitur percakapan tidak tersedia"
+  },
+
   "mchApp": {
     "title": "Aplikasi Merchant",
     "description": "Belum ada aplikasi merchant yang dibuat atau diaktifkan"

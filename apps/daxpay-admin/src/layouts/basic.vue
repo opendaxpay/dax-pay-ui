@@ -20,11 +20,13 @@
   import { usePermission } from '#/hooks/usePermission';
   import { HOME_PATH } from '#/router/routes';
   import { useAuthStore } from '#/store';
+  import { useAiStore } from '#/store/ai';
   import { useNotifyStore } from '#/store/notify';
   import LoginForm from '#/views/_core/authentication/login.vue';
   import { LockScreen, UserDropdown } from '#/widgets/user-dropdown';
 
   const notifyStore = useNotifyStore();
+  const aiStore = useAiStore();
   const { message } = useMessage();
   const { hasPermission } = usePermission();
 
@@ -61,6 +63,10 @@
   onMounted(() => {
     notifyStore.refresh().catch(() => {});
     notifyStore.connectSSE();
+    // AI 助手入口需总开关启用且配置完整; 仅对拥有权限的账号查询, 避免无权限账号产生 403 请求
+    if (hasPermission('plugin:ai:view')) {
+      aiStore.loadStatus();
+    }
   });
 
   // 离开布局断开 SSE
@@ -152,10 +158,10 @@
       <TimezonePicker />
     </template>
     <template #header-right-45>
-      <span v-if="hasPermission('plugin:ai:view')" class="mr-1">
+      <span v-if="aiStore.available && hasPermission('plugin:ai:view')" class="mr-1">
         <!-- 国际化：AI 助手标题(入口悬浮提示) -->
         <a-tooltip :title="$t('components.ai-assistant.title')">
-          <a-button type="text" @click="handleOpenAiAssistant()">
+          <a-button type="text" :aria-label="$t('components.ai-assistant.title')" @click="handleOpenAiAssistant()">
             <IconifyIcon icon="ant-design:robot-outlined" class="text-lg" />
           </a-button>
         </a-tooltip>

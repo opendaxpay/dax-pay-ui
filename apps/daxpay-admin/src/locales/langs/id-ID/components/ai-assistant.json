@@ -5,8 +5,19 @@
   "stop": "Hentikan",
   "clear": "Hapus Percakapan",
   "emptyHint": "Halo, saya asisten AI. Tanyakan apa saja tentang penggunaan platform",
-  "example1": "Bagaimana cara membuat aplikasi merchant?",
-  "example2": "Bagaimana cara mengonfigurasi notifikasi callback pembayaran?",
-  "example3": "Bagaimana cara mengatasi pembayaran yang gagal?",
-  "error": "Layanan AI sementara tidak tersedia, silakan coba lagi nanti"
+  "example1": "Bagaimana volume transaksi dan refund hari ini?",
+  "example2": "Tampilkan detail transaksi pembayaran berdasarkan nomor transaksi dana",
+  "example3": "Bagaimana cara memeriksa status pembayaran pesanan platform?",
+  "error": "Layanan AI sementara tidak tersedia, silakan coba lagi nanti",
+  "sessions": "Sesi",
+  "newChat": "Obrolan baru",
+  "rename": "Ganti nama",
+  "delete": "Hapus",
+  "deleteConfirm": "Sesi dan pesannya tidak dapat dipulihkan setelah dihapus. Hapus?",
+  "renameTitle": "Ganti nama sesi",
+  "regenerate": "Buat ulang",
+  "copy": "Salin",
+  "copied": "Tersalin",
+  "untitled": "Sesi tanpa judul",
+  "thinking": "Proses berpikir"
 }

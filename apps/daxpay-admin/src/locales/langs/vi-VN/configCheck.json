@@ -39,6 +39,11 @@
     "title": "Ứng dụng Thu ngân",
     "description": "Chưa kích hoạt ứng dụng mini-program thu ngân, nên bảng mã QR và thu ngân mini-program không thể sử dụng"
   },
+  "platformAi": {
+    "title": "Cấu hình Trợ lý AI chưa đầy đủ",
+    "description": "Trợ lý AI đã được bật nhưng endpoint, khóa API hoặc mô hình chưa đầy đủ, nên không thể trò chuyện"
+  },
+
   "mchApp": {
     "title": "Ứng Dụng Merchant",
     "description": "Chưa có ứng dụng merchant nào được tạo hoặc kích hoạt"

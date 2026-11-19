@@ -88,8 +88,12 @@ class SSE {
     };
 
     const response = await fetch(safeJoinUrl(baseUrl, url), requestInit);
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
+    // 服务端在流建立前返回业务错误(如限流/参数校验)时为 JSON, 非 SSE 协议;
+    // 读取响应体抛出, 由调用方决定提示或回退同步接口
+    const contentType = response.headers.get('content-type') || '';
+    if (!response.ok || !contentType.includes('text/event-stream')) {
+      const errorBody = await response.text().catch(() => '');
+      throw new Error(errorBody || `HTTP error! status: ${response.status}`);
     }
 
     const reader = response.body?.getReader();

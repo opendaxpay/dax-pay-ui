@@ -39,6 +39,11 @@
     "title": "Aplikasi Juruwang",
     "description": "Tiada aplikasi mini-program juruwang yang diaktifkan, jadi plat kod QR dan juruwang mini-program tidak boleh digunakan"
   },
+  "platformAi": {
+    "title": "Konfigurasi Pembantu AI tidak lengkap",
+    "description": "Pembantu AI didayakan tetapi endpoint, kunci API atau model belum lengkap, jadi perbualan tidak tersedia"
+  },
+
   "mchApp": {
     "title": "Aplikasi Pedagang",
     "description": "Tiada aplikasi pedagang telah dicipta atau diaktifkan"

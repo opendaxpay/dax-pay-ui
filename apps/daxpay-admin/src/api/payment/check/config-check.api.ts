@@ -26,6 +26,7 @@ export type ConfigCheckCategory =
   | 'mchCredential'
   | 'mchNotify'
   | 'payRoute'
+  | 'platformAi'
   | 'platformAlipayAuth'
   | 'platformMail'
   | 'platformMobileApp'

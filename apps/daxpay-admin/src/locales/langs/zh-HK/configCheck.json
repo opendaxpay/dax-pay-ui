@@ -39,6 +39,11 @@
     "title": "收銀台應用",
     "description": "收銀台小程序應用未啟用, 碼牌與小程序收銀將無法使用"
   },
+  "platformAi": {
+    "title": "AI 助手設定不完整",
+    "description": "AI 助手已啟用, 但服務端點/API 金鑰/模型未填寫完整, 對話功能不可用"
+  },
+
   "mchApp": {
     "title": "商戶應用",
     "description": "尚未建立或啟用任何商戶應用"
