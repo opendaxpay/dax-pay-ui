@@ -178,6 +178,32 @@
       "skipped": "未チェック"
     }
   },
+  "ai": {
+    "title": "AI 設定",
+    "description": "AI アシスタントが利用する大規模言語モデルサービスの設定を管理します",
+    "section": {
+      "basic": "基本設定"
+    },
+    "baseUrl": "サービスエンドポイント",
+    "baseUrlDesc": "OpenAI 互換の API アドレス（例: https://api.example.com/v1）",
+    "inputBaseUrl": "サービスエンドポイントを入力してください（例: https://api.example.com/v1）",
+    "baseUrlSchemeInvalid": "http:// または https:// で始まる必要があります",
+    "apiKey": "API キー",
+    "apiKeyDesc": "大規模言語モデルサービスにアクセスするためのキー。保存済みの場合は空欄で変更しません",
+    "inputApiKey": "API キーを入力してください",
+    "apiKeySaved": "保存済みのキー：{key}",
+    "apiKeyKeepPlaceholder": "空欄のままにすると保存済みのキーを保持します",
+    "model": "モデル名",
+    "modelDesc": "デフォルトは glm-4.7。glm-5.3、deepseek-flash なども指定できます",
+    "inputModel": "モデル名を入力してください",
+    "temperature": "温度",
+    "temperatureDesc": "範囲は 0~2。値が低いほど安定します。空欄の場合は 0.7 として扱います",
+    "inputTemperature": "空欄の場合は 0.7",
+    "confirmSaveContent": "AI 設定を保存しますか？",
+    "check": "接続テスト",
+    "checkSuccess": "AI サービスの接続チェックに成功しました",
+    "checkFailed": "AI サービスの接続チェックに失敗しました"
+  },
   "mail": {
     "title": "メール設定",
     "description": "プラットフォームのメール通知送信元(SMTP)設定を管理",

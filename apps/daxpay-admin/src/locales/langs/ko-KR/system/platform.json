@@ -178,6 +178,32 @@
       "skipped": "미확인"
     }
   },
+  "ai": {
+    "title": "AI 설정",
+    "description": "AI 비서가 사용하는 대규모 언어 모델 서비스 설정을 관리합니다",
+    "section": {
+      "basic": "기본 설정"
+    },
+    "baseUrl": "서비스 엔드포인트",
+    "baseUrlDesc": "OpenAI 호환 API 주소, 예: https://api.example.com/v1",
+    "inputBaseUrl": "서비스 엔드포인트를 입력하세요. 예: https://api.example.com/v1",
+    "baseUrlSchemeInvalid": "http:// 또는 https:// 로 시작해야 합니다",
+    "apiKey": "API 키",
+    "apiKeyDesc": "대규모 언어 모델 서비스에 접근하기 위한 키입니다. 이미 저장된 경우 비워 두면 변경되지 않습니다",
+    "inputApiKey": "API 키를 입력하세요",
+    "apiKeySaved": "저장된 키: {key}",
+    "apiKeyKeepPlaceholder": "비워 두면 저장된 키가 유지됩니다",
+    "model": "모델 이름",
+    "modelDesc": "기본값은 glm-4.7이며 glm-5.3, deepseek-flash 등도 입력할 수 있습니다",
+    "inputModel": "모델 이름을 입력하세요",
+    "temperature": "온도",
+    "temperatureDesc": "범위는 0~2이며 값이 낮을수록 안정적입니다. 비워 두면 0.7로 처리됩니다",
+    "inputTemperature": "비워 두면 기본값 0.7",
+    "confirmSaveContent": "AI 설정을 저장하시겠습니까?",
+    "check": "연결 테스트",
+    "checkSuccess": "AI 서비스 연결 검사에 통과했습니다",
+    "checkFailed": "AI 서비스 연결 검사에 실패했습니다"
+  },
   "mail": {
     "title": "메일 설정",
     "description": "플랫폼 메일 알림 발신자(SMTP) 설정 관리",

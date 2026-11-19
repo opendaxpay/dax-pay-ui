@@ -178,6 +178,32 @@
       "skipped": "Not checked"
     }
   },
+  "ai": {
+    "title": "AI Config",
+    "description": "Manage the large language model configuration for the AI assistant",
+    "section": {
+      "basic": "Basic Configuration"
+    },
+    "baseUrl": "Service Endpoint",
+    "baseUrlDesc": "OpenAI-compatible API address, e.g. https://api.example.com/v1",
+    "inputBaseUrl": "Enter the service endpoint, e.g. https://api.example.com/v1",
+    "baseUrlSchemeInvalid": "Must start with http:// or https://",
+    "apiKey": "API Key",
+    "apiKeyDesc": "Key for accessing the LLM service; leave blank to keep the saved key",
+    "inputApiKey": "Enter the API key",
+    "apiKeySaved": "Saved key: {key}",
+    "apiKeyKeepPlaceholder": "Leave blank to keep the saved key",
+    "model": "Model",
+    "modelDesc": "Defaults to glm-4.7; glm-5.3, deepseek-flash, etc. are also supported",
+    "inputModel": "Enter the model name",
+    "temperature": "Temperature",
+    "temperatureDesc": "Range 0~2; lower values are more stable, defaults to 0.7 when empty",
+    "inputTemperature": "Leave blank for 0.7",
+    "confirmSaveContent": "Save the AI configuration?",
+    "check": "Test Connection",
+    "checkSuccess": "AI service connectivity check passed",
+    "checkFailed": "AI service connectivity check failed"
+  },
   "mail": {
     "title": "Mail Config",
     "description": "Manage the platform mail notification sender (SMTP) config",

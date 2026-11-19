@@ -1,0 +1,12 @@
+{
+  "title": "AI Assistant",
+  "placeholder": "Type your question. Press Enter to send, Shift+Enter for a new line",
+  "send": "Send",
+  "stop": "Stop",
+  "clear": "Clear Chat",
+  "emptyHint": "Hello, I am your AI assistant. Ask me anything about using the platform",
+  "example1": "How do I create a merchant application?",
+  "example2": "How do I configure payment callback notifications?",
+  "example3": "How can I troubleshoot a failed payment?",
+  "error": "The AI service is temporarily unavailable, please try again later"
+}

@@ -5,16 +5,19 @@
   import { useRouter } from 'vue-router';
 
   import { useWatermark } from '@vben/hooks';
+  import { IconifyIcon } from '@vben/icons';
   import { BasicLayout, Notification } from '@vben/layouts';
   import { $t } from '@vben/locales';
   import { preferences } from '@vben/preferences';
   import { useAccessStore, useUserStore } from '@vben/stores';
   import { formatDateTime } from '@vben/utils';
 
+  import { AiAssistantDrawer } from '#/components/ai-assistant';
   import { LoginExpiredModal } from '#/components/login-expired-modal';
   import { NotifyDetailModal } from '#/components/notify';
   import { TimezonePicker } from '#/components/timezone';
   import { useMessage } from '#/hooks/useMessage';
+  import { usePermission } from '#/hooks/usePermission';
   import { HOME_PATH } from '#/router/routes';
   import { useAuthStore } from '#/store';
   import { useNotifyStore } from '#/store/notify';
@@ -23,6 +26,10 @@
 
   const notifyStore = useNotifyStore();
   const { message } = useMessage();
+  const { hasPermission } = usePermission();
+
+  // AI 助手抽屉开关
+  const aiAssistantOpen = ref(false);
 
   // 铃铛"查看正文"弹窗(正文由组件内请求完整详情)
   const detailOpen = ref(false);
@@ -109,6 +116,13 @@
     notifyStore.markAllRead();
     message.success($t('system.notify.readAllSuccess'));
   }
+
+  /**
+   * 打开 AI 助手抽屉
+   */
+  function handleOpenAiAssistant() {
+    aiAssistantOpen.value = true;
+  }
   watch(
     () => ({
       enable: preferences.app.watermark,
@@ -137,6 +151,16 @@
     <template #timezone>
       <TimezonePicker />
     </template>
+    <template #header-right-45>
+      <span v-if="hasPermission('plugin:ai:view')" class="mr-1">
+        <!-- 国际化：AI 助手标题(入口悬浮提示) -->
+        <a-tooltip :title="$t('components.ai-assistant.title')">
+          <a-button type="text" @click="handleOpenAiAssistant()">
+            <IconifyIcon icon="ant-design:robot-outlined" class="text-lg" />
+          </a-button>
+        </a-tooltip>
+      </span>
+    </template>
     <template #notification>
       <Notification
         :count="notifyStore.unreadCount"
@@ -159,4 +183,5 @@
   </BasicLayout>
   <!-- 铃铛通知正文查看弹窗(与通知中心列表页共用同一详情组件) -->
   <NotifyDetailModal v-model:open="detailOpen" :target="viewTarget" />
+  <AiAssistantDrawer v-model:open="aiAssistantOpen" />
 </template>

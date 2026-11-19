@@ -178,6 +178,32 @@
       "skipped": "Tidak diperiksa"
     }
   },
+  "ai": {
+    "title": "Konfigurasi AI",
+    "description": "Urus konfigurasi perkhidmatan model bahasa besar untuk pembantu AI",
+    "section": {
+      "basic": "Konfigurasi Asas"
+    },
+    "baseUrl": "Titik Akhir Perkhidmatan",
+    "baseUrlDesc": "Alamat API serasi OpenAI, cth. https://api.example.com/v1",
+    "inputBaseUrl": "Masukkan titik akhir perkhidmatan, cth. https://api.example.com/v1",
+    "baseUrlSchemeInvalid": "Mesti bermula dengan http:// atau https://",
+    "apiKey": "Kunci API",
+    "apiKeyDesc": "Kunci untuk mengakses perkhidmatan model bahasa besar; biarkan kosong untuk mengekalkan kunci tersimpan",
+    "inputApiKey": "Masukkan kunci API",
+    "apiKeySaved": "Kunci tersimpan: {key}",
+    "apiKeyKeepPlaceholder": "Biarkan kosong untuk mengekalkan kunci tersimpan",
+    "model": "Nama Model",
+    "modelDesc": "Lalai glm-4.7; glm-5.3, deepseek-flash dsb. juga boleh diisi",
+    "inputModel": "Masukkan nama model",
+    "temperature": "Suhu",
+    "temperatureDesc": "Julat 0~2; nilai lebih rendah lebih stabil, kosong dianggap 0.7",
+    "inputTemperature": "Kosong bermaksud 0.7",
+    "confirmSaveContent": "Simpan konfigurasi AI?",
+    "check": "Uji Sambungan",
+    "checkSuccess": "Semakan sambungan perkhidmatan AI lulus",
+    "checkFailed": "Semakan sambungan perkhidmatan AI gagal"
+  },
   "mail": {
     "title": "Konfigurasi E-mel",
     "description": "Urus konfigurasi penghantar notifikasi e-mel platform (SMTP)",

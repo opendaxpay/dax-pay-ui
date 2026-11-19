@@ -1,0 +1,12 @@
+{
+  "title": "Pembantu AI",
+  "placeholder": "Masukkan soalan. Tekan Enter untuk hantar, Shift+Enter untuk baris baharu",
+  "send": "Hantar",
+  "stop": "Hentikan",
+  "clear": "Kosongkan Perbualan",
+  "emptyHint": "Helo, saya pembantu AI. Tanya apa sahaja tentang penggunaan platform",
+  "example1": "Bagaimana untuk mencipta aplikasi pedagang?",
+  "example2": "Bagaimana untuk mengkonfigurasi pemberitahuan callback pembayaran?",
+  "example3": "Bagaimana untuk menyelesaikan masalah pembayaran yang gagal?",
+  "error": "Perkhidmatan AI tidak tersedia buat sementara waktu, sila cuba lagi nanti"
+}

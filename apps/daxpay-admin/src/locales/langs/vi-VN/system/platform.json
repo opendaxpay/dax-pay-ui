@@ -178,6 +178,32 @@
       "skipped": "Chưa kiểm tra"
     }
   },
+  "ai": {
+    "title": "Cấu hình AI",
+    "description": "Quản lý cấu hình dịch vụ mô hình ngôn ngữ lớn cho trợ lý AI",
+    "section": {
+      "basic": "Cấu hình cơ bản"
+    },
+    "baseUrl": "Điểm cuối dịch vụ",
+    "baseUrlDesc": "Địa chỉ API tương thích OpenAI, ví dụ https://api.example.com/v1",
+    "inputBaseUrl": "Nhập điểm cuối dịch vụ, ví dụ https://api.example.com/v1",
+    "baseUrlSchemeInvalid": "Phải bắt đầu bằng http:// hoặc https://",
+    "apiKey": "Khóa API",
+    "apiKeyDesc": "Khóa truy cập dịch vụ mô hình ngôn ngữ lớn; để trống để giữ nguyên khóa đã lưu",
+    "inputApiKey": "Nhập khóa API",
+    "apiKeySaved": "Khóa đã lưu: {key}",
+    "apiKeyKeepPlaceholder": "Để trống để giữ nguyên khóa đã lưu",
+    "model": "Tên mô hình",
+    "modelDesc": "Mặc định glm-4.7, có thể nhập glm-5.3, deepseek-flash, v.v.",
+    "inputModel": "Nhập tên mô hình",
+    "temperature": "Nhiệt độ",
+    "temperatureDesc": "Phạm vi 0~2; giá trị càng thấp càng ổn định, để trống sẽ dùng 0.7",
+    "inputTemperature": "Để trống mặc định 0.7",
+    "confirmSaveContent": "Lưu cấu hình AI?",
+    "check": "Kiểm tra kết nối",
+    "checkSuccess": "Kiểm tra kết nối dịch vụ AI thành công",
+    "checkFailed": "Kiểm tra kết nối dịch vụ AI thất bại"
+  },
   "mail": {
     "title": "Cấu hình Email",
     "description": "Quản lý cấu hình người gửi thông báo email nền tảng (SMTP)",

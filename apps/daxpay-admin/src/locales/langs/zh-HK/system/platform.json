@@ -178,6 +178,32 @@
       "skipped": "未檢查"
     }
   },
+  "ai": {
+    "title": "AI 設定",
+    "description": "管理 AI 助手的大型語言模型服務設定",
+    "section": {
+      "basic": "基礎設定"
+    },
+    "baseUrl": "服務端點",
+    "baseUrlDesc": "OpenAI 相容介面位址，如 https://api.example.com/v1",
+    "inputBaseUrl": "請輸入服務端點，如 https://api.example.com/v1",
+    "baseUrlSchemeInvalid": "必須以 http:// 或 https:// 開頭",
+    "apiKey": "API 密鑰",
+    "apiKeyDesc": "存取大型語言模型服務的密鑰，已儲存時留空表示不修改",
+    "inputApiKey": "請輸入 API 密鑰",
+    "apiKeySaved": "已儲存的密鑰：{key}",
+    "apiKeyKeepPlaceholder": "留空保持已儲存的密鑰不變",
+    "model": "模型名稱",
+    "modelDesc": "預設 glm-4.7，也可填寫 glm-5.3、deepseek-flash 等",
+    "inputModel": "請輸入模型名稱",
+    "temperature": "溫度",
+    "temperatureDesc": "取值範圍 0~2，數值越低越穩定，留空按 0.7 處理",
+    "inputTemperature": "留空預設 0.7",
+    "confirmSaveContent": "確定要儲存 AI 設定嗎？",
+    "check": "測試連線",
+    "checkSuccess": "AI 服務連線檢查通過",
+    "checkFailed": "AI 服務連線檢查失敗"
+  },
   "mail": {
     "title": "郵件配置",
     "description": "管理平台郵件通知寄件配置(SMTP)",

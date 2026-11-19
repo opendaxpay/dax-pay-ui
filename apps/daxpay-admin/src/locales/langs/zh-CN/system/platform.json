@@ -178,6 +178,32 @@
       "skipped": "未检查"
     }
   },
+  "ai": {
+    "title": "AI 配置",
+    "description": "管理 AI 助手的大模型服务配置",
+    "section": {
+      "basic": "基础配置"
+    },
+    "baseUrl": "服务端点",
+    "baseUrlDesc": "OpenAI 兼容接口地址，如 https://api.example.com/v1",
+    "inputBaseUrl": "请输入服务端点，如 https://api.example.com/v1",
+    "baseUrlSchemeInvalid": "必须以 http:// 或 https:// 开头",
+    "apiKey": "API 密钥",
+    "apiKeyDesc": "访问大模型服务的密钥，已保存时留空表示不修改",
+    "inputApiKey": "请输入 API 密钥",
+    "apiKeySaved": "已保存的密钥：{key}",
+    "apiKeyKeepPlaceholder": "留空保持已保存的密钥不变",
+    "model": "模型名称",
+    "modelDesc": "默认 glm-4.7，也可填写 glm-5.3、deepseek-flash 等",
+    "inputModel": "请输入模型名称",
+    "temperature": "温度",
+    "temperatureDesc": "取值范围 0~2，数值越低越稳定，留空按 0.7 处理",
+    "inputTemperature": "留空默认 0.7",
+    "confirmSaveContent": "确定要保存 AI 配置吗？",
+    "check": "测试连接",
+    "checkSuccess": "AI 服务连通性检查通过",
+    "checkFailed": "AI 服务连通性检查失败"
+  },
   "mail": {
     "title": "邮件配置",
     "description": "管理平台邮件通知发件箱(SMTP)配置",

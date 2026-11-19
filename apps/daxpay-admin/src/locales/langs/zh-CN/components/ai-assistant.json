@@ -1,0 +1,12 @@
+{
+  "title": "AI 助手",
+  "placeholder": "请输入问题，Enter 发送，Shift+Enter 换行",
+  "send": "发送",
+  "stop": "停止",
+  "clear": "清空对话",
+  "emptyHint": "你好，我是 AI 助手，可以为你解答平台使用相关问题",
+  "example1": "如何创建一个商户应用？",
+  "example2": "支付订单的回调通知怎么配置？",
+  "example3": "如何排查支付失败的问题？",
+  "error": "AI 服务暂时不可用，请稍后重试"
+}

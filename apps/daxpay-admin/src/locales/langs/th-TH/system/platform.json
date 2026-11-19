@@ -178,6 +178,32 @@
       "skipped": "ไม่ได้ตรวจสอบ"
     }
   },
+  "ai": {
+    "title": "การตั้งค่า AI",
+    "description": "จัดการการตั้งค่าบริการโมเดลภาษาขนาดใหญ่สำหรับผู้ช่วย AI",
+    "section": {
+      "basic": "การตั้งค่าพื้นฐาน"
+    },
+    "baseUrl": "จุดเชื่อมต่อบริการ",
+    "baseUrlDesc": "ที่อยู่ API ที่เข้ากันได้กับ OpenAI เช่น https://api.example.com/v1",
+    "inputBaseUrl": "ป้อนจุดเชื่อมต่อบริการ เช่น https://api.example.com/v1",
+    "baseUrlSchemeInvalid": "ต้องขึ้นต้นด้วย http:// หรือ https://",
+    "apiKey": "คีย์ API",
+    "apiKeyDesc": "คีย์สำหรับเข้าถึงบริการโมเดลภาษาขนาดใหญ่ หากบันทึกไว้แล้วให้เว้นว่างเพื่อไม่เปลี่ยนแปลง",
+    "inputApiKey": "ป้อนคีย์ API",
+    "apiKeySaved": "คีย์ที่บันทึกไว้: {key}",
+    "apiKeyKeepPlaceholder": "เว้นว่างเพื่อคงคีย์ที่บันทึกไว้",
+    "model": "ชื่อโมเดล",
+    "modelDesc": "ค่าเริ่มต้น glm-4.7 สามารถกรอก glm-5.3, deepseek-flash ฯลฯ ได้",
+    "inputModel": "ป้อนชื่อโมเดล",
+    "temperature": "อุณหภูมิ",
+    "temperatureDesc": "ช่วง 0~2 ค่ายิ่งต่ำยิ่งเสถียร หากเว้นว่างจะใช้ 0.7",
+    "inputTemperature": "เว้นว่างค่าเริ่มต้น 0.7",
+    "confirmSaveContent": "บันทึกการตั้งค่า AI หรือไม่?",
+    "check": "ทดสอบการเชื่อมต่อ",
+    "checkSuccess": "ตรวจสอบการเชื่อมต่อบริการ AI ผ่าน",
+    "checkFailed": "ตรวจสอบการเชื่อมต่อบริการ AI ล้มเหลว"
+  },
   "mail": {
     "title": "การตั้งค่าอีเมล",
     "description": "จัดการการตั้งค่าผู้ส่งอีเมลแจ้งเตือนของแพลตฟอร์ม (SMTP)",

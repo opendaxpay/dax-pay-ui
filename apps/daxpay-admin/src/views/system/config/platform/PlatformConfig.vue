@@ -12,6 +12,7 @@
   import { useQueryTab } from '#/hooks/useQueryTab';
   import { $t } from '#/locales';
 
+  import AiConfigForm from './ai/AiConfigForm.vue';
   import MailConfigForm from './mail/MailConfigForm.vue';
   import MqttConfigForm from './mqtt/MqttConfigForm.vue';
   import OssConfigForm from './oss/OssConfigForm.vue';
@@ -58,6 +59,13 @@
       label: $t('system.platform.oss.title'),
       // OSS配置描述
       description: $t('system.platform.oss.description'),
+    },
+    {
+      key: 'ai',
+      // AI配置标题
+      label: $t('system.platform.ai.title'),
+      // AI配置描述
+      description: $t('system.platform.ai.description'),
     },
     {
       key: 'mail',
@@ -190,6 +198,7 @@
     <UrlConfigForm v-if="activeKey === 'url'" ref="subForm" />
     <WebsiteConfigForm v-if="activeKey === 'website'" ref="subForm" />
     <OssConfigForm v-if="activeKey === 'oss'" ref="subForm" />
+    <AiConfigForm v-if="activeKey === 'ai'" ref="subForm" />
     <MailConfigForm v-if="activeKey === 'mail'" ref="subForm" />
     <SensitiveWordConfigForm v-if="activeKey === 'sensitive-word'" ref="subForm" />
     <MqttConfigForm v-if="activeKey === 'mqtt'" ref="subForm" />

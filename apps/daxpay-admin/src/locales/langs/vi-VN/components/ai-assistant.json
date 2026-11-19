@@ -1,0 +1,12 @@
+{
+  "title": "Trợ lý AI",
+  "placeholder": "Nhập câu hỏi. Nhấn Enter để gửi, Shift+Enter để xuống dòng",
+  "send": "Gửi",
+  "stop": "Dừng",
+  "clear": "Xóa hội thoại",
+  "emptyHint": "Xin chào, tôi là trợ lý AI. Hãy hỏi tôi về cách sử dụng nền tảng",
+  "example1": "Làm thế nào để tạo ứng dụng thương nhân?",
+  "example2": "Làm thế nào để cấu hình thông báo callback thanh toán?",
+  "example3": "Làm thế nào để khắc phục sự cố thanh toán thất bại?",
+  "error": "Dịch vụ AI tạm thời không khả dụng, vui lòng thử lại sau"
+}

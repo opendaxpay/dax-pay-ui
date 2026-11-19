@@ -8,6 +8,7 @@
 import mCoreAuthentication from './_core/authentication.json';
 import mCoreFallback from './_core/fallback.json';
 import mCommon from './common.json';
+import mComponentsAiAssistant from './components/ai-assistant.json';
 import mComponentsDeleteConfirm from './components/deleteConfirm.json';
 import mComponentsDeviceTest from './components/deviceTest.json';
 import mComponentsIconPicker from './components/icon-picker.json';
@@ -141,6 +142,7 @@ const entries: LocaleEntry[] = [
   [['_core', 'authentication'], mCoreAuthentication],
   [['_core', 'fallback'], mCoreFallback],
   [['common'], mCommon],
+  [['components', 'ai-assistant'], mComponentsAiAssistant],
   [['components', 'deleteConfirm'], mComponentsDeleteConfirm],
   [['components', 'deviceTest'], mComponentsDeviceTest],
   [['components', 'icon-picker'], mComponentsIconPicker],
