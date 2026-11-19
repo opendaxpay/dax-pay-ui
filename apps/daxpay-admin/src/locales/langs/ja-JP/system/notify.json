@@ -52,13 +52,11 @@
   "readStatTitle": "公告の既読レシート - {title}",
   "readStatTip": "この画面の統計は公告の公開範囲に準拠します。ユーザー状態が変わると過去の既読は計上されません",
   "readStatExpect": "対象",
-  "ignored": "無視",
   "userNameField": "ユーザー名",
   "clientField": "受信端末",
   "clientAdmin": "運営",
   "clientMerchant": "マーチャント",
   "readTime": "閲覧時刻",
-  "isIgnored": "無視するか",
   "message": {
     "send": "メッセージ送信",
     "sendDrawerTitle": "サイト内メッセージ送信",

@@ -52,13 +52,11 @@
   "readStatTitle": "Notice Read Receipts - {title}",
   "readStatTip": "Statistics follow notice visibility; past reads are excluded once the user status changes",
   "readStatExpect": "Expected",
-  "ignored": "Ignored",
   "userNameField": "User Name",
   "clientField": "Client",
   "clientAdmin": "Operations",
   "clientMerchant": "Merchant",
   "readTime": "Read Time",
-  "isIgnored": "Ignored",
   "message": {
     "send": "Send Message",
     "sendDrawerTitle": "Send In-App Message",

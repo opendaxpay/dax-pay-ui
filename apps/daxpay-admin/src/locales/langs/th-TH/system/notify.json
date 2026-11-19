@@ -52,13 +52,11 @@
   "readStatTitle": "ใบรับการอ่านประกาศ - {title}",
   "readStatTip": "สถิติหน้านี้เป็นไปตามขอบเขตการแสดงประกาศ ประวัติการอ่านจะไม่นับหลังสถานะผู้ใช้เปลี่ยน",
   "readStatExpect": "ที่คาดหวัง",
-  "ignored": "ละเว้น",
   "userNameField": "ชื่อผู้ใช้",
   "clientField": "ไคลเอนต์รับ",
   "clientAdmin": "ฝ่ายดูแล",
   "clientMerchant": "ร้านค้า",
   "readTime": "เวลาที่อ่าน",
-  "isIgnored": "ละเว้นหรือไม่",
   "message": {
     "send": "ส่งข้อความ",
     "sendDrawerTitle": "ส่งข้อความในระบบ",

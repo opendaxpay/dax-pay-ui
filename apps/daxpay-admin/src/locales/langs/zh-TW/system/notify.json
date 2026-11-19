@@ -52,13 +52,11 @@
   "readStatTitle": "公告已讀回執 - {title}",
   "readStatTip": "本頁統計口徑與公告可見性一致，用戶狀態變化後其歷史已讀不再計入",
   "readStatExpect": "應讀",
-  "ignored": "忽略",
   "userNameField": "用戶名稱",
   "clientField": "接收端",
   "clientAdmin": "運營",
   "clientMerchant": "商戶",
   "readTime": "閱讀時間",
-  "isIgnored": "是否忽略",
   "message": {
     "send": "發送訊息",
     "sendDrawerTitle": "發送站內訊息",

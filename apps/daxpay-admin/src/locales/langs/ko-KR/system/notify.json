@@ -52,13 +52,11 @@
   "readStatTitle": "공지 읽음 확인 - {title}",
   "readStatTip": "이 페이지의 통계는 공지 표시 범위를 따릅니다. 사용자 상태가 변경되면 과거 읽음 기록은 집계되지 않습니다",
   "readStatExpect": "대상",
-  "ignored": "무시됨",
   "userNameField": "사용자 이름",
   "clientField": "수신 클라이언트",
   "clientAdmin": "운영",
   "clientMerchant": "가맹점",
   "readTime": "읽은 시간",
-  "isIgnored": "무시 여부",
   "message": {
     "send": "메시지 보내기",
     "sendDrawerTitle": "사내 메시지 보내기",

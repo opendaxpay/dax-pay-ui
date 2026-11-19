@@ -114,11 +114,9 @@ export interface NotifyNotice extends BaseEntity {
 export interface NotifyNoticeReadStat {
   /** 应读人数(当前受众集合内的启用非超管用户数) */
   expectCount?: number;
-  /** 已读人数(不含忽略) */
+  /** 已读人数 */
   readCount?: number;
-  /** 忽略人数(用户主动隐藏, 视同已处理) */
-  ignoredCount?: number;
-  /** 未读人数(应读 - 已读 - 忽略) */
+  /** 未读人数(应读 - 已读) */
   unreadCount?: number;
 }
 
@@ -128,7 +126,7 @@ export interface NotifyNoticeReadStat {
 export interface NotifyNoticeReadPageQuery {
   /** 公告主键 */
   id: string;
-  /** 筛选(read已读/unread未读/ignored忽略, 为空返回全部) */
+  /** 筛选(read已读/unread未读, 为空返回全部) */
   readState?: string;
   /** 当前页 */
   current?: number;
@@ -150,8 +148,6 @@ export interface NotifyNoticeReadDetail {
   clientCode?: string;
   /** 阅读时间(为空表示未读) */
   readTime?: string;
-  /** 是否忽略 */
-  isIgnored?: boolean;
 }
 
 export interface NotifyNoticeQuery {

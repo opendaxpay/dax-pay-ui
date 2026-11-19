@@ -52,13 +52,11 @@
   "readStatTitle": "Tanda terima dibaca pengumuman - {title}",
   "readStatTip": "Statistik halaman ini mengikuti visibilitas pengumuman; riwayat baca tidak dihitung setelah status pengguna berubah",
   "readStatExpect": "Diharapkan",
-  "ignored": "Diabaikan",
   "userNameField": "Nama pengguna",
   "clientField": "Klien",
   "clientAdmin": "Operasi",
   "clientMerchant": "Pedagang",
   "readTime": "Waktu baca",
-  "isIgnored": "Diabaikan?",
   "message": {
     "send": "Kirim Pesan",
     "sendDrawerTitle": "Kirim Pesan Dalam Aplikasi",

@@ -111,13 +111,6 @@
     }
   }
 
-  function remove(id: number | string) {
-    const brief = findBrief(id);
-    if (brief?.type && brief.id) {
-      notifyStore.ignore(brief.type, brief.id);
-    }
-  }
-
   function handleMakeAll() {
     notifyStore.markAllRead();
     message.success($t('system.notify.readAllSuccess'));
@@ -172,7 +165,6 @@
         :count="notifyStore.unreadCount"
         :notifications="notifications"
         @read="(item) => item.id && markRead(item.id)"
-        @remove="(item) => item.id && remove(item.id)"
         @make-all="handleMakeAll"
         @view="handleView"
         @view-all="handleViewAll"

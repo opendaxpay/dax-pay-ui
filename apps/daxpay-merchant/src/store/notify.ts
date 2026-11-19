@@ -53,14 +53,6 @@ export const useNotifyStore = defineStore('notify', () => {
   }
 
   /**
-   * 忽略(隐藏单条)
-   */
-  async function ignore(type: string, id: string) {
-    await NotifyUserApi.ignore(type, id);
-    await refresh();
-  }
-
-  /**
    * 刷新未读数与列表
    */
   async function refresh() {
@@ -269,7 +261,6 @@ export const useNotifyStore = defineStore('notify', () => {
     $reset,
     connectSSE,
     disconnectSSE,
-    ignore,
     list,
     markAllRead,
     markRead,

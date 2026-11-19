@@ -52,13 +52,11 @@
   "readStatTitle": "Resit baca notifikasi - {title}",
   "readStatTip": "Statistik halaman ini mengikut keterlihatan notifikasi; bacaan terdahulu tidak dikira selepas status pengguna berubah",
   "readStatExpect": "Dijangka",
-  "ignored": "Diabaikan",
   "userNameField": "Nama pengguna",
   "clientField": "Klien penerima",
   "clientAdmin": "Operasi",
   "clientMerchant": "Pedagang",
   "readTime": "Masa baca",
-  "isIgnored": "Diabaikan?",
   "message": {
     "send": "Hantar Mesej",
     "sendDrawerTitle": "Hantar Mesej Dalam Aplikasi",

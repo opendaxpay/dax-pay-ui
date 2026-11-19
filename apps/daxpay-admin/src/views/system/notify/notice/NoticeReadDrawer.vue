@@ -18,15 +18,14 @@
   // 回执统计
   const stat = ref<NotifyNoticeReadStat>({});
 
-  // 明细筛选(all全部/read已读/unread未读/ignored忽略)
-  const readState = ref<'all' | 'ignored' | 'read' | 'unread'>('all');
+  // 明细筛选(all全部/read已读/unread未读)
+  const readState = ref<'all' | 'read' | 'unread'>('all');
 
   // 筛选选项
   const stateOptions = [
     { label: $t('system.notify.all'), value: 'all' },
     { label: $t('system.notify.read'), value: 'read' },
     { label: $t('system.notify.unread'), value: 'unread' },
-    { label: $t('system.notify.ignored'), value: 'ignored' },
   ];
 
   // 端编码映射(开源版仅运营/商户两端)
@@ -138,17 +137,14 @@
     <div class="mb-4">
       <a-alert type="info" show-icon :message="$t('system.notify.readStatTip')" />
     </div>
-    <!-- 回执统计: 应读/已读/忽略/未读四格 -->
+    <!-- 回执统计: 应读/已读/未读三格 -->
     <div class="mb-4">
-      <a-descriptions :column="4" bordered size="small">
+      <a-descriptions :column="3" bordered size="small">
         <a-descriptions-item :label="$t('system.notify.readStatExpect')">
           {{ stat.expectCount ?? 0 }}
         </a-descriptions-item>
         <a-descriptions-item :label="$t('system.notify.read')">
           {{ stat.readCount ?? 0 }}
-        </a-descriptions-item>
-        <a-descriptions-item :label="$t('system.notify.ignored')">
-          {{ stat.ignoredCount ?? 0 }}
         </a-descriptions-item>
         <a-descriptions-item :label="$t('system.notify.unread')">
           {{ stat.unreadCount ?? 0 }}
@@ -178,13 +174,6 @@
       <!-- 阅读时间 -->
       <vxe-column field="readTime" :title="$t('system.notify.readTime')" :min-width="160">
         <template #default="{ row }">{{ formatDateTime(row.readTime) || '-' }}</template>
-      </vxe-column>
-      <!-- 是否忽略 -->
-      <vxe-column field="isIgnored" :title="$t('system.notify.isIgnored')" :min-width="90" align="center">
-        <template #default="{ row }">
-          <a-tag v-if="row.isIgnored" color="orange">{{ $t('common.yes') }}</a-tag>
-          <span v-else>{{ $t('common.no') }}</span>
-        </template>
       </vxe-column>
     </vxe-table>
     <vxe-pager

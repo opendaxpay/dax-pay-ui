@@ -52,13 +52,11 @@
   "readStatTitle": "Biên lai đã đọc thông báo - {title}",
   "readStatTip": "Thống kê trên trang này theo phạm vi hiển thị của thông báo; lịch sử đã đọc không được tính sau khi trạng thái người dùng thay đổi",
   "readStatExpect": "Dự kiến",
-  "ignored": "Đã bỏ qua",
   "userNameField": "Tên người dùng",
   "clientField": "Cổng nhận",
   "clientAdmin": "Vận hành",
   "clientMerchant": "Thương nhân",
   "readTime": "Thời gian đọc",
-  "isIgnored": "Đã bỏ qua?",
   "message": {
     "send": "Gửi tin nhắn",
     "sendDrawerTitle": "Gửi tin nhắn nội bộ",

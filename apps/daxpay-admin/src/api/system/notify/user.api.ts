@@ -43,12 +43,6 @@ export const NotifyUserApi = {
   readAll(): Promise<Result<void>> {
     return defHttp.post({ url: '/notify/user/read-all' });
   },
-  /**
-   * 忽略(隐藏)
-   */
-  ignore(type: string, id: string): Promise<Result<void>> {
-    return defHttp.post({ url: '/notify/user/ignore', params: { type, id } });
-  },
 };
 
 /**
