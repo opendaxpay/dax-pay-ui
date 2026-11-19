@@ -333,6 +333,11 @@ export const PermCodes = {
       VIEW: 'system:oss-config:view',
       MANAGE: 'system:oss-config:manage',
     },
+    /** AI 模型配置: 平台配置页 AI 页签 menuCode=system:ai-config */
+    AiConfig: {
+      VIEW: 'system:ai-config:view',
+      MANAGE: 'system:ai-config:manage',
+    },
     SecurityConfig: {
       VIEW: 'system:security-config:view',
       MANAGE: 'system:security-config:manage',
@@ -364,6 +369,10 @@ export const PermCodes = {
     EasyPayRefund: {
       VIEW: 'plugin:easypay-refund:view',
       MANAGE: 'plugin:easypay-refund:manage',
+    },
+    /** AI 助手: 顶栏入口按钮 menuCode=plugin:ai */
+    Ai: {
+      VIEW: 'plugin:ai:view',
     },
   },
 } as const;

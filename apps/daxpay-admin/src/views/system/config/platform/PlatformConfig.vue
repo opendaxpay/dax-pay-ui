@@ -8,7 +8,9 @@
   import { PageShell } from '@daxpay/ui-biz/components/page-shell';
 
   import { ConfigCheckApi } from '#/api/payment/check/config-check.api';
+  import { PermCodes } from '#/constants/perm-codes';
   import { useEditingGuard } from '#/hooks/useEditingGuard';
+  import { usePermission } from '#/hooks/usePermission';
   import { useQueryTab } from '#/hooks/useQueryTab';
   import { $t } from '#/locales';
 
@@ -25,6 +27,8 @@
   // 当前激活子表单实例(供常驻 header 渲染操作按钮与状态标签)
   const subForm = ref<ConfigSubForm | null>(null);
 
+  const { hasPermission } = usePermission();
+
   // 平台配置侧栏页签
   interface PlatformTab {
     key: string;
@@ -34,6 +38,8 @@
     description: string;
     // 右栏头部长描述(可选, 未配置时回退 description)
     headerDescription?: string;
+    // 页签可见所需权限码(缺省=所有人可见)
+    perm?: string;
   }
 
   const tabs: PlatformTab[] = [
@@ -66,6 +72,8 @@
       label: $t('system.platform.ai.title'),
       // AI配置描述
       description: $t('system.platform.ai.description'),
+      // 可见需 AI 配置查看权限
+      perm: PermCodes.System.AiConfig.VIEW,
     },
     {
       key: 'mail',
@@ -92,18 +100,30 @@
     },
   ];
 
-  // 页签激活与 ?tab= 双向同步(默认回退首签「端点配置」, 基础配置优先)
-  const { activeKey, handleTabChange } = useQueryTab(() => tabs.map((tab) => tab.key));
+  // 当前用户可见页签(AI 配置页签需 system:ai-config:view)
+  const visibleTabs = computed(() => tabs.filter((tab) => !tab.perm || hasPermission(tab.perm)));
+
+  // 页签激活与 ?tab= 双向同步(默认回退首个可见页签「端点配置」, 基础配置优先)
+  const { activeKey, handleTabChange } = useQueryTab(() => visibleTabs.value.map((tab) => tab.key));
 
   // 分组级编辑守卫(子组件型: 编辑态由各表单分组子组件透出, 切分组即销毁, 确认后无需回填)
   const { guardTabChange } = useEditingGuard(activeKey, {
     isEditing: () => !!subForm.value?.isEditing,
   });
 
-  // 当前激活 tab(key 异常时回退首项), 标题/描述常驻右栏 header
+  // 当前激活 tab(key 异常时回退首个可见页签), 标题/描述常驻右栏 header
   const activeTab = computed(() => {
-    return tabs.find((tab) => tab.key === activeKey.value) ?? tabs[0]!;
+    return (
+      visibleTabs.value.find((tab) => tab.key === activeKey.value) ??
+      visibleTabs.value[0] ??
+      tabs[0]!
+    );
   });
+
+  // AI 配置页签的编辑/保存需 manage 权限(其余页签维持现状)
+  const canEdit = computed(
+    () => activeKey.value !== 'ai' || hasPermission(PermCodes.System.AiConfig.MANAGE),
+  );
 
   // 配置检查未完成项(页签侧状态点用; 加载失败时保持 undefined, 不展示状态点)
   const checkItems = ref<ConfigCheckItem[]>();
@@ -150,7 +170,7 @@
 
       <div class="config-tab-list">
         <button
-          v-for="tab in tabs"
+          v-for="tab in visibleTabs"
           :key="tab.key"
           type="button"
           class="config-tab-item"
@@ -182,9 +202,11 @@
       >
         {{ subForm.checkText }}
       </a-button>
-      <!-- 非编辑状态: 显示编辑按钮 -->
+      <!-- 非编辑状态: 显示编辑按钮(AI 页签需 manage 权限) -->
       <template v-if="!subForm.isEditing">
-        <a-button type="primary" @click="subForm.handleEdit()">{{ $t('common.edit') }}</a-button>
+        <a-button v-if="canEdit" type="primary" @click="subForm.handleEdit()">
+          {{ $t('common.edit') }}
+        </a-button>
       </template>
       <!-- 编辑状态: 显示取消和保存按钮 -->
       <template v-else>
