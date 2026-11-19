@@ -25,7 +25,7 @@
   },
   "platformMail": {
     "title": "Perkhidmatan E-mel",
-    "description": "Saluran e-mel telah diaktifkan, tetapi alamat pelayan SMTP atau maklumat akaun belum lengkap"
+    "description": "Penghantar e-mel belum dikonfigurasikan atau maklumat penting tidak lengkap, jadi pemberitahuan e-mel tidak tersedia"
   },
   "platformAlipayAuth": {
     "title": "Aplikasi Alipay",

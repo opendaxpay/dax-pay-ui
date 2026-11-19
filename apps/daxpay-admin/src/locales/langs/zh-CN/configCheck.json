@@ -25,7 +25,7 @@
   },
   "platformMail": {
     "title": "邮件服务",
-    "description": "邮件通道已启用, 但发件服务器地址或账号密码未配置完成"
+    "description": "邮件发件箱未配置或关键信息缺失, 邮件通知能力不可用"
   },
   "platformAlipayAuth": {
     "title": "支付宝应用",

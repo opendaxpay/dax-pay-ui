@@ -25,7 +25,7 @@
   },
   "platformMail": {
     "title": "Dịch vụ Email",
-    "description": "Kênh email đã được bật, nhưng địa chỉ máy chủ SMTP hoặc thông tin tài khoản chưa hoàn chỉnh"
+    "description": "Người gửi email chưa được cấu hình hoặc thiếu thông tin quan trọng, nên thông báo email không khả dụng"
   },
   "platformAlipayAuth": {
     "title": "Ứng dụng Alipay",

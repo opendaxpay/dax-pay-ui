@@ -25,7 +25,7 @@
   },
   "platformMail": {
     "title": "Layanan Email",
-    "description": "Kanal email telah diaktifkan, tetapi alamat server SMTP atau kredensial akun belum lengkap"
+    "description": "Pengirim email belum dikonfigurasi atau informasi penting belum lengkap, sehingga notifikasi email tidak tersedia"
   },
   "platformAlipayAuth": {
     "title": "Aplikasi Alipay",

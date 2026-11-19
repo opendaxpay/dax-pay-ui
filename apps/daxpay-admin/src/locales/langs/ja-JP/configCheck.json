@@ -25,7 +25,7 @@
   },
   "platformMail": {
     "title": "メールサービス",
-    "description": "メールチャネルは有効ですが、SMTPサーバーのアドレスまたはアカウント情報が未設定です"
+    "description": "メール送信設定が未構成、または重要な情報が不足しているため、メール通知を利用できません"
   },
   "platformAlipayAuth": {
     "title": "Alipayアプリ",

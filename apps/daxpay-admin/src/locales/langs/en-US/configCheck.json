@@ -25,7 +25,7 @@
   },
   "platformMail": {
     "title": "Email Service",
-    "description": "Email channel is enabled, but the SMTP host or account credentials are incomplete"
+    "description": "Email sender is not configured or key information is missing, so email notifications are unavailable"
   },
   "platformAlipayAuth": {
     "title": "Alipay App",

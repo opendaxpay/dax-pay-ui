@@ -25,7 +25,7 @@
   },
   "platformMail": {
     "title": "郵件服務",
-    "description": "郵件通道已啟用, 但發件伺服器地址或帳號密碼未配置完成"
+    "description": "郵件發件箱未配置或關鍵資訊缺失, 郵件通知能力不可用"
   },
   "platformAlipayAuth": {
     "title": "支付寶應用",
