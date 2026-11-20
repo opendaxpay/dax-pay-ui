@@ -19,5 +19,11 @@
   "copy": "Copy",
   "copied": "Copied",
   "untitled": "Untitled session",
-  "thinking": "Thinking"
+  "thinking": "Thinking",
+  "toolRunning": "Querying",
+  "toolDone": "Done",
+  "toolFailed": "Failed",
+  "toolAborted": "Aborted",
+  "toolStepsSummary": "{count} queries executed",
+  "viewDetail": "View details"
 }

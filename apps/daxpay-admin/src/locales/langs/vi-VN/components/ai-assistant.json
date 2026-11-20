@@ -19,5 +19,11 @@
   "copy": "Sao chép",
   "copied": "Đã sao chép",
   "untitled": "Phiên chưa đặt tên",
-  "thinking": "Quá trình suy nghĩ"
+  "thinking": "Quá trình suy nghĩ",
+  "toolRunning": "Đang truy vấn",
+  "toolDone": "Hoàn tất",
+  "toolFailed": "Thất bại",
+  "toolAborted": "Đã dừng",
+  "toolStepsSummary": "Đã thực hiện {count} truy vấn",
+  "viewDetail": "Xem chi tiết"
 }

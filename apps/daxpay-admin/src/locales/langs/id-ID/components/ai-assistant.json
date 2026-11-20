@@ -19,5 +19,11 @@
   "copy": "Salin",
   "copied": "Tersalin",
   "untitled": "Sesi tanpa judul",
-  "thinking": "Proses berpikir"
+  "thinking": "Proses berpikir",
+  "toolRunning": "Mencari",
+  "toolDone": "Selesai",
+  "toolFailed": "Gagal",
+  "toolAborted": "Dihentikan",
+  "toolStepsSummary": "{count} kueri dijalankan",
+  "viewDetail": "Lihat detail"
 }

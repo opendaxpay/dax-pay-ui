@@ -19,5 +19,11 @@
   "copy": "複製",
   "copied": "已複製",
   "untitled": "未命名會話",
-  "thinking": "思考過程"
+  "thinking": "思考過程",
+  "toolRunning": "正在查詢",
+  "toolDone": "完成",
+  "toolFailed": "失敗",
+  "toolAborted": "已中止",
+  "toolStepsSummary": "已執行 {count} 項查詢",
+  "viewDetail": "查看詳情"
 }

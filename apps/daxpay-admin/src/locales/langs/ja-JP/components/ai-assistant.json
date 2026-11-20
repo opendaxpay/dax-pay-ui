@@ -19,5 +19,11 @@
   "copy": "コピー",
   "copied": "コピーしました",
   "untitled": "無題のセッション",
-  "thinking": "思考プロセス"
+  "thinking": "思考プロセス",
+  "toolRunning": "照会中",
+  "toolDone": "完了",
+  "toolFailed": "失敗",
+  "toolAborted": "中止しました",
+  "toolStepsSummary": "{count} 件の照会を実行",
+  "viewDetail": "詳細を表示"
 }

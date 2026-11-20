@@ -6,17 +6,19 @@
     ItemType,
     PromptsClickInfo,
     PromptsItemType,
+    ThoughtChainItemType,
   } from '@antdv-next/x';
   import type { MenuProps } from 'antdv-next';
 
-  import type { AiChatSession } from '#/api/ai/ai-api';
+  import type { AiChatSession, AiChatStreamOptions, AiToolEvent } from '#/api/ai/ai-api';
 
   import { computed, h, onUnmounted, ref, watch } from 'vue';
+  import { useRouter } from 'vue-router';
 
   import { IconifyIcon } from '@vben/icons';
   import { $t } from '@vben/locales';
 
-  import { Actions, BubbleList, Conversations, Prompts, Sender, Think, Welcome } from '@antdv-next/x';
+  import { Actions, BubbleList, Conversations, Prompts, Sender, Think, ThoughtChain, Welcome } from '@antdv-next/x';
   import { MdPreview } from 'md-editor-v3';
 
   import { AiApi } from '#/api/ai/ai-api';
@@ -37,6 +39,18 @@
     reasoning?: string;
   }
 
+  /** 本轮工具执行步骤(流式接收期间实时更新) */
+  interface ToolStep {
+    /** 步骤唯一键 */
+    key: string;
+    /** 工具方法名(如 queryPayTrade) */
+    toolName: string;
+    /** 执行状态: loading-执行中 / success-成功 / error-失败 / abort-已中止 */
+    status: 'abort' | 'error' | 'loading' | 'success';
+    /** 执行耗时毫秒(结束时回填; 后端 Long 序列化为字符串, 仅展示用) */
+    costMs?: number | string;
+  }
+
   /** 组件属性: open 抽屉开关 */
   interface Props {
     open: boolean;
@@ -48,12 +62,18 @@
 
   const { confirm, message } = useMessage();
 
+  const router = useRouter();
+
   // 对话消息列表
   const messages = ref<ChatMessage[]>([]);
   // 输入内容
   const inputText = ref('');
   // 是否正在流式接收
   const streaming = ref(false);
+  // 本轮工具执行步骤
+  const toolSteps = ref<ToolStep[]>([]);
+  // 工具步骤展开态(生成期间强制展开, 完成后收起为摘要行, 点击可再展开)
+  const toolExpanded = ref(true);
   // 会话列表
   const sessions = ref<AiChatSession[]>([]);
   // 会话列表加载中
@@ -74,14 +94,27 @@
   let flushTimer: null | ReturnType<typeof setTimeout> = null;
   // 本轮是否已收到任何内容(SSE 完全失败时决定是否回退同步接口)
   let receivedAny = false;
-  // SSE 行缓冲
-  let lineBuffer = '';
-  // 当前 SSE 事件名
-  let eventName = '';
-  // 当前 SSE 事件的 data 行
-  let dataLines: string[] = [];
   // 本地消息键自增种子
   let messageKeySeed = 0;
+  // 工具步骤键自增种子
+  let toolStepSeed = 0;
+
+  /** 动作标记类型 → 目标路由(运营端后端菜单动态路由, path 对应 iam_perm_menu)与筛选参数名 */
+  const ACTION_ROUTES: Record<string, { path: string; queryField?: string }> = {
+    // 支付交易列表
+    trade: { path: '/trade/pay-trade', queryField: 'tradeNo' },
+    // 支付订单列表(页面已支持按路由 bizOrderNo 预填筛选)
+    order: { path: '/trade/pay-order/normal', queryField: 'bizOrderNo' },
+    // 退款订单列表
+    refund: { path: '/trade/refund-order', queryField: 'refundNo' },
+    // 商户列表
+    merchant: { path: '/payment/merchant/info', queryField: 'mchNo' },
+    // 商户应用列表
+    app: { path: '/payment/merchant/app', queryField: 'appId' },
+  };
+
+  /** AI 回答中的动作标记(如 [action:trade:PAY123]), 渲染前替换为可点击链接 */
+  const ACTION_MARKER_RE = /\[action:(trade|order|refund|merchant|app):([^\]]+?)\]/g;
 
   // 示例问题(点击填入输入框)
   const exampleQuestions = computed(() => [
@@ -205,102 +238,86 @@
   }
 
   /**
-   * 解析并派发一个完整的 SSE 事件
+   * 处理工具执行事件(start 追加步骤, end 回填耗时与成败)
    */
-  function dispatchSseEvent() {
-    if (dataLines.length === 0) {
-      eventName = '';
+  function handleToolEvent(event: AiToolEvent) {
+    if (event.phase === 'start') {
+      toolStepSeed += 1;
+      toolSteps.value.push({
+        key: `tool-${toolStepSeed}`,
+        toolName: event.toolName,
+        status: 'loading',
+      });
       return;
     }
-    const data = dataLines.join('\n');
-    const name = eventName;
-    eventName = '';
-    dataLines = [];
-    // 会话事件: 后端在首个事件下发本次会话 id
-    if (name === 'meta') {
-      try {
-        const meta = JSON.parse(data) as { sessionId?: string };
-        if (meta.sessionId) {
-          activeSessionId.value = String(meta.sessionId);
+    // end: 回填最后一个同名执行中的步骤(同名工具可能串联调用多次)
+    for (let i = toolSteps.value.length - 1; i >= 0; i -= 1) {
+      const step = toolSteps.value[i]!;
+      if (step.toolName === event.toolName && step.status === 'loading') {
+        step.status = event.success ? 'success' : 'error';
+        step.costMs = event.costMs;
+        break;
+      }
+    }
+  }
+
+  /** 工具步骤的描述文案(执行中/完成耗时/失败/已中止) */
+  function toolStepDescription(step: ToolStep): string {
+    if (step.status === 'loading') {
+      // 正在查询
+      return $t('components.ai-assistant.toolRunning');
+    }
+    if (step.status === 'error') {
+      // 失败
+      return $t('components.ai-assistant.toolFailed');
+    }
+    if (step.status === 'abort') {
+      // 已中止
+      return $t('components.ai-assistant.toolAborted');
+    }
+    // 完成 {costMs}ms
+    return `${$t('components.ai-assistant.toolDone')} ${step.costMs ?? 0}ms`;
+  }
+
+  // 工具步骤 → ThoughtChain 节点(实时反映执行进度)
+  const toolChainItems = computed<ThoughtChainItemType[]>(() =>
+    toolSteps.value.map((step) => ({
+      key: step.key,
+      title: step.toolName,
+      description: toolStepDescription(step),
+      status: step.status,
+    })),
+  );
+
+  /**
+   * 构造流式事件的统一回调(对话与重新生成共用)
+   *
+   * SSE 分帧与事件类型识别在 ai-api 层完成, 此处只按类型响应
+   */
+  function streamCallbacks(): AiChatStreamOptions {
+    return {
+      // 正文增量
+      onMessage: appendStreamText,
+      // 会话 id(新会话由后端创建)
+      onMeta: (sessionId) => {
+        activeSessionId.value = sessionId;
+      },
+      // 思考过程: 记录到当前助手消息, 由气泡内的折叠面板展示
+      onReasoning: (text) => {
+        const last = messages.value[messages.value.length - 1];
+        if (last && last.role === 'assistant') {
+          last.reasoning = text;
         }
-      } catch {
-        // meta 解析失败不影响对话主流程
-      }
-      return;
-    }
-    // 思考过程事件: 记录到当前助手消息, 由气泡内的折叠面板展示
-    if (name === 'reasoning') {
-      const last = messages.value[messages.value.length - 1];
-      if (last && last.role === 'assistant') {
-        last.reasoning = data;
-      }
-      return;
-    }
-    // 错误事件: 追加错误消息并结束本轮流式接收
-    if (name === 'error') {
-      appendStreamText(data || $t('components.ai-assistant.error'));
-      flushPending();
-      handleStop();
-      return;
-    }
-    appendStreamText(data);
-  }
-
-  /**
-   * 处理一行 SSE 文本(field: value)
-   */
-  function handleSseLine(line: string) {
-    // 空行表示一个事件结束
-    if (!line) {
-      dispatchSseEvent();
-      return;
-    }
-    // 冒号开头为注释行, 直接忽略
-    if (line.startsWith(':')) {
-      return;
-    }
-    const colon = line.indexOf(':');
-    const field = colon === -1 ? line : line.slice(0, colon);
-    let value = colon === -1 ? '' : line.slice(colon + 1);
-    // 标准 SSE: 冒号后允许一个空格
-    if (value.startsWith(' ')) {
-      value = value.slice(1);
-    }
-    if (field === 'event') {
-      eventName = value;
-    } else if (field === 'data') {
-      dataLines.push(value);
-    }
-  }
-
-  /**
-   * 处理一段原始文本块(自行按 SSE 协议切行分帧)
-   */
-  function handleSseChunk(chunk: string) {
-    lineBuffer += chunk;
-    let index = lineBuffer.indexOf('\n');
-    while (index >= 0) {
-      let line = lineBuffer.slice(0, index);
-      lineBuffer = lineBuffer.slice(index + 1);
-      // 兼容 CRLF 换行
-      if (line.endsWith('\r')) {
-        line = line.slice(0, -1);
-      }
-      handleSseLine(line);
-      index = lineBuffer.indexOf('\n');
-    }
-  }
-
-  /**
-   * 流结束时派发残留内容(末行可能没有换行符与空行分帧)
-   */
-  function dispatchRemaining() {
-    if (lineBuffer) {
-      const line = lineBuffer.endsWith('\r') ? lineBuffer.slice(0, -1) : lineBuffer;
-      lineBuffer = '';
-      handleSseLine(line);
-    }
-    dispatchSseEvent();
+      },
+      // 工具执行过程
+      onTool: handleToolEvent,
+      // 错误事件: 追加错误消息并结束本轮流式接收
+      onError: (text) => {
+        appendStreamText(text || $t('components.ai-assistant.error'));
+        flushPending();
+        handleStop();
+      },
+    };
   }
 
   /**
@@ -313,9 +330,6 @@
     }
     pendingText = '';
     receivedAny = false;
-    lineBuffer = '';
-    eventName = '';
-    dataLines = [];
   }
 
   /**
@@ -346,25 +360,26 @@
    * @param fallback 首包前即失败时的同步兜底, 返回回答内容
    */
   async function runStream(
-    runner: (options: { onEnd: () => void; onMessage: (chunk: string) => void; signal: AbortSignal }) => Promise<void>,
+    runner: (options: AiChatStreamOptions) => Promise<void>,
     fallback?: () => Promise<string | undefined>,
   ) {
     streaming.value = true;
     resetStreamState();
+    // 本轮工具步骤清空, 生成期间保持展开实时展示
+    toolSteps.value = [];
+    toolExpanded.value = true;
     const controller = new AbortController();
     abortController = controller;
     try {
       await runner({
+        ...streamCallbacks(),
         signal: controller.signal,
-        onMessage: handleSseChunk,
         onEnd: () => {
           // 流正常结束: 冲刷残留文本
           flushPending();
           streaming.value = false;
         },
       });
-      // 服务端可能未以空行收尾, 收尾时派发残留事件
-      dispatchRemaining();
     } catch {
       if (!controller.signal.aborted) {
         flushPending();
@@ -390,6 +405,12 @@
       if (abortController === controller) {
         abortController = null;
       }
+      // 中止/异常时残留执行中的工具步骤标记为已中止
+      toolSteps.value.forEach((step) => {
+        if (step.status === 'loading') {
+          step.status = 'abort';
+        }
+      });
       // 清理没有内容的助手气泡(停止于首个增量前)
       const last = messages.value[messages.value.length - 1];
       if (last && last.role === 'assistant' && !last.content) {
@@ -504,6 +525,47 @@
   }
 
   /**
+   * 渲染助手回答: 把动作标记([action:trade:xxx])替换为可点击的"查看详情"链接
+   *
+   * 链接 href 用 #action= 前缀占位, 点击由 handleContentClick 委托拦截跳转;
+   * 历史消息走同一渲染路径, 动作链接同样生效
+   */
+  function renderAssistantContent(content: string): string {
+    // 查看详情
+    const label = $t('components.ai-assistant.viewDetail');
+    return String(content).replaceAll(
+      ACTION_MARKER_RE,
+      (_match, type: string, id: string) => `[${label}](#action=${type}&id=${encodeURIComponent(id)})`,
+    );
+  }
+
+  /**
+   * 拦截气泡内容中 #action= 链接的点击, 按类型跳转对应管理页(事件委托)
+   */
+  function handleContentClick(event: MouseEvent) {
+    const anchor = (event.target as HTMLElement | null)?.closest('a[href^="#action="]');
+    if (!anchor) {
+      return;
+    }
+    // 阻止浏览器默认锚点跳转
+    event.preventDefault();
+    const params = new URLSearchParams((anchor.getAttribute('href') ?? '').slice(1));
+    const type = params.get('action') ?? '';
+    const id = params.get('id') ?? '';
+    const actionRoute = ACTION_ROUTES[type];
+    // 未知类型/缺 id 时保持纯文本语义, 不跳转不报错
+    if (!type || !id || !actionRoute) {
+      return;
+    }
+    // 关闭抽屉展示目标页面
+    emit('update:open', false);
+    router.push({
+      path: actionRoute.path,
+      query: actionRoute.queryField ? { [actionRoute.queryField]: id } : undefined,
+    });
+  }
+
+  /**
    * 复制文本到剪贴板
    */
   async function handleCopy(text: string) {
@@ -567,6 +629,8 @@
       handleStop();
     }
     activeSessionId.value = key;
+    // 切换会话时清掉上一轮的工具步骤展示
+    toolSteps.value = [];
     await loadMessages(key);
   }
 
@@ -580,6 +644,7 @@
     activeSessionId.value = undefined;
     messages.value = [];
     inputText.value = '';
+    toolSteps.value = [];
   }
 
   /**
@@ -721,11 +786,29 @@
                 >
                   {{ reasoningOf(item) }}
                 </Think>
-                <MdPreview v-if="content" :model-value="String(content)" />
+                <!-- 动作链接点击由容器事件委托拦截(handleContentClick) -->
+                <div v-if="content" class="ai-md" @click="handleContentClick">
+                  <MdPreview :model-value="renderAssistantContent(String(content))" />
+                </div>
               </template>
               <template v-else>{{ content }}</template>
             </template>
           </BubbleList>
+        </div>
+        <!-- 本轮工具执行步骤: 生成期间实时展示, 完成后收起为摘要行可点击展开 -->
+        <div v-if="toolSteps.length > 0" class="ai-tools">
+          <!-- 国际化：已执行 {count} 项查询 -->
+          <button v-if="!streaming" type="button" class="ai-tools__summary" @click="toolExpanded = !toolExpanded">
+            <IconifyIcon icon="ant-design:history-search-outlined" class="ai-tools__icon" />
+            <span>{{ $t('components.ai-assistant.toolStepsSummary', { count: toolSteps.length }) }}</span>
+            <IconifyIcon
+              :icon="toolExpanded ? 'ant-design:up-outlined' : 'ant-design:down-outlined'"
+              class="ai-tools__icon"
+            />
+          </button>
+          <div v-if="streaming || toolExpanded" class="ai-tools__chain">
+            <ThoughtChain :items="toolChainItems" />
+          </div>
         </div>
         <div class="ai-input">
           <!-- 国际化：输入框占位（Enter 发送 / Shift+Enter 换行提示） -->
@@ -844,6 +927,41 @@
   /* 思考过程折叠块: 与正文留出间距 */
   .ai-think {
     margin-bottom: 8px;
+  }
+
+  /* 工具执行步骤区: 生成期间实时展示, 完成后收起为摘要行 */
+  .ai-tools {
+    flex-shrink: 0;
+  }
+
+  .ai-tools__summary {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    padding: 2px 8px;
+    font-size: 12px;
+    line-height: 20px;
+    color: hsl(var(--primary));
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid hsl(var(--border));
+    border-radius: 6px;
+    transition: opacity 0.2s;
+  }
+
+  .ai-tools__summary:hover {
+    opacity: 0.8;
+  }
+
+  .ai-tools__icon {
+    font-size: 12px;
+  }
+
+  .ai-tools__chain {
+    padding: 6px 10px;
+    margin-top: 4px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 8px;
   }
 
   .ai-input {

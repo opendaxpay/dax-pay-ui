@@ -2,7 +2,7 @@
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
   import { computed, onActivated, onMounted, ref } from 'vue';
-  import { useRouter } from 'vue-router';
+  import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
@@ -14,6 +14,7 @@
   import MerchantAdd from './MerchantAdd.vue';
 
   const router = useRouter();
+  const route = useRoute();
   const { hasPermission } = usePermission();
 
   // 商户新增权限
@@ -30,6 +31,13 @@
       field: 'mchName',
       name: $t('payment.merchant.base.field.mchName'),
       placeholder: $t('payment.merchant.form.add.mchNamePlaceholder'),
+    },
+    {
+      type: 'string',
+      field: 'mchNo',
+      // 商户号精确查询(后端 EQ)
+      name: $t('payment.merchant.base.field.mchNo'),
+      placeholder: $t('common.pleaseInput'),
     },
     {
       type: 'list',
@@ -66,6 +74,11 @@
 
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
+    // AI 助手「查看商户」跳转: 按路由携带的商户号预填查询
+    const routeMchNo = route.query.mchNo;
+    if (typeof routeMchNo === 'string' && routeMchNo) {
+      queryForm.value.mchNo = routeMchNo;
+    }
     queryPage();
   });
 

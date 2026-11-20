@@ -4,6 +4,7 @@
   import type { LabelValue } from '#/types/web';
 
   import { computed, onMounted, ref, watch } from 'vue';
+  import { useRoute } from 'vue-router';
 
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
@@ -28,6 +29,7 @@
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+  const route = useRoute();
 
   // 订单详情编码字段展示名(支付通道)
   const { channelLabel } = useOrderLabels();
@@ -298,6 +300,11 @@
     MerchantApi.dropdown(true, true).then(({ data }) => {
       mchNoOptions.value = data ?? [];
     });
+    // AI 助手「查看退款单」跳转: 按路由携带的退款号预填查询
+    const routeRefundNo = route.query.refundNo;
+    if (typeof routeRefundNo === 'string' && routeRefundNo) {
+      queryForm.value.refundNo = routeRefundNo;
+    }
     queryPage();
   });
 </script>

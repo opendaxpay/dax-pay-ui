@@ -5,7 +5,7 @@
   import type { LabelValue } from '#/types/web';
 
   import { computed, onMounted, ref, watch } from 'vue';
-  import { useRouter } from 'vue-router';
+  import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
@@ -33,6 +33,7 @@
 
   const { hasPermission } = usePermission();
   const router = useRouter();
+  const route = useRoute();
 
   // 订单详情编码字段展示名(支付通道/支付方式/支付渠道/支付产品)
   const { channelLabel, methodLabel, providerLabel, productLabel } = useOrderLabels();
@@ -342,6 +343,11 @@
     MerchantApi.dropdown(true, true).then(({ data }) => {
       mchNoOptions.value = data ?? [];
     });
+    // AI 助手「查看交易」跳转: 按路由携带的交易号预填查询
+    const routeTradeNo = route.query.tradeNo;
+    if (typeof routeTradeNo === 'string' && routeTradeNo) {
+      queryForm.value.tradeNo = routeTradeNo;
+    }
     queryPage();
   });
 </script>

@@ -19,5 +19,11 @@
   "copy": "คัดลอก",
   "copied": "คัดลอกแล้ว",
   "untitled": "เซสชันไม่มีชื่อ",
-  "thinking": "กระบวนการคิด"
+  "thinking": "กระบวนการคิด",
+  "toolRunning": "กำลังค้นหา",
+  "toolDone": "เสร็จสิ้น",
+  "toolFailed": "ล้มเหลว",
+  "toolAborted": "ยกเลิกแล้ว",
+  "toolStepsSummary": "ดำเนินการค้นหา {count} รายการ",
+  "viewDetail": "ดูรายละเอียด"
 }

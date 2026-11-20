@@ -19,5 +19,11 @@
   "copy": "复制",
   "copied": "已复制",
   "untitled": "未命名会话",
-  "thinking": "思考过程"
+  "thinking": "思考过程",
+  "toolRunning": "正在查询",
+  "toolDone": "完成",
+  "toolFailed": "失败",
+  "toolAborted": "已中止",
+  "toolStepsSummary": "已执行 {count} 项查询",
+  "viewDetail": "查看详情"
 }

@@ -19,5 +19,11 @@
   "copy": "복사",
   "copied": "복사됨",
   "untitled": "제목 없는 세션",
-  "thinking": "사고 과정"
+  "thinking": "사고 과정",
+  "toolRunning": "조회 중",
+  "toolDone": "완료",
+  "toolFailed": "실패",
+  "toolAborted": "중단됨",
+  "toolStepsSummary": "{count}건의 조회 실행",
+  "viewDetail": "상세 보기"
 }
