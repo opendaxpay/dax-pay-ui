@@ -7,6 +7,7 @@
   import { computed, onMounted, ref } from 'vue';
 
   import { $t } from '@vben/locales';
+  import { useUserStore } from '@vben/stores';
   import { formatDateTime } from '@vben/utils';
 
   import { IconifyIcon } from '@vben-core/icons';
@@ -51,6 +52,10 @@
   // 权限
   const { confirm, message } = useMessage();
   const { hasPermission, hasAnyPermission } = usePermission();
+
+  // 当前登录账号: 删除自身会造成不可逆注销并当场失去系统入口, 行级禁用防呆(后端同口径拦截)
+  const userStore = useUserStore();
+  const currentUserId = computed(() => userStore.userInfo?.id);
 
   // 当前选中的 Tab，默认选中运营端
   const activeTab = ref(ClientCode.ADMIN);
@@ -228,12 +233,15 @@
         },
         { type: 'divider' },
         // 删除(注销式, 不可恢复); 挂靠商户的用户由后端拒绝并引导去商户侧,
-        // 前端不做条件隐藏, 内置超管后端同拦、行级禁用防呆
+        // 前端不做条件隐藏, 内置超管与当前登录账号由后端拦截、行级禁用防呆
         {
           key: 'delete',
           label: $t('common.delete'),
           danger: true,
-          disabled: !hasPermission(PermCodes.Iam.User.MANAGE) || !!row.administrator,
+          disabled:
+            !hasPermission(PermCodes.Iam.User.MANAGE) ||
+            !!row.administrator ||
+            String(row.id) === String(currentUserId.value),
         },
       ],
       onClick: ({ key }: { key: string }) => {
