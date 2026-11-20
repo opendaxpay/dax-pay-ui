@@ -47,8 +47,10 @@
     "unifiedMethodRequired": "支払い方法を選択してください",
     "unifiedMchCapabilityRequired": "チャネル加盟店と支払能力を選択してください",
     "unifiedNoneSupported": "この支払い方法に対応する環境がないため書き込まれません",
+    "unifiedDirectNoneSupported": "このチャネル加盟店または支払い能力に対応する環境がないため書き込まれません",
     "unifiedAppliedAll": "全環境に適用しました。個別調整も可能です",
     "unifiedAppliedPartial": "{applied} に適用しました。{skipped} は非対応のため書き込まれません",
+    "unifiedDirectAppliedPartial": "{applied} に適用しました。{skipped} は非対応のため書き込まれません",
     "unifiedEnvSeparator": "、"
   }
 }

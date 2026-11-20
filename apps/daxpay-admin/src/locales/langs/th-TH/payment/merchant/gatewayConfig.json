@@ -47,8 +47,10 @@
     "unifiedMethodRequired": "เลือกวิธีชำระเงินก่อน",
     "unifiedMchCapabilityRequired": "เลือกร้านค้าช่องทางและความสามารถก่อน",
     "unifiedNoneSupported": "ไม่มีสภาพแวดล้อมที่รองรับวิธีนี้ จึงไม่บันทึก",
+    "unifiedDirectNoneSupported": "ไม่มีสภาพแวดล้อมที่รองรับร้านค้าช่องทางหรือความสามารถในการชำระเงินนี้ จึงไม่บันทึก",
     "unifiedAppliedAll": "ใช้กับทุกสภาพแวดล้อมแล้ว ปรับรายกรณีได้",
     "unifiedAppliedPartial": "ใช้กับ {applied} แล้ว {skipped} ไม่รองรับวิธีนี้ จึงข้าม",
+    "unifiedDirectAppliedPartial": "ใช้กับ {applied} แล้ว {skipped} ไม่รองรับร้านค้าช่องทางหรือความสามารถในการชำระเงินนี้ จึงข้าม",
     "unifiedEnvSeparator": " "
   }
 }

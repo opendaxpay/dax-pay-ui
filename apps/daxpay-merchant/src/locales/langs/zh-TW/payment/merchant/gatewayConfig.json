@@ -47,8 +47,10 @@
     "unifiedMethodRequired": "請先選擇支付方式",
     "unifiedMchCapabilityRequired": "請先選擇通道商戶與支付能力",
     "unifiedNoneSupported": "各環境均不支援該支付方式，未寫入",
+    "unifiedDirectNoneSupported": "各環境均不支援該通道商戶或支付能力，未寫入",
     "unifiedAppliedAll": "已套用到全部環境，可再單獨調整",
     "unifiedAppliedPartial": "已套用到 {applied}；{skipped} 不支援該支付方式，未寫入",
+    "unifiedDirectAppliedPartial": "已套用到 {applied}；{skipped} 不支援該通道商戶或支付能力，未寫入",
     "unifiedEnvSeparator": "、"
   }
 }

@@ -21,7 +21,9 @@
   import { PayRouteApi } from '#/api/payment/route/pay-route.api';
   import ChannelMerchantSelect from '#/components/channel/ChannelMerchantSelect.vue';
   import RouteQueryMissingState from '#/components/route/RouteQueryMissingState.vue';
+  import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
+  import { usePermission } from '#/hooks/usePermission';
   import { normalizeRouteQueryValue, useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
   import RouteHitPreviewBlock from '#/views/payment/merchant/shared/RouteHitPreviewBlock.vue';
   import { useRouteHitPreview } from '#/views/payment/merchant/shared/useRouteHitPreview';
@@ -44,6 +46,7 @@
   const route = useRoute();
   const router = useRouter();
   const { confirm, message } = useMessage();
+  const { hasPermission } = usePermission();
 
   // 路由参数校验: mchNo + appId 必传
   const routeContext = useRequiredRouteQuery({
@@ -83,6 +86,7 @@
   // 通道路由命中预览（与路由页同源；解构以便模板自动解包 ref）
   const {
     loading: routeHitLoading,
+    unavailable: routeHitUnavailable,
     effectiveMode: routeEffectiveMode,
     methodLabel: routeMethodLabel,
     load: loadRouteHit,
@@ -127,6 +131,11 @@
   /** 环境名 */
   function clientEnvLabel(clientEnv: string) {
     return $t(`payment.merchant.gatewayConfig.gatewayConfig.clientEnvs.${clientEnv}`);
+  }
+
+  /** 环境对应的支付渠道(通道商户与支付能力候选过滤共用) */
+  function providerOf(clientEnv: string): string {
+    return GW_CLIENT_ENVS.find((sc) => sc.clientEnv === clientEnv)?.provider ?? clientEnv;
   }
 
   /** 形态名 */
@@ -304,7 +313,8 @@
   const unifiedMethod = ref('');
   const unifiedChannelMchNo = ref('');
   const unifiedCapability = ref('');
-  const unifiedCapabilityOptions = ref<LabelValue[]>([]);
+  // 统一设置能力候选: key = clientEnv, 按各环境渠道过滤(能力只归一个渠道, 各环境集合互不重叠)
+  const unifiedEnvCapabilityMap = ref<Record<string, LabelValue[]>>({});
 
   /** 统一设置支付方式候选: 按渠道(环境)分组展示, 应用时按各环境支持性过滤写入 */
   const unifiedMethodGroups = computed<{ label: string; options: LabelValue[] }[]>(() => {
@@ -333,16 +343,45 @@
     return merged;
   });
 
-  /** 统一设置切换通道商户: 清空能力并加载该商户的能力候选(能力候选只依赖商户号) */
+  /** 统一设置能力候选: 各环境候选按环境顺序合并去重后供下拉展示, 应用时仍按各环境支持性过滤写入 */
+  const unifiedCapabilityOptions = computed<LabelValue[]>(() => {
+    const merged: LabelValue[] = [];
+    const seen = new Set<string>();
+    // 按环境声明序合并, 避免异步返回顺序导致候选顺序漂移
+    for (const sc of GW_CLIENT_ENVS) {
+      for (const item of unifiedEnvCapabilityMap.value[sc.clientEnv] || []) {
+        if (!seen.has(item.value)) {
+          seen.add(item.value);
+          merged.push(item);
+        }
+      }
+    }
+    return merged;
+  });
+
+  /** 统一设置切换通道商户: 清空能力并按各环境渠道加载该商户的能力候选 */
   async function onUnifiedChannelMchChange(channelMchNo: any) {
     unifiedChannelMchNo.value = channelMchNo || '';
     unifiedCapability.value = '';
-    unifiedCapabilityOptions.value = [];
+    unifiedEnvCapabilityMap.value = {};
     if (!unifiedChannelMchNo.value) {
       return;
     }
-    const { data } = await GatewayPayConfigApi.listDirectCapabilityCandidates(unifiedChannelMchNo.value);
-    unifiedCapabilityOptions.value = data || [];
+    // 能力候选只依赖商户号, 但按环境渠道过滤后才能判断该能力能否写入对应环境
+    const results = await Promise.all(
+      GW_CLIENT_ENVS.map(async (sc) => {
+        const { data } = await GatewayPayConfigApi.listDirectCapabilityCandidates({
+          channelMchNo: unifiedChannelMchNo.value,
+          provider: sc.provider,
+        });
+        return { clientEnv: sc.clientEnv, list: data || [] };
+      }),
+    );
+    const map: Record<string, LabelValue[]> = {};
+    for (const item of results) {
+      map[item.clientEnv] = item.list;
+    }
+    unifiedEnvCapabilityMap.value = map;
   }
 
   /** 重置统一设置选择(进入编辑/切换模式/取消时) */
@@ -350,10 +389,10 @@
     unifiedMethod.value = '';
     unifiedChannelMchNo.value = '';
     unifiedCapability.value = '';
-    unifiedCapabilityOptions.value = [];
+    unifiedEnvCapabilityMap.value = {};
   }
 
-  /** 应用统一设置到全部环境与形态格子(METHOD 按环境支持性过滤, 不支持该方式的渠道跳过不写入) */
+  /** 应用统一设置到全部环境与形态格子(METHOD/DIRECT 均按环境支持性过滤, 不支持所选项的渠道跳过不写入) */
   function applyUnifiedToAll() {
     if (editLevel.value === GW_LEVEL.METHOD) {
       // 请先选择支付方式
@@ -399,15 +438,42 @@
         message.warning($t('payment.merchant.gatewayConfig.gatewayConfig.unifiedMchCapabilityRequired'));
         return;
       }
-      // 能力候选复用统一设置已加载的一份, 回填各格保证下拉能显示 label
-      const options = unifiedCapabilityOptions.value;
+      const appliedEnvs: string[] = [];
+      const skippedEnvs: string[] = [];
       for (const sc of GW_CLIENT_ENVS) {
+        // 该环境的能力候选先用所选商户+环境渠道加载好, 应用时逐格回填
+        const envCaps = unifiedEnvCapabilityMap.value[sc.clientEnv] || [];
+        // 通道商户与支付能力均须属于该环境候选, 否则跳过(支付时通道/能力与环境不匹配), 保留该环境已有配置
+        const supported =
+          channelMchOptions(sc.clientEnv, GW_PAY_FORM.H5).some((o) => o.value === unifiedChannelMchNo.value) &&
+          envCaps.some((o) => o.value === unifiedCapability.value);
+        if (!supported) {
+          skippedEnvs.push(clientEnvLabel(sc.clientEnv));
+          continue;
+        }
+        appliedEnvs.push(clientEnvLabel(sc.clientEnv));
         for (const pf of GW_PAY_FORMS) {
           const sd = getRow(sc.clientEnv, pf);
           sd.channelMchNo = unifiedChannelMchNo.value;
           sd.capability = unifiedCapability.value;
-          capabilityMap.value = { ...capabilityMap.value, [rowKey(sc.clientEnv, pf)]: options };
+          capabilityMap.value = { ...capabilityMap.value, [rowKey(sc.clientEnv, pf)]: envCaps };
         }
+      }
+      if (appliedEnvs.length === 0) {
+        // 各环境均不支持该通道商户或支付能力, 未写入
+        message.warning($t('payment.merchant.gatewayConfig.gatewayConfig.unifiedDirectNoneSupported'));
+        return;
+      }
+      if (skippedEnvs.length > 0) {
+        // 部分环境应用成功, 其余不支持该商户/能力已跳过
+        const envSeparator = $t('payment.merchant.gatewayConfig.gatewayConfig.unifiedEnvSeparator');
+        message.success(
+          $t('payment.merchant.gatewayConfig.gatewayConfig.unifiedDirectAppliedPartial', {
+            applied: appliedEnvs.join(envSeparator),
+            skipped: skippedEnvs.join(envSeparator),
+          }),
+        );
+        return;
       }
       // 已应用到全部环境, 可再单独调整
       message.success($t('payment.merchant.gatewayConfig.gatewayConfig.unifiedAppliedAll'));
@@ -436,7 +502,7 @@
   }
 
   /**
-   * DIRECT: 按通道商户列全部已挂载能力（含 H5/主扫），供 needOpenId 与真实能力对齐
+   * DIRECT: 按通道商户+环境渠道列已挂载能力（含 H5/主扫），供 needOpenId 与真实能力对齐
    */
   async function loadCapabilityForRow(clientEnv: string, payForm: GwPayForm, channelMchNo: string) {
     const key = rowKey(clientEnv, payForm);
@@ -444,7 +510,10 @@
       capabilityMap.value = { ...capabilityMap.value, [key]: [] };
       return;
     }
-    const { data } = await GatewayPayConfigApi.listDirectCapabilityCandidates(channelMchNo);
+    const { data } = await GatewayPayConfigApi.listDirectCapabilityCandidates({
+      channelMchNo,
+      provider: providerOf(clientEnv),
+    });
     capabilityMap.value = { ...capabilityMap.value, [key]: data || [] };
   }
 
@@ -460,12 +529,15 @@
   async function loadConfig() {
     if (!appId.value) return;
     loading.value = true;
-    const { data } = await GatewayPayConfigApi.getByAppId(appId.value);
-    config.value = data || {};
-    editLevel.value = (effectiveLevel.value as GwLevel) || GW_LEVEL.AUTO;
-    initSceneForm();
-    await Promise.all([loadMethodDirectory(), loadRouteHit(appId.value)]);
-    loading.value = false;
+    try {
+      const { data } = await GatewayPayConfigApi.getByAppId(appId.value);
+      config.value = data || {};
+      editLevel.value = (effectiveLevel.value as GwLevel) || GW_LEVEL.AUTO;
+      initSceneForm();
+      await Promise.all([loadMethodDirectory(), loadRouteHit(appId.value)]);
+    } finally {
+      loading.value = false;
+    }
   }
 
   function handleBack() {
@@ -627,11 +699,15 @@
   >
     <!-- 编辑操作：桌面在右上角常驻；移动端编辑态由底部固定操作栏承接 -->
     <template #actions>
-      <a-button v-if="!editing" type="primary" @click="startEdit">
-        {{ $t('common.edit') }}
-      </a-button>
+      <template v-if="!editing">
+        <a-button v-if="hasPermission(PermCodes.Merchant.GatewayPayConfig.MANAGE)" type="primary" @click="startEdit">
+          {{ $t('common.edit') }}
+        </a-button>
+      </template>
       <template v-else-if="!isMobile">
-        <a-button type="primary" @click="save">{{ $t('common.save') }}</a-button>
+        <a-button v-if="hasPermission(PermCodes.Merchant.GatewayPayConfig.MANAGE)" type="primary" @click="save">
+          {{ $t('common.save') }}
+        </a-button>
         <a-button @click="cancel">{{ $t('common.cancel') }}</a-button>
       </template>
     </template>
@@ -699,7 +775,11 @@
           />
         </template>
         <!-- 应用到全部 -->
-        <a-button type="primary" @click="applyUnifiedToAll">
+        <a-button
+          v-if="hasPermission(PermCodes.Merchant.GatewayPayConfig.MANAGE)"
+          type="primary"
+          @click="applyUnifiedToAll"
+        >
           {{ $t('payment.merchant.gatewayConfig.gatewayConfig.unifiedApplyAll') }}
         </a-button>
       </div>
@@ -707,7 +787,7 @@
 
     <!-- 路由模式与覆盖摘要：移动端纵向堆叠（缺口列表独占行可换行），桌面横排 -->
     <div
-      v-if="showRoutePreview"
+      v-if="showRoutePreview && !routeHitUnavailable && hasPermission(PermCodes.Merchant.AppRoute.VIEW)"
       class="mb-5 flex flex-col items-start gap-1.5 text-sm md:flex-row md:flex-wrap md:items-center md:gap-3"
     >
       <span class="text-muted-foreground"
@@ -957,7 +1037,12 @@
     >
       <div class="flex gap-3">
         <a-button class="min-w-0 flex-1" @click="cancel">{{ $t('common.cancel') }}</a-button>
-        <a-button class="min-w-0 flex-1" type="primary" @click="save">
+        <a-button
+          v-if="hasPermission(PermCodes.Merchant.GatewayPayConfig.MANAGE)"
+          class="min-w-0 flex-1"
+          type="primary"
+          @click="save"
+        >
           {{ $t('common.save') }}
         </a-button>
       </div>

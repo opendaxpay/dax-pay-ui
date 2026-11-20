@@ -47,8 +47,10 @@
     "unifiedMethodRequired": "Chọn phương thức thanh toán trước",
     "unifiedMchCapabilityRequired": "Chọn thương nhân kênh và năng lực trước",
     "unifiedNoneSupported": "Không môi trường nào hỗ trợ phương thức này, chưa ghi",
+    "unifiedDirectNoneSupported": "Không môi trường nào hỗ trợ merchant kênh hoặc khả năng thanh toán này, chưa ghi",
     "unifiedAppliedAll": "Đã áp dụng cho tất cả môi trường, có thể chỉnh riêng",
     "unifiedAppliedPartial": "Đã áp dụng cho {applied}; {skipped} không hỗ trợ phương thức này, bỏ qua",
+    "unifiedDirectAppliedPartial": "Đã áp dụng cho {applied}; {skipped} không hỗ trợ merchant kênh hoặc khả năng thanh toán này, bỏ qua",
     "unifiedEnvSeparator": ", "
   }
 }

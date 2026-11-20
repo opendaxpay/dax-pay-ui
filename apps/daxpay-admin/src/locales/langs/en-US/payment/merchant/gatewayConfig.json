@@ -47,8 +47,10 @@
     "unifiedMethodRequired": "Select a pay method first",
     "unifiedMchCapabilityRequired": "Select channel merchant and capability first",
     "unifiedNoneSupported": "No environment supports this pay method, nothing written",
+    "unifiedDirectNoneSupported": "No environment supports this channel merchant or payment capability, nothing written",
     "unifiedAppliedAll": "Applied to all environments, adjust individually as needed",
     "unifiedAppliedPartial": "Applied to {applied}; {skipped} does not support this pay method, skipped",
+    "unifiedDirectAppliedPartial": "Applied to {applied}; {skipped} does not support this channel merchant or payment capability, skipped",
     "unifiedEnvSeparator": ", "
   }
 }

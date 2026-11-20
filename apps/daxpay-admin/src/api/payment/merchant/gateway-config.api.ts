@@ -34,12 +34,16 @@ export const GatewayPayConfigApi = {
   },
 
   /**
-   * DIRECT: 按通道商户列全部已挂载支付能力（含 H5/主扫等）
+   * DIRECT: 按通道商户+支付渠道列已挂载支付能力（含 H5/主扫等；provider 为空返回全部）
    */
-  listDirectCapabilityCandidates(channelMchNo: string): Promise<Result<LabelValue[]>> {
+  listDirectCapabilityCandidates(params: {
+    channelMchNo: string;
+    /** 支付渠道编码(如 wechat/alipay/union_pay), 不传返回产品全部能力 */
+    provider?: string;
+  }): Promise<Result<LabelValue[]>> {
     return defHttp.get({
       url: '/admin/gateway/pay-config/direct-capability-candidates',
-      params: { channelMchNo },
+      params,
     });
   },
 };

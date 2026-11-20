@@ -47,8 +47,10 @@
     "unifiedMethodRequired": "Pilih kaedah pembayaran dahulu",
     "unifiedMchCapabilityRequired": "Pilih peniaga saluran dan keupayaan dahulu",
     "unifiedNoneSupported": "Tiada persekitaran menyokong kaedah ini, tidak ditulis",
+    "unifiedDirectNoneSupported": "Tiada persekitaran menyokong pedagang saluran atau keupayaan pembayaran ini, tidak ditulis",
     "unifiedAppliedAll": "Diaplikasi ke semua persekitaran, boleh laraskan lagi",
     "unifiedAppliedPartial": "Diaplikasi ke {applied}; {skipped} tidak menyokong kaedah ini, dilangkau",
+    "unifiedDirectAppliedPartial": "Diaplikasi ke {applied}; {skipped} tidak menyokong pedagang saluran atau keupayaan pembayaran ini, dilangkau",
     "unifiedEnvSeparator": ", "
   }
 }
