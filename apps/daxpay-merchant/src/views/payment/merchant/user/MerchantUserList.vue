@@ -5,6 +5,7 @@
   import { computed, onMounted, ref } from 'vue';
 
   import { $t } from '@vben/locales';
+  import { useUserStore } from '@vben/stores';
 
   import { IconifyIcon } from '@vben-core/icons';
 
@@ -25,6 +26,10 @@
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 当前登录账号: 任何人不能删除自己(后端同口径拦截), 行级禁用防呆
+  const userStore = useUserStore();
+  const currentUserId = computed(() => userStore.userInfo?.id);
 
   // 当前商户号（由 MerchantApi.get 取得，不走 URL）
   const mchNo = ref('');
@@ -207,10 +212,10 @@
         { type: 'divider' },
         {
           key: 'delete',
-          // 删除(注销式, 不可恢复); 主管理员与商户主体绑定不可删, 行级前置禁用防呆
+          // 删除(注销式, 不可恢复); 主管理员与主体绑定、当前登录账号均不可删, 行级前置禁用防呆
           label: $t('common.delete'),
           danger: true,
-          disabled: row.administrator,
+          disabled: row.administrator || String(row.id) === String(currentUserId.value),
         },
       );
     }
