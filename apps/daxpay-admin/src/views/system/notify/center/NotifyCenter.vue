@@ -184,18 +184,19 @@
         <vxe-table :row-config="{ keyField: 'id' }" :data="list" :loading="loading">
           <!-- 序号 -->
           <vxe-column type="seq" :title="$t('common.seq')" width="60" align="center" />
-          <!-- 标题(点击查看正文, important 红色 + 聚合计数) -->
+          <!-- 标题(点击查看正文, 重要红色 + 未读加粗 + 聚合计数) -->
           <vxe-column field="title" :title="$t('system.notify.titleField')" :min-width="220">
             <template #default="{ row }">
               <div class="flex min-w-0 items-center gap-1">
-                <span v-if="isImportant(row)" class="size-1.5 shrink-0 rounded-full bg-red-500"></span>
-                <a
-                  class="block min-w-0 truncate cursor-pointer font-medium hover:underline"
-                  :class="{ 'text-red-500': isImportant(row) }"
+                <!-- 未读红点 -->
+                <span v-if="!row.isRead" class="size-1.5 shrink-0 rounded-full bg-red-500"></span>
+                <span
+                  class="block min-w-0 cursor-pointer truncate hover:underline"
+                  :class="[isImportant(row) ? 'text-red-500' : '', row.isRead ? 'font-normal' : 'font-semibold']"
                   @click="handleView(row)"
                 >
                   {{ row.title }}
-                </a>
+                </span>
                 <span v-if="(row.bizCount ?? 0) > 1" class="shrink-0 text-xs text-muted-foreground"
                   >×{{ row.bizCount }}</span
                 >

@@ -138,13 +138,17 @@ function navigateTo(
               </span>
               <div class="flex min-w-0 flex-1 flex-col gap-1 pr-12 leading-none">
                 <div class="flex min-w-0 items-center gap-1">
+                  <!-- 未读红点 -->
                   <span
-                    v-if="isImportant(item)"
+                    v-if="!item.isRead"
                     class="size-1.5 shrink-0 rounded-full bg-red-500"
                   ></span>
                   <p
-                    class="min-w-0 truncate font-semibold"
-                    :class="{ 'text-red-500': isImportant(item) }"
+                    class="min-w-0 truncate"
+                    :class="[
+                      isImportant(item) ? 'text-red-500' : '',
+                      item.isRead ? 'font-normal' : 'font-semibold',
+                    ]"
                   >
                     {{ item.title }}
                   </p>
