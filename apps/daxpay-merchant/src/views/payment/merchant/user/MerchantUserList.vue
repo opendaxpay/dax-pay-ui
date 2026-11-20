@@ -207,7 +207,7 @@
         { type: 'divider' },
         {
           key: 'delete',
-          // 删除(注销式, 不可恢复); 后端最后管理员护栏拦截, 管理员行前置禁用防呆
+          // 删除(注销式, 不可恢复); 主管理员与商户主体绑定不可删, 行级前置禁用防呆
           label: $t('common.delete'),
           danger: true,
           disabled: row.administrator,
