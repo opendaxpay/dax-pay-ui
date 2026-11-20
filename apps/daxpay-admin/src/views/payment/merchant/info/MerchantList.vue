@@ -1,7 +1,7 @@
 <script lang="ts" setup>
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
-  import { computed, onActivated, onMounted, ref } from 'vue';
+  import { computed, onActivated, onMounted, ref, watch } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
@@ -81,6 +81,18 @@
     }
     queryPage();
   });
+
+  // AI 助手动作跳转补充: 同路由 query 变化时(keep-alive 复用组件不再走 onMounted)重新预填并查询
+  watch(
+    () => route.query.mchNo,
+    (mchNo) => {
+      if (typeof mchNo === 'string' && mchNo) {
+        queryForm.value.mchNo = mchNo;
+        pageConfig.value.currentPage = 1;
+        queryPage();
+      }
+    },
+  );
 
   // 从商户工作台返回时刷新列表(启停/删除后状态列保持最新)
   onActivated(() => {

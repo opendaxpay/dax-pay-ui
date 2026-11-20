@@ -307,6 +307,18 @@
     }
     queryPage();
   });
+
+  // AI 助手动作跳转补充: 同路由 query 变化时(keep-alive 复用组件不再走 onMounted)重新预填并查询
+  watch(
+    () => route.query.refundNo,
+    (refundNo) => {
+      if (typeof refundNo === 'string' && refundNo) {
+        queryForm.value.refundNo = refundNo;
+        pageConfig.value.currentPage = 1;
+        queryPage();
+      }
+    },
+  );
 </script>
 
 <template>
