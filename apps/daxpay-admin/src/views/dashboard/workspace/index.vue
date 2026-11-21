@@ -176,8 +176,8 @@
             class="flex size-8 shrink-0 items-center justify-center rounded-md"
             :class="
               item.severity === 'blocker'
-                ? 'bg-red-50 text-red-500'
-                : 'bg-orange-50 text-orange-500'
+                ? 'bg-red-50 text-red-500 dark:bg-red-500/10 dark:text-red-400'
+                : 'bg-orange-50 text-orange-500 dark:bg-orange-500/10 dark:text-orange-400'
             "
           >
             <IconifyIcon :icon="categoryIcon(item.category)" class="size-4" />

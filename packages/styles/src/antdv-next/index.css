@@ -90,3 +90,45 @@
     --ant-select-color: rgb(255 255 255 / 30%);
   }
 }
+
+/** md-editor-v3 暗色兜底(夜间模式修复):
+ *  md-editor-v3 的 theme 默认 light, 而全站 Markdown 调用点(公告编辑/通知正文/用户协议/AI 回答)均未传 theme,
+ *  暗色下表现为整块白底编辑器 + 预览白底深字。此处用 html.dark 作用域统一覆盖 --md-* 变量:
+ *  - 变量值与库内 .md-editor-dark 同值域, 但接入本站设计 token(--foreground/--background/--muted/--border)
+ *  - 同时覆盖 teleport 到 body 的编辑器弹层容器(.md-editor-modal-container)
+ *  新增 Markdown 调用点无需再逐处传 theme。 */
+html.dark .md-editor,
+html.dark .md-editor-modal-container {
+  --md-color: hsl(var(--foreground));
+  --md-hover-color: hsl(var(--foreground));
+  --md-bk-color: hsl(var(--background));
+  --md-bk-color-outstand: hsl(var(--muted));
+  --md-bk-hover-color: hsl(var(--accent));
+  --md-border-color: hsl(var(--border));
+  --md-border-hover-color: hsl(var(--foreground) / 40%);
+  --md-border-active-color: hsl(var(--foreground) / 55%);
+  --md-modal-mask: rgb(0 0 0 / 45%);
+  --md-modal-shadow: 0 6px 24px 2px rgb(0 0 0 / 40%);
+  --md-scrollbar-bg-color: hsl(var(--muted));
+  --md-scrollbar-thumb-color: hsl(var(--border));
+  --md-scrollbar-thumb-hover-color: hsl(var(--foreground) / 30%);
+  --md-scrollbar-thumb-active-color: hsl(var(--foreground) / 40%);
+}
+
+/** 历史变量别名(夜间模式修复):
+ *  这些变量在存量代码里被大量引用(--text-color-placeholder 27 文件 / --text-color-secondary 6 文件 /
+ *  --border-color 8 文件 / --fill-color-quaternary 2 文件), 但全仓从未定义:
+ *  无兜底的写法会退化成 inherit, 带兜底的写法在暗色下恒吃浅色兜底值(浅灰边框/浅灰块)。
+ *  这里统一映射到本站设计 token, 自定义属性按使用处惰性求值, 暗色下自动跟随。 */
+:root {
+  --text-color-secondary: hsl(var(--muted-foreground));
+  --text-color-placeholder: hsl(var(--muted-foreground));
+  --border-color: hsl(var(--border));
+  --fill-color-quaternary: hsl(var(--muted));
+}
+/** md-editor 预览区暗色补充: 引用块底色/边框走 --md-theme-*, 不改会把浅色块压在白字下面 */
+html.dark .md-editor .md-editor-preview {
+  --md-theme-bg-color-inset: hsl(var(--muted));
+  --md-theme-border-color: hsl(var(--border));
+  --md-theme-code-copy-tips-bg-color: hsl(var(--muted));
+}

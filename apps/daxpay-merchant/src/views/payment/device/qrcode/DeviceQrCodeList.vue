@@ -660,7 +660,7 @@
   .qr-card {
     padding: 12px;
     background: #fff;
-    border: 1px solid var(--border-color, #e8e8e8);
+    border: 1px solid hsl(var(--border));
     border-radius: 8px;
   }
 

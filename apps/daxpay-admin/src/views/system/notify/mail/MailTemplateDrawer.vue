@@ -555,7 +555,7 @@
   .preview-pane__frame {
     flex: 1;
     min-height: 520px;
-    background: #f4f6f8;
+    background: hsl(var(--muted));
     border: 1px solid hsl(var(--border));
     border-radius: 8px;
   }

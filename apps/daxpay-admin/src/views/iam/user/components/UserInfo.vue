@@ -213,13 +213,13 @@
     font-size: 20px;
     font-weight: 600;
     line-height: 1.4;
-    color: #262626;
+    color: hsl(var(--foreground));
   }
 
   .user-account {
     margin-top: 4px;
     font-size: 14px;
-    color: #8c8c8c;
+    color: hsl(var(--muted-foreground));
   }
 
   .user-tags {

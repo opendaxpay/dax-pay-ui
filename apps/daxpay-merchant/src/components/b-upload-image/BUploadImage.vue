@@ -161,13 +161,13 @@
 
     .upload-icon {
       font-size: 24px;
-      color: #999;
+      color: hsl(var(--muted-foreground));
       margin-bottom: 8px;
     }
 
     .upload-text {
       font-size: 14px;
-      color: #666;
+      color: hsl(var(--muted-foreground));
     }
 
     .img-wrapper {
@@ -183,7 +183,7 @@
       text-align: center;
       vertical-align: top;
       cursor: pointer;
-      background-color: rgb(0 0 0 / 2%);
+      background-color: hsl(var(--muted));
       border: 1px dashed rgb(217 217 217 / 0%);
       border-radius: 8px;
       transition: border-color 0.3s;

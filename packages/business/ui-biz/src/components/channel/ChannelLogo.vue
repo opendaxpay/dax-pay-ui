@@ -70,7 +70,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: #f5f5f5;
+    background-color: hsl(var(--muted));
     border-radius: 4px;
   }
 </style>

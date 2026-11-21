@@ -340,7 +340,7 @@
               v-if="captchaImg"
               :src="captchaImg"
               alt="captcha"
-              class="h-[40px] w-[120px] cursor-pointer rounded border border-solid border-gray-200"
+              class="h-[40px] w-[120px] cursor-pointer rounded border border-solid border-border"
               :title="$t('authentication.captcha')"
               @click="refreshCaptcha"
             />

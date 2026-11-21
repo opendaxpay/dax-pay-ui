@@ -313,7 +313,7 @@
           <div class="mt-3">
             <div class="mb-1 text-gray-500 text-xs">缓存数据（JSON 形态，与 L2 Redis 存储一致）：</div>
             <pre
-              class="max-h-72 overflow-auto rounded bg-gray-50 p-3 font-mono text-xs leading-5"
+              class="max-h-72 overflow-auto rounded bg-muted p-3 font-mono text-xs leading-5"
             >{{ dataJson(productResult) }}</pre>
           </div>
         </template>
@@ -387,7 +387,7 @@
           <div class="mt-3">
             <div class="mb-1 text-gray-500 text-xs">缓存数据（JSON 形态，与 L2 Redis 存储一致）：</div>
             <pre
-              class="max-h-72 overflow-auto rounded bg-gray-50 p-3 font-mono text-xs leading-5"
+              class="max-h-72 overflow-auto rounded bg-muted p-3 font-mono text-xs leading-5"
             >{{ dataJson(listResult) }}</pre>
           </div>
         </template>

@@ -269,6 +269,6 @@
 
   .number-range-sep {
     flex: none;
-    color: rgb(0 0 0 / 45%);
+    color: hsl(var(--muted-foreground));
   }
 </style>

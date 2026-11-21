@@ -138,7 +138,7 @@
     max-height: calc(70vh - 200px);
     overflow-y: auto;
     padding: 16px;
-    background-color: #fafafa;
+    background-color: hsl(var(--muted));
     border-radius: 8px;
   }
 </style>

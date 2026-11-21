@@ -2,7 +2,7 @@ import { createApp, watchEffect } from 'vue';
 
 import { registerLoadingDirective } from '@vben/common-ui/es/loading';
 import { addCollection } from '@vben/icons';
-import { preferences } from '@vben/preferences';
+import { preferences, usePreferences } from '@vben/preferences';
 import { initStores } from '@vben/stores';
 import '@vben/styles';
 import '@vben/styles/antdv-next';
@@ -83,8 +83,11 @@ async function bootstrap(namespace: string) {
   });
 
   // 监听主题变化，同步 VxeTable 暗黑模式
+  // 必须走 isDark(它会解析 auto/跟随系统)，不能直接用 theme.mode === 'dark'：
+  // 否则「跟随系统 + 系统深色」时外壳是黑的、vxe 表格仍是白底
+  const { isDark } = usePreferences();
   watchEffect(() => {
-    setDark(preferences.theme.mode === 'dark');
+    setDark(isDark.value);
   });
 
   app.mount('#app');

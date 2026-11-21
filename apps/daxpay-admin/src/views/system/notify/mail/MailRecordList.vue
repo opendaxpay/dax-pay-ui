@@ -419,7 +419,7 @@
   .detail-content__frame {
     width: 100%;
     min-height: 520px;
-    background: #f4f6f8;
+    background: hsl(var(--muted));
     border: 1px solid hsl(var(--border));
     border-radius: 8px;
   }
