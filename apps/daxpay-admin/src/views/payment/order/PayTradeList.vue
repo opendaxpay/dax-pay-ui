@@ -13,6 +13,8 @@
   import { IconifyIcon } from '@vben-core/icons';
 
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
+  import { ALLOC_PROGRESS_TAG_COLOR, FUND_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { buildExportFileName, confirmExport } from '@daxpay/ui-biz/utils/export-download';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
@@ -32,6 +34,9 @@
   defineOptions({ name: 'PayTradeList' });
 
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(140);
   const router = useRouter();
   const route = useRoute();
 
@@ -219,14 +224,14 @@
    * 资金状态颜色
    */
   function statusColor(status?: string): string {
-    return status ? $t(`payment.order.fundStatusColor.${status}`) : 'default';
+    return resolveTagColor(FUND_STATUS_TAG_COLOR, status);
   }
 
   /**
    * 分账状态颜色
    */
   function allocStatusColor(status?: string): string {
-    return status ? $t(`payment.order.allocStatusColor.${status}`) : 'default';
+    return resolveTagColor(ALLOC_PROGRESS_TAG_COLOR, status);
   }
 
   /**
@@ -462,7 +467,7 @@
             :min-width="160"
             formatter="formatDateTime"
           />
-          <vxe-column :title="$t('common.operation')" width="140" fixed="right" :show-overflow="false">
+          <vxe-column :title="$t('common.operation')" :width="actionColumnWidth" fixed="right" :show-overflow="false">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>

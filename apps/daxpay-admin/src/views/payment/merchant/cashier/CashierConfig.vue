@@ -6,6 +6,7 @@
   import { $t } from '@vben/locales';
 
   import { PageShell } from '@daxpay/ui-biz/components/page-shell';
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
 
   import { CashierConfigApi, type CashierItemResult } from '#/api/payment/merchant/cashier.api';
@@ -32,6 +33,8 @@
   const route = useRoute();
   const router = useRouter();
   const { confirm, message } = useMessage();
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(120);
   const { hasPermission } = usePermission();
 
   // 路由参数: mchNo + appId
@@ -312,7 +315,7 @@
           {{ paySummary(row) }}
         </template>
       </vxe-column>
-      <vxe-column fixed="right" :width="120" :show-overflow="false" :title="$t('common.operation')">
+      <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
         <template #default="{ row }">
           <a-space v-if="canManage" :size="2">
             <template #separator>

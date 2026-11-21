@@ -9,6 +9,8 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+
   import { MerchantUserApi, type MerchantUserResult } from '#/api/payment/merchant/merchant-user.api';
   import { MerchantApi } from '#/api/payment/merchant/merchant.api';
   import { BQuery, type QueryField } from '#/components/query';
@@ -26,6 +28,9 @@
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(180);
 
   // 当前登录账号: 任何人不能删除自己(后端同口径拦截), 行级禁用防呆
   const userStore = useUserStore();
@@ -456,7 +461,12 @@
             </template>
           </vxe-column>
           <!-- 身份(主管理员金色标签; 普通用户蓝色角色标签) -->
-          <vxe-column field="administrator" :title="$t('payment.merchant.user.field.identity')" width="110" align="center">
+          <vxe-column
+            field="administrator"
+            :title="$t('payment.merchant.user.field.identity')"
+            width="110"
+            align="center"
+          >
             <template #default="{ row }">
               <a-tag v-if="row.administrator" color="gold">{{ $t('iam.user.field.administrator') }}</a-tag>
               <a-tag v-else-if="row.roleName" color="blue">{{ getRoleDisplay(row) }}</a-tag>
@@ -477,7 +487,7 @@
             </template>
           </vxe-column>
           <vxe-column field="createTime" :title="$t('common.createTime')" min-width="160" formatter="formatDateTime" />
-          <vxe-column fixed="right" width="180" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>

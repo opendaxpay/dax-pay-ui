@@ -7,6 +7,7 @@
   import { $t } from '@vben/locales';
 
   import { PageTitleBar } from '@daxpay/ui-biz/components/page-title-bar';
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
 
   import { TerminalDeviceApi, type TerminalDeviceResult } from '#/api/payment/device/terminal.api';
@@ -34,6 +35,9 @@
   });
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(260);
 
   const mchNo = computed(() => routeContext.query.value.mchNo);
   // 是否由门店工作台跳入(回退时原路返回门店工作台, 其余回商户工作台)
@@ -281,7 +285,7 @@
             :min-width="180"
             formatter="formatDateTime"
           />
-          <vxe-column fixed="right" :width="260" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>

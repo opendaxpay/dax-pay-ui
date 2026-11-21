@@ -6,6 +6,8 @@
 
   import { $t } from '@vben/locales';
 
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+
   import { TerminalDeviceApi, type TerminalDeviceResult } from '#/api/payment/device/terminal.api';
   import { MerchantApi } from '#/api/payment/merchant/merchant.api';
   import { MchStoreInfoApi } from '#/api/payment/merchant/store.api';
@@ -24,6 +26,9 @@
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(260);
 
   // 当前商户号（MerchantApi.get，不走 URL；新增终端时传入）
   const mchNo = ref('');
@@ -289,7 +294,7 @@
             :min-width="180"
             formatter="formatDateTime"
           />
-          <vxe-column fixed="right" :width="260" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>

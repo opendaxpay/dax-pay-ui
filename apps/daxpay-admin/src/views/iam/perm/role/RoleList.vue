@@ -8,6 +8,8 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+
   import { type Role, RoleApi } from '#/api/iam/perm/role.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
@@ -25,6 +27,9 @@
   const { message } = useMessage();
   const { openDeleteConfirm } = useDeleteConfirm();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(220);
 
   const xTable = ref<VxeTableInstance>();
   const xToolbar = ref<VxeToolbarInstance>();
@@ -267,7 +272,7 @@
           <!-- 创建时间 -->
           <vxe-column field="createTime" :title="$t('common.createTime')" :min-width="160" formatter="formatDateTime" />
           <!-- 操作：主列查看/分配权限 + 单项直出或更多（编辑/删除），避免多语言文案溢出 -->
-          <vxe-column fixed="right" width="220" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>

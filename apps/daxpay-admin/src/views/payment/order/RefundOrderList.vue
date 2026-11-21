@@ -10,6 +10,8 @@
   import { formatDateTime } from '@vben/utils';
 
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
+  import { REFUND_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { currencyLabel } from '@daxpay/ui-biz/utils/currency';
   import { buildExportFileName, confirmExport } from '@daxpay/ui-biz/utils/export-download';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
@@ -29,6 +31,9 @@
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰等语言操作文案更长, 固定宽度会裁掉第 3 个按钮)
+  const actionColumnWidth = useActionColumnWidth(200);
   const route = useRoute();
 
   // 订单详情编码字段展示名(支付通道)
@@ -195,7 +200,7 @@
   }
 
   function statusColor(status?: string): string {
-    return status ? $t(`payment.order.refund.statusColor.${status}`) : 'default';
+    return resolveTagColor(REFUND_STATUS_TAG_COLOR, status);
   }
 
   function productLabel(code?: string): string {
@@ -372,7 +377,7 @@
             :min-width="160"
             formatter="formatDateTime"
           />
-          <vxe-column :title="$t('common.operation')" :width="200" fixed="right" :show-overflow="false">
+          <vxe-column :title="$t('common.operation')" :width="actionColumnWidth" fixed="right" :show-overflow="false">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>
@@ -391,18 +396,16 @@
                 >
                   {{ $t('payment.order.action.sync') }}
                 </a-button>
-                <a-dropdown v-if="isStaleProgress(row) && hasPermission(PermCodes.Trade.Refund.MANAGE)">
-                  <a-button type="link" size="small" @click.prevent>
-                    {{ $t('common.more') }}
-                  </a-button>
-                  <template #overlay>
-                    <a-menu>
-                      <a-menu-item danger @click="handleManualClose(row)">
-                        {{ $t('payment.order.action.manualClose') }}
-                      </a-menu-item>
-                    </a-menu>
-                  </template>
-                </a-dropdown>
+                <!-- 手动关闭: 仅停滞的退款中订单可操作, 单项直出(不套「更多」下拉) -->
+                <a-button
+                  v-if="isStaleProgress(row) && hasPermission(PermCodes.Trade.Refund.MANAGE)"
+                  type="link"
+                  size="small"
+                  danger
+                  @click="handleManualClose(row)"
+                >
+                  {{ $t('payment.order.action.manualClose') }}
+                </a-button>
               </a-space>
             </template>
           </vxe-column>

@@ -7,6 +7,8 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+
   import { type Menu, MenuApi, PermCodeApi } from '#/api/iam/perm/menu.api';
   import { SplitPane } from '#/components/split-pane';
   import { PermCodes } from '#/constants/perm-codes';
@@ -24,6 +26,9 @@
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(240);
 
   const loading = ref(false);
   const scanLoading = ref(false);
@@ -106,6 +111,24 @@
     return {
       items,
       onClick: ({ key }: { key: string }) => handleActionClick(row, key),
+    };
+  }
+
+  /**
+   * 权限码管理可见时的「更多」菜单: 合并权限码管理 + 原有行操作
+   * (操作列直出按钮超过 3 个时统一收敛到这里)
+   */
+  function getFullActionMenu(row: Menu) {
+    const base = getActionMenu(row);
+    return {
+      items: [{ key: 'managePermCode', label: $t('iam.menu.managePermCode') }, ...(base.items ?? [])],
+      onClick: ({ key }: { key: string }) => {
+        if (key === 'managePermCode') {
+          handleManagePermCode(row);
+          return;
+        }
+        base.onClick?.({ key });
+      },
     };
   }
 
@@ -453,7 +476,12 @@
                       </a-tag>
                     </template>
                   </vxe-column>
-                  <vxe-column fixed="right" :width="240" :show-overflow="false" :title="$t('common.operation')">
+                  <vxe-column
+                    fixed="right"
+                    :width="actionColumnWidth"
+                    :show-overflow="false"
+                    :title="$t('common.operation')"
+                  >
                     <template #default="{ row }">
                       <a-space :size="2">
                         <template #separator>
@@ -475,17 +503,20 @@
                         >
                           {{ $t('common.edit') }}
                         </a-button>
-                        <a-button
+                        <!-- 权限码管理可见时与其余动作一起收「更多」(避免操作列超过 3 个直出按钮) -->
+                        <a-dropdown
                           v-if="canManagePermCode(row) && hasPermission(PermCodes.Iam.Menu.MANAGE)"
-                          type="link"
-                          size="small"
-                          @click.stop="handleManagePermCode(row)"
+                          :menu="getFullActionMenu(row)"
+                          @click.stop
                         >
-                          {{ $t('iam.menu.managePermCode') }}
-                        </a-button>
+                          <a-button type="link" size="small" @click.stop>
+                            {{ $t('iam.menu.more') }}
+                            <IconifyIcon icon="ant-design:down-outlined" class="inline" />
+                          </a-button>
+                        </a-dropdown>
                         <!-- 单项直出, 不套下拉 -->
                         <a-button
-                          v-if="hasPermission(PermCodes.Iam.Menu.MANAGE) && getSingleAction(row)"
+                          v-else-if="hasPermission(PermCodes.Iam.Menu.MANAGE) && getSingleAction(row)"
                           type="link"
                           size="small"
                           :danger="!!getSingleAction(row)?.danger"

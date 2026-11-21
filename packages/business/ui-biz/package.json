@@ -129,6 +129,10 @@
       "types": "./src/hooks/useSandboxEnabled.ts",
       "default": "./src/hooks/useSandboxEnabled.ts"
     },
+    "./hooks/useActionColumnWidth": {
+      "types": "./src/hooks/useActionColumnWidth.ts",
+      "default": "./src/hooks/useActionColumnWidth.ts"
+    },
     "./utils/file": {
       "types": "./src/utils/file.ts",
       "default": "./src/utils/file.ts"
@@ -256,6 +260,7 @@
   },
   "dependencies": {
     "@iconify/json": "catalog:",
+    "@types/qrcode": "catalog:",
     "@vben-core/icons": "workspace:*",
     "@vben/access": "workspace:*",
     "@vben/common-ui": "workspace:*",
@@ -268,7 +273,6 @@
     "@vben/types": "workspace:*",
     "@vben/utils": "workspace:*",
     "@vueuse/core": "catalog:",
-    "@types/qrcode": "catalog:",
     "antdv-next": "catalog:",
     "dayjs": "catalog:",
     "pinia": "catalog:",

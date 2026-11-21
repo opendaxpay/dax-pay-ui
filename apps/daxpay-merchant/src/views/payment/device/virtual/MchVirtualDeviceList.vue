@@ -13,6 +13,7 @@
 
   import { DeviceTestDialog } from '@daxpay/ui-biz/components/device-test';
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { confirmExport } from '@daxpay/ui-biz/utils/export-download';
 
   import { VirtualDeviceApi, type VirtualDeviceResult } from '#/api/payment/device/virtual.api';
@@ -34,6 +35,9 @@
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(200);
   const route = useRoute();
 
   const loading = ref(false);
@@ -695,7 +699,7 @@
           <vxe-column
             v-if="hasPermission(PermCodes.Device.Virtual.MANAGE)"
             fixed="right"
-            :width="200"
+            :width="actionColumnWidth"
             :show-overflow="false"
             :title="$t('common.operation')"
           >

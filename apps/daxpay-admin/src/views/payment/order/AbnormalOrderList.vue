@@ -6,6 +6,8 @@
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
+  import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
   import {
@@ -17,12 +19,14 @@
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
-import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
 
   defineOptions({ name: 'AbnormalOrderList' });
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(220);
 
   const loading = ref(false);
   const actionLoading = ref(false);
@@ -269,7 +273,7 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
               </a-tag>
             </template>
           </vxe-column>
-          <vxe-column fixed="right" :width="220" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>
@@ -287,20 +291,16 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
                 >
                   {{ $t('payment.order.abnormalOrder.confirmSuccess') }}
                 </a-button>
-                <a-dropdown
+                <!-- 忽略: 单项操作直出(单项不套「更多」下拉) -->
+                <a-button
                   v-if="row.handleStatus === 'pending' && hasPermission(PermCodes.Trade.AbnormalOrder.MANAGE)"
+                  type="link"
+                  size="small"
+                  danger
+                  @click="handleIgnore(row)"
                 >
-                  <a-button type="link" size="small" @click.prevent>
-                    {{ $t('common.more') }}
-                  </a-button>
-                  <template #overlay>
-                    <a-menu>
-                      <a-menu-item danger @click="handleIgnore(row)">
-                        {{ $t('payment.order.abnormalOrder.ignore') }}
-                      </a-menu-item>
-                    </a-menu>
-                  </template>
-                </a-dropdown>
+                  {{ $t('payment.order.abnormalOrder.ignore') }}
+                </a-button>
               </a-space>
             </template>
           </vxe-column>

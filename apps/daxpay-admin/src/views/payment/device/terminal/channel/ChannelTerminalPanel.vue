@@ -8,6 +8,8 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+
   import {
     ChannelTerminalApi,
     type ChannelTerminalResult,
@@ -33,6 +35,9 @@
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(220);
 
   const visible = ref(false);
   const loading = ref(false);
@@ -302,12 +307,7 @@
 </script>
 
 <template>
-  <a-drawer
-    v-model:open="visible"
-    :title="drawerTitle"
-    :default-size="960"
-    :destroy-on-hidden="true"
-  >
+  <a-drawer v-model:open="visible" :title="drawerTitle" :default-size="960" :destroy-on-hidden="true">
     <vxe-toolbar ref="xToolbar" custom refresh :refresh-options="{ queryMethod: queryPage }">
       <template #buttons>
         <a-button v-if="hasPermission(PermCodes.Channel.Merchant.MANAGE)" type="primary" @click="handleAdd">
@@ -337,7 +337,7 @@
       </vxe-column>
       <vxe-column field="outTerminalNo" :title="$t('payment.device.terminal.field.outTerminalNo')" :min-width="140" />
       <vxe-column field="errorMsg" :title="$t('payment.device.terminal.field.errorMsg')" :min-width="120" />
-      <vxe-column fixed="right" width="220" :show-overflow="false" :title="$t('common.operation')">
+      <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
         <template #default="{ row }">
           <a-space :size="2">
             <template #separator>

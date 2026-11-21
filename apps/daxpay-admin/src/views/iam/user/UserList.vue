@@ -12,6 +12,8 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+
   import { UserApi } from '#/api/iam/user.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { ResetPasswordModal } from '#/components/reset-password';
@@ -51,6 +53,9 @@
 
   // 权限
   const { confirm, message } = useMessage();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(180);
   const { hasPermission, hasAnyPermission } = usePermission();
 
   // 当前登录账号: 删除自身会造成不可逆注销并当场失去系统入口, 行级禁用防呆(后端同口径拦截)
@@ -198,10 +203,7 @@
         {
           key: 'assignRole',
           label: $t('iam.user.action.assignRole'),
-          disabled:
-            !hasPermission(PermCodes.Iam.User.ASSIGN_ROLE) ||
-            !isAdminClient.value ||
-            !!row.administrator,
+          disabled: !hasPermission(PermCodes.Iam.User.ASSIGN_ROLE) || !isAdminClient.value || !!row.administrator,
         },
         // 重置密码
         {
@@ -220,10 +222,7 @@
         {
           key: 'ban',
           label: $t('iam.user.action.ban'),
-          disabled:
-            !hasPermission(PermCodes.Iam.User.STATUS) ||
-            row.status === 'ban' ||
-            !!row.administrator,
+          disabled: !hasPermission(PermCodes.Iam.User.STATUS) || row.status === 'ban' || !!row.administrator,
         },
         // 解锁（后端 unlock 无条件置为 NORMAL，对 lock/ban 均生效）
         {
@@ -579,7 +578,7 @@
           <!-- 创建时间 -->
           <vxe-column field="createTime" :title="$t('common.createTime')" min-width="160" formatter="formatDateTime" />
           <!-- 操作 -->
-          <vxe-column fixed="right" width="180" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>

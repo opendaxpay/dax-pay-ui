@@ -10,6 +10,7 @@
   import { IconifyIcon } from '@vben-core/icons';
 
   import { PageTitleBar } from '@daxpay/ui-biz/components/page-title-bar';
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
 
   import { MerchantUserApi, type MerchantUserResult } from '#/api/payment/merchant/merchant-user.api';
@@ -35,6 +36,9 @@
     fallbackPath: '/payment/merchant',
   });
   const { confirm, message } = useMessage();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(200);
 
   // 从路由参数获取商户号
   const mchNo = computed(() => routeContext.query.value.mchNo);
@@ -500,7 +504,7 @@
             </template>
           </vxe-column>
           <vxe-column field="createTime" :title="$t('common.createTime')" min-width="160" formatter="formatDateTime" />
-          <vxe-column fixed="right" width="200" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>

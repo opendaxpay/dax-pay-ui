@@ -12,6 +12,7 @@
   import { $t } from '@vben/locales';
 
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { Modal } from 'antdv-next';
 
   import { ChannelMerchantGlobalApi } from '#/api/payment/global/channel-merchant-global/channel-merchant-global.api';
@@ -32,6 +33,9 @@
   const router = useRouter();
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(160);
 
   // 平台沙箱总闸关闭时环境状态列整列不显示(后端已同时过滤沙箱行)
   const { sandboxEnabled } = useSandboxEnabled();
@@ -425,7 +429,7 @@
             </template>
           </vxe-column>
 
-          <vxe-column fixed="right" width="160" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>

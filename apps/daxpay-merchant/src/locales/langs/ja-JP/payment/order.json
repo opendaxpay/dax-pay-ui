@@ -111,19 +111,19 @@
     "cancel": "取消済"
   },
   "bizStatusColor": {
-    "wait_pay": "オレンジ",
-    "paid": "緑",
-    "closed": "デフォルト",
-    "expired": "赤",
+    "wait_pay": "orange",
+    "paid": "green",
+    "closed": "default",
+    "expired": "red",
     "paying": "processing",
     "failed": "red"
   },
   "fundStatusColor": {
-    "init": "デフォルト",
-    "processing": "処理",
-    "success": "緑",
-    "fail": "赤",
-    "close": "デフォルト",
+    "init": "default",
+    "processing": "processing",
+    "success": "green",
+    "fail": "red",
+    "close": "default",
     "cancel": "default"
   },
   "placeholder": {

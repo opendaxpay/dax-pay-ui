@@ -113,19 +113,19 @@
     "cancel": "Cancelled"
   },
   "bizStatusColor": {
-    "wait_pay": "ส้ม",
-    "paid": "สีเขียว",
-    "closed": "ค่าเริ่มต้น",
-    "expired": "สีแดง",
+    "wait_pay": "orange",
+    "paid": "green",
+    "closed": "default",
+    "expired": "red",
     "paying": "processing",
     "failed": "red"
   },
   "fundStatusColor": {
-    "init": "ค่าเริ่มต้น",
-    "processing": "กำลังประมวลผล",
-    "success": "สีเขียว",
-    "fail": "สีแดง",
-    "close": "ค่าเริ่มต้น",
+    "init": "default",
+    "processing": "processing",
+    "success": "green",
+    "fail": "red",
+    "close": "default",
     "cancel": "default"
   },
   "placeholder": {

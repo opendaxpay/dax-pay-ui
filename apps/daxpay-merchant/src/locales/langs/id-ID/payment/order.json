@@ -111,19 +111,19 @@
     "cancel": "Cancelled"
   },
   "bizStatusColor": {
-    "wait_pay": "oranye",
-    "paid": "hijau",
-    "closed": "bawaan",
-    "expired": "merah",
+    "wait_pay": "orange",
+    "paid": "green",
+    "closed": "default",
+    "expired": "red",
     "paying": "processing",
     "failed": "red"
   },
   "fundStatusColor": {
-    "init": "bawaan",
-    "processing": "pengolahan",
-    "success": "hijau",
-    "fail": "merah",
-    "close": "bawaan",
+    "init": "default",
+    "processing": "processing",
+    "success": "green",
+    "fail": "red",
+    "close": "default",
     "cancel": "default"
   },
   "placeholder": {

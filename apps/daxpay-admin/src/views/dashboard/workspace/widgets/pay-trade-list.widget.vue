@@ -8,6 +8,8 @@
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
+  import { FUND_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
+
   import { PayTradeApi, type PayTradeResult } from '#/api/payment/order/pay-trade.api';
   import { fenToYuan, formatYuan } from '#/utils/pay-amount';
 
@@ -54,7 +56,7 @@
 
   /** 资金状态颜色：复用资金交易页 fundStatusColor 配置 */
   function statusColor(status?: string): string {
-    return status ? $t(`payment.order.fundStatusColor.${status}`) : 'default';
+    return resolveTagColor(FUND_STATUS_TAG_COLOR, status);
   }
 
   /** 资金状态文案：复用资金交易页 fundStatus 配置 */

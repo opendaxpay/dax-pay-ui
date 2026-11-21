@@ -11,6 +11,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { Modal } from 'antdv-next';
 
   import { ChannelMerchantApi } from '#/api/payment/global/channel-merchant/channel-merchant.api';
@@ -29,6 +30,9 @@
   const router = useRouter();
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(160);
 
   const loading = ref(false);
   // 切换启用状态按行 loading
@@ -340,7 +344,7 @@
         />
 
         <!-- 操作列（商户端不提供删除，退出使用走停用开关，删除由运营端操作） -->
-        <vxe-column fixed="right" width="160" :show-overflow="false" :title="$t('common.operation')">
+        <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
           <template #default="{ row }">
             <a-space :size="2">
               <template #separator>

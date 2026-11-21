@@ -10,6 +10,7 @@
   import { IconifyIcon } from '@vben-core/icons';
 
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { confirmExport } from '@daxpay/ui-biz/utils/export-download';
 
   import { DeviceQrCodeApi, type DeviceQrCodeResult } from '#/api/payment/device/qrcode.api';
@@ -27,6 +28,9 @@
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(180);
   const route = useRoute();
 
   const loading = ref(false);
@@ -471,7 +475,7 @@
             :min-width="180"
             formatter="formatDateTime"
           />
-          <vxe-column fixed="right" width="180" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>

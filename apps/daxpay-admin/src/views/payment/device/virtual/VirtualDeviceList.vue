@@ -14,6 +14,7 @@
 
   import { DeviceTestDialog } from '@daxpay/ui-biz/components/device-test';
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { confirmExport } from '@daxpay/ui-biz/utils/export-download';
 
   import { VirtualDeviceApi } from '#/api/payment/device/virtual.api';
@@ -41,6 +42,9 @@
   const route = useRoute();
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(160);
 
   const loading = ref(false);
   // 导出中标记(服务端为内存生成, 期间禁用按钮防重复提交)
@@ -569,7 +573,7 @@
             :min-width="180"
             formatter="formatDateTime"
           />
-          <vxe-column fixed="right" :width="160" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>

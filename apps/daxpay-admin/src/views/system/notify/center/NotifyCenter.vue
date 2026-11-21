@@ -5,6 +5,8 @@
 
   import { $t } from '@vben/locales';
 
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+
   import { NotifyUserApi } from '#/api/system/notify/user.api';
   import { NotifyDetailModal } from '#/components/notify';
   import { useMessage } from '#/hooks/useMessage';
@@ -12,6 +14,9 @@
 
   const store = useNotifyStore();
   const { confirm, message } = useMessage();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(100);
 
   const loading = ref(false);
   // 通知列表
@@ -239,7 +244,7 @@
             formatter="formatDateTime"
           />
           <!-- 操作 -->
-          <vxe-column fixed="right" :width="100" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <!-- 标为已读 -->
               <a-button v-if="!row.isRead" type="link" size="small" @click="handleRead(row)">{{

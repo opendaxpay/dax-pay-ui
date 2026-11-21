@@ -9,6 +9,9 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { EASYPAY_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+
   import {
     EasyPayOrderApi,
     type EasyPayOrderQuery,
@@ -23,6 +26,9 @@
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(160);
 
   const loading = ref(false);
   const xTable = ref<VxeTableInstance>();
@@ -152,7 +158,7 @@
    * 订单状态颜色 0=待付 1=成功
    */
   function statusColor(status?: number): string {
-    return status == null ? 'default' : $t(`plugin.easypay.order.statusColor.${status}`);
+    return resolveTagColor(EASYPAY_STATUS_TAG_COLOR, status);
   }
 
   /**
@@ -314,7 +320,7 @@
             :min-width="160"
             formatter="formatDateTime"
           />
-          <vxe-column :title="$t('common.operation')" width="160" fixed="right" :show-overflow="false">
+          <vxe-column :title="$t('common.operation')" :width="actionColumnWidth" fixed="right" :show-overflow="false">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>

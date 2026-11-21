@@ -1,35 +1,33 @@
 {
-  "productAuth": {
-    "rule": "授权规则",
-    "ruleDesc": "未显式配置的产品默认放行，仅受平台产品总闸约束；显式封禁后该商户无法新开通此产品（创建通道商户时拦截），已配置的通道商户不受影响；「恢复继承」将删除显式配置，回归默认放行。",
-    "field": {
-      "channel": "所属通道",
-      "name": "产品名称",
-      "product": "产品编码",
-      "source": "来源",
-      "enable": "可用状态",
-      "platformEnabled": "平台总闸状态"
-    },
-    "enableOn": "可用",
-    "enableOff": "不可用",
-    "platformOn": "已启用",
-    "platformOff": "已停用",
-    "productDisabled": "产品已停用",
-    "platformDisabledTip": "平台产品已停用，无法开通",
-    "source": {
-      "platformDefault": "平台默认",
-      "platformOpen": "平台开通",
-      "platformBlock": "平台封禁"
-    },
-    "action": {
-      "open": "开通",
-      "block": "封禁",
-      "resetInherit": "恢复继承"
-    },
-    "confirmOpen": "确定要开通该产品吗？开通后该商户可开通此产品的通道商户。",
-    "confirmBlock": "确定要封禁该产品吗？封禁后该商户将无法新开通此产品，已配置的通道商户不受影响。",
-    "confirmReset": "确定要恢复继承吗？恢复后将删除显式配置，该产品回归默认放行。",
-    "resetSuccess": "已恢复继承",
-    "empty": "暂无支付产品"
-  }
+  "rule": "授权规则",
+  "ruleDesc": "未显式配置的产品默认放行，仅受平台产品总闸约束；显式封禁后该商户无法新开通此产品（创建通道商户时拦截），已配置的通道商户不受影响；「恢复继承」将删除显式配置，回归默认放行。",
+  "field": {
+    "channel": "所属通道",
+    "name": "产品名称",
+    "product": "产品编码",
+    "source": "来源",
+    "enable": "可用状态",
+    "platformEnabled": "平台总闸状态"
+  },
+  "enableOn": "可用",
+  "enableOff": "不可用",
+  "platformOn": "已启用",
+  "platformOff": "已停用",
+  "productDisabled": "产品已停用",
+  "platformDisabledTip": "平台产品已停用，无法开通",
+  "source": {
+    "platformDefault": "平台默认",
+    "platformOpen": "平台开通",
+    "platformBlock": "平台封禁"
+  },
+  "action": {
+    "open": "开通",
+    "block": "封禁",
+    "resetInherit": "恢复继承"
+  },
+  "confirmOpen": "确定要开通该产品吗？开通后该商户可开通此产品的通道商户。",
+  "confirmBlock": "确定要封禁该产品吗？封禁后该商户将无法新开通此产品，已配置的通道商户不受影响。",
+  "confirmReset": "确定要恢复继承吗？恢复后将删除显式配置，该产品回归默认放行。",
+  "resetSuccess": "已恢复继承",
+  "empty": "暂无支付产品"
 }

@@ -8,6 +8,7 @@
   import { $t } from '@vben/locales';
 
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
 
   import { TerminalDeviceApi, type TerminalDeviceResult } from '#/api/payment/device/terminal.api';
   import { MerchantApi } from '#/api/payment/merchant/merchant.api';
@@ -16,6 +17,9 @@
   import TerminalChannelDrawer from '../components/TerminalChannelDrawer.vue';
 
   defineOptions({ name: 'MerchantTerminalOverview' });
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(120);
 
   const loading = ref(false);
   const xTable = ref<VxeTableInstance>();
@@ -220,7 +224,7 @@
             :min-width="180"
             formatter="formatDateTime"
           />
-          <vxe-column fixed="right" :width="120" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-button type="link" size="small" @click="handleChannel(row)">
                 {{ $t('payment.device.terminal.bindManage') }}

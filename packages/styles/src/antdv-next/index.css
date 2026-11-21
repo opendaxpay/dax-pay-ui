@@ -34,6 +34,16 @@
   }
 }
 
+/**
+ * 中性状态标签(关闭/取消/待处理等): antd 预设 default 在暗色下底色与文字对比不足,
+ * 统一改用语义变量, 亮/暗两档都由主题 token 保证可读
+ */
+.ant-tag.ant-tag-default {
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--muted));
+  border-color: hsl(var(--border));
+}
+
 .ant-message-notice-content,
 .ant-notification-notice {
   &:is(.dark *) {

@@ -1,35 +1,33 @@
 {
-  "productAuth": {
-    "rule": "Peraturan Kebenaran",
-    "ruleDesc": "Produk tanpa konfigurasi jelas dibenarkan secara lalai dan hanya tertakluk kepada suis utama produk platform; menyekat secara jelas menyebabkan peniaga ini tidak boleh membuka produk tersebut secara baharu (ditolak semasa membuat peniaga saluran), peniaga saluran yang telah dikonfigurasi tidak terjejas; Set Semula Warisan memadam konfigurasi jelas dan kembali kepada kebenaran lalai.",
-    "field": {
-      "channel": "Saluran",
-      "name": "Nama Produk",
-      "product": "Kod Produk",
-      "source": "Sumber",
-      "enable": "Status Ketersediaan",
-      "platformEnabled": "Suis Platform"
-    },
-    "enableOn": "Tersedia",
-    "enableOff": "Tidak Tersedia",
-    "platformOn": "Diaktifkan",
-    "platformOff": "Dinyahaktifkan",
-    "productDisabled": "Produk Dinyahaktifkan",
-    "platformDisabledTip": "Produk platform telah dinyahaktifkan dan tidak boleh dibuka",
-    "source": {
-      "platformDefault": "Lalai Platform",
-      "platformOpen": "Platform Buka",
-      "platformBlock": "Platform Sekat"
-    },
-    "action": {
-      "open": "Buka",
-      "block": "Sekat",
-      "resetInherit": "Set Semula Warisan"
-    },
-    "confirmOpen": "Buka produk ini untuk peniaga ini? Selepas dibuka, peniaga boleh membuat peniaga saluran bagi produk ini.",
-    "confirmBlock": "Sekat produk ini? Peniaga tidak boleh membuka produk ini secara baharu, peniaga saluran yang telah dikonfigurasi tidak terjejas.",
-    "confirmReset": "Set semula warisan? Konfigurasi jelas akan dipadam dan produk ini kembali kepada kebenaran lalai.",
-    "resetSuccess": "Warisan telah diset semula",
-    "empty": "Tiada produk pembayaran"
-  }
+  "rule": "Peraturan Kebenaran",
+  "ruleDesc": "Produk tanpa konfigurasi jelas dibenarkan secara lalai dan hanya tertakluk kepada suis utama produk platform; menyekat secara jelas menyebabkan peniaga ini tidak boleh membuka produk tersebut secara baharu (ditolak semasa membuat peniaga saluran), peniaga saluran yang telah dikonfigurasi tidak terjejas; Set Semula Warisan memadam konfigurasi jelas dan kembali kepada kebenaran lalai.",
+  "field": {
+    "channel": "Saluran",
+    "name": "Nama Produk",
+    "product": "Kod Produk",
+    "source": "Sumber",
+    "enable": "Status Ketersediaan",
+    "platformEnabled": "Suis Platform"
+  },
+  "enableOn": "Tersedia",
+  "enableOff": "Tidak Tersedia",
+  "platformOn": "Diaktifkan",
+  "platformOff": "Dinyahaktifkan",
+  "productDisabled": "Produk Dinyahaktifkan",
+  "platformDisabledTip": "Produk platform telah dinyahaktifkan dan tidak boleh dibuka",
+  "source": {
+    "platformDefault": "Lalai Platform",
+    "platformOpen": "Platform Buka",
+    "platformBlock": "Platform Sekat"
+  },
+  "action": {
+    "open": "Buka",
+    "block": "Sekat",
+    "resetInherit": "Set Semula Warisan"
+  },
+  "confirmOpen": "Buka produk ini untuk peniaga ini? Selepas dibuka, peniaga boleh membuat peniaga saluran bagi produk ini.",
+  "confirmBlock": "Sekat produk ini? Peniaga tidak boleh membuka produk ini secara baharu, peniaga saluran yang telah dikonfigurasi tidak terjejas.",
+  "confirmReset": "Set semula warisan? Konfigurasi jelas akan dipadam dan produk ini kembali kepada kebenaran lalai.",
+  "resetSuccess": "Warisan telah diset semula",
+  "empty": "Tiada produk pembayaran"
 }

@@ -1,35 +1,33 @@
 {
-  "productAuth": {
-    "rule": "Aturan Otorisasi",
-    "ruleDesc": "Produk tanpa konfigurasi eksplisit diizinkan secara default dan hanya terkendala oleh sakelar utama produk platform; pemblokiran eksplisit membuat pedagang ini tidak dapat mengaktifkan produk tersebut secara baru (ditolak saat membuat pedagang saluran), sementara pedagang saluran yang sudah dikonfigurasi tidak terpengaruh; Setel Ulang Warisan menghapus konfigurasi eksplisit dan kembali ke izin default.",
-    "field": {
-      "channel": "Saluran",
-      "name": "Nama Produk",
-      "product": "Kode Produk",
-      "source": "Sumber",
-      "enable": "Ketersediaan",
-      "platformEnabled": "Sakelar Platform"
-    },
-    "enableOn": "Tersedia",
-    "enableOff": "Tidak Tersedia",
-    "platformOn": "Diaktifkan",
-    "platformOff": "Dinonaktifkan",
-    "productDisabled": "Produk Dinonaktifkan",
-    "platformDisabledTip": "Produk platform dinonaktifkan dan tidak dapat diaktifkan",
-    "source": {
-      "platformDefault": "Default Platform",
-      "platformOpen": "Diaktifkan Platform",
-      "platformBlock": "Diblokir Platform"
-    },
-    "action": {
-      "open": "Aktifkan",
-      "block": "Blokir",
-      "resetInherit": "Setel Ulang Warisan"
-    },
-    "confirmOpen": "Aktifkan produk ini untuk pedagang ini? Setelah diaktifkan, pedagang dapat membuat pedagang saluran untuk produk ini.",
-    "confirmBlock": "Blokir produk ini? Pedagang tidak dapat mengaktifkannya secara baru, sementara pedagang saluran yang sudah ada tidak terpengaruh.",
-    "confirmReset": "Setel ulang warisan? Konfigurasi eksplisit akan dihapus dan produk ini kembali ke izin default.",
-    "resetSuccess": "Warisan telah diatur ulang",
-    "empty": "Belum ada produk pembayaran"
-  }
+  "rule": "Aturan Otorisasi",
+  "ruleDesc": "Produk tanpa konfigurasi eksplisit diizinkan secara default dan hanya terkendala oleh sakelar utama produk platform; pemblokiran eksplisit membuat pedagang ini tidak dapat mengaktifkan produk tersebut secara baru (ditolak saat membuat pedagang saluran), sementara pedagang saluran yang sudah dikonfigurasi tidak terpengaruh; Setel Ulang Warisan menghapus konfigurasi eksplisit dan kembali ke izin default.",
+  "field": {
+    "channel": "Saluran",
+    "name": "Nama Produk",
+    "product": "Kode Produk",
+    "source": "Sumber",
+    "enable": "Ketersediaan",
+    "platformEnabled": "Sakelar Platform"
+  },
+  "enableOn": "Tersedia",
+  "enableOff": "Tidak Tersedia",
+  "platformOn": "Diaktifkan",
+  "platformOff": "Dinonaktifkan",
+  "productDisabled": "Produk Dinonaktifkan",
+  "platformDisabledTip": "Produk platform dinonaktifkan dan tidak dapat diaktifkan",
+  "source": {
+    "platformDefault": "Default Platform",
+    "platformOpen": "Diaktifkan Platform",
+    "platformBlock": "Diblokir Platform"
+  },
+  "action": {
+    "open": "Aktifkan",
+    "block": "Blokir",
+    "resetInherit": "Setel Ulang Warisan"
+  },
+  "confirmOpen": "Aktifkan produk ini untuk pedagang ini? Setelah diaktifkan, pedagang dapat membuat pedagang saluran untuk produk ini.",
+  "confirmBlock": "Blokir produk ini? Pedagang tidak dapat mengaktifkannya secara baru, sementara pedagang saluran yang sudah ada tidak terpengaruh.",
+  "confirmReset": "Setel ulang warisan? Konfigurasi eksplisit akan dihapus dan produk ini kembali ke izin default.",
+  "resetSuccess": "Warisan telah diatur ulang",
+  "empty": "Belum ada produk pembayaran"
 }

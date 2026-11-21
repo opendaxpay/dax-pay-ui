@@ -113,19 +113,19 @@
     "cancel": "취소됨"
   },
   "bizStatusColor": {
-    "wait_pay": "주황색",
-    "paid": "녹색",
-    "closed": "기본",
-    "expired": "빨간색",
+    "wait_pay": "orange",
+    "paid": "green",
+    "closed": "default",
+    "expired": "red",
     "paying": "processing",
     "failed": "red"
   },
   "fundStatusColor": {
-    "init": "기본",
-    "processing": "처리",
-    "success": "녹색",
-    "fail": "빨간색",
-    "close": "기본",
+    "init": "default",
+    "processing": "processing",
+    "success": "green",
+    "fail": "red",
+    "close": "default",
     "cancel": "default"
   },
   "placeholder": {

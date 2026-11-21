@@ -5,6 +5,8 @@
 
   import { $t } from '@vben/locales';
 
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+
   import { type NotifyNotice, NotifyNoticeApi } from '#/api/system/notify/notice.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
@@ -17,6 +19,9 @@
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(260);
 
   /**
    * 发布范围文案(ALL全员/ADMIN仅运营/MERCHANT仅商户, 空白视为全员)
@@ -255,7 +260,7 @@
             formatter="formatDateTime"
           />
           <!-- 操作 -->
-          <vxe-column fixed="right" width="360" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>
@@ -294,23 +299,43 @@
                   @click="handleOffline(row)"
                   >{{ $t('system.notify.offline') }}</a-button
                 >
-                <!-- 已读回执 -->
+                <!-- 已读回执 / 删除: 只有一项权限时直出, 两项都有则收「更多」(操作列最多 3 个动作直出) -->
                 <a-button
-                  v-if="hasPermission(PermCodes.System.Notify.PUBLISH)"
+                  v-if="
+                    hasPermission(PermCodes.System.Notify.PUBLISH) && !hasPermission(PermCodes.System.Notify.MANAGE)
+                  "
                   type="link"
                   size="small"
                   @click="handleReadStat(row)"
                   >{{ $t('system.notify.readStat') }}</a-button
                 >
-                <!-- 删除 -->
                 <a-button
-                  v-if="hasPermission(PermCodes.System.Notify.MANAGE)"
+                  v-if="
+                    hasPermission(PermCodes.System.Notify.MANAGE) && !hasPermission(PermCodes.System.Notify.PUBLISH)
+                  "
                   type="link"
                   size="small"
                   danger
                   @click="handleDelete(row)"
                   >{{ $t('common.delete') }}</a-button
                 >
+                <a-dropdown
+                  v-if="hasPermission(PermCodes.System.Notify.MANAGE) && hasPermission(PermCodes.System.Notify.PUBLISH)"
+                >
+                  <a-button type="link" size="small" @click.prevent>
+                    {{ $t('common.more') }}
+                  </a-button>
+                  <template #overlay>
+                    <a-menu>
+                      <a-menu-item @click="handleReadStat(row)">
+                        {{ $t('system.notify.readStat') }}
+                      </a-menu-item>
+                      <a-menu-item danger @click="handleDelete(row)">
+                        {{ $t('common.delete') }}
+                      </a-menu-item>
+                    </a-menu>
+                  </template>
+                </a-dropdown>
               </a-space>
             </template>
           </vxe-column>

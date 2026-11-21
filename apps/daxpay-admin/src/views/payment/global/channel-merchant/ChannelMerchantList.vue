@@ -14,6 +14,7 @@
   import { IconifyIcon } from '@vben-core/icons';
 
   import { PageTitleBar } from '@daxpay/ui-biz/components/page-title-bar';
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
   import { Modal } from 'antdv-next';
 
@@ -42,6 +43,9 @@
   });
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(160);
 
   // 通道商户新增权限
   const loading = ref(false);
@@ -473,7 +477,7 @@
         />
 
         <!-- 操作列: 删除入口已移至通道商户详情页的危险操作卡片 -->
-        <vxe-column fixed="right" width="160" :show-overflow="false" :title="$t('common.operation')">
+        <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
           <template #default="{ row }">
             <a-space :size="2">
               <template #separator>

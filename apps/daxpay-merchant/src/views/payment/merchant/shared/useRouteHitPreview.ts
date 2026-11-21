@@ -5,18 +5,15 @@ import {
   type PayRouteBasicConfigResult,
   type PayRouteSceneConfigResult,
 } from '#/api/payment/route/pay-route.api';
-import {
-  PAY_ROUTE_MODE,
-  type PayRouteMode,
-} from '#/views/payment/route/shared/payRoute.constants';
+import { PAY_ROUTE_MODE, type PayRouteMode } from '#/views/payment/route/shared/payRoute.constants';
 import { normalizePayRouteMode } from '#/views/payment/route/shared/payRoute.labels';
 
 /** 通道路由命中预览状态 */
-export type RouteHitPreviewStatus = 'ok' | 'notConfigured' | 'noStrategy' | 'emptyMethod';
+export type RouteHitPreviewStatus = 'emptyMethod' | 'noStrategy' | 'notConfigured' | 'ok';
 
 /** 与通道路由配置一致的只读命中结果 */
 export interface RouteHitPreview {
-  mode: PayRouteMode | '';
+  mode: '' | PayRouteMode;
   channelMchNo?: string;
   channelMchLabel?: string;
   capability?: string;
@@ -31,13 +28,15 @@ export interface RouteHitPreview {
 export function useRouteHitPreview() {
   const loaded = ref(false);
   const loading = ref(false);
-  const routeMode = ref<PayRouteMode | ''>('');
+  // 路由预览不可用(无查看权限或接口异常), 页面据此隐藏预览区块
+  const unavailable = ref(false);
+  const routeMode = ref<'' | PayRouteMode>('');
   // provider → 已配通道商户号
   const basicChannelMchByProvider = ref<Record<string, string>>({});
   // provider → channelMchNo → label
   const basicChannelMchLabelMap = ref<Record<string, Record<string, string>>>({});
   // method → 场景配置
-  const sceneByMethod = ref<Record<string, { channelMchNo: string; capability: string }>>({});
+  const sceneByMethod = ref<Record<string, { capability: string; channelMchNo: string }>>({});
   // method → channelMchNo → label
   const sceneChannelMchLabelMap = ref<Record<string, Record<string, string>>>({});
   // method|channelMchNo → capability → label
@@ -119,8 +118,8 @@ export function useRouteHitPreview() {
       basicChannelMchLabelMap.value = basicLabels;
 
       // scene 配置行
-      const sceneMap: Record<string, { channelMchNo: string; capability: string }> = {};
-      const capabilityItems: Array<{ provider: string; method: string; channelMchNo: string }> = [];
+      const sceneMap: Record<string, { capability: string; channelMchNo: string }> = {};
+      const capabilityItems: Array<{ channelMchNo: string; method: string; provider: string }> = [];
       for (const row of (sceneRows || []) as PayRouteSceneConfigResult[]) {
         if (!row.method) {
           continue;
@@ -155,7 +154,7 @@ export function useRouteHitPreview() {
               lm[opt.value] = opt.label || opt.value;
             }
           }
-          mchLabelMap[method] = { ...(mchLabelMap[method] || {}), ...lm };
+          mchLabelMap[method] = { ...mchLabelMap[method], ...lm };
         }
         if (capabilityItems.length > 0) {
           const { data: capabilityBatch } = await PayRouteApi.listSceneCapabilityCandidatesBatch({
@@ -185,6 +184,20 @@ export function useRouteHitPreview() {
       sceneCapabilityLabelMap.value = capLabelMap;
 
       loaded.value = true;
+      unavailable.value = false;
+    } catch (error) {
+      // 路由预览为辅助信息: 无通道路由查看权限或接口异常时降级为空预览, 不阻塞页面加载
+      console.warn('[useRouteHitPreview] 路由预览加载失败, 已降级为空预览', error);
+      loaded.value = false;
+      routeMode.value = '';
+      basicChannelMchByProvider.value = {};
+      basicChannelMchLabelMap.value = {};
+      sceneByMethod.value = {};
+      sceneChannelMchLabelMap.value = {};
+      sceneCapabilityLabelMap.value = {};
+      methodLabelMap.value = {};
+      methodToProvider.value = {};
+      unavailable.value = true;
     } finally {
       loading.value = false;
     }
@@ -208,8 +221,7 @@ export function useRouteHitPreview() {
       if (!channelMchNo) {
         return { mode, status: 'notConfigured' };
       }
-      const channelMchLabel =
-        basicChannelMchLabelMap.value[p]?.[channelMchNo] || channelMchNo;
+      const channelMchLabel = basicChannelMchLabelMap.value[p]?.[channelMchNo] || channelMchNo;
       return {
         mode,
         channelMchNo,
@@ -223,13 +235,11 @@ export function useRouteHitPreview() {
     if (!scene?.channelMchNo) {
       return { mode, status: 'notConfigured' };
     }
-    const channelMchLabel =
-      sceneChannelMchLabelMap.value[method]?.[scene.channelMchNo] || scene.channelMchNo;
+    const channelMchLabel = sceneChannelMchLabelMap.value[method]?.[scene.channelMchNo] || scene.channelMchNo;
     let capabilityLabel: string | undefined;
     if (scene.capability) {
       const capKey = `${method}|${scene.channelMchNo}`;
-      capabilityLabel =
-        sceneCapabilityLabelMap.value[capKey]?.[scene.capability] || scene.capability;
+      capabilityLabel = sceneCapabilityLabelMap.value[capKey]?.[scene.capability] || scene.capability;
     }
     return {
       mode,
@@ -244,6 +254,7 @@ export function useRouteHitPreview() {
   return {
     loaded,
     loading,
+    unavailable,
     effectiveMode,
     methodLabel,
     load,

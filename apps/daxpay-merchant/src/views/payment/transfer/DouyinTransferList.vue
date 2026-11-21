@@ -7,6 +7,7 @@
   import { formatDateTime } from '@vben/utils';
 
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
+  import { resolveTagColor, TRANSFER_STATUS_TAG_COLOR } from '@daxpay/ui-biz/enums/payment';
   import { currencyLabel } from '@daxpay/ui-biz/utils/currency';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
@@ -107,7 +108,7 @@
   }
 
   function statusColor(status?: string): string {
-    return status ? $t(`payment.transfer.statusColor.${status}`) : 'default';
+    return resolveTagColor(TRANSFER_STATUS_TAG_COLOR, status);
   }
 
   async function handleView(row: DouyinTransferOrderResult) {

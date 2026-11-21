@@ -14,6 +14,8 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { BIZ_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
+
   import { DevelopGatewayApi } from '#/api/payment/develop/develop-gateway.api';
   import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
   import { MerchantApi } from '#/api/payment/merchant/merchant.api';
@@ -434,15 +436,7 @@
   });
 
   /** 业务状态标签颜色(未知码兜底 default) */
-  const statusColor = computed(() => {
-    const status = prePayResult.value?.status;
-    if (!status) {
-      return 'default';
-    }
-    const key = `payment.develop.gateway.result.statusColor.${status}`;
-    const color = $t(key);
-    return color && color !== key ? color : 'default';
-  });
+  const statusColor = computed(() => resolveTagColor(BIZ_STATUS_TAG_COLOR, prePayResult.value?.status));
 
   /**
    * 后端实际生效的下单类型(幂等命中时可能与本轮请求类型不同)

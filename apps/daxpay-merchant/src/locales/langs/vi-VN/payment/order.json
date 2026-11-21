@@ -111,19 +111,19 @@
     "cancel": "Cancelled"
   },
   "bizStatusColor": {
-    "wait_pay": "quả cam",
-    "paid": "màu xanh lá",
-    "closed": "mặc định",
-    "expired": "màu đỏ",
+    "wait_pay": "orange",
+    "paid": "green",
+    "closed": "default",
+    "expired": "red",
     "paying": "processing",
     "failed": "red"
   },
   "fundStatusColor": {
-    "init": "mặc định",
-    "processing": "xử lý",
-    "success": "màu xanh lá",
-    "fail": "màu đỏ",
-    "close": "mặc định",
+    "init": "default",
+    "processing": "processing",
+    "success": "green",
+    "fail": "red",
+    "close": "default",
     "cancel": "default"
   },
   "placeholder": {

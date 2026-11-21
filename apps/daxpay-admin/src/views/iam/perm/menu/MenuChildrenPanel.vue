@@ -7,6 +7,8 @@
 
   import { $t } from '@vben/locales';
 
+  import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+
   import { PermCodes } from '#/constants/perm-codes';
   import { menuTypeColorMap, MenuTypeEnum, menuTypeI18nMap } from '#/enums/menuType';
   import { usePermission } from '#/hooks/usePermission';
@@ -38,6 +40,9 @@
   }>();
 
   const { hasPermission } = usePermission();
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
+  const actionColumnWidth = useActionColumnWidth(200);
 
   const keyword = ref('');
   const xTable = ref<VxeTableInstance>();
@@ -281,7 +286,7 @@
           </vxe-column>
           <vxe-column field="path" :title="$t('iam.menu.path')" :min-width="140" />
           <vxe-column field="component" :title="$t('iam.menu.component')" :min-width="140" />
-          <vxe-column fixed="right" width="200" :show-overflow="false" :title="$t('common.operation')">
+          <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
                 <template #separator>
