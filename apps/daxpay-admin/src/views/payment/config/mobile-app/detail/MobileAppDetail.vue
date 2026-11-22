@@ -16,9 +16,11 @@
     type MobileAppResult,
     type WxMiniAppConfig,
   } from '#/api/payment/mobile-app.api';
+  import { PermCodes } from '#/constants/perm-codes';
   import { useEditingGuard } from '#/hooks/useEditingGuard';
   import { useFormEdit } from '#/hooks/useFormEdit';
   import { useMessage } from '#/hooks/useMessage';
+  import { usePermission } from '#/hooks/usePermission';
 
   import AlipayMiniForm from './components/AlipayMiniForm.vue';
   import { AUTH_TYPE_CERT, AUTH_TYPE_KEY } from './components/constants';
@@ -41,6 +43,10 @@
   const router = useRouter();
   const { confirm, message } = useMessage();
   const { diffForm } = useFormEdit();
+  const { hasPermission } = usePermission();
+
+  // 编辑/保存入口权限(无移动端应用管理权限时只读)
+  const canManage = computed(() => hasPermission(PermCodes.Payment.Config.MobileApp.MANAGE));
 
   const appType = ref((route.params.appType as string) || '');
   const loading = ref(false);
@@ -484,6 +490,7 @@
           <template #rightExtra>
             <!-- 页签右侧编辑操作条 -->
             <PlatformEditBar
+              :can-manage="canManage"
               :editing="isEditing"
               :saving="saving"
               :disabled="isPlatformDisabled(activePlatform)"

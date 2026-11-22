@@ -20,7 +20,9 @@
   import { PayRouteApi } from '#/api/payment/route/pay-route.api';
   import ChannelMerchantSelect from '#/components/channel/ChannelMerchantSelect.vue';
   import RouteQueryMissingState from '#/components/route/RouteQueryMissingState.vue';
+  import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
+  import { usePermission } from '#/hooks/usePermission';
   import { useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
   import RouteHitPreviewBlock from '#/views/payment/merchant/shared/RouteHitPreviewBlock.vue';
   import { useRouteHitPreview } from '#/views/payment/merchant/shared/useRouteHitPreview';
@@ -42,6 +44,7 @@
 
   const router = useRouter();
   const { confirm, message } = useMessage();
+  const { hasPermission } = usePermission();
 
   // 商户端无 mchNo URL 维度，仅校验 appId
   const routeContext = useRequiredRouteQuery({
@@ -679,13 +682,17 @@
     :loading="loading || routeHitLoading"
     @back="handleBack"
   >
-    <!-- 编辑操作：桌面在右上角常驻；移动端编辑态由底部固定操作栏承接 -->
+    <!-- 编辑操作：桌面在右上角常驻；移动端编辑态由底部固定操作栏承接；写操作需配置管理权限 -->
     <template #actions>
-      <a-button v-if="!editing" type="primary" @click="startEdit">
-        {{ $t('common.edit') }}
-      </a-button>
+      <template v-if="!editing">
+        <a-button v-if="hasPermission(PermCodes.Merchant.GatewayPayConfig.MANAGE)" type="primary" @click="startEdit">
+          {{ $t('common.edit') }}
+        </a-button>
+      </template>
       <template v-else-if="!isMobile">
-        <a-button type="primary" @click="save">{{ $t('common.save') }}</a-button>
+        <a-button v-if="hasPermission(PermCodes.Merchant.GatewayPayConfig.MANAGE)" type="primary" @click="save">
+          {{ $t('common.save') }}
+        </a-button>
         <a-button @click="cancel">{{ $t('common.cancel') }}</a-button>
       </template>
     </template>
@@ -757,7 +764,11 @@
               />
             </template>
             <!-- 应用到全部 -->
-            <a-button type="primary" @click="applyUnifiedToAll">
+            <a-button
+              v-if="hasPermission(PermCodes.Merchant.GatewayPayConfig.MANAGE)"
+              type="primary"
+              @click="applyUnifiedToAll"
+            >
               {{ $t('payment.merchant.gatewayConfig.gatewayConfig.unifiedApplyAll') }}
             </a-button>
           </div>
@@ -1015,7 +1026,12 @@
     >
       <div class="flex gap-3">
         <a-button class="min-w-0 flex-1" @click="cancel">{{ $t('common.cancel') }}</a-button>
-        <a-button class="min-w-0 flex-1" type="primary" @click="save">
+        <a-button
+          v-if="hasPermission(PermCodes.Merchant.GatewayPayConfig.MANAGE)"
+          class="min-w-0 flex-1"
+          type="primary"
+          @click="save"
+        >
           {{ $t('common.save') }}
         </a-button>
       </div>

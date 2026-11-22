@@ -11,8 +11,10 @@
 
   import { SocialLoginConfigApi } from '#/api/iam/social.api';
   import { UrlConfigApi } from '#/api/system/url-config.api';
+  import { PermCodes } from '#/constants/perm-codes';
   import { useFormEdit } from '#/hooks/useFormEdit';
   import { useMessage } from '#/hooks/useMessage';
+  import { usePermission } from '#/hooks/usePermission';
 
   defineOptions({ name: 'SocialLoginConfigDrawer' });
 
@@ -30,6 +32,7 @@
   const { message } = useMessage();
   const { diffForm } = useFormEdit();
   const { copy } = useClipboard();
+  const { hasPermission } = usePermission();
 
   // 管理端/商户端访问地址(用于展示回调地址, 抽屉打开时从端点配置获取)
   const adminBaseUrl = ref('');
@@ -421,7 +424,14 @@
     <template #footer>
       <a-space>
         <a-button :disabled="submitLoading" @click="emit('update:visible', false)">{{ $t('common.cancel') }}</a-button>
-        <a-button type="primary" :loading="submitLoading" @click="handleSubmit">{{ $t('common.save') }}</a-button>
+        <a-button
+          v-if="hasPermission(PermCodes.Iam.Social.MANAGE)"
+          type="primary"
+          :loading="submitLoading"
+          @click="handleSubmit"
+        >
+          {{ $t('common.save') }}
+        </a-button>
       </a-space>
     </template>
   </a-drawer>

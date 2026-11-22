@@ -18,7 +18,9 @@
   import { BQuery, type QueryField } from '#/components/query';
   import { ResetPasswordModal } from '#/components/reset-password';
   import RouteQueryMissingState from '#/components/route/RouteQueryMissingState.vue';
+  import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
+  import { usePermission } from '#/hooks/usePermission';
   import { useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
 
   import MerchantUserAdd from './add/MerchantUserAdd.vue';
@@ -36,6 +38,7 @@
     fallbackPath: '/payment/merchant',
   });
   const { confirm, message } = useMessage();
+  const { hasPermission } = usePermission();
 
   // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
   const actionColumnWidth = useActionColumnWidth(200);
@@ -511,7 +514,14 @@
                   <a-divider type="vertical" />
                 </template>
                 <a-button type="link" size="small" @click="handleView(row)">{{ $t('common.view') }}</a-button>
-                <a-button type="link" size="small" @click="handleEdit(row)">{{ $t('common.edit') }}</a-button>
+                <a-button
+                  v-if="hasPermission(PermCodes.Merchant.User.MANAGE)"
+                  type="link"
+                  size="small"
+                  @click="handleEdit(row)"
+                >
+                  {{ $t('common.edit') }}
+                </a-button>
                 <a-dropdown :menu="getActionMenu(row)">
                   <a-button type="link" size="small">
                     {{ $t('common.more') }}

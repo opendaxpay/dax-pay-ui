@@ -120,9 +120,11 @@
     );
   });
 
-  // AI 配置页签的编辑/保存需 manage 权限(其余页签维持现状)
-  const canEdit = computed(
-    () => activeKey.value !== 'ai' || hasPermission(PermCodes.System.AiConfig.MANAGE),
+  // 编辑/保存权限: AI 页签需 AI 配置管理权限, 其余页签需平台配置管理权限
+  const canEdit = computed(() =>
+    activeKey.value === 'ai'
+      ? hasPermission(PermCodes.System.AiConfig.MANAGE)
+      : hasPermission(PermCodes.System.PlatformConfig.MANAGE),
   );
 
   // 配置检查未完成项(页签侧状态点用; 加载失败时保持 undefined, 不展示状态点)
@@ -202,7 +204,7 @@
       >
         {{ subForm.checkText }}
       </a-button>
-      <!-- 非编辑状态: 显示编辑按钮(AI 页签需 manage 权限) -->
+      <!-- 非编辑状态: 显示编辑按钮(按页签所需 manage 权限) -->
       <template v-if="!subForm.isEditing">
         <a-button v-if="canEdit" type="primary" @click="subForm.handleEdit()">
           {{ $t('common.edit') }}
@@ -211,7 +213,7 @@
       <!-- 编辑状态: 显示取消和保存按钮 -->
       <template v-else>
         <a-button @click="subForm.handleCancel()">{{ $t('common.cancel') }}</a-button>
-        <a-button type="primary" :loading="subForm.saving" @click="subForm.handleSave()">
+        <a-button v-if="canEdit" type="primary" :loading="subForm.saving" @click="subForm.handleSave()">
           {{ $t('common.save') }}
         </a-button>
       </template>
