@@ -15,5 +15,12 @@
   "last7Days": "7 วันที่ผ่านมา",
   "last30Days": "30 วันที่ผ่านมา",
   "thisMonth": "เดือนนี้",
-  "lastMonth": "เดือนที่แล้ว"
+  "lastMonth": "เดือนที่แล้ว",
+  "merchantSearchPlaceholder": "ค้นหาด้วยชื่อร้านค้าหรือหมายเลขร้านค้า",
+  "merchantLoading": "กำลังโหลด...",
+  "merchantNoPermission": "ไม่มีสิทธิ์ดูร้านค้า",
+  "merchantLoadFailed": "โหลดล้มเหลว กรุณาลองใหม่ภายหลัง",
+  "merchantNotFound": "ไม่พบร้านค้าที่ตรงกัน",
+  "merchantDisabled": "ปิดการใช้งาน",
+  "merchantSelectUnconfigured": "ยังไม่ได้กำหนดค่าตัวเลือกร้านค้า"
 }

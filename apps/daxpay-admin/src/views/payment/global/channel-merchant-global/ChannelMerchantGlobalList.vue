@@ -16,6 +16,7 @@
   import { Modal } from 'antdv-next';
 
   import { ChannelMerchantGlobalApi } from '#/api/payment/global/channel-merchant-global/channel-merchant-global.api';
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import ChannelLogo from '#/components/channel/ChannelLogo.vue';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
@@ -69,7 +70,7 @@
       placeholder: $t('payment.merchant.channelMerchant.channelMerchantName'),
     },
     {
-      type: 'string',
+      type: 'merchant',
       field: 'mchNo',
       name: $t('payment.merchant.channelMerchant.belongMch'),
       placeholder: $t('payment.merchant.channelMerchant.belongMch'),
@@ -326,7 +327,13 @@
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :merchant-loader="merchantOptionLoader"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">

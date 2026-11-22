@@ -18,6 +18,7 @@
   import { confirmExport } from '@daxpay/ui-biz/utils/export-download';
 
   import { VirtualDeviceApi } from '#/api/payment/device/virtual.api';
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
@@ -82,7 +83,7 @@
       placeholder: $t('common.pleaseInput'),
     },
     {
-      type: 'string',
+      type: 'merchant',
       field: 'mchNo',
       // 商户号
       name: $t('payment.device.virtual.field.mchNo'),
@@ -471,7 +472,13 @@
 <template>
   <div class="list-page-compact m-3 rounded-lg bg-background p-3">
     <a-card>
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :merchant-loader="merchantOptionLoader"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">

@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+  import type { MerchantOptionLoader } from '../merchant-select';
   import type { QueryField } from './query';
 
   import { ref } from 'vue';
@@ -16,6 +17,8 @@
       disabledQuery?: boolean;
       fields: QueryField[];
       gutter?: number;
+      /** 商户选择器数据加载器(type=merchant 的字段使用) */
+      merchantLoader?: MerchantOptionLoader;
       queryParams: Record<string, any>;
     }>(),
     {
@@ -23,6 +26,7 @@
       defaultItemMd: 6,
       disabledQuery: false,
       gutter: 10,
+      merchantLoader: undefined,
     },
   );
 
@@ -55,6 +59,7 @@
         v-show="i < defaultItemCount! || toggleSearchStatus"
         :field="field"
         :md="defaultItemMd"
+        :merchant-loader="merchantLoader"
         :query-params="queryParams"
         @enter-query="query"
       />

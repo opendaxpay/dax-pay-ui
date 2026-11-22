@@ -1,8 +1,6 @@
 <script lang="ts" setup>
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
-  import type { LabelValue } from '#/types/web';
-
   import { computed, onMounted, ref } from 'vue';
 
   import { $t } from '@vben/locales';
@@ -11,7 +9,7 @@
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
 
   import { TerminalDeviceApi, type TerminalDeviceResult } from '#/api/payment/device/terminal.api';
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { BQuery, type QueryField } from '#/components/query';
 
   import TerminalChannelDrawer from '../components/TerminalChannelDrawer.vue';
@@ -27,17 +25,14 @@
   const channelDrawerRef = ref<InstanceType<typeof TerminalChannelDrawer>>();
 
   const queryForm = ref<Record<string, any>>({});
-  // 商户下拉(含停用商户: 总览口径需覆盖停用商户的历史终端)
-  const mchOptions = ref<LabelValue[]>([]);
 
   const queryFields = computed<QueryField[]>(() => [
     {
-      type: 'list',
+      type: 'merchant',
       field: 'mchNo',
-      // 商户
+      // 商户(含停用商户: 总览口径需覆盖停用商户的历史终端)
       name: $t('payment.device.terminal.filterMch'),
       placeholder: $t('payment.device.terminal.pleaseSelect'),
-      selectList: mchOptions.value,
     },
     {
       type: 'string',
@@ -148,18 +143,8 @@
     channelDrawerRef.value?.show({ name: row.name, terminalNo: row.terminalNo || '' });
   }
 
-  /**
-   * 加载商户下拉(含停用商户)
-   */
-  function loadMchOptions() {
-    MerchantApi.dropdown(false, true).then(({ data }) => {
-      mchOptions.value = data || [];
-    });
-  }
-
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
-    loadMchOptions();
     queryPage();
   });
 </script>
@@ -168,7 +153,13 @@
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
       <!-- 一级菜单页: 页面名称由侧栏/页签承载, 查询卡不再重复标题 -->
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :merchant-loader="merchantOptionLoader"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">

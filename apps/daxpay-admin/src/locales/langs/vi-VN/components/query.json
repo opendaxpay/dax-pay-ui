@@ -15,5 +15,12 @@
   "last7Days": "7 ngày qua",
   "last30Days": "30 ngày qua",
   "thisMonth": "Tháng này",
-  "lastMonth": "Tháng trước"
+  "lastMonth": "Tháng trước",
+  "merchantSearchPlaceholder": "Tìm theo tên merchant hoặc số merchant",
+  "merchantLoading": "Đang tải...",
+  "merchantNoPermission": "Không có quyền xem merchant",
+  "merchantLoadFailed": "Tải không thành công, vui lòng thử lại sau",
+  "merchantNotFound": "Không tìm thấy merchant phù hợp",
+  "merchantDisabled": "Vô hiệu hóa",
+  "merchantSelectUnconfigured": "Bộ chọn merchant chưa được cấu hình"
 }

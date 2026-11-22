@@ -6,6 +6,7 @@ export {
   DATE_TIME,
   DATE_TIME_RANGE,
   LIST,
+  MERCHANT,
   NUMBER,
   STRING,
   TIME,

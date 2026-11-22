@@ -15,5 +15,12 @@
   "last7Days": "지난 7일",
   "last30Days": "지난 30일",
   "thisMonth": "이번 달",
-  "lastMonth": "전달"
+  "lastMonth": "전달",
+  "merchantSearchPlaceholder": "가맹점명 또는 가맹점 번호로 검색",
+  "merchantLoading": "로딩 중...",
+  "merchantNoPermission": "가맹점 조회 권한이 없습니다",
+  "merchantLoadFailed": "로드에 실패했습니다. 잠시 후 다시 시도하세요",
+  "merchantNotFound": "일치하는 가맹점이 없습니다",
+  "merchantDisabled": "비활성화",
+  "merchantSelectUnconfigured": "가맹점 선택기가 구성되지 않았습니다"
 }

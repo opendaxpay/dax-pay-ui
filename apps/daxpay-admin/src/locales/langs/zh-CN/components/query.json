@@ -15,5 +15,12 @@
   "last7Days": "近7天",
   "last30Days": "近30天",
   "thisMonth": "本月",
-  "lastMonth": "上月"
+  "lastMonth": "上月",
+  "merchantSearchPlaceholder": "输入商户名称或商户号搜索",
+  "merchantLoading": "加载中…",
+  "merchantNoPermission": "无商户查看权限",
+  "merchantLoadFailed": "加载失败，请稍后重试",
+  "merchantNotFound": "未找到匹配商户",
+  "merchantDisabled": "停用",
+  "merchantSelectUnconfigured": "商户选择器未配置"
 }

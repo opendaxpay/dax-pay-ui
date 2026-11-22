@@ -1,3 +1,9 @@
+import type {
+  MerchantOptionLoader,
+  MerchantOptionPage,
+  MerchantOptionQuery,
+} from '@daxpay/ui-biz/components/merchant-select';
+
 import type { UserPasswordResult } from './merchant-user.api';
 
 import type { BaseEntity, LabelValue, PageResult, Result } from '#/types/web';
@@ -13,6 +19,14 @@ export const MerchantApi = {
    */
   page(params: MerchantQuery): Promise<Result<PageResult<MerchantInfo>>> {
     return defHttp.get({ url: '/admin/merchant/page', params });
+  },
+  /**
+   * 商户下拉选项(远程搜索)
+   *
+   * silentError: 选择器为辅助控件, 权限不足或网络异常由前端降级为空列表, 不弹全局提示
+   */
+  options(params: MerchantOptionQuery): Promise<Result<MerchantOptionPage>> {
+    return defHttp.get({ url: '/admin/merchant/options', params, silentError: true });
   },
   /**
    * 获取商户详情
@@ -119,3 +133,9 @@ export interface MerchantQuery {
   /** 商户状态 */
   status?: string;
 }
+
+/** 运营端商户选择器数据加载器(共享组件注入用) */
+export const merchantOptionLoader: MerchantOptionLoader = async (query) => {
+  const { data } = await MerchantApi.options(query);
+  return data ?? { total: 0, records: [] };
+};

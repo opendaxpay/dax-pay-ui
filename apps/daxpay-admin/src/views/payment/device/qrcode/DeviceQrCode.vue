@@ -14,6 +14,7 @@
   import { confirmExport } from '@daxpay/ui-biz/utils/export-download';
 
   import { DeviceQrCodeApi, type DeviceQrCodeResult } from '#/api/payment/device/qrcode.api';
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { QrCode } from '#/components/qrcode';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
@@ -48,7 +49,7 @@
 
   const queryFields = computed<QueryField[]>(() => [
     {
-      type: 'string',
+      type: 'merchant',
       field: 'mchNo',
       name: $t('payment.device.qrcode.field.mchNo'),
       placeholder: $t('common.pleaseInput'),
@@ -363,7 +364,13 @@
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :merchant-loader="merchantOptionLoader"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">

@@ -245,6 +245,10 @@
       "types": "./src/components/name-no-cell/index.ts",
       "default": "./src/components/name-no-cell/index.ts"
     },
+    "./components/merchant-select": {
+      "types": "./src/components/merchant-select/index.ts",
+      "default": "./src/components/merchant-select/index.ts"
+    },
     "./components/device-test": {
       "types": "./src/components/device-test/index.ts",
       "default": "./src/components/device-test/index.ts"

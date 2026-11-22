@@ -1,6 +1,4 @@
 <script lang="ts" setup>
-  import type { LabelValue } from '#/types/web';
-
   import { computed, onMounted, ref, watch } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
 
@@ -8,9 +6,10 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { MerchantSelect } from '@daxpay/ui-biz/components/merchant-select';
   import { ResourceAddCard, ResourceCardGrid } from '@daxpay/ui-biz/components/resource-card';
 
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { type WxMchApp, WxMchAppApi } from '#/api/payment/wx/mch-app.api';
   import { PermCodes } from '#/constants/perm-codes';
   import { useDeleteConfirm } from '#/hooks/useDeleteConfirm';
@@ -34,8 +33,6 @@
   const { openDeleteConfirm } = useDeleteConfirm();
 
   const loading = ref(false);
-  const mchLoading = ref(false);
-  const merchantOptions = ref<LabelValue[]>([]);
   const selectedMchNo = ref('');
   const filterText = ref('');
   const appList = ref<WxMchApp[]>([]);
@@ -55,17 +52,6 @@
       return name.includes(keyword) || appId.includes(keyword);
     });
   });
-
-  function loadMerchants() {
-    mchLoading.value = true;
-    MerchantApi.dropdown(false, true)
-      .then(({ data }) => {
-        merchantOptions.value = data || [];
-      })
-      .finally(() => {
-        mchLoading.value = false;
-      });
-  }
 
   function loadAppList() {
     if (!selectedMchNo.value) {
@@ -94,8 +80,7 @@
     router.replace({ path: route.path, query: nextQuery });
   }
 
-  function handleMchChange(mchNo?: string) {
-    selectedMchNo.value = mchNo || '';
+  function handleMchChange() {
     filterText.value = '';
     syncMchNoQuery(selectedMchNo.value);
     loadAppList();
@@ -136,7 +121,6 @@
   );
 
   onMounted(() => {
-    loadMerchants();
     if (props.initialMchNo) {
       selectedMchNo.value = props.initialMchNo;
       loadAppList();
@@ -149,16 +133,11 @@
     <!-- 商户选择 + 名称/AppId 过滤：强制同一行；宽度加在 wrapper，避免 antd 默认 width:100% 撑破 -->
     <div class="mb-4 flex items-center gap-3">
       <div class="w-64 shrink-0">
-        <a-select
-          v-model:value="selectedMchNo"
-          show-search
-          allow-clear
+        <MerchantSelect
+          v-model="selectedMchNo"
+          :loader="merchantOptionLoader"
           class="w-full"
-          :loading="mchLoading"
           :placeholder="$t('payment.wx.app.selectMerchantPlaceholder')"
-          :options="merchantOptions"
-          :field-names="{ label: 'label', value: 'value' }"
-          option-filter-prop="label"
           @change="handleMchChange"
         />
       </div>

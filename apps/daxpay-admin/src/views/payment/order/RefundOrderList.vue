@@ -17,7 +17,7 @@
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
   import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { RefundOrderApi, type RefundOrderQuery, type RefundOrderResult } from '#/api/payment/order/refund-order.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
@@ -103,8 +103,6 @@
     })),
   );
 
-  // 商户下拉
-  const mchNoOptions = ref<LabelValue[]>([]);
   // 应用下拉(级联: 跟随商户)
   const appOptions = ref<LabelValue[]>([]);
 
@@ -123,10 +121,10 @@
       placeholder: $t('payment.order.placeholder.tradeNo'),
     },
     {
-      type: 'list',
+      // 商户
+      type: 'merchant',
       field: 'mchNo',
       name: $t('payment.order.field.merchant'),
-      selectList: mchNoOptions.value,
     },
     {
       type: 'list',
@@ -302,9 +300,6 @@
 
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
-    MerchantApi.dropdown(true, true).then(({ data }) => {
-      mchNoOptions.value = data ?? [];
-    });
     // AI 助手「查看退款单」跳转: 按路由携带的退款号预填查询
     const routeRefundNo = route.query.refundNo;
     if (typeof routeRefundNo === 'string' && routeRefundNo) {
@@ -329,7 +324,13 @@
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :merchant-loader="merchantOptionLoader"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">

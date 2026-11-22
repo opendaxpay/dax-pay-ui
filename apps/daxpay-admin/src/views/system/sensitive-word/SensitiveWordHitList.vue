@@ -5,6 +5,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import {
     SensitiveWordHitApi,
     type SensitiveWordHitQuery,
@@ -85,7 +86,7 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
       selectList: sourceOptions.value,
     },
     {
-      type: 'string',
+      type: 'merchant',
       field: 'mchNo',
       // 商户号
       name: $t('system.sensitiveWord.hit.field.mchNo'),
@@ -154,7 +155,13 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :merchant-loader="merchantOptionLoader"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">

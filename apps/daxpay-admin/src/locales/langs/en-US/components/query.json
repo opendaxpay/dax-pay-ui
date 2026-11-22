@@ -15,5 +15,12 @@
   "last7Days": "Last 7 Days",
   "last30Days": "Last 30 Days",
   "thisMonth": "This Month",
-  "lastMonth": "Last Month"
+  "lastMonth": "Last Month",
+  "merchantSearchPlaceholder": "Search by merchant name or merchant No.",
+  "merchantLoading": "Loading...",
+  "merchantNoPermission": "No permission to view merchants",
+  "merchantLoadFailed": "Load failed, please try again later",
+  "merchantNotFound": "No matching merchants",
+  "merchantDisabled": "Disabled",
+  "merchantSelectUnconfigured": "Merchant selector not configured"
 }

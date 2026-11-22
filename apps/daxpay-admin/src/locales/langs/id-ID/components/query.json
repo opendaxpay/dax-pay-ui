@@ -15,5 +15,12 @@
   "last7Days": "7 Hari Terakhir",
   "last30Days": "30 Hari Terakhir",
   "thisMonth": "Bulan ini",
-  "lastMonth": "Bulan Lalu"
+  "lastMonth": "Bulan Lalu",
+  "merchantSearchPlaceholder": "Cari berdasarkan nama atau nomor merchant",
+  "merchantLoading": "Memuat...",
+  "merchantNoPermission": "Tidak memiliki izin melihat merchant",
+  "merchantLoadFailed": "Gagal memuat, silakan coba lagi nanti",
+  "merchantNotFound": "Tidak ada merchant yang cocok",
+  "merchantDisabled": "Dinonaktifkan",
+  "merchantSelectUnconfigured": "Pemilih merchant belum dikonfigurasi"
 }

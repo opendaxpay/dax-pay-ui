@@ -1,6 +1,7 @@
 <script lang="ts" setup>
   import type { RangePickerProps } from 'antdv-next';
 
+  import type { MerchantOptionLoader } from '../merchant-select';
   import type { QueryField } from './query';
 
   import { computed } from 'vue';
@@ -9,16 +10,20 @@
 
   import dayjs from 'dayjs';
 
-  import { BOOLEAN, DATE, DATE_RANGE, DATE_TIME, DATE_TIME_RANGE, LIST, NUMBER, NUMBER_RANGE, STRING, TIME } from './query';
+  import MerchantSelect from '../merchant-select/MerchantSelect.vue';
+  import { BOOLEAN, DATE, DATE_RANGE, DATE_TIME, DATE_TIME_RANGE, LIST, MERCHANT, NUMBER, NUMBER_RANGE, STRING, TIME } from './query';
 
   const props = withDefaults(
     defineProps<{
       field: QueryField;
       md?: number;
+      /** 商户选择器数据加载器(仅 type=merchant 时必传) */
+      merchantLoader?: MerchantOptionLoader;
       queryParams: Record<string, any>;
     }>(),
     {
       md: 6,
+      merchantLoader: undefined,
     },
   );
 
@@ -28,6 +33,17 @@
 
   const isRangeType = computed(() => {
     return props.field.type === DATE_RANGE || props.field.type === DATE_TIME_RANGE;
+  });
+
+  /** 商户选择器双向绑定(同步到 queryParams 对应字段) */
+  const merchantValue = computed({
+    get: () => props.queryParams[props.field.field!],
+    set: (val) => {
+      if (!props.field.field) {
+        return;
+      }
+      props.queryParams[props.field.field!]! = val;
+    },
   });
 
   const rangeValue = computed({
@@ -182,6 +198,20 @@
         <a-radio :value="true">{{ $t('common.yes') }}</a-radio>
         <a-radio :value="false">{{ $t('common.no') }}</a-radio>
       </a-radio-group>
+      <!-- 商户远程搜索选择器(未注入加载器时降级为禁用输入框) -->
+      <MerchantSelect
+        v-else-if="field.type === MERCHANT && merchantLoader"
+        v-model="merchantValue"
+        :extra-options="field.merchantExtraOptions"
+        :include-disabled="field.merchantIncludeDisabled !== false"
+        :loader="merchantLoader"
+        :placeholder="typeof field.placeholder === 'string' ? field.placeholder : $t('components.query.merchantSearchPlaceholder')"
+      />
+      <a-input
+        v-else-if="field.type === MERCHANT"
+        disabled
+        :placeholder="$t('components.query.merchantSelectUnconfigured')"
+      />
       <!-- 国际化：下拉选择框占位符 -->
       <a-select
         v-else-if="field.type === LIST"

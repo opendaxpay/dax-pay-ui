@@ -5,6 +5,7 @@ export const DATE = 'date';
 export const TIME = 'time';
 export const DATE_TIME = 'date_time';
 export const LIST = 'list';
+export const MERCHANT = 'merchant';
 export const DATE_RANGE = 'date_range';
 export const DATE_TIME_RANGE = 'date_time_range';
 export const NUMBER_RANGE = 'number_range';
@@ -16,6 +17,7 @@ export type QueryFieldType =
   | 'date_time'
   | 'date_time_range'
   | 'list'
+  | 'merchant'
   | 'number'
   | 'number_range'
   | 'string'
@@ -31,6 +33,10 @@ export interface QueryField {
   field?: string;
   format?: null | string;
   md?: number;
+  /** 商户选择器: 额外静态选项(如「未绑定商户」哨兵) */
+  merchantExtraOptions?: Array<{ label: string; value: string }>;
+  /** 商户选择器: 是否包含停用商户(默认 true, 查询场景) */
+  merchantIncludeDisabled?: boolean;
   name?: string;
   placeholder?: [string, string] | string;
   precision?: number;

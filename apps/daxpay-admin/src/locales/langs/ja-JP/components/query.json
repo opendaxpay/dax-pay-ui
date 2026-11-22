@@ -15,5 +15,12 @@
   "last7Days": "過去 7 日間",
   "last30Days": "過去 30 日間",
   "thisMonth": "今月",
-  "lastMonth": "先月"
+  "lastMonth": "先月",
+  "merchantSearchPlaceholder": "加盟店名または加盟店番号で検索",
+  "merchantLoading": "読み込み中...",
+  "merchantNoPermission": "加盟店を閲覧する権限がありません",
+  "merchantLoadFailed": "読み込みに失敗しました。しばらくしてから再試行してください",
+  "merchantNotFound": "一致する加盟店が見つかりません",
+  "merchantDisabled": "無効",
+  "merchantSelectUnconfigured": "加盟店セレクターが未設定です"
 }

@@ -5,6 +5,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { UnipayApiLogApi } from '#/api/system/log/unipay-api-log.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
@@ -69,6 +70,7 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
   const queryFields: QueryField[] = [
     // 商户号
     {
+      type: 'merchant',
       field: 'mchNo',
       name: $t('system.log.unipay-api-log.mchNo'),
       placeholder: $t('system.log.unipay-api-log.inputMchNo'),
@@ -177,7 +179,13 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
   <div class="m-3 rounded-lg bg-background p-3 list-page-compact">
     <a-card>
       <!-- 查询表单 -->
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :merchant-loader="merchantOptionLoader"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">

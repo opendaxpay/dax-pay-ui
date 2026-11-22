@@ -6,6 +6,7 @@
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import {
     MchNoticeApi,
     type MchNoticeRecordResult,
@@ -70,7 +71,7 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
       name: $t('payment.notice.mchNotice.format'),
     },
     {
-      type: 'string',
+      type: 'merchant',
       field: 'mchNo',
       name: $t('payment.order.field.merchant'),
     },
@@ -189,7 +190,13 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :merchant-loader="merchantOptionLoader"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">

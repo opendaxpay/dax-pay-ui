@@ -5,6 +5,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { PayRiskHitApi, type PayRiskHitQuery, type PayRiskHitVo } from '#/api/payment/risk/risk-hit.api';
   import { BQuery, type QueryField } from '#/components/query';
 import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
@@ -51,7 +52,7 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
       placeholder: $t('common.pleaseInput'),
     },
     {
-      type: 'string',
+      type: 'merchant',
       field: 'mchNo',
       // 商户号
       name: $t('payment.risk.hit.field.mchNo'),
@@ -113,7 +114,13 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
 <template>
   <div class="list-page-compact m-3 rounded-lg bg-background p-3">
     <a-card>
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :merchant-loader="merchantOptionLoader"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">
