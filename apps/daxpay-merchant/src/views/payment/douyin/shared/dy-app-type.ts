@@ -9,7 +9,7 @@ export type DyAppTypeCode = 'mini_program' | 'mobile_app' | 'web_app';
 
 /** 支付能力 → 兼容应用类型集合(有序, 首个为兜底优先级, 与 DyAppTypeEnum 同步) */
 const CAPABILITY_APP_TYPE_MAP: Record<string, DyAppTypeCode[]> = {
-  douyin_jsapi: ['mini_program'],
+  douyin_jsapi: ['web_app'],
   douyin_app: ['mobile_app'],
   douyin_qr: ['web_app', 'mini_program', 'mobile_app'],
   douyin_h5: ['web_app', 'mini_program', 'mobile_app'],
