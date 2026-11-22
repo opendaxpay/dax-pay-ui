@@ -15,11 +15,11 @@
     type MerchantCredentialResult,
   } from '#/api/payment/merchant/credential.api';
   import { KeyGenApi } from '#/api/payment/merchant/key-gen.api';
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
   import { PermCodes } from '#/constants/perm-codes';
   import { useFormEdit } from '#/hooks/useFormEdit';
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
+  import { useMerchantContextStore } from '#/store/merchant-context';
   import CredentialStatusTag from '#/views/payment/shared/CredentialStatusTag.vue';
 
   defineOptions({ name: 'MerchantCredentialConfig' });
@@ -28,12 +28,14 @@
   const { copy } = useClipboard();
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+  // 商户上下文(登录态即可读, 不依赖 merchant:info:view)
+  const ctxStore = useMerchantContextStore();
 
   const loading = ref(false);
   const saving = ref(false);
   // 编辑模式
   const isEditing = ref(false);
-  // 当前商户号（MerchantApi.get）
+  // 当前商户号（取商户上下文）
   const mchNo = ref('');
   // 表单数据
   const formState = ref<MerchantCredentialResult>({});
@@ -97,11 +99,11 @@
   });
 
   /**
-   * 加载当前商户信息并取 mchNo
+   * 加载当前商户上下文并取 mchNo
    */
   async function loadMerchantInfo() {
-    const { data } = await MerchantApi.get();
-    mchNo.value = data?.mchNo || '';
+    await ctxStore.load();
+    mchNo.value = ctxStore.mchNo;
   }
 
   /**

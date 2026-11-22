@@ -12,10 +12,10 @@
 
   import { DevelopAuthApi } from '#/api/payment/develop/develop-auth.api';
   import { DyMchAppApi } from '#/api/payment/douyin/mch-app.api';
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
   import { WxMchAppApi } from '#/api/payment/wx/mch-app.api';
   import { QrCode } from '#/components/qrcode';
   import { useMessage } from '#/hooks/useMessage';
+  import { useMerchantContextStore } from '#/store/merchant-context';
 
   defineOptions({ name: 'ChannelAuth' });
 
@@ -31,6 +31,8 @@
   const authType = ref<AuthType>('alipay');
 
   const { message } = useMessage();
+  // 商户上下文(登录态即可读, 不依赖 merchant:info:view)
+  const ctxStore = useMerchantContextStore();
 
   const loading = ref(false);
   const authUrl = ref<AuthUrlResult>({});
@@ -126,16 +128,15 @@
     pause();
   });
 
-  onMounted(() => {
+  onMounted(async () => {
     // 商户端: 当前登录商户固定, 自动填充 mchNo 并预载微信/抖音应用列表
-    MerchantApi.get().then(({ data }) => {
-      form.mchNo = data?.mchNo;
-      mchNameDisplay.value = data?.mchName || data?.mchNo || '';
-      if (form.mchNo) {
-        loadWxAppCandidates();
-        loadDyAppCandidates();
-      }
-    });
+    await ctxStore.load();
+    form.mchNo = ctxStore.mchNo;
+    mchNameDisplay.value = ctxStore.mchName || ctxStore.mchNo;
+    if (form.mchNo) {
+      loadWxAppCandidates();
+      loadDyAppCandidates();
+    }
   });
 
   /** 切换认证类型: 清空状态 */

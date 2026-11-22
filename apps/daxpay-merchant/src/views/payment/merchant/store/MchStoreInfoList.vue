@@ -7,11 +7,11 @@
   import { PageTitleBar } from '@daxpay/ui-biz/components/page-title-bar';
   import { ResourceAddCard, ResourceCard, ResourceCardGrid } from '@daxpay/ui-biz/components/resource-card';
 
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
   import { MchStoreInfoApi, type MchStoreInfoResult } from '#/api/payment/merchant/store.api';
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
+  import { useMerchantContextStore } from '#/store/merchant-context';
 
   import MchStoreInfoEdit from './MchStoreInfoEdit.vue';
 
@@ -28,7 +28,10 @@
   const { message } = useMessage();
   const { hasPermission } = usePermission();
 
-  // 当前商户号（MerchantApi.get，不走 URL；新增门店时传入）
+  // 商户上下文(登录态即可读, 不依赖 merchant:info:view)
+  const ctxStore = useMerchantContextStore();
+
+  // 当前商户号（取商户上下文，不走 URL；新增门店时传入）
   const mchNo = ref('');
 
   const loading = ref(false);
@@ -122,11 +125,11 @@
   }
 
   /**
-   * 加载当前商户号（新增门店时传入）
+   * 加载当前商户上下文（新增门店时传入）
    */
   async function loadMerchantInfo() {
-    const { data } = await MerchantApi.get();
-    mchNo.value = data?.mchNo || '';
+    await ctxStore.load();
+    mchNo.value = ctxStore.mchNo;
   }
 
   function handleAdd() {

@@ -9,13 +9,13 @@
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
 
   import { TerminalDeviceApi, type TerminalDeviceResult } from '#/api/payment/device/terminal.api';
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
   import { MchStoreInfoApi } from '#/api/payment/merchant/store.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
   import { normalizeRouteQueryValue } from '#/hooks/useRequiredRouteQuery';
+  import { useMerchantContextStore } from '#/store/merchant-context';
 
   import TerminalChannelDrawer from '../components/TerminalChannelDrawer.vue';
   import SystemTerminalEdit from './SystemTerminalEdit.vue';
@@ -30,7 +30,10 @@
   // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
   const actionColumnWidth = useActionColumnWidth(260);
 
-  // 当前商户号（MerchantApi.get，不走 URL；新增终端时传入）
+  // 商户上下文(登录态即可读, 不依赖 merchant:info:view)
+  const ctxStore = useMerchantContextStore();
+
+  // 当前商户号（取商户上下文，不走 URL；新增终端时传入）
   const mchNo = ref('');
 
   const loading = ref(false);
@@ -178,10 +181,10 @@
     });
   }
 
-  /** 加载当前商户号（新增终端时传入） */
+  /** 加载当前商户上下文（新增终端时传入） */
   async function loadMerchantInfo() {
-    const { data } = await MerchantApi.get();
-    mchNo.value = data?.mchNo || '';
+    await ctxStore.load();
+    mchNo.value = ctxStore.mchNo;
   }
 
   /** 加载门店下拉（门店筛选） */

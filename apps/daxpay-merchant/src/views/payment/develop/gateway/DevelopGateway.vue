@@ -18,14 +18,21 @@
 
   import { DevelopGatewayApi } from '#/api/payment/develop/develop-gateway.api';
   import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
   import { uniGatewayPrePay } from '#/api/payment/unipay/unipay-trade.api';
   import { QrCode } from '#/components/qrcode';
+  import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
+  import { usePermission } from '#/hooks/usePermission';
+  import { useMerchantContextStore } from '#/store/merchant-context';
 
   defineOptions({ name: 'DevelopGateway' });
 
   const { message, confirm } = useMessage();
+  const { hasPermission } = usePermission();
+  // 网关调试签名权限(无权限不展示提交入口, 服务端签名接口另有权限注解兜底)
+  const canSign = computed(() => hasPermission(PermCodes.Develop.Gateway.SIGN));
+  // 商户上下文(登录态即可读, 不依赖 merchant:info:view)
+  const ctxStore = useMerchantContextStore();
 
   // 表单引用(用于提交前校验)
   const formRef = ref<FormInstance>();
@@ -146,11 +153,11 @@
 
   /** 初始化下拉与默认值(商户端: 商户由登录态绑定, 就绪后加载自身应用) */
   async function initData() {
-    MerchantApi.get().then(({ data }) => {
-      form.mchNo = data?.mchNo ?? '';
-      mchNameDisplay.value = data?.mchName || data?.mchNo || '';
-      loadMerchantScope();
-    });
+    // 商户上下文(登录态即可读, 不依赖 merchant:info:view)
+    await ctxStore.load();
+    form.mchNo = ctxStore.mchNo;
+    mchNameDisplay.value = ctxStore.mchName || ctxStore.mchNo;
+    loadMerchantScope();
     if (!form.bizOrderNo) {
       genBizOrderNo();
     }
@@ -714,7 +721,7 @@
                 {{ $t('payment.develop.gateway.btn.reset') }}
               </a-button>
               <!-- 同订单号重复提交按幂等回放(提示挂在主按钮上, 避免结果面板再放一个重复入口) -->
-              <a-tooltip :title="$t('payment.develop.gateway.tip.idempotent')">
+              <a-tooltip v-if="canSign" :title="$t('payment.develop.gateway.tip.idempotent')">
                 <a-button
                   danger
                   size="large"

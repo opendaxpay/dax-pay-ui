@@ -12,12 +12,12 @@
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
 
   import { MerchantUserApi, type MerchantUserResult } from '#/api/payment/merchant/merchant-user.api';
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { ResetPasswordModal } from '#/components/reset-password';
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
+  import { useMerchantContextStore } from '#/store/merchant-context';
 
   import MerchantUserAdd from './add/MerchantUserAdd.vue';
   import MerchantUserEdit from './edit/MerchantUserEdit.vue';
@@ -36,7 +36,10 @@
   const userStore = useUserStore();
   const currentUserId = computed(() => userStore.userInfo?.id);
 
-  // 当前商户号（由 MerchantApi.get 取得，不走 URL）
+  // 商户上下文(登录态即可读, 不依赖 merchant:info:view)
+  const ctxStore = useMerchantContextStore();
+
+  // 当前商户号（取商户上下文，不走 URL）
   const mchNo = ref('');
 
   // 表格引用
@@ -87,8 +90,8 @@
   onMounted(async () => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
     // 后端 page 不强制 mchNo，商户端必须显式传入当前商户号，避免跨商户串数据
-    const { data } = await MerchantApi.get();
-    mchNo.value = data?.mchNo || '';
+    await ctxStore.load();
+    mchNo.value = ctxStore.mchNo;
     if (!mchNo.value) {
       message.error($t('common.loadFailed'));
       return;

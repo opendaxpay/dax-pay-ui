@@ -8,10 +8,10 @@
   import { ResourceAddCard, ResourceCard, ResourceCardGrid } from '@daxpay/ui-biz/components/resource-card';
 
   import { MchAppInfoApi, type MchAppInfoResult } from '#/api/payment/merchant/mch-app-info.api';
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
   import { PermCodes } from '#/constants/perm-codes';
   import { usePermission } from '#/hooks/usePermission';
   import useTablePage from '#/hooks/useTablePage';
+  import { useMerchantContextStore } from '#/store/merchant-context';
 
   import MchAppInfoEdit from './MchAppInfoEdit.vue';
 
@@ -20,7 +20,10 @@
   const router = useRouter();
   const { hasPermission } = usePermission();
 
-  // 当前商户号（MerchantApi.get，不走 URL；新增应用时传入）
+  // 商户上下文(登录态即可读, 不依赖 merchant:info:view)
+  const ctxStore = useMerchantContextStore();
+
+  // 当前商户号（取商户上下文，不走 URL；新增应用时传入）
   const mchNo = ref('');
   const appEditRef = ref<InstanceType<typeof MchAppInfoEdit>>();
 
@@ -87,13 +90,11 @@
   }
 
   /**
-   * 加载当前商户号（新增应用时传入）
+   * 加载当前商户上下文（新增应用时传入）
    */
   async function loadMerchantInfo() {
-    const { data } = await MerchantApi.get();
-    if (data) {
-      mchNo.value = data.mchNo || '';
-    }
+    await ctxStore.load();
+    mchNo.value = ctxStore.mchNo;
   }
 
   /**
