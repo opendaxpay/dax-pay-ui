@@ -202,15 +202,21 @@
     emit('change', item);
   }
 
-  /** 下拉项视图(extraOptions 的 data 为空, 走纯文本) */
+  /**
+   * 下拉项视图(extraOptions 的 data 为空, 走纯文本)
+   *
+   * antdv-next 的 optionRender 插槽参数是扁平选项 { label, value, data: 原始选项 },
+   * 商户数据在 option.data.data, 这里兼容扁平项与原始选项两种形态。
+   */
   function optionView(option: any) {
-    const item = option?.data as MerchantOptionItem | undefined;
-    if (!item) {
+    const raw = option?.data;
+    const item = (raw?.data ?? raw) as MerchantOptionItem | undefined;
+    if (!item?.mchNo) {
       return undefined;
     }
     return {
       disabled: item.status === 'disabled',
-      mchName: item.mchName,
+      mchName: item.mchName || item.mchNo,
       mchNo: item.mchNo,
     };
   }
