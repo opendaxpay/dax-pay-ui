@@ -63,15 +63,16 @@
 
   /**
    * 功能卡片（权限过滤后展示），视觉对齐商户工作台
+   * 按收款业务阶段分组: 收款路由(走哪个通道) → 收款场景(从哪个入口付) → 对外对接(协议接入) → 支付后服务(播报/设备) → 应用管理
    * 危险操作卡（删除/取消默认）在数据侧直接标记 danger/active
    */
   const functionCards = computed((): WorkbenchTileGroup[] => {
     const groups: WorkbenchTileGroup[] = [];
 
-    // 支付配置: 收款链路本身——走哪个通道商户、网关与码牌路由、收银台展示、对外协议接入
-    const paymentCards: WorkbenchTile[] = [];
+    // 收款路由: 钱走哪个通道商户、哪个环境（通道路由 + 网关支付路由）
+    const routeCards: WorkbenchTile[] = [];
     if (hasPermission(PermCodes.Merchant.AppRoute.VIEW)) {
-      paymentCards.push({
+      routeCards.push({
         key: 'payRoute',
         title: $t('payment.merchant.app.app.payRoute'),
         icon: 'ant-design:node-index-outlined',
@@ -79,24 +80,44 @@
       });
     }
     if (hasPermission(PermCodes.Merchant.GatewayPayConfig.VIEW)) {
-      paymentCards.push({
+      routeCards.push({
         key: 'gatewayPayConfig',
         title: $t('payment.merchant.app.app.gatewayPayConfig'),
         icon: 'ant-design:qrcode-outlined',
         description: $t('payment.merchant.app.app.gatewayPayConfigDesc'),
       });
     }
+    if (routeCards.length > 0) {
+      groups.push({
+        group: $t('payment.merchant.app.app.groupRoute'),
+        color: 'green',
+        cards: routeCards,
+      });
+    }
+
+    // 收款场景: 顾客从哪个收款入口付（收银台）
+    const sceneCards: WorkbenchTile[] = [];
     if (hasPermission(PermCodes.Merchant.GatewayCashier.VIEW)) {
-      paymentCards.push({
+      sceneCards.push({
         key: 'cashier',
         title: $t('payment.merchant.app.app.cashierConfig'),
         icon: 'ant-design:desktop-outlined',
         description: $t('payment.merchant.app.app.cashierConfigDesc'),
       });
     }
+    if (sceneCards.length > 0) {
+      groups.push({
+        group: $t('payment.merchant.app.app.groupScene'),
+        color: 'orange',
+        cards: sceneCards,
+      });
+    }
+
+    // 对外对接: 入站协议兼容（易支付）
+    const integrationCards: WorkbenchTile[] = [];
     // 易支付协议配置：subpage /payment/merchant/easypay?mchNo&appId
     if (hasPermission(PermCodes.Merchant.EasyPay.VIEW)) {
-      paymentCards.push({
+      integrationCards.push({
         key: 'easypay',
         // 卡片标题与菜单 i18n_key 一致
         title: $t('menu.payment.merchant.easypay'),
@@ -104,18 +125,18 @@
         description: $t('payment.merchant.app.easypay.desc'),
       });
     }
-    if (paymentCards.length > 0) {
+    if (integrationCards.length > 0) {
       groups.push({
-        group: $t('payment.merchant.app.app.groupConfig'),
-        color: 'green',
-        cards: paymentCards,
+        group: $t('payment.merchant.app.app.groupIntegration'),
+        color: 'blue',
+        cards: integrationCards,
       });
     }
 
-    // 虚拟设备: 收款之后的联动——本商户虚拟设备(手机 APP 变云音箱/云打印)
-    const deviceCards: WorkbenchTile[] = [];
+    // 支付后服务: 支付成功之后的联动——虚拟设备(手机 APP 变云音箱/云打印)与收款播报配置
+    const afterPayCards: WorkbenchTile[] = [];
     if (hasPermission(PermCodes.Device.Virtual.VIEW)) {
-      deviceCards.push({
+      afterPayCards.push({
         key: 'virtualDevice',
         // 虚拟设备 — 标题与菜单 i18n_key 一致(跳设备列表页, URL 带 mchNo 预置该商户筛选)
         title: $t('menu.device.virtual'),
@@ -128,18 +149,18 @@
     }
     // 收款播报配置: 弹窗(播报/打印开关 + 门店严格匹配 + 打印版式), 按应用维度独立保存
     if (hasPermission(PermCodes.Merchant.App.VIEW)) {
-      deviceCards.push({
+      afterPayCards.push({
         key: 'deviceConfig',
         title: $t('payment.device.virtual.appConfig.title'),
         icon: 'ant-design:notification-outlined',
         description: $t('payment.device.virtual.appConfig.broadcastHint'),
       });
     }
-    if (deviceCards.length > 0) {
+    if (afterPayCards.length > 0) {
       groups.push({
-        group: $t('payment.merchant.app.app.groupDevice'),
+        group: $t('payment.merchant.app.app.groupAfterPay'),
         color: 'purple',
-        cards: deviceCards,
+        cards: afterPayCards,
       });
     }
 
@@ -179,7 +200,7 @@
     if (manageCards.length > 0) {
       groups.push({
         group: $t('payment.merchant.app.app.groupManage'),
-        color: 'blue',
+        color: 'gray',
         cards: manageCards,
       });
     }

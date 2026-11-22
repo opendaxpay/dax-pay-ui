@@ -1,4 +1,4 @@
-// 网关支付配置深度（与后端 AggregateConfigLevelEnum 对齐, 码牌/聚合共用）
+// 网关支付路由深度（与后端 AggregateConfigLevelEnum 对齐, 码牌/聚合共用）
 export const GW_LEVEL = {
   AUTO: 'auto',
   METHOD: 'method',

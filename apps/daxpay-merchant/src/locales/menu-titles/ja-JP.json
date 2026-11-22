@@ -41,7 +41,7 @@
   "menu.plugin.easypay": "EasyPay",
   "menu.plugin.easypay.order": "EasyPay注文",
   "menu.plugin.easypay.refund": "EasyPay返金",
-  "menu.payment.merchant.gatewayPayConfig": "ゲートウェイ支払い設定",
+  "menu.payment.merchant.gatewayPayConfig": "ゲートウェイ支払いルーティング",
   "menu.trade.transfer": "送金注文",
   "menu.trade.transfer.wechat": "WeChat送金",
   "menu.trade.transfer.alipay": "Alipay送金",

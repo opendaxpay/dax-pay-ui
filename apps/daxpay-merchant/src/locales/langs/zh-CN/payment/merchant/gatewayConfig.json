@@ -1,12 +1,12 @@
 {
   "gatewayConfig": {
-    "title": "网关支付配置",
+    "title": "网关支付路由",
     "editModeLabel": "配置模式",
     "methodPlaceholder": "请选择支付方式",
     "channelMerchantPlaceholder": "请选择通道商户",
     "capabilityPlaceholder": "请选择支付能力",
-    "saveConfirm": "确定要保存网关支付配置吗?",
-    "missingAppContext": "请从应用管理进入网关支付配置",
+    "saveConfirm": "确定要保存网关支付路由吗?",
+    "missingAppContext": "请从应用管理进入网关支付路由",
     "levelActive": "生效中",
     "clientEnvs": {
       "alipay": "支付宝环境",

@@ -3,11 +3,11 @@ import type { BaseEntity, ChannelMchOption, LabelValue, Result } from '#/types/w
 import { defHttp } from '#/api/request';
 
 /**
- * 网关支付配置 API(码牌/聚合共用)
+ * 网关支付路由 API(码牌/聚合共用)
  * 对接后端 GatewayPayConfigAdminController
  */
 export const GatewayPayConfigApi = {
-  /** 按应用查询网关支付配置 */
+  /** 按应用查询网关支付路由 */
   getByAppId(appId: string): Promise<Result<GatewayPayConfigResult>> {
     return defHttp.get({
       url: '/admin/gateway/pay-config/get-by-app-id',
@@ -15,7 +15,7 @@ export const GatewayPayConfigApi = {
     });
   },
 
-  /** 保存或更新网关支付配置 */
+  /** 保存或更新网关支付路由 */
   saveOrUpdate(data: GatewayPayConfigParam): Promise<Result<void>> {
     return defHttp.post({
       url: '/admin/gateway/pay-config/save-or-update',
@@ -48,7 +48,7 @@ export const GatewayPayConfigApi = {
   },
 };
 
-/** 网关支付配置结果 */
+/** 网关支付路由结果 */
 export interface GatewayPayConfigResult extends BaseEntity {
   appId?: string;
   mchNo?: string;
@@ -69,7 +69,7 @@ export interface GatewayPayClientEnvResult {
   capability?: string;
 }
 
-/** 网关支付配置参数 */
+/** 网关支付路由参数 */
 export interface GatewayPayConfigParam {
   mchNo: string;
   appId: string;

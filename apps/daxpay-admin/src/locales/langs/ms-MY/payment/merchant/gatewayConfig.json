@@ -1,12 +1,12 @@
 {
   "gatewayConfig": {
-    "title": "Gateway Pay Config",
+    "title": "Laluan Pembayaran Gateway",
     "editModeLabel": "Config mode",
     "methodPlaceholder": "Select pay method",
     "channelMerchantPlaceholder": "Select channel merchant",
     "capabilityPlaceholder": "Select capability",
-    "saveConfirm": "Save gateway pay config?",
-    "missingAppContext": "Open this page from app management",
+    "saveConfirm": "Simpan laluan pembayaran Gateway?",
+    "missingAppContext": "Buka halaman ini dari pengurusan aplikasi",
     "levelActive": "Active",
     "clientEnvs": {
       "alipay": "Alipay",

@@ -1,12 +1,12 @@
 {
   "gatewayConfig": {
-    "title": "Gateway Pay Config",
+    "title": "Định tuyến thanh toán Gateway",
     "editModeLabel": "Config mode",
     "methodPlaceholder": "Select pay method",
     "channelMerchantPlaceholder": "Select channel merchant",
     "capabilityPlaceholder": "Select capability",
-    "saveConfirm": "Save gateway pay config?",
-    "missingAppContext": "Open this page from app management",
+    "saveConfirm": "Lưu định tuyến thanh toán Gateway?",
+    "missingAppContext": "Mở trang này từ quản lý ứng dụng",
     "levelActive": "Active",
     "clientEnvs": {
       "alipay": "Alipay",

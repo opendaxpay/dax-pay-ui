@@ -1,11 +1,11 @@
 {
   "gatewayConfig": {
-    "title": "Gateway Pay Config",
+    "title": "Gateway Pay Routing",
     "editModeLabel": "Config mode",
     "methodPlaceholder": "Select pay method",
     "channelMerchantPlaceholder": "Select channel merchant",
     "capabilityPlaceholder": "Select capability",
-    "saveConfirm": "Save gateway pay config?",
+    "saveConfirm": "Save gateway pay routing?",
     "missingAppContext": "Open this page from app management",
     "levelActive": "Active",
     "clientEnvs": {

@@ -102,7 +102,7 @@
   "menu.plugin.easypay": "EasyPay",
   "menu.plugin.easypay.order": "Pesanan EasyPay",
   "menu.plugin.easypay.refund": "Pengembalian EasyPay",
-  "menu.payment.merchant.gatewayPayConfig": "Konfigurasi Pembayaran Gateway",
+  "menu.payment.merchant.gatewayPayConfig": "Perutean Pembayaran Gateway",
   "menu.payment.merchant.productAuth": "Otorisasi Produk",
   "menu.trade.transfer": "Pesanan Transfer",
   "menu.trade.transfer.wechat": "Transfer WeChat",

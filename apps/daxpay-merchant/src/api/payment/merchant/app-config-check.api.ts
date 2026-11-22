@@ -28,7 +28,7 @@ export interface AppConfigCheckBlock {
 export interface AppConfigCheckResult {
   /** 收银台配置 */
   cashier: AppConfigCheckBlock;
-  /** 网关支付配置（聚合支付/码牌） */
+  /** 网关支付路由（聚合支付/码牌） */
   gatewayPayConfig: AppConfigCheckBlock;
   /** 支付路由配置 */
   payRoute: AppConfigCheckBlock;

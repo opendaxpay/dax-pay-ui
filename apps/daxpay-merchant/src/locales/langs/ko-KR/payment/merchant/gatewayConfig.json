@@ -1,12 +1,12 @@
 {
   "gatewayConfig": {
-    "title": "Gateway Pay Config",
+    "title": "게이트웨이 결제 라우팅",
     "editModeLabel": "Config mode",
     "methodPlaceholder": "Select pay method",
     "channelMerchantPlaceholder": "Select channel merchant",
     "capabilityPlaceholder": "Select capability",
-    "saveConfirm": "Save gateway pay config?",
-    "missingAppContext": "Open this page from app management",
+    "saveConfirm": "게이트웨이 결제 라우팅을 저장할까요?",
+    "missingAppContext": "앱 관리에서 게이트웨이 결제 라우팅으로 진입하세요",
     "levelActive": "Active",
     "clientEnvs": {
       "alipay": "Alipay",

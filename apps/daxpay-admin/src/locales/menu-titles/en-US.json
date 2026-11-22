@@ -102,7 +102,7 @@
   "menu.plugin.easypay": "EasyPay",
   "menu.plugin.easypay.order": "EasyPay Orders",
   "menu.plugin.easypay.refund": "EasyPay Refunds",
-  "menu.payment.merchant.gatewayPayConfig": "Gateway Pay Config",
+  "menu.payment.merchant.gatewayPayConfig": "Gateway Pay Routing",
   "menu.payment.merchant.productAuth": "Product Authorization",
   "menu.trade.transfer": "Transfer Orders",
   "menu.trade.transfer.wechat": "WeChat Transfer",
