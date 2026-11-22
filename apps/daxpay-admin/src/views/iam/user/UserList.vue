@@ -211,11 +211,11 @@
           label: $t('iam.user.action.resetPassword'),
           disabled: !hasPermission(PermCodes.Iam.User.RESET_PASSWORD),
         },
-        // 三方绑定
+        // 三方绑定(内置超管的安全凭证不可由运营端代解绑, 后端同拦)
         {
           key: 'socialBind',
           label: $t('iam.user.action.socialBind'),
-          disabled: !hasPermission(PermCodes.Iam.User.VIEW),
+          disabled: !hasPermission(PermCodes.Iam.User.VIEW) || !!row.administrator,
         },
         { type: 'divider' },
         // 封禁(内置超管后端同拦: 登录链跳过状态检查, 封禁只会造成矛盾态)
@@ -635,7 +635,7 @@
       @ok="queryPage"
     />
     <UserRoleAssign ref="userRoleAssignRef" @ok="queryPage" />
-    <UserSocialBind ref="userSocialBindRef" />
+    <UserSocialBind ref="userSocialBindRef" :can-unbind="hasPermission(PermCodes.Iam.User.MANAGE)" />
 
     <!-- 删除确认: 输入用户姓名才可执行(强确认, 与主体侧删除用户同款范式) -->
     <a-modal

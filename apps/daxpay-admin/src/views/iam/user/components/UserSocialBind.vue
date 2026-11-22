@@ -12,6 +12,9 @@
 
   defineOptions({ name: 'UserSocialBind' });
 
+  /** 是否允许解绑(调用方按用户管理 MANAGE 权限传入); 内置超管由调用方置灰 */
+  withDefaults(defineProps<{ canUnbind?: boolean }>(), { canUnbind: false });
+
   const { message, confirm } = useMessage();
 
   /** 抽屉可见性 */
@@ -124,7 +127,7 @@
           </div>
           <div>
             <a-button
-              v-if="findBind(platform.source)"
+              v-if="findBind(platform.source) && canUnbind"
               danger
               size="small"
               @click="handleUnbind(platform.source, findBind(platform.source)?.username)"
