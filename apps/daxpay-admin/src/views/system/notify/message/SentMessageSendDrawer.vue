@@ -108,8 +108,14 @@
       level: formData.level,
     })
       .then((res) => {
-        // 发送成功, 共投递 N 条
-        message.success($t('system.notify.message.sendSuccess', { count: res.data ?? 0 }));
+        // 投递报告: 目标数与实际投递数不一致时(如超单次上限截断)按警告提示, 全量投递按成功提示
+        const targetCount = res.data?.targetCount ?? 0;
+        const deliveredCount = res.data?.deliveredCount ?? 0;
+        if (targetCount === deliveredCount) {
+          message.success($t('system.notify.message.sendSuccess', { count: deliveredCount }));
+        } else {
+          message.warning($t('system.notify.message.sendPartial', { target: targetCount, delivered: deliveredCount }));
+        }
         open.value = false;
         emit('success');
       })

@@ -9,7 +9,7 @@ export const NotifyMessageApi = {
   /**
    * 发送站内消息(按商户管理员/指定用户定向投递)
    */
-  send(data: NotifyMessageSendParam): Promise<Result<number>> {
+  send(data: NotifyMessageSendParam): Promise<Result<NotifySendReport>> {
     return defHttp.post({ url: '/notify/message/send', data });
   },
   /**
@@ -17,6 +17,18 @@ export const NotifyMessageApi = {
    */
   page(params: NotifyMessageQuery): Promise<Result<PageResult<NotifyMessageRecord>>> {
     return defHttp.get({ url: '/notify/message/page', params });
+  },
+  /**
+   * 撤回站内消息(按批次号整批撤回, 撤回后所有收件人不再可见)
+   */
+  revoke(bizNo: string): Promise<Result<void>> {
+    return defHttp.post({ url: '/notify/message/revoke', data: { bizNo } });
+  },
+  /**
+   * 收件人明细分页查询(按批次号, 可按阅读状态筛选)
+   */
+  recipientPage(params: NotifyMessageRecipientQuery): Promise<Result<PageResult<NotifyMessageRecipientRecord>>> {
+    return defHttp.get({ url: '/notify/message/recipient-page', params });
   },
 };
 
@@ -48,6 +60,10 @@ export interface NotifyMessageQuery {
   senderId?: string;
   /** 标题关键字 */
   keyword?: string;
+  /** 消息类型(空=全部; manual=手工发送; system=系统消息) */
+  bizType?: string;
+  /** 撤回状态(true已撤回/false未撤回, 为空查全部) */
+  revoked?: boolean;
   /** 当前页 */
   current?: number;
   /** 每页大小 */
@@ -60,6 +76,10 @@ export interface NotifyMessageQuery {
 export interface NotifyMessageRecord extends BaseEntity {
   /** 批次号(一次发送共享) */
   bizNo?: string;
+  /** 消息类型(manual=手工发送; system=系统消息) */
+  bizType?: string;
+  /** 消息类型名称 */
+  bizTypeDesc?: string;
   /** 标题 */
   title?: string;
   /** 正文 */
@@ -72,8 +92,56 @@ export interface NotifyMessageRecord extends BaseEntity {
   senderId?: string;
   /** 发送人端编码(admin运营) */
   senderClient?: string;
+  /** 发送人名称(系统消息为空) */
+  senderName?: string;
+  /** 是否已撤回 */
+  revoked?: boolean;
   /** 收件人数 */
   recipientCount?: number;
   /** 已读人数 */
   readCount?: number;
+}
+
+/**
+ * 站内消息投递报告
+ */
+export interface NotifySendReport {
+  /** 目标收件人数(解析去重后, 含被上限截断的部分) */
+  targetCount?: number;
+  /** 实际投递行数 */
+  deliveredCount?: number;
+  /** 未全量投递原因(截断/解析渲染失败等, 全量投递为空) */
+  failReason?: string;
+}
+
+/**
+ * 收件人明细查询参数
+ */
+export interface NotifyMessageRecipientQuery {
+  /** 批次号 */
+  bizNo: string;
+  /** 阅读状态(read已读/unread未读, 为空查全部) */
+  readState?: 'read' | 'unread';
+  /** 当前页 */
+  current?: number;
+  /** 每页大小 */
+  size?: number;
+}
+
+/**
+ * 收件人明细行
+ */
+export interface NotifyMessageRecipientRecord {
+  /** 收件用户ID */
+  userId?: string;
+  /** 用户名称(收件人被删除时为空) */
+  userName?: string;
+  /** 登录账号 */
+  username?: string;
+  /** 接收方端编码(admin运营/merchant商户) */
+  clientCode?: string;
+  /** 是否已读 */
+  isRead?: boolean;
+  /** 阅读时间 */
+  readTime?: string;
 }
