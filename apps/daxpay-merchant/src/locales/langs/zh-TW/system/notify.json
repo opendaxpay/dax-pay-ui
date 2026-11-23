@@ -22,5 +22,6 @@
   "readAllSuccess": "已全部標記為已讀",
   "categoryNotice": "系統公告",
   "categoryMch": "商戶",
-  "categoryTrade": "交易"
+  "categoryTrade": "交易",
+  "actionProcess": "去處理"
 }

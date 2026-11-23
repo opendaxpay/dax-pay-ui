@@ -22,5 +22,6 @@
   "readAllSuccess": "ทำเครื่องหมายว่าอ่านแล้วทั้งหมด",
   "categoryNotice": "ประกาศระบบ",
   "categoryMch": "ร้านค้า",
-  "categoryTrade": "ธุรกรรม"
+  "categoryTrade": "ธุรกรรม",
+  "actionProcess": "ดำเนินการ"
 }

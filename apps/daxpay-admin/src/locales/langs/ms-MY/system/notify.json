@@ -191,5 +191,13 @@
     "sceneResetNotice": "Notis set semula kata laluan",
     "sceneUnbindCode": "Kod penyahikatan e-mel",
     "sceneUnbindNotice": "Pemberitahuan penyahikatan e-mel"
-  }
+  },
+  "actionProcess": "Untuk Diproses",
+  "noticeSettings": "Tetapan pengumuman",
+  "noticeDetailTitle": "Butiran pengumuman",
+  "noticeDraftTip": "Pengumuman ini masih draf dan tidak kelihatan kepada pengguna sehingga diterbitkan",
+  "noticeOfflineTip": "Pengumuman ini telah diambil luar talian dan tidak kelihatan kepada pengguna",
+  "lastModified": "Kali terakhir diubah",
+  "instantEffective": "Berkuat kuasa segera",
+  "permanentValid": "Kekal sah"
 }

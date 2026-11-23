@@ -22,6 +22,8 @@ export const NotifyUserApi = {
     level?: string;
     /** 是否只看未读 */
     onlyUnread?: boolean;
+    /** 通知类型(notice公告/message个人消息, 为空=全部) */
+    type?: string;
   }): Promise<Result<NotifyNoticeBrief[]>> {
     return defHttp.get({ url: '/notify/user/page', params });
   },

@@ -191,5 +191,13 @@
     "sceneResetNotice": "Pemberitahuan reset kata sandi",
     "sceneUnbindCode": "Kode pelepasan email",
     "sceneUnbindNotice": "Pemberitahuan pelepasan email"
-  }
+  },
+  "actionProcess": "Tindak Lanjuti",
+  "noticeSettings": "Pengaturan pengumuman",
+  "noticeDetailTitle": "Detail pengumuman",
+  "noticeDraftTip": "Pengumuman ini masih draf dan tidak terlihat oleh pengguna sebelum diterbitkan",
+  "noticeOfflineTip": "Pengumuman ini sudah offline dan tidak terlihat oleh pengguna",
+  "lastModified": "Terakhir diubah",
+  "instantEffective": "Berlaku segera",
+  "permanentValid": "Berlaku permanen"
 }

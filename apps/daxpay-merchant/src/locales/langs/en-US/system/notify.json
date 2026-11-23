@@ -22,5 +22,6 @@
   "readAllSuccess": "All marked as read",
   "categoryNotice": "System Notice",
   "categoryMch": "Merchant",
-  "categoryTrade": "Trade"
+  "categoryTrade": "Trade",
+  "actionProcess": "Handle Now"
 }

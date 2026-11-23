@@ -191,5 +191,13 @@
     "sceneResetNotice": "Password reset notification",
     "sceneUnbindCode": "Email unbind code",
     "sceneUnbindNotice": "Email unbind notice"
-  }
+  },
+  "actionProcess": "Handle Now",
+  "noticeSettings": "Notice Settings",
+  "noticeDetailTitle": "Notice Details",
+  "noticeDraftTip": "This notice is a draft and will not be visible to users until published",
+  "noticeOfflineTip": "This notice is offline and not visible to users",
+  "lastModified": "Last Modified",
+  "instantEffective": "Effective Immediately",
+  "permanentValid": "Valid Permanently"
 }

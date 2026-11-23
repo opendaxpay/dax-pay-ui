@@ -34,12 +34,14 @@
   const detailOpen = ref(false);
   // 查看目标(通知类型 + 主键), 正文由弹窗组件内独立请求详情接口
   const viewTarget = ref<null | { id: string; type: string }>(null);
+  // 列表已知标题, 详情返回前即时展示
+  const detailTitle = ref('');
 
   /** 拉取可见公告(与顶栏铃铛、通知中心同源: 后端只返回已发布且在生效时间窗内、未被忽略的公告) */
   async function load() {
     loading.value = true;
-    // /notify/user/page 为公告 + 个人消息聚合列表, 工作台卡片只展示公告, 取最新 20 条
-    const { data } = await NotifyUserApi.page();
+    // 通知聚合列表按类型收窄为公告, 工作台卡片只展示公告, 取最新 20 条
+    const { data } = await NotifyUserApi.page({ type: 'notice' });
     records.value = (data ?? []).filter((item) => item.type === 'notice').slice(0, 20);
     loading.value = false;
   }
@@ -55,6 +57,7 @@
   function openDetail(row: NotifyNoticeBrief) {
     if (!row?.id) return;
     viewTarget.value = { id: String(row.id), type: row.type ?? 'notice' };
+    detailTitle.value = row.title ?? '';
     detailOpen.value = true;
     // 查看即读：未读则标记，store.markRead 内部会刷新未读徽标
     if (!row.isRead && row.type) {
@@ -118,7 +121,7 @@
     </ul>
 
     <!-- 公告正文查看弹窗（与顶栏铃铛、通知中心共用标准版组件：元信息 + 完整正文） -->
-    <NotifyDetailModal v-model:open="detailOpen" :target="viewTarget" />
+    <NotifyDetailModal v-model:open="detailOpen" :target="viewTarget" :detail-title="detailTitle" />
   </a-card>
 </template>
 

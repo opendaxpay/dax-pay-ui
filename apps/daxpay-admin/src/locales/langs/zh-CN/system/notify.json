@@ -191,5 +191,13 @@
     "sceneResetNotice": "密码重置成功通知",
     "sceneUnbindCode": "邮箱解绑验证码",
     "sceneUnbindNotice": "邮箱解绑通知"
-  }
+  },
+  "actionProcess": "去处理",
+  "noticeSettings": "公告设置",
+  "noticeDetailTitle": "公告详情",
+  "noticeDraftTip": "当前公告为草稿，发布前用户不可见",
+  "noticeOfflineTip": "当前公告已下线，用户不可见",
+  "lastModified": "最后修改",
+  "instantEffective": "立即生效",
+  "permanentValid": "永久有效"
 }

@@ -191,5 +191,13 @@
     "sceneResetNotice": "비밀번호 재설정 알림",
     "sceneUnbindCode": "이메일 해제 코드",
     "sceneUnbindNotice": "이메일 해제 알림"
-  }
+  },
+  "actionProcess": "처리하기",
+  "noticeSettings": "공지 설정",
+  "noticeDetailTitle": "공지 상세",
+  "noticeDraftTip": "이 공지는 초안이며 게시 전까지 사용자에게 표시되지 않습니다",
+  "noticeOfflineTip": "이 공지는 게시 중단되어 사용자에게 표시되지 않습니다",
+  "lastModified": "최종 수정",
+  "instantEffective": "즉시 적용",
+  "permanentValid": "영구 유효"
 }

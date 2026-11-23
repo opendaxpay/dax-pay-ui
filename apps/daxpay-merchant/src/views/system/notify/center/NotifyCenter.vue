@@ -39,6 +39,8 @@
   const detailOpen = ref(false);
   // 详情查看目标(类型 + id), 正文由组件内请求完整详情
   const viewTarget = ref<null | { id: string; type: string }>(null);
+  // 列表已知标题, 详情返回前即时展示
+  const detailTitle = ref('');
 
   /**
    * 类型文本
@@ -109,6 +111,7 @@
   function handleView(row: NotifyNoticeBrief) {
     if (!row.type || !row.id) return;
     viewTarget.value = { id: row.id, type: row.type };
+    detailTitle.value = row.title ?? '';
     detailOpen.value = true;
     // 以列表行阅读状态判定, 未读则标记(标记用原 row 的 type/id)
     if (!row.isRead) {
@@ -258,6 +261,6 @@
     </div>
 
     <!-- 正文详情(共用组件: 元信息 + 完整正文) -->
-    <NotifyDetailModal v-model:open="detailOpen" :target="viewTarget" />
+    <NotifyDetailModal v-model:open="detailOpen" :target="viewTarget" :detail-title="detailTitle" />
   </div>
 </template>

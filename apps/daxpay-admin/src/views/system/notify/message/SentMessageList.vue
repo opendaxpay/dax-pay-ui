@@ -9,6 +9,7 @@
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
+  import { NoticeDetailContent } from '@daxpay/ui-biz/components/notice';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
 
   import { NotifyMessageApi } from '#/api/system/notify/message.api';
@@ -468,10 +469,12 @@
           </a-descriptions-item>
         </a-descriptions>
       </div>
-      <!-- 正文: 保留换行展示 -->
+      <!-- 正文: 保留换行展示, 与公告阅读态同一套文章排版(管理字段已在 descriptions 展示) -->
       <div class="message-content">
         <div class="message-content__title">{{ $t('system.notify.content') }}</div>
-        <div class="message-content__body">{{ detailModal.record.content || '-' }}</div>
+        <NoticeDetailContent :show-meta="false" :min-height="0">
+          <div class="message-content__body">{{ detailModal.record.content || '-' }}</div>
+        </NoticeDetailContent>
       </div>
     </a-drawer>
 

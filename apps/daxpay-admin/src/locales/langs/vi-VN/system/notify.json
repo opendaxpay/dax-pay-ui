@@ -191,5 +191,13 @@
     "sceneResetNotice": "Thông báo đặt lại mật khẩu",
     "sceneUnbindCode": "Mã gỡ bỏ email",
     "sceneUnbindNotice": "Thông báo gỡ bỏ email"
-  }
+  },
+  "actionProcess": "Xử lý",
+  "noticeSettings": "Cài đặt thông báo",
+  "noticeDetailTitle": "Chi tiết thông báo",
+  "noticeDraftTip": "Thông báo này là bản nháp, người dùng sẽ không thấy cho đến khi phát hành",
+  "noticeOfflineTip": "Thông báo này đã ngừng hiển thị, người dùng sẽ không thấy",
+  "lastModified": "Sửa đổi cuối",
+  "instantEffective": "Có hiệu lực ngay",
+  "permanentValid": "Có hiệu lực vĩnh viễn"
 }

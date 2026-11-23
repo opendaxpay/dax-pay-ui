@@ -36,6 +36,8 @@
   // 铃铛"查看正文"弹窗(正文由组件内请求完整详情)
   const detailOpen = ref(false);
   const viewTarget = ref<null | { id: string; type: string }>(null);
+  // 列表已知标题, 详情返回前即时展示
+  const detailTitle = ref('');
 
   // 通知项(公告 + 个人消息), 适配铃铛组件结构
   const notifications = computed<NotificationItem[]>(() =>
@@ -105,6 +107,7 @@
   function handleView(item: NotificationItem) {
     if (!item.type || !item.id) return;
     viewTarget.value = { id: String(item.id), type: item.type };
+    detailTitle.value = item.title;
     detailOpen.value = true;
     if (!item.isRead) {
       notifyStore.markRead(item.type, String(item.id));
@@ -180,6 +183,6 @@
     </template>
   </BasicLayout>
   <!-- 铃铛通知正文查看弹窗(与通知中心列表页共用同一详情组件) -->
-  <NotifyDetailModal v-model:open="detailOpen" :target="viewTarget" />
+  <NotifyDetailModal v-model:open="detailOpen" :target="viewTarget" :detail-title="detailTitle" />
   <AiAssistantDrawer v-model:open="aiAssistantOpen" />
 </template>

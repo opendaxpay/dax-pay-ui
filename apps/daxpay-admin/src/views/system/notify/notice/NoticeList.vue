@@ -15,6 +15,7 @@
   import { usePermission } from '#/hooks/usePermission';
 
   import NoticeEdit from './NoticeEdit.vue';
+  import NoticePreviewDrawer from './NoticePreviewDrawer.vue';
   import NoticeReadDrawer from './NoticeReadDrawer.vue';
 
   const { confirm, message } = useMessage();
@@ -69,6 +70,10 @@
   const readDrawerVisible = ref(false);
   const readNotice = ref<NotifyNotice | null>(null);
 
+  // 查看预览抽屉(阅读态正文 + 公告设置)
+  const previewOpen = ref(false);
+  const previewNoticeId = ref<string>();
+
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
     queryPage();
@@ -119,10 +124,22 @@
   }
 
   /**
-   * 查看
+   * 查看(阅读态预览 + 公告设置)
    */
   function handleView(row: any) {
-    noticeEdit.value.init(row.id, FormEditType.Show);
+    if (!row.id) {
+      return;
+    }
+    previewNoticeId.value = row.id;
+    previewOpen.value = true;
+  }
+
+  /**
+   * 从预览抽屉进入编辑
+   */
+  function handlePreviewEdit(id: string) {
+    previewOpen.value = false;
+    noticeEdit.value.init(id, FormEditType.Edit);
   }
 
   /**
@@ -186,6 +203,8 @@
    * 查看已读回执(统计 + 明细分页)
    */
   function handleReadStat(row: NotifyNotice) {
+    // 从预览抽屉进入时先关预览, 避免两层抽屉叠加
+    previewOpen.value = false;
     readNotice.value = row;
     readDrawerVisible.value = true;
   }
@@ -352,6 +371,16 @@
     </div>
 
     <NoticeEdit ref="noticeEdit" @ok="queryPage" />
+
+    <!-- 公告查看: 阅读态正文 + 公告设置 -->
+    <NoticePreviewDrawer
+      v-model:open="previewOpen"
+      :notice-id="previewNoticeId"
+      :can-edit="hasPermission(PermCodes.System.Notify.MANAGE)"
+      :can-read-stat="hasPermission(PermCodes.System.Notify.PUBLISH)"
+      @edit="handlePreviewEdit"
+      @read-stat="handleReadStat"
+    />
 
     <!-- 已读回执抽屉(统计 + 明细分页) -->
     <NoticeReadDrawer v-model:open="readDrawerVisible" :notice="readNotice" />

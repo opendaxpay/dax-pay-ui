@@ -22,5 +22,6 @@
   "readAllSuccess": "すべて既読としてマークされています",
   "categoryNotice": "システム通知",
   "categoryMch": "マーチャント",
-  "categoryTrade": "取引"
+  "categoryTrade": "取引",
+  "actionProcess": "対応する"
 }

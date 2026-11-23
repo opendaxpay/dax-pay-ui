@@ -191,5 +191,13 @@
     "sceneResetNotice": "密碼重置成功通知",
     "sceneUnbindCode": "郵箱解綁驗證碼",
     "sceneUnbindNotice": "郵箱解綁通知"
-  }
+  },
+  "actionProcess": "去處理",
+  "noticeSettings": "公告設定",
+  "noticeDetailTitle": "公告詳情",
+  "noticeDraftTip": "目前公告為草稿，發布前使用者不可見",
+  "noticeOfflineTip": "目前公告已下線，使用者不可見",
+  "lastModified": "最後修改",
+  "instantEffective": "立即生效",
+  "permanentValid": "永久有效"
 }

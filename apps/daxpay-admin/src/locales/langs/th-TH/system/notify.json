@@ -191,5 +191,13 @@
     "sceneResetNotice": "แจ้งเตือนการรีเซ็ตรหัสผ่านสำเร็จ",
     "sceneUnbindCode": "รหัสยกเลิกอีเมล",
     "sceneUnbindNotice": "แจ้งเตือนการยกเลิกอีเมล"
-  }
+  },
+  "actionProcess": "ดำเนินการ",
+  "noticeSettings": "ตั้งค่าประกาศ",
+  "noticeDetailTitle": "รายละเอียดประกาศ",
+  "noticeDraftTip": "ประกาศนี้เป็นฉบับร่าง ผู้ใช้จะไม่เห็นจนกว่าจะเผยแพร่",
+  "noticeOfflineTip": "ประกาศนี้ปิดใช้งานแล้ว ผู้ใช้จะไม่เห็น",
+  "lastModified": "แก้ไขล่าสุด",
+  "instantEffective": "มีผลทันที",
+  "permanentValid": "มีผลถาวร"
 }

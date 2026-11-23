@@ -191,5 +191,13 @@
     "sceneResetNotice": "パスワード再設定完了通知",
     "sceneUnbindCode": "メール解除コード",
     "sceneUnbindNotice": "メール解除通知"
-  }
+  },
+  "actionProcess": "対応する",
+  "noticeSettings": "お知らせ設定",
+  "noticeDetailTitle": "お知らせ詳細",
+  "noticeDraftTip": "このお知らせは下書きのため、公開するまでユーザーには表示されません",
+  "noticeOfflineTip": "このお知らせは公開終了のため、ユーザーには表示されません",
+  "lastModified": "最終更新",
+  "instantEffective": "即時有効",
+  "permanentValid": "無期限有効"
 }
