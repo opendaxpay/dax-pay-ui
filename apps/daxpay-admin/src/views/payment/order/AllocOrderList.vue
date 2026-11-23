@@ -12,6 +12,7 @@
   import { currencyLabel } from '@daxpay/ui-biz/utils/currency';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { AllocOrderApi, type AllocOrderQuery, type AllocOrderResult } from '#/api/payment/order/alloc-order.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
@@ -80,6 +81,12 @@
       // 原支付资金交易号
       name: $t('payment.order.field.tradeNo'),
       placeholder: $t('payment.order.placeholder.tradeNo'),
+    },
+    {
+      // 商户
+      type: 'merchant',
+      field: 'mchNo',
+      name: $t('payment.order.field.merchant'),
     },
     {
       type: 'list',
@@ -177,7 +184,13 @@
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :merchant-loader="merchantOptionLoader"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">

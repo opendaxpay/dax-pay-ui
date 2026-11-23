@@ -7,6 +7,8 @@
 
   import { useDebounceFn } from '@vueuse/core';
 
+  import { EntityOption } from '../entity-option';
+
   defineOptions({ name: 'MerchantSelect' });
 
   /** 商户远程搜索选择器 props */
@@ -240,30 +242,25 @@
   >
     <!-- 下拉项: 商户全称 + 停用标记 + 商户号 -->
     <template #optionRender="{ option }">
-      <div v-if="optionView(option)" class="merchant-option">
-        <span class="merchant-option__name" :title="optionView(option)!.mchName">
-          {{ optionView(option)!.mchName }}
-        </span>
-        <span v-if="optionView(option)!.disabled" class="merchant-option__tag">
-          {{ $t('components.query.merchantDisabled') }}
-        </span>
-        <span class="merchant-option__no">{{ optionView(option)!.mchNo }}</span>
-      </div>
-      <div v-else class="merchant-option merchant-option--plain">{{ option.label }}</div>
+      <EntityOption
+        v-if="optionView(option)"
+        :name="optionView(option)!.mchName"
+        :tag="optionView(option)!.disabled ? $t('components.query.merchantDisabled') : undefined"
+        :no="optionView(option)!.mchNo"
+      />
+      <EntityOption v-else :name="option.label" />
     </template>
     <!-- 选中态: 商户简称 + 停用标记 + 商户号 -->
     <template #labelRender>
-      <span v-if="selected" class="merchant-label">
-        <span class="merchant-label__name" :title="selected.mchName">
-          {{ selected.mchShortName || selected.mchName }}
-        </span>
-        <span v-if="selected.status === 'disabled'" class="merchant-label__tag">
-          {{ $t('components.query.merchantDisabled') }}
-        </span>
-        <span class="merchant-label__no">{{ selected.mchNo }}</span>
-      </span>
-      <span v-else-if="selectedExtra" class="merchant-label__name">{{ selectedExtra.label }}</span>
-      <span v-else-if="modelValue" class="merchant-label__no">{{ modelValue }}</span>
+      <EntityOption
+        v-if="selected"
+        :name="selected.mchShortName || selected.mchName"
+        :tag="selected.status === 'disabled' ? $t('components.query.merchantDisabled') : undefined"
+        :no="selected.mchNo"
+        inline
+      />
+      <EntityOption v-else-if="selectedExtra" :name="selectedExtra.label" inline />
+      <EntityOption v-else-if="modelValue" :no="modelValue" inline />
     </template>
     <template #notFoundContent>
       <div class="merchant-empty">{{ emptyText }}</div>
@@ -272,67 +269,6 @@
 </template>
 
 <style scoped>
-  .merchant-option {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    width: 100%;
-    min-width: 0;
-  }
-
-  .merchant-option__name {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    font-size: 13.5px;
-    font-weight: 500;
-    color: hsl(var(--foreground));
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .merchant-option__tag,
-  .merchant-label__tag {
-    flex: none;
-    height: 18px;
-    padding: 0 6px;
-    font-size: 11px;
-    line-height: 18px;
-    color: #6b7280;
-    background: #f2f3f5;
-    border-radius: 4px;
-  }
-
-  .merchant-option__no,
-  .merchant-label__no {
-    flex: none;
-    font-size: 12px;
-    color: hsl(var(--muted-foreground));
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-  }
-
-  .merchant-option--plain {
-    font-size: 13.5px;
-    color: hsl(var(--foreground));
-  }
-
-  .merchant-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-    max-width: 100%;
-  }
-
-  .merchant-label__name {
-    overflow: hidden;
-    font-size: 13px;
-    color: hsl(var(--foreground));
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
   .merchant-empty {
     padding: 8px 0;
     font-size: 12px;

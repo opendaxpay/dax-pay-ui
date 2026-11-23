@@ -12,6 +12,7 @@
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
 
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import {
     EasyPayRefundOrderApi,
     type EasyPayRefundOrderQuery,
@@ -88,6 +89,12 @@
       // 平台业务单号
       name: $t('plugin.easypay.refund.field.tradeNo'),
       placeholder: $t('plugin.easypay.refund.placeholder.tradeNo'),
+    },
+    {
+      // 商户
+      type: 'merchant',
+      field: 'mchNo',
+      name: $t('plugin.easypay.refund.field.merchant'),
     },
     {
       type: 'list',
@@ -234,7 +241,13 @@
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :merchant-loader="merchantOptionLoader"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">

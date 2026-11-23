@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+  import type { EntitySelectOption } from '@daxpay/ui-biz/components/entity-select';
   import type { TileColor, WorkbenchTile, WorkbenchTileGroup } from '@daxpay/ui-biz/components/workbench-tile';
 
   import type { MchStoreInfoResult, StoreOverviewResult } from '#/api/payment/merchant/store.api';
@@ -8,6 +9,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { EntitySelect } from '@daxpay/ui-biz/components/entity-select';
   import { PageTitleBar } from '@daxpay/ui-biz/components/page-title-bar';
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
@@ -69,7 +71,7 @@
   const appModalOpen = ref(false);
   const appSaving = ref(false);
   const selectedAppId = ref<string | undefined>();
-  const appOptions = ref<{ label: string; value: string }[]>([]);
+  const appOptions = ref<EntitySelectOption[]>([]);
 
   const storeId = computed(() => routeContext.query.value.id);
   const storeNo = computed(() => routeContext.query.value.storeNo);
@@ -294,11 +296,16 @@
     selectedAppId.value = overview.value.storeAppId ?? undefined;
     appModalOpen.value = true;
     const { data } = await MchAppInfoApi.enableList(mchNo.value, true);
+    // label 保留「应用名 (应用号)」完整串供本地搜索; name/no 供下拉项与选中态双列展示
     appOptions.value = (data || [])
       .filter((item) => !!item.appId)
       .map((item) => ({
         label: item.appName || item.appId!,
         value: item.appId!,
+        name: item.appName || item.appId!,
+        no: item.appId!,
+        // 默认应用灰签(复用商户应用模块既有词条, 不新增文案)
+        tag: item.defaultApp ? $t('payment.merchant.app.app.defaultApp') : undefined,
       }));
   }
 
@@ -520,10 +527,9 @@
       :confirm-loading="appSaving"
       @ok="handleSaveApp"
     >
-      <a-select
+      <EntitySelect
         v-model:value="selectedAppId"
         :options="appOptions"
-        allow-clear
         style="width: 100%"
         :placeholder="$t('payment.merchant.store.store.defaultAppPlaceholder')"
       />

@@ -2,18 +2,19 @@
   import type { AuthResult, AuthUrlResult, DevelopChannelAuthParam } from '#/api/payment/develop/develop-auth.api';
   import type { LabelValue } from '#/types/web';
 
-  import { computed, onBeforeUnmount, onMounted, reactive, ref } from 'vue';
+  import { computed, onBeforeUnmount, reactive, ref } from 'vue';
 
   import { $t } from '@vben/locales';
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { MerchantSelect } from '@daxpay/ui-biz/components/merchant-select';
   import { useIntervalFn } from '@vueuse/core';
 
   import { DevelopAuthApi } from '#/api/payment/develop/develop-auth.api';
   import { DyMchAppApi } from '#/api/payment/douyin/mch-app.api';
   import { DyPlatformAppApi } from '#/api/payment/douyin/platform-app.api';
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { WxMchAppApi } from '#/api/payment/wx/mch-app.api';
   import { WxPlatformAppApi } from '#/api/payment/wx/platform-app.api';
   import { QrCode } from '#/components/qrcode';
@@ -52,7 +53,6 @@
 
   /** 应用下拉选项 */
   const wxAppOptions = ref<LabelValue[]>([]);
-  const mchNoOptions = ref<LabelValue[]>([]);
 
   /** 抖音支付表单(直接选择网站应用) */
   const dyFormRef = ref();
@@ -133,13 +133,6 @@
 
   onBeforeUnmount(() => {
     pause();
-  });
-
-  onMounted(() => {
-    // 商户下拉(微信支付表单使用)
-    MerchantApi.dropdown().then(({ data }) => {
-      mchNoOptions.value = data ?? [];
-    });
   });
 
   /** 切换认证类型: 清空状态 */
@@ -338,13 +331,11 @@
               <div v-if="authType === 'wechatChannel'" class="form-panel">
                 <a-form ref="formRef" layout="vertical" class="channel-auth-form" :model="form" :rules="formRules">
                   <a-form-item :label="$t('payment.develop.auth.form.mchNo')" name="mchNo">
-                    <a-select
-                      v-model:value="form.mchNo"
-                      :options="mchNoOptions"
+                    <MerchantSelect
+                      v-model="form.mchNo"
+                      :loader="merchantOptionLoader"
+                      :include-disabled="false"
                       :placeholder="$t('payment.develop.auth.form.rule.mchNo')"
-                      show-search
-                      :filter-option="filterOption"
-                      allow-clear
                       @change="merchantChange"
                     />
                   </a-form-item>
@@ -372,13 +363,11 @@
                   :rules="dyFormRules"
                 >
                   <a-form-item :label="$t('payment.develop.auth.form.mchNo')" name="mchNo">
-                    <a-select
-                      v-model:value="dyForm.mchNo"
-                      :options="mchNoOptions"
+                    <MerchantSelect
+                      v-model="dyForm.mchNo"
+                      :loader="merchantOptionLoader"
+                      :include-disabled="false"
                       :placeholder="$t('payment.develop.auth.form.rule.mchNo')"
-                      show-search
-                      :filter-option="filterOption"
-                      allow-clear
                       @change="dyMerchantChange"
                     />
                   </a-form-item>

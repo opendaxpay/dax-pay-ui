@@ -1,11 +1,12 @@
 <script lang="ts" setup>
+  import type { MerchantOptionItem } from '@daxpay/ui-biz/components/merchant-select';
   import type { FormInstance } from 'antdv-next';
 
   import type { AlipayTransferSceneConfig } from '#/api/payment/channel/alipay/transfer-scene.api';
   import type { WechatTransferConfig } from '#/api/payment/channel/wechat/transfer-config.api';
   import type { AuthUrlResult } from '#/api/payment/develop/develop-auth.api';
   import type { TransferCreateResult, TransferParam, TransferReportInfo } from '#/api/payment/transfer/transfer.api';
-  import type { ChannelMchOption, LabelValue } from '#/types/web';
+  import type { ChannelMchOption } from '#/types/web';
 
   import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
   import { useRoute } from 'vue-router';
@@ -14,6 +15,7 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { MerchantSelect } from '@daxpay/ui-biz/components/merchant-select';
   import { useIntervalFn } from '@vueuse/core';
 
   import { AlipayTransferSceneApi } from '#/api/payment/channel/alipay/transfer-scene.api';
@@ -29,7 +31,7 @@
   import { DevelopAuthApi } from '#/api/payment/develop/develop-auth.api';
   import { DevelopTradeApi } from '#/api/payment/develop/develop-trade.api';
   import { DouyinTransferConfigApi } from '#/api/payment/douyin/transfer-config.api';
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { TransferApi } from '#/api/payment/transfer/transfer.api';
   import ChannelMerchantSelect from '#/components/channel/ChannelMerchantSelect.vue';
   import { QrCode } from '#/components/qrcode';
@@ -58,8 +60,6 @@
   const activeKey = ref<'alipay' | 'douyin' | 'wechat'>('wechat');
   const submitting = ref(false);
 
-  // 目标商户下拉(运营端代发选择)
-  const mchNoOptions = ref<LabelValue[]>([]);
   // 通道商户候选(按 目标商户 + 当前通道 provider 联动加载)
   const channelMchOptions = ref<ChannelMchOption[]>([]);
 
@@ -638,15 +638,6 @@
   }
 
   /**
-   * 加载目标商户下拉(运营端代发)
-   */
-  function loadMchOptions() {
-    MerchantApi.dropdown().then(({ data }) => {
-      mchNoOptions.value = data ?? [];
-    });
-  }
-
-  /**
    * 取当前通道表单绑定的目标商户号(三套表单同步, 任一即可)
    */
   function currentMchNo(): string {
@@ -687,8 +678,10 @@
 
   /**
    * 目标商户变更: 同步到三套表单并重载通道商户候选
+   * 选择器清空时 item 为空, 三套表单一并清空
    */
-  function handleMchChange(value: string) {
+  function handleMchChange(item?: MerchantOptionItem) {
+    const value = item?.mchNo ?? '';
     wechatForm.mchNo = value;
     alipayForm.mchNo = value;
     douyinForm.mchNo = value;
@@ -836,7 +829,6 @@
   });
 
   onMounted(() => {
-    loadMchOptions();
     loadWechatSceneOptions();
     // 加载抖音转账场景选项(主数据枚举)
     loadDouyinSceneOptions();
@@ -867,12 +859,11 @@
                   name="mchNo"
                   :extra="$t('payment.transfer.targetMchHelp')"
                 >
-                  <a-select
-                    :value="wechatForm.mchNo"
-                    :options="mchNoOptions"
+                  <MerchantSelect
+                    v-model="wechatForm.mchNo"
+                    :loader="merchantOptionLoader"
+                    :include-disabled="false"
                     :placeholder="$t('payment.transfer.placeholder.targetMch')"
-                    show-search
-                    option-filter-prop="label"
                     @change="handleMchChange"
                   />
                 </a-form-item>
@@ -1007,12 +998,11 @@
                   name="mchNo"
                   :extra="$t('payment.transfer.targetMchHelp')"
                 >
-                  <a-select
-                    :value="alipayForm.mchNo"
-                    :options="mchNoOptions"
+                  <MerchantSelect
+                    v-model="alipayForm.mchNo"
+                    :loader="merchantOptionLoader"
+                    :include-disabled="false"
                     :placeholder="$t('payment.transfer.placeholder.targetMch')"
-                    show-search
-                    option-filter-prop="label"
                     @change="handleMchChange"
                   />
                 </a-form-item>
@@ -1141,12 +1131,11 @@
                   name="mchNo"
                   :extra="$t('payment.transfer.targetMchHelp')"
                 >
-                  <a-select
-                    :value="douyinForm.mchNo"
-                    :options="mchNoOptions"
+                  <MerchantSelect
+                    v-model="douyinForm.mchNo"
+                    :loader="merchantOptionLoader"
+                    :include-disabled="false"
                     :placeholder="$t('payment.transfer.placeholder.targetMch')"
-                    show-search
-                    option-filter-prop="label"
                     @change="handleMchChange"
                   />
                 </a-form-item>

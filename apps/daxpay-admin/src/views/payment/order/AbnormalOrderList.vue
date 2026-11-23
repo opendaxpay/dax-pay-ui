@@ -10,6 +10,7 @@
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import {
     AbnormalOrderApi,
     type AbnormalOrderQuery,
@@ -83,6 +84,12 @@
       // 商户订单号
       name: $t('payment.order.field.bizOrderNo'),
       placeholder: $t('payment.order.placeholder.bizOrderNo'),
+    },
+    {
+      // 商户
+      type: 'merchant',
+      field: 'mchNo',
+      name: $t('payment.order.field.merchant'),
     },
     {
       type: 'list',
@@ -226,7 +233,13 @@
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :merchant-loader="merchantOptionLoader"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">

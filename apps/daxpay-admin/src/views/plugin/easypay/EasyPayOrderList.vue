@@ -12,6 +12,7 @@
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
 
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import {
     EasyPayOrderApi,
     type EasyPayOrderQuery,
@@ -81,6 +82,12 @@
       // 商品名称
       name: $t('plugin.easypay.order.field.name'),
       placeholder: $t('plugin.easypay.order.placeholder.name'),
+    },
+    {
+      // 商户
+      type: 'merchant',
+      field: 'mchNo',
+      name: $t('plugin.easypay.order.field.merchant'),
     },
     {
       type: 'list',
@@ -262,7 +269,13 @@
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :merchant-loader="merchantOptionLoader"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">

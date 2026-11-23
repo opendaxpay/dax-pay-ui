@@ -5,8 +5,10 @@
 
   import { $t } from '@vben/locales';
 
+  import { MerchantSelect } from '@daxpay/ui-biz/components/merchant-select';
+
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { NotifyMessageApi } from '#/api/system/notify/message.api';
-  import MchSelect from '#/components/notify/MchSelect.vue';
   import UserMultiSelect from '#/components/notify/UserMultiSelect.vue';
   import { useMessage } from '#/hooks/useMessage';
 
@@ -144,7 +146,12 @@
       </a-form-item>
       <!-- 按类型切换的收件人选择器: 商户管理员选商户 / 指定用户多选 -->
       <a-form-item v-if="formData.targetType === 'MCH_ADMIN'" :label="$t('system.notify.message.mchField')" required>
-        <MchSelect v-model="formData.targetNo" />
+        <MerchantSelect
+          v-model="formData.targetNo"
+          :loader="merchantOptionLoader"
+          :include-disabled="false"
+          :placeholder="$t('system.notify.message.inputMch')"
+        />
       </a-form-item>
       <a-form-item v-else :label="$t('system.notify.message.usersField')" required>
         <UserMultiSelect v-model="formData.targetUserIds" />

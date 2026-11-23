@@ -1,12 +1,15 @@
 <script lang="ts" setup>
-  import type { LabelValue } from '#/types/web';
+  import type { MerchantOptionItem } from '@daxpay/ui-biz/components/merchant-select';
 
   import { ref } from 'vue';
 
   import { $t } from '@vben/locales';
 
+  import { EntitySelect, type EntitySelectOption } from '@daxpay/ui-biz/components/entity-select';
+  import { MerchantSelect } from '@daxpay/ui-biz/components/merchant-select';
+
   import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { MchStoreInfoApi } from '#/api/payment/merchant/store.api';
   import { useMessage } from '#/hooks/useMessage';
 
@@ -35,12 +38,10 @@
 
   // 待绑定设备 id
   const ids = ref<string[]>([]);
-  // 商户下拉
-  const mchOptions = ref<LabelValue[]>([]);
   // 应用下拉(随商户级联, 可空=默认应用)
-  const appOptions = ref<LabelValue[]>([]);
+  const appOptions = ref<EntitySelectOption[]>([]);
   // 门店下拉(随商户级联, 可空)
-  const storeOptions = ref<LabelValue[]>([]);
+  const storeOptions = ref<EntitySelectOption[]>([]);
 
   const formState = ref<{ appId?: string; mchNo?: string; storeNo?: string }>({
     mchNo: undefined,
@@ -54,14 +55,6 @@
   };
 
   /**
-   * 加载商户下拉
-   */
-  async function loadMchOptions() {
-    const { data } = await MerchantApi.dropdown(false, true);
-    mchOptions.value = data || [];
-  }
-
-  /**
    * 按商户加载应用下拉
    */
   async function loadAppOptions(mchNo?: string) {
@@ -73,9 +66,15 @@
     const { data } = await MchAppInfoApi.enableList(mchNo);
     appOptions.value = (data || []).map((item) => {
       const base = item.appName ? `${item.appName} (${item.appId})` : (item.appId as string);
-      // 默认应用标注
-      const label = item.defaultApp ? `${base} [${$t('payment.device.virtual.bind.defaultApp')}]` : base;
-      return { label, value: item.appId as string };
+      // 默认应用标注(灰签展示, label 保留原拼接形态供本地搜索)
+      const tag = item.defaultApp ? $t('payment.device.virtual.bind.defaultApp') : undefined;
+      return {
+        label: tag ? `${base} [${tag}]` : base,
+        name: item.appName || (item.appId as string),
+        no: item.appId as string,
+        tag,
+        value: item.appId as string,
+      };
     });
   }
 
@@ -95,16 +94,18 @@
     });
     storeOptions.value = (data?.records || []).map((item: any) => ({
       label: item.storeName ? `${item.storeName} (${item.storeNo})` : (item.storeNo as string),
+      name: item.storeName || (item.storeNo as string),
+      no: item.storeNo as string,
       value: item.storeNo as string,
     }));
   }
 
   /**
-   * 商户变更: 级联刷新应用与门店
+   * 商户变更: 级联刷新应用与门店(载荷为选中项对象, 清空时无载荷)
    */
-  function handleMchChange(value: string) {
-    loadAppOptions(value);
-    loadStoreOptions(value);
+  function handleMchChange(item?: MerchantOptionItem) {
+    loadAppOptions(item?.mchNo);
+    loadStoreOptions(item?.mchNo);
   }
 
   /**
@@ -122,7 +123,6 @@
     appOptions.value = [];
     storeOptions.value = [];
     visible.value = true;
-    await loadMchOptions();
     if (!current?.mchNo) {
       return;
     }
@@ -187,38 +187,33 @@
           name="mchNo"
           :extra="boundMode ? $t('payment.device.virtual.bind.mchLockedHint') : undefined"
         >
-          <a-select
-            v-model:value="formState.mchNo"
-            :options="mchOptions"
+          <MerchantSelect
+            v-model="formState.mchNo"
+            :loader="merchantOptionLoader"
+            :include-disabled="false"
             :placeholder="$t('common.pleaseSelect')"
             :disabled="boundMode"
-            show-search
-            option-filter-prop="label"
             @change="handleMchChange"
           />
         </a-form-item>
         <!-- 应用(可空=默认应用) -->
         <a-form-item :label="$t('payment.device.virtual.field.appName')" name="appId">
-          <a-select
+          <EntitySelect
             v-model:value="formState.appId"
             :options="appOptions"
             :placeholder="$t('payment.device.virtual.bind.appPlaceholder')"
             :disabled="!formState.mchNo"
             allow-clear
-            show-search
-            option-filter-prop="label"
           />
         </a-form-item>
         <!-- 门店(可空=商户通用设备) -->
         <a-form-item :label="$t('payment.device.virtual.field.storeName')" name="storeNo">
-          <a-select
+          <EntitySelect
             v-model:value="formState.storeNo"
             :options="storeOptions"
             :placeholder="$t('payment.device.virtual.bind.storePlaceholder')"
             :disabled="!formState.mchNo"
             allow-clear
-            show-search
-            option-filter-prop="label"
           />
         </a-form-item>
       </a-form>

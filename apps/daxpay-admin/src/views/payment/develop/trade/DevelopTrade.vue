@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import type { EntitySelectOption } from '@daxpay/ui-biz/components/entity-select';
+  import type { MerchantOptionItem } from '@daxpay/ui-biz/components/merchant-select';
   import type { FormInstance } from 'antdv-next';
 
   import type { PayParam, PayResult } from '#/api/payment/develop/develop-trade.api';
@@ -14,9 +16,12 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { EntitySelect } from '@daxpay/ui-biz/components/entity-select';
+  import { MerchantSelect } from '@daxpay/ui-biz/components/merchant-select';
+
   import { DevelopTradeApi } from '#/api/payment/develop/develop-trade.api';
   import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { uniPay } from '#/api/payment/unipay/unipay-trade.api';
   import ChannelMerchantSelect from '#/components/channel/ChannelMerchantSelect.vue';
   import { QrCode } from '#/components/qrcode';
@@ -115,8 +120,10 @@
   ]);
 
   // ===== 下拉选项 =====
-  const mchNoOptions = ref<LabelValue[]>([]);
-  const mchAppOptions = ref<LabelValue[]>([]);
+  // 应用候选(含应用名/应用号, 供 EntitySelect 双列展示; label 保留原「名称 (应用号)」串)
+  const mchAppOptions = ref<EntitySelectOption[]>([]);
+  // 当前选中商户(结果摘要展示商户简称, 不依赖已移除的商户下拉 options)
+  const mchSelected = ref<MerchantOptionItem>();
   const methodOptions = ref<LabelValue[]>([]);
   const channelMchNoOptions = ref<ChannelMchOption[]>([]);
   const capabilityOptions = ref<LabelValue[]>([]);
@@ -172,9 +179,6 @@
 
   /** 初始化下拉与默认值 */
   async function initData() {
-    MerchantApi.dropdown().then(({ data }) => {
-      mchNoOptions.value = data ?? [];
-    });
     DevelopTradeApi.methodDirectory().then(({ data }) => {
       methodOptions.value =
         data?.map((item) => ({
@@ -188,7 +192,10 @@
   }
 
   /** 商户变更: 刷新应用列表, 直接指定下重载通道商户候选 */
-  function merchantChange() {
+  function merchantChange(item?: MerchantOptionItem) {
+    // 清空时组件透出 undefined, 统一归一为空串
+    form.mchNo = item?.mchNo ?? '';
+    mchSelected.value = item;
     form.appId = '';
     form.channelMchNo = '';
     form.capability = '';
@@ -200,7 +207,10 @@
     MchAppInfoApi.enableList(form.mchNo).then(({ data }) => {
       mchAppOptions.value =
         data?.map((item) => ({
+          // label 保留「应用名 (应用号)」完整串, 本地搜索依赖它
           label: item.appName ? `${item.appName} (${item.appId})` : (item.appId ?? ''),
+          name: item.appName || item.appId || '',
+          no: item.appId ?? '',
           value: item.appId ?? '',
         })) ?? [];
     });
@@ -358,7 +368,8 @@
    * 生成本次请求摘要(商户/方式或能力/金额/请求时间), 展示在结果面板顶部便于逐次对照
    */
   function buildRequestSummary(payload: PayParam) {
-    const mchDesc = mchNoOptions.value.find((item) => item.value === payload.mchNo)?.label ?? (payload.mchNo || '-');
+    // 取选中商户简称(与后端商户下拉 label 口径一致), 无选中项时兜底商户号
+    const mchDesc = mchSelected.value?.mchShortName || mchSelected.value?.mchName || payload.mchNo || '-';
     const channelDesc =
       routeMode.value === 'route'
         ? (methodOptions.value.find((item) => item.value === payload.method)?.label ?? (payload.method || '-'))
@@ -481,6 +492,7 @@
       expiredTime: undefined,
     });
     routeMode.value = 'route';
+    mchSelected.value = undefined;
     mchAppOptions.value = [];
     channelMchNoOptions.value = [];
     capabilityOptions.value = [];
@@ -587,13 +599,11 @@
               <a-row :gutter="16">
                 <a-col :span="8">
                   <a-form-item :label="$t('payment.develop.trade.field.mchNo')" name="mchNo">
-                    <a-select
-                      v-model:value="form.mchNo"
-                      show-search
-                      :options="mchNoOptions"
+                    <MerchantSelect
+                      v-model="form.mchNo"
+                      :loader="merchantOptionLoader"
+                      :include-disabled="false"
                       :placeholder="$t('payment.develop.trade.field.mchNo')"
-                      :filter-option="filterOption"
-                      allow-clear
                       @change="merchantChange"
                     />
                   </a-form-item>
@@ -601,13 +611,10 @@
                 <!-- 路由模式: 应用(可选, 决定使用哪个应用的路由策略) -->
                 <a-col v-if="routeMode === 'route'" :span="8">
                   <a-form-item :label="$t('payment.develop.trade.field.appId')" name="appId">
-                    <a-select
+                    <EntitySelect
                       v-model:value="form.appId"
-                      show-search
                       :options="mchAppOptions"
                       :placeholder="$t('payment.develop.trade.field.appId')"
-                      :filter-option="filterOption"
-                      allow-clear
                     />
                   </a-form-item>
                 </a-col>

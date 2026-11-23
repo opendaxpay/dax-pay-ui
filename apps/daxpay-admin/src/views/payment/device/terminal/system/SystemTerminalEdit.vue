@@ -1,9 +1,11 @@
 <script lang="ts" setup>
-  import type { LabelValue } from '#/types/web';
+  import type { EntitySelectOption } from '@daxpay/ui-biz/components/entity-select';
 
   import { computed, ref } from 'vue';
 
   import { $t } from '@vben/locales';
+
+  import { EntitySelect } from '@daxpay/ui-biz/components/entity-select';
 
   import {
     TerminalDeviceApi,
@@ -21,7 +23,7 @@
   const formRef = ref();
   const { visible, confirmLoading, title, initFormEditType, handleCancel, addable } = useFormEdit();
 
-  const storeOptions = ref<LabelValue[]>([]);
+  const storeOptions = ref<EntitySelectOption[]>([]);
   const editTerminalNo = ref('');
   // 编辑态回显: 是否所属门店的默认终端(只读展示, 设置/取消默认入口在门店工作台)
   const editDefaultTerminal = ref(false);
@@ -50,9 +52,12 @@
       return;
     }
     const { data } = await MchStoreInfoApi.page({ mchNo, current: 1, size: 200 });
+    // label 保留「名称 (编号)」完整串供本地搜索; name/no 供下拉项与选中态双列展示
     storeOptions.value = (data?.records || []).map((item) => ({
       label: item.storeName ? `${item.storeName} (${item.storeNo})` : (item.storeNo as string),
       value: item.storeNo as string,
+      name: item.storeName || (item.storeNo as string),
+      no: item.storeNo as string,
     }));
   }
 
@@ -155,13 +160,10 @@
       </a-form-item>
       <!-- 门店(可选), 位于启用之后 -->
       <a-form-item :label="$t('payment.device.terminal.field.store')" name="storeNo">
-        <a-select
+        <EntitySelect
           v-model:value="formState.storeNo"
           :options="storeOptions"
           :placeholder="$t('payment.device.terminal.pleaseSelectStore')"
-          allow-clear
-          show-search
-          option-filter-prop="label"
         />
       </a-form-item>
       <a-form-item :label="$t('payment.device.terminal.field.remark')" name="remark">

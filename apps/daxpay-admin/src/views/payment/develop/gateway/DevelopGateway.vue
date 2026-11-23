@@ -1,9 +1,10 @@
 <script setup lang="ts">
+  import type { EntitySelectOption } from '@daxpay/ui-biz/components/entity-select';
+  import type { MerchantOptionItem } from '@daxpay/ui-biz/components/merchant-select';
   import type { FormInstance } from 'antdv-next';
 
   import type { GatewayPrePayParam, GatewayPrePayResult } from '#/api/payment/develop/develop-gateway.api';
   import type { DaxResult } from '#/api/payment/unipay/unipay-request';
-  import type { LabelValue } from '#/types/web';
 
   import { computed, onMounted, reactive, ref } from 'vue';
 
@@ -14,11 +15,13 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { EntitySelect } from '@daxpay/ui-biz/components/entity-select';
+  import { MerchantSelect } from '@daxpay/ui-biz/components/merchant-select';
   import { BIZ_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
 
   import { DevelopGatewayApi } from '#/api/payment/develop/develop-gateway.api';
   import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
+  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { uniGatewayPrePay } from '#/api/payment/unipay/unipay-trade.api';
   import { QrCode } from '#/components/qrcode';
   import { useMessage } from '#/hooks/useMessage';
@@ -88,8 +91,10 @@
   });
 
   // ===== 下拉选项 =====
-  const mchNoOptions = ref<LabelValue[]>([]);
-  const mchAppOptions = ref<LabelValue[]>([]);
+  // 应用候选(含应用名/应用号, 供 EntitySelect 双列展示; label 保留原「名称 (应用号)」串)
+  const mchAppOptions = ref<EntitySelectOption[]>([]);
+  // 当前选中商户(结果摘要展示商户简称, 不依赖已移除的商户下拉 options)
+  const mchSelected = ref<MerchantOptionItem>();
 
   // ===== 调试结果(常驻右侧结果面板, 替代原弹窗) =====
   const resultData = ref<DaxResult<GatewayPrePayResult>>({ code: 0 });
@@ -144,16 +149,16 @@
 
   /** 初始化下拉与默认值 */
   async function initData() {
-    MerchantApi.dropdown().then(({ data }) => {
-      mchNoOptions.value = data ?? [];
-    });
     if (!form.bizOrderNo) {
       genBizOrderNo();
     }
   }
 
   /** 商户变更: 刷新应用列表 */
-  function merchantChange() {
+  function merchantChange(item?: MerchantOptionItem) {
+    // 清空时组件透出 undefined, 统一归一为空串
+    form.mchNo = item?.mchNo ?? '';
+    mchSelected.value = item;
     form.appId = '';
     mchAppOptions.value = [];
     if (!form.mchNo) return;
@@ -161,15 +166,13 @@
     MchAppInfoApi.enableList(form.mchNo).then(({ data }) => {
       mchAppOptions.value =
         data?.map((item) => ({
+          // label 保留「应用名 (应用号)」完整串, 本地搜索依赖它
           label: item.appName ? `${item.appName} (${item.appId})` : (item.appId ?? ''),
+          name: item.appName || item.appId || '',
+          no: item.appId ?? '',
           value: item.appId ?? '',
         })) ?? [];
     });
-  }
-
-  /** 下拉搜索过滤 */
-  function filterOption(input: string, option: any) {
-    return option?.label?.toString().toLowerCase().includes(input.toLowerCase());
   }
 
   // ===== 私钥相关 =====
@@ -271,7 +274,8 @@
    * 生成本次请求摘要(商户/网关类型/金额/请求时间), 展示在结果面板顶部便于逐次对照
    */
   function buildRequestSummary(payload: GatewayPrePayParam) {
-    const mchDesc = mchNoOptions.value.find((item) => item.value === payload.mchNo)?.label ?? (payload.mchNo || '-');
+    // 取选中商户简称(与后端商户下拉 label 口径一致), 无选中项时兜底商户号
+    const mchDesc = mchSelected.value?.mchShortName || mchSelected.value?.mchName || payload.mchNo || '-';
     // 网关类型文案: 聚合扫码/统一收银台
     const gatewayDesc =
       (payload.gatewayPayType || 'cashier') === 'aggregate'
@@ -400,6 +404,7 @@
       expiredTime: undefined,
       storeNo: undefined,
     });
+    mchSelected.value = undefined;
     mchAppOptions.value = [];
     qrTab.value = 'h5';
     genBizOrderNo();
@@ -532,26 +537,21 @@
               <a-row :gutter="16">
                 <a-col :span="12">
                   <a-form-item :label="$t('payment.develop.gateway.field.mchNo')" name="mchNo">
-                    <a-select
-                      v-model:value="form.mchNo"
-                      show-search
-                      :options="mchNoOptions"
+                    <MerchantSelect
+                      v-model="form.mchNo"
+                      :loader="merchantOptionLoader"
+                      :include-disabled="false"
                       :placeholder="$t('payment.develop.gateway.field.mchNo')"
-                      :filter-option="filterOption"
-                      allow-clear
                       @change="merchantChange"
                     />
                   </a-form-item>
                 </a-col>
                 <a-col :span="12">
                   <a-form-item :label="$t('payment.develop.gateway.field.appId')" name="appId">
-                    <a-select
+                    <EntitySelect
                       v-model:value="form.appId"
-                      show-search
                       :options="mchAppOptions"
                       :placeholder="$t('payment.develop.gateway.field.appId')"
-                      :filter-option="filterOption"
-                      allow-clear
                     />
                   </a-form-item>
                 </a-col>
