@@ -1,5 +1,6 @@
 {
   "mchNo": "Mã thương nhân",
+  "merchant": "Thương nhân",
   "mchName": "Thương nhân",
   "reqId": "Request ID",
   "apiPath": "Đường dẫn API",
@@ -16,7 +17,6 @@
   "reqParam": "Request Body",
   "resBody": "Response Body",
   "operateTime": "Time",
-  "inputMchNo": "Enter merchant no.",
   "inputReqId": "Nhập request ID",
   "inputApiPath": "Enter API path",
   "inputTraceId": "Enter trace ID",

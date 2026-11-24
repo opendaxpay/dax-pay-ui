@@ -578,7 +578,7 @@
       <a-form :label-col="{ span: 6 }" :wrapper-col="{ span: 16 }" class="form-compact">
         <a-form-item
           :label="
-            batchType === 'bindApp' ? $t('payment.device.qrcode.field.appId') : $t('payment.device.qrcode.field.store')
+            batchType === 'bindApp' ? $t('payment.device.qrcode.field.app') : $t('payment.device.qrcode.field.store')
           "
           required
         >

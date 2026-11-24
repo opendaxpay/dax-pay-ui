@@ -543,18 +543,18 @@
 
               <a-row :gutter="16">
                 <a-col :span="12">
-                  <a-form-item :label="$t('payment.develop.gateway.field.mchNo')" name="mchNo">
+                  <a-form-item :label="$t('payment.develop.gateway.field.merchant')" name="mchNo">
                     <!-- 商户端登录态绑定商户, 只读展示 -->
                     <a-input :value="mchNameDisplay" disabled />
                   </a-form-item>
                 </a-col>
                 <a-col :span="12">
-                  <a-form-item :label="$t('payment.develop.gateway.field.appId')" name="appId">
+                  <a-form-item :label="$t('payment.develop.gateway.field.app')" name="appId">
                     <a-select
                       v-model:value="form.appId"
                       show-search
                       :options="mchAppOptions"
-                      :placeholder="$t('payment.develop.gateway.field.appId')"
+                      :placeholder="$t('payment.develop.gateway.field.app')"
                       :filter-option="filterOption"
                       allow-clear
                     />

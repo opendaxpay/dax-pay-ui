@@ -4,7 +4,7 @@
     "name": "名称",
     "programType": "コード種別",
     "batchNo": "バッチ番号",
-    "appId": "アプリ",
+    "app": "アプリ",
     "store": "店舗",
     "storeNo": "店舗番号",
     "amountType": "金額タイプ",

@@ -1,9 +1,10 @@
 {
   "field": {
     "deviceNo": "设备号",
-    "appId": "应用",
-    "storeNo": "门店",
-    "enable": "状态"
+    "app": "应用",
+    "store": "门店",
+    "enable": "状态",
+    "merchant": "商户"
   },
   "column": {
     "device": "设备",

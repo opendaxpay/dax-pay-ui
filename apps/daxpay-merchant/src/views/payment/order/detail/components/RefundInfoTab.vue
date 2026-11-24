@@ -36,7 +36,7 @@
     return [
       { label: $t('payment.order.field.notifyUrl'), value: d.notifyUrl || undefined, mono: true, wide: true },
       { label: $t('payment.order.field.attach'), value: d.attach || undefined, mono: true, wide: true },
-      { label: $t('payment.order.field.appId'), value: d.appName || d.appId || undefined },
+      { label: $t('payment.order.field.app'), value: d.appName || d.appId || undefined },
       { label: $t('payment.order.field.storeNo'), value: d.storeNo || undefined, mono: true },
       { label: $t('payment.order.field.title'), value: d.title || undefined, wide: true },
     ];

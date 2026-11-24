@@ -248,7 +248,7 @@
         <!-- 身份信息 -->
         <div class="mb-4 text-sm font-medium">{{ $t('payment.order.alloc.section.identity') }}</div>
         <a-descriptions :column="2" size="small" bordered class="mb-4">
-          <a-descriptions-item :label="$t('payment.order.field.appId')">
+          <a-descriptions-item :label="$t('payment.order.field.app')">
             {{ detail.appId || '-' }}
           </a-descriptions-item>
           <a-descriptions-item :label="$t('payment.order.field.allocNo')">

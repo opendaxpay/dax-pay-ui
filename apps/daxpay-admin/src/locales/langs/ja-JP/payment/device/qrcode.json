@@ -7,7 +7,7 @@
     "mchNo": "販売者番号",
     "mchName": "販売者名",
     "merchant": "商人",
-    "appId": "アプリ",
+    "app": "アプリ",
     "amountType": "金額タイプ",
     "fixedAmount": "定額",
     "status": "状態",

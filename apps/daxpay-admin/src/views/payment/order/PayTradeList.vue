@@ -139,7 +139,7 @@
     {
       type: 'list',
       field: 'appId',
-      name: $t('payment.order.field.appId'),
+      name: $t('payment.order.field.app'),
       selectList: appOptions.value,
     },
     {

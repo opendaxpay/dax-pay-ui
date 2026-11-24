@@ -51,8 +51,7 @@
     {
       type: 'merchant',
       field: 'mchNo',
-      name: $t('payment.device.qrcode.field.mchNo'),
-      placeholder: $t('common.pleaseInput'),
+      name: $t('payment.device.qrcode.field.merchant'),
     },
     {
       type: 'string',

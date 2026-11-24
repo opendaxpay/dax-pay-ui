@@ -7,7 +7,7 @@
     "mchNo": "商戶編號",
     "mchName": "商戶名稱",
     "merchant": "商戶",
-    "appId": "應用",
+    "app": "應用",
     "amountType": "金額型別",
     "fixedAmount": "固定金額",
     "status": "狀態",

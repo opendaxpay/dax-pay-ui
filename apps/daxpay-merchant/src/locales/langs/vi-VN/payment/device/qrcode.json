@@ -4,7 +4,7 @@
     "name": "Tên",
     "programType": "Loại mã",
     "batchNo": "Số lô",
-    "appId": "Ứng dụng",
+    "app": "Ứng dụng",
     "store": "Cửa hàng",
     "storeNo": "Mã cửa hàng",
     "amountType": "Loại số tiền",

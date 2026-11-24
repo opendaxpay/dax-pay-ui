@@ -1,9 +1,10 @@
 {
   "field": {
     "deviceNo": "디바이스 번호",
-    "appId": "앱",
-    "storeNo": "매장",
-    "enable": "상태"
+    "app": "앱",
+    "store": "매장",
+    "enable": "상태",
+    "merchant": "가맹점"
   },
   "column": {
     "device": "디바이스",

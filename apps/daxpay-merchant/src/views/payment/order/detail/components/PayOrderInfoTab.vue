@@ -26,7 +26,7 @@
     const d = props.detail;
     return [
       { label: $t('payment.order.field.title'), value: d.title || undefined },
-      { label: $t('payment.order.field.appId'), value: d.appName || d.appId || undefined },
+      { label: $t('payment.order.field.app'), value: d.appName || d.appId || undefined },
       {
         label: $t('payment.order.field.gatewayType'),
         value: isGateway.value ? statusText('payment.order.gatewayType.', d.gatewayType) : undefined,

@@ -75,7 +75,7 @@
     "containerStatus": "容器業務狀態",
     "source": "訂單來源",
     "mchNo": "商戶編號",
-    "appId": "商戶應用",
+    "app": "商戶應用",
     "createTime": "建立時間",
     "refundNo": "退款號",
     "bizRefundNo": "商戶退款號",

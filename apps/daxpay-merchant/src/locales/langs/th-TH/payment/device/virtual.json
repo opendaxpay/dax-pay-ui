@@ -1,9 +1,10 @@
 {
   "field": {
     "deviceNo": "หมายเลขอุปกรณ์",
-    "appId": "แอป",
-    "storeNo": "สาขา",
-    "enable": "สถานะ"
+    "app": "แอป",
+    "store": "สาขา",
+    "enable": "สถานะ",
+    "merchant": "ร้านค้า"
   },
   "column": {
     "device": "อุปกรณ์",

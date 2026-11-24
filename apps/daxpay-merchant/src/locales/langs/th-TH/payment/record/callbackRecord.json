@@ -12,7 +12,7 @@
   "typeTransfer": "โอนเงิน",
   "typeAlloc": "แบ่งเงิน",
   "detail": "รายละเอียดการเรียกกลับ",
-  "channelMchNo": "พ่อค้าช่องทาง",
+  "channelMchNo": "ช่องทางร้านค้าหมายเลข",
   "placeholderChannelMchNo": "กรอกรหัสร้านค้าช่องทาง",
   "contactSupportForRawNotice": "หากต้องการดูการแจ้งเตือนดั้งเดิมของช่องทาง โปรดติดต่อฝ่ายสนับสนุนแพลตฟอร์ม"
 }

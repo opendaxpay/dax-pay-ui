@@ -74,7 +74,7 @@
     "terminalNo": "터미널 번호",
     "containerStatus": "컨테이너 상태",
     "source": "원천",
-    "appId": "가맹점 앱",
+    "app": "가맹점 앱",
     "createTime": "시간 만들기",
     "refundNo": "환불번호",
     "bizRefundNo": "비즈환급번호",

@@ -105,10 +105,7 @@
   /**
    * 打开绑定弹窗(可携带换绑警示: 勾选中含已绑定牌时展示覆盖语义)
    */
-  async function show(
-    selectedIds: string[],
-    warn?: { boundCount: number },
-  ) {
+  async function show(selectedIds: string[], warn?: { boundCount: number }) {
     ids.value = selectedIds;
     bindWarn.value = warn && warn.boundCount > 0 ? warn : null;
     formState.value = { mchNo: undefined, appId: undefined, storeNo: undefined };
@@ -168,7 +165,7 @@
     @cancel="handleCancel"
   >
     <a-spin :spinning="confirmLoading">
-      <!-- 换绑警示: 仅勾选中已绑定牌时显示(不列原商户名, 商户多时列表会撑爆警示条) -->
+      <!-- 换绑警示: 仅勾选中含已绑定牌时显示(不列原商户名, 商户多时列表会撑爆警示条) -->
       <div v-if="bindWarn" class="mb-4">
         <a-alert type="warning" show-icon>
           <template #message>
@@ -184,7 +181,7 @@
         :wrapper-col="{ span: 16 }"
         class="form-compact"
       >
-        <a-form-item :label="$t('payment.device.qrcode.field.mchNo')" name="mchNo">
+        <a-form-item :label="$t('payment.device.qrcode.field.merchant')" name="mchNo">
           <MerchantSelect
             v-model="formState.mchNo"
             :loader="merchantOptionLoader"
@@ -193,7 +190,7 @@
             @change="handleMchChange"
           />
         </a-form-item>
-        <a-form-item :label="$t('payment.device.qrcode.field.appId')" name="appId">
+        <a-form-item :label="$t('payment.device.qrcode.field.app')" name="appId">
           <EntitySelect
             v-model:value="formState.appId"
             :options="appOptions"

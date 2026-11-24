@@ -63,9 +63,9 @@
       "directDesc": "Directly specify channel merchant + capability; skip channel routing"
     },
     "field": {
-      "mchNo": "Merchant",
-      "appId": "Application",
-      "channelMchNo": "Channel Merchant",
+      "merchant": "Merchant",
+      "app": "Application",
+      "channelMerchant": "Channel Merchant",
       "method": "Payment Method",
       "capability": "Capability",
       "openId": "OpenID",
@@ -205,7 +205,7 @@
       "consumed": "QR code has been used. Please regenerate the authorization link."
     },
     "form": {
-      "mchNo": "Merchant",
+      "merchant": "Merchant",
       "rule": {
         "mchNo": "Please select a merchant",
         "wxApp": "Please select a WeChat app",
@@ -242,8 +242,8 @@
       "aggregateDesc": "Generate an aggregate QR link, one code for multiple payment methods"
     },
     "field": {
-      "mchNo": "Merchant",
-      "appId": "App",
+      "merchant": "Merchant",
+      "app": "App",
       "bizOrderNo": "Order No.",
       "amount": "Amount (cents)",
       "title": "Payment Title",

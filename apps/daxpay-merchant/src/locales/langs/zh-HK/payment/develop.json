@@ -63,9 +63,9 @@
       "directDesc": "由通道商户+支付能力直接決定支付實現，跳過通道路由"
     },
     "field": {
-      "mchNo": "商户",
-      "appId": "應用",
-      "channelMchNo": "通道商户",
+      "merchant": "商户",
+      "app": "應用",
+      "channelMerchant": "通道商户",
       "method": "支付方式",
       "capability": "支付能力",
       "openId": "OpenID",
@@ -205,7 +205,7 @@
       "consumed": "QR Code 已使用，請重新產生授權鏈接"
     },
     "form": {
-      "mchNo": "商户",
+      "merchant": "商户",
       "rule": {
         "wxApp": "請選擇微信應用",
         "dyApp": "請選擇抖音應用"
@@ -241,8 +241,8 @@
       "aggregateDesc": "生成聚合掃碼連結，一碼多付自動識別"
     },
     "field": {
-      "mchNo": "商戶",
-      "appId": "應用",
+      "merchant": "商戶",
+      "app": "應用",
       "bizOrderNo": "訂單號",
       "amount": "支付金額(分)",
       "title": "支付標題",

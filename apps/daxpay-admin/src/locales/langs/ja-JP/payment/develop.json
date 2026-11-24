@@ -63,9 +63,9 @@
       "directDesc": "チャネル販売業者と能力によって決定されます。チャンネルルーティングをスキップする"
     },
     "field": {
-      "mchNo": "商人",
-      "appId": "応用",
-      "channelMchNo": "チャネルマーチャント",
+      "merchant": "商人",
+      "app": "応用",
+      "channelMerchant": "チャネルマーチャント",
       "method": "支払方法",
       "capability": "能力",
       "openId": "OpenID",
@@ -205,7 +205,7 @@
       "consumed": "QRコードは使用済みです。認証リンクを再生成してください。"
     },
     "form": {
-      "mchNo": "商人",
+      "merchant": "商人",
       "rule": {
         "mchNo": "販売者を選択してください",
         "wxApp": "WeChatアプリを選択してください",
@@ -242,8 +242,8 @@
       "aggregateDesc": "集合QRリンクを生成し、一つのコードで複数支払いを自動識別"
     },
     "field": {
-      "mchNo": "マーチャント",
-      "appId": "アプリ",
+      "merchant": "マーチャント",
+      "app": "アプリ",
       "bizOrderNo": "注文番号",
       "amount": "支払金額(分)",
       "title": "支払タイトル",

@@ -73,7 +73,7 @@
       type: 'list',
       field: 'appId',
       // 应用
-      name: $t('payment.device.virtual.field.appId'),
+      name: $t('payment.device.virtual.field.app'),
       placeholder: $t('common.pleaseSelect'),
       selectList: appOptions.value,
     },
@@ -81,7 +81,7 @@
       type: 'list',
       field: 'storeNo',
       // 门店
-      name: $t('payment.device.virtual.field.storeNo'),
+      name: $t('payment.device.virtual.field.store'),
       placeholder: $t('common.pleaseSelect'),
       selectList: storeOptions.value,
     },
@@ -821,7 +821,7 @@
         <div class="mb-3 text-xs text-muted-foreground">
           {{ $t('payment.device.virtual.batchSelected', { count: batchIds.length }) }}
         </div>
-        <a-form-item v-if="batchMode === 'app'" :label="$t('payment.device.virtual.field.appId')">
+        <a-form-item v-if="batchMode === 'app'" :label="$t('payment.device.virtual.field.app')">
           <a-select
             v-model:value="batchForm.appId"
             :options="appOptions"
@@ -833,7 +833,7 @@
           <!-- 留空表示全部应用 -->
           <div class="mt-1 text-xs text-muted-foreground">{{ $t('payment.device.virtual.config.appHint') }}</div>
         </a-form-item>
-        <a-form-item v-else :label="$t('payment.device.virtual.field.storeNo')">
+        <a-form-item v-else :label="$t('payment.device.virtual.field.store')">
           <a-select
             v-model:value="batchForm.storeNo"
             :options="storeOptions"

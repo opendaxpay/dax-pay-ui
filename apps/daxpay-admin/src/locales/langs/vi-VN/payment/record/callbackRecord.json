@@ -13,6 +13,6 @@
   "typeTransfer": "Chuyển khoản",
   "typeAlloc": "Phân toán",
   "detail": "Chi tiết callback",
-  "channelMchNo": "Người bán kênh",
+  "channelMchNo": "Số người bán kênh",
   "placeholderChannelMchNo": "Nhập mã merchant kênh"
 }

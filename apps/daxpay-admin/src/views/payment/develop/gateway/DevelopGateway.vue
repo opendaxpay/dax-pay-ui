@@ -536,22 +536,22 @@
 
               <a-row :gutter="16">
                 <a-col :span="12">
-                  <a-form-item :label="$t('payment.develop.gateway.field.mchNo')" name="mchNo">
+                  <a-form-item :label="$t('payment.develop.gateway.field.merchant')" name="mchNo">
                     <MerchantSelect
                       v-model="form.mchNo"
                       :loader="merchantOptionLoader"
                       :include-disabled="false"
-                      :placeholder="$t('payment.develop.gateway.field.mchNo')"
+                      :placeholder="$t('payment.develop.gateway.field.merchant')"
                       @change="merchantChange"
                     />
                   </a-form-item>
                 </a-col>
                 <a-col :span="12">
-                  <a-form-item :label="$t('payment.develop.gateway.field.appId')" name="appId">
+                  <a-form-item :label="$t('payment.develop.gateway.field.app')" name="appId">
                     <EntitySelect
                       v-model:value="form.appId"
                       :options="mchAppOptions"
-                      :placeholder="$t('payment.develop.gateway.field.appId')"
+                      :placeholder="$t('payment.develop.gateway.field.app')"
                     />
                   </a-form-item>
                 </a-col>

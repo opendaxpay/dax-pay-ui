@@ -270,7 +270,7 @@
           <a-descriptions-item :label="$t('payment.order.field.merchant')">
             <NameNoCell :name="detail.mchName" :no="detail.mchNo" />
           </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.appId')">
+          <a-descriptions-item :label="$t('payment.order.field.app')">
             {{ detail.appId || '-' }}
           </a-descriptions-item>
           <a-descriptions-item :label="$t('payment.order.field.allocNo')">

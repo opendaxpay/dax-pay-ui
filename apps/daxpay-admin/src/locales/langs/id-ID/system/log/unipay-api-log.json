@@ -1,5 +1,6 @@
 {
   "mchNo": "Merchant No.",
+  "merchant": "Merchant",
   "mchName": "Merchant",
   "reqId": "Request ID",
   "apiPath": "API Path",
@@ -16,7 +17,6 @@
   "reqParam": "Request Body",
   "resBody": "Response Body",
   "operateTime": "Time",
-  "inputMchNo": "Enter merchant no.",
   "inputReqId": "Masukkan request ID",
   "inputApiPath": "Enter API path",
   "inputTraceId": "Enter trace ID",

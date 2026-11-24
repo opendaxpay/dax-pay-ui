@@ -74,7 +74,7 @@
     "terminalNo": "端子番号",
     "containerStatus": "コンテナのステータス",
     "source": "ソース",
-    "appId": "マーチャントアプリ",
+    "app": "マーチャントアプリ",
     "createTime": "時間を作る",
     "refundNo": "返金番号",
     "bizRefundNo": "ビズ返金番号",

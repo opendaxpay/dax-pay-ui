@@ -13,6 +13,6 @@
   "typeTransfer": "이체",
   "typeAlloc": "정산",
   "detail": "콜백 상세",
-  "channelMchNo": "채널 가맹점",
+  "channelMchNo": "채널 판매자 번호",
   "placeholderChannelMchNo": "채널 가맹점번호 입력"
 }

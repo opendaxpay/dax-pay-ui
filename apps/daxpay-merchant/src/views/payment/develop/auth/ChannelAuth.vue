@@ -300,7 +300,7 @@
               <!-- 微信支付：直接选择应用(商户号只读) -->
               <div v-if="authType === 'wechatChannel'" class="form-panel">
                 <a-form ref="formRef" layout="vertical" class="channel-auth-form" :model="form" :rules="formRules">
-                  <a-form-item :label="$t('payment.develop.auth.form.mchNo')" name="mchNo">
+                  <a-form-item :label="$t('payment.develop.auth.form.merchant')" name="mchNo">
                     <a-input :value="mchNameDisplay" disabled />
                   </a-form-item>
                   <a-form-item :label="$t('payment.develop.auth.form.wxApp')" name="wxAppId" class="form-item-last">
@@ -325,7 +325,7 @@
                   :model="dyForm"
                   :rules="dyFormRules"
                 >
-                  <a-form-item :label="$t('payment.develop.auth.form.mchNo')">
+                  <a-form-item :label="$t('payment.develop.auth.form.merchant')">
                     <a-input :value="mchNameDisplay" disabled />
                   </a-form-item>
                   <a-form-item :label="$t('payment.develop.auth.form.dyApp')" name="dyAppId" class="form-item-last">

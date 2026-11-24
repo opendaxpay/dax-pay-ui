@@ -13,6 +13,6 @@
   "typeTransfer": "Transfer",
   "typeAlloc": "Alokasi",
   "detail": "Detail Callback",
-  "channelMchNo": "Pedagang Saluran",
+  "channelMchNo": "Nomor Pedagang Saluran.",
   "placeholderChannelMchNo": "Masukkan no. pedagang saluran"
 }

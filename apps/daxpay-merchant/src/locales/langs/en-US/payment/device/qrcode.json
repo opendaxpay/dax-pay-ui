@@ -4,7 +4,7 @@
     "name": "Name",
     "programType": "Type",
     "batchNo": "Batch No.",
-    "appId": "App",
+    "app": "App",
     "store": "Store",
     "storeNo": "Store No.",
     "amountType": "Amount Type",

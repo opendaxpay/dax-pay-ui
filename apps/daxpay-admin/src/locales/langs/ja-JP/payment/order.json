@@ -75,7 +75,7 @@
     "containerStatus": "コンテナのステータス",
     "source": "ソース",
     "mchNo": "販売者番号",
-    "appId": "マーチャントアプリ",
+    "app": "マーチャントアプリ",
     "createTime": "時間を作る",
     "refundNo": "返金番号",
     "bizRefundNo": "ビズ返金番号",

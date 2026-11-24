@@ -75,7 +75,7 @@
     "containerStatus": "Trạng thái vùng chứa",
     "source": "Nguồn",
     "mchNo": "Số thương gia",
-    "appId": "Ứng Dụng Merchant",
+    "app": "Ứng Dụng Merchant",
     "createTime": "Tạo thời gian",
     "refundNo": "Số tiền hoàn lại",
     "bizRefundNo": "Số tiền hoàn lại Biz",

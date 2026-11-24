@@ -13,6 +13,6 @@
   "typeTransfer": "轉帳",
   "typeAlloc": "分賬",
   "detail": "回調詳情",
-  "channelMchNo": "通道商戶",
+  "channelMchNo": "通道商户號",
   "placeholderChannelMchNo": "請輸入通道商戶號"
 }

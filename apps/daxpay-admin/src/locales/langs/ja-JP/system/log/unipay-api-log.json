@@ -1,5 +1,6 @@
 {
   "mchNo": "加盟店番号",
+  "merchant": "加盟店",
   "mchName": "加盟店",
   "reqId": "リクエストID",
   "apiPath": "APIパス",
@@ -16,7 +17,6 @@
   "reqParam": "リクエスト",
   "resBody": "レスポンス",
   "operateTime": "呼び出し時刻",
-  "inputMchNo": "加盟店番号を入力",
   "inputReqId": "リクエストIDを入力",
   "inputApiPath": "APIパスを入力",
   "inputTraceId": "トレースIDを入力",

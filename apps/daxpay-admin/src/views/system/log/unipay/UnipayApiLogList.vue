@@ -68,12 +68,11 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
 
   // 查询字段配置
   const queryFields: QueryField[] = [
-    // 商户号
+    // 商户
     {
       type: 'merchant',
       field: 'mchNo',
-      name: $t('system.log.unipay-api-log.mchNo'),
-      placeholder: $t('system.log.unipay-api-log.inputMchNo'),
+      name: $t('system.log.unipay-api-log.merchant'),
     },
     // 请求ID
     {

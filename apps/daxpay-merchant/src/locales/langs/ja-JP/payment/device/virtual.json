@@ -1,9 +1,10 @@
 {
   "field": {
     "deviceNo": "デバイス番号",
-    "appId": "アプリ",
-    "storeNo": "店舗",
-    "enable": "ステータス"
+    "app": "アプリ",
+    "store": "店舗",
+    "enable": "ステータス",
+    "merchant": "加盟店"
   },
   "column": {
     "device": "デバイス",

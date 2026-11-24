@@ -1,9 +1,10 @@
 {
   "field": {
     "deviceNo": "No. Perangkat",
-    "appId": "Aplikasi",
-    "storeNo": "Toko",
-    "enable": "Status"
+    "app": "Aplikasi",
+    "store": "Toko",
+    "enable": "Status",
+    "merchant": "Merchant"
   },
   "column": {
     "device": "Perangkat",

@@ -12,7 +12,6 @@
   "confirmDelete": "Bạn có chắc chắn xóa tệp xác minh này không?",
   "field": {
     "fileName": "Tên tệp",
-    "mchNo": "Số thương gia",
     "belong": "Thuộc về",
     "verifyCode": "Xác minh nội dung",
     "remark": "Nhận xét",

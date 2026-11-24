@@ -4,7 +4,7 @@
     "name": "码牌名称",
     "programType": "码牌类型",
     "batchNo": "批次号",
-    "appId": "应用",
+    "app": "应用",
     "store": "门店",
     "storeNo": "门店号",
     "amountType": "金额类型",

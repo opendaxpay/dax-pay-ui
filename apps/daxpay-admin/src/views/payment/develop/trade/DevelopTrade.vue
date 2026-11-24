@@ -598,23 +598,23 @@
 
               <a-row :gutter="16">
                 <a-col :span="8">
-                  <a-form-item :label="$t('payment.develop.trade.field.mchNo')" name="mchNo">
+                  <a-form-item :label="$t('payment.develop.trade.field.merchant')" name="mchNo">
                     <MerchantSelect
                       v-model="form.mchNo"
                       :loader="merchantOptionLoader"
                       :include-disabled="false"
-                      :placeholder="$t('payment.develop.trade.field.mchNo')"
+                      :placeholder="$t('payment.develop.trade.field.merchant')"
                       @change="merchantChange"
                     />
                   </a-form-item>
                 </a-col>
                 <!-- 路由模式: 应用(可选, 决定使用哪个应用的路由策略) -->
                 <a-col v-if="routeMode === 'route'" :span="8">
-                  <a-form-item :label="$t('payment.develop.trade.field.appId')" name="appId">
+                  <a-form-item :label="$t('payment.develop.trade.field.app')" name="appId">
                     <EntitySelect
                       v-model:value="form.appId"
                       :options="mchAppOptions"
-                      :placeholder="$t('payment.develop.trade.field.appId')"
+                      :placeholder="$t('payment.develop.trade.field.app')"
                     />
                   </a-form-item>
                 </a-col>
@@ -637,11 +637,11 @@
                 </a-col>
                 <!-- 直接指定: 通道商户(必填) -->
                 <a-col v-if="routeMode === 'direct'" :span="8">
-                  <a-form-item :label="$t('payment.develop.trade.field.channelMchNo')" name="channelMchNo">
+                  <a-form-item :label="$t('payment.develop.trade.field.channelMerchant')" name="channelMchNo">
                     <ChannelMerchantSelect
                       v-model:value="form.channelMchNo"
                       :options="channelMchNoOptions"
-                      :placeholder="$t('payment.develop.trade.field.channelMchNo')"
+                      :placeholder="$t('payment.develop.trade.field.channelMerchant')"
                       @change="channelMchNoChange"
                     />
                   </a-form-item>

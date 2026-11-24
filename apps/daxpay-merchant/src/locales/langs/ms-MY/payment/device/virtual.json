@@ -1,9 +1,10 @@
 {
   "field": {
     "deviceNo": "No. Peranti",
-    "appId": "Aplikasi",
-    "storeNo": "Kedai",
-    "enable": "Status"
+    "app": "Aplikasi",
+    "store": "Kedai",
+    "enable": "Status",
+    "merchant": "Peniaga"
   },
   "column": {
     "device": "Peranti",

@@ -74,7 +74,7 @@
     "terminalNo": "Nomor Terminal.",
     "containerStatus": "Status Kontainer",
     "source": "Sumber",
-    "appId": "Aplikasi Merchant",
+    "app": "Aplikasi Merchant",
     "createTime": "Ciptakan Waktu",
     "refundNo": "Nomor Pengembalian Dana.",
     "bizRefundNo": "Nomor Pengembalian Bisnis.",

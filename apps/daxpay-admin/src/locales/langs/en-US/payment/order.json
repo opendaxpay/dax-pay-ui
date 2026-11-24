@@ -75,7 +75,7 @@
     "containerStatus": "Container Status",
     "source": "Source",
     "mchNo": "Merchant No.",
-    "appId": "Merchant App",
+    "app": "Merchant App",
     "createTime": "Create Time",
     "refundNo": "Refund No.",
     "bizRefundNo": "Biz Refund No.",

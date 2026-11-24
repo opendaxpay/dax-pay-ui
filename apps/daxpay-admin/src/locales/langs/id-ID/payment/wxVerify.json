@@ -12,7 +12,6 @@
   "confirmDelete": "Apakah Anda yakin akan menghapus file verifikasi ini?",
   "field": {
     "fileName": "Nama File",
-    "mchNo": "Nomor Pedagang.",
     "belong": "Milik",
     "verifyCode": "Verifikasi Konten",
     "remark": "Komentar",

@@ -1,5 +1,6 @@
 {
   "mchNo": "Merchant No.",
+  "merchant": "ร้านค้า",
   "mchName": "ร้านค้า",
   "reqId": "Request ID",
   "apiPath": "API Path",
@@ -16,7 +17,6 @@
   "reqParam": "Request Body",
   "resBody": "Response Body",
   "operateTime": "Time",
-  "inputMchNo": "Enter merchant no.",
   "inputReqId": "กรอก Request ID",
   "inputApiPath": "Enter API path",
   "inputTraceId": "Enter trace ID",

@@ -63,9 +63,9 @@
       "directDesc": "Diputuskan oleh pedagang saluran + kemampuan; lewati perutean saluran"
     },
     "field": {
-      "mchNo": "Pedagang",
-      "appId": "Aplikasi",
-      "channelMchNo": "Pedagang Saluran",
+      "merchant": "Pedagang",
+      "app": "Aplikasi",
+      "channelMerchant": "Pedagang Saluran",
       "method": "Metode Pembayaran",
       "capability": "Kemampuan",
       "openId": "ID Terbuka",
@@ -205,7 +205,7 @@
       "consumed": "Kode QR sudah digunakan. Silakan buat ulang tautan otorisasi."
     },
     "form": {
-      "mchNo": "Pedagang",
+      "merchant": "Pedagang",
       "rule": {
         "mchNo": "Silakan pilih pedagang",
         "wxApp": "Please select a WeChat app",
@@ -242,8 +242,8 @@
       "aggregateDesc": "Buat tautan QR agregat, satu kode untuk banyak pembayaran"
     },
     "field": {
-      "mchNo": "Merchant",
-      "appId": "Aplikasi",
+      "merchant": "Merchant",
+      "app": "Aplikasi",
       "bizOrderNo": "No. Pesanan",
       "amount": "Jumlah (sen)",
       "title": "Judul Pembayaran",

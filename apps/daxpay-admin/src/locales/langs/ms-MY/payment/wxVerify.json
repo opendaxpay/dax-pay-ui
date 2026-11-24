@@ -12,7 +12,6 @@
   "confirmDelete": "Adakah anda pasti akan memadamkan fail pengesahan ini?",
   "field": {
     "fileName": "Nama Fail",
-    "mchNo": "Peniaga No.",
     "belong": "kepunyaan",
     "verifyCode": "Sahkan Kandungan",
     "remark": "Teguran",

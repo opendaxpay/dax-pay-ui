@@ -63,9 +63,9 @@
       "directDesc": "채널 판매자 + 역량에 따라 결정됩니다. 채널 라우팅 건너뛰기"
     },
     "field": {
-      "mchNo": "상인",
-      "appId": "애플리케이션",
-      "channelMchNo": "채널 판매자",
+      "merchant": "상인",
+      "app": "애플리케이션",
+      "channelMerchant": "채널 판매자",
       "method": "결제 방법",
       "capability": "능력",
       "openId": "오픈아이디",
@@ -205,7 +205,7 @@
       "consumed": "QR 코드가 사용되었습니다. 인증 링크를 다시 생성해 주세요."
     },
     "form": {
-      "mchNo": "상인",
+      "merchant": "상인",
       "rule": {
         "wxApp": "위챗 앱을 선택해 주세요",
         "dyApp": "Douyin 앱을 선택해 주세요"
@@ -241,8 +241,8 @@
       "aggregateDesc": "통합 QR 링크 생성, 하나의 코드로 다중 결제 자동 식별"
     },
     "field": {
-      "mchNo": "가맹점",
-      "appId": "앱",
+      "merchant": "가맹점",
+      "app": "앱",
       "bizOrderNo": "주문번호",
       "amount": "결제 금액(분)",
       "title": "결제 제목",

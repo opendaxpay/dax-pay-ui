@@ -227,7 +227,7 @@
           />
         </a-form-item>
         <!-- 归属设置: 应用(空=支付时走默认应用) -->
-        <a-form-item :label="$t('payment.device.qrcode.field.appId')">
+        <a-form-item :label="$t('payment.device.qrcode.field.app')">
           <a-select
             v-model:value="bindAppId"
             :options="appOptions"

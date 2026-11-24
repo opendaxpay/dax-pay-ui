@@ -75,7 +75,7 @@
     "containerStatus": "Status Kontena",
     "source": "Sumber",
     "mchNo": "Peniaga No.",
-    "appId": "Aplikasi Pedagang",
+    "app": "Aplikasi Pedagang",
     "createTime": "Cipta Masa",
     "refundNo": "Bayaran Balik No.",
     "bizRefundNo": "Bayaran Balik Biz No.",

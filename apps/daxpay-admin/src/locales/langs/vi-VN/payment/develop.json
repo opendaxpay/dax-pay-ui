@@ -63,9 +63,9 @@
       "directDesc": "Quyết định bởi người bán kênh + khả năng; bỏ qua định tuyến kênh"
     },
     "field": {
-      "mchNo": "Thương gia",
-      "appId": "Ứng dụng",
-      "channelMchNo": "Người bán kênh",
+      "merchant": "Thương gia",
+      "app": "Ứng dụng",
+      "channelMerchant": "Người bán kênh",
       "method": "Phương thức thanh toán",
       "capability": "Khả năng",
       "openId": "ID mở",
@@ -205,7 +205,7 @@
       "consumed": "Mã QR đã được sử dụng. Vui lòng tạo lại liên kết ủy quyền."
     },
     "form": {
-      "mchNo": "Thương gia",
+      "merchant": "Thương gia",
       "rule": {
         "mchNo": "Vui lòng chọn một người bán",
         "wxApp": "Please select a WeChat app",
@@ -242,8 +242,8 @@
       "aggregateDesc": "Tạo liên kết QR tổng hợp, một mã cho nhiều phương thức thanh toán"
     },
     "field": {
-      "mchNo": "Merchant",
-      "appId": "Ứng dụng",
+      "merchant": "Merchant",
+      "app": "Ứng dụng",
       "bizOrderNo": "Số đơn hàng",
       "amount": "Số tiền (xu)",
       "title": "Tiêu đề thanh toán",

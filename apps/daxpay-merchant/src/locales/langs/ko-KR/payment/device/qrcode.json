@@ -4,7 +4,7 @@
     "name": "이름",
     "programType": "코드 유형",
     "batchNo": "배치 번호",
-    "appId": "앱",
+    "app": "앱",
     "store": "매장",
     "storeNo": "매장 번호",
     "amountType": "금액 유형",

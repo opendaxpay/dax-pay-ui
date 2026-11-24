@@ -7,7 +7,7 @@
     "mchNo": "Merchant No.",
     "mchName": "Merchant Name",
     "merchant": "Merchant",
-    "appId": "App",
+    "app": "App",
     "amountType": "Amount Type",
     "fixedAmount": "Fixed Amount",
     "status": "Status",

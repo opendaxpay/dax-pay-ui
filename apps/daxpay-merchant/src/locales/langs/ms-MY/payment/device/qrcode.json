@@ -4,7 +4,7 @@
     "name": "Nama",
     "programType": "Jenis Kod",
     "batchNo": "No. Kumpulan",
-    "appId": "Aplikasi",
+    "app": "Aplikasi",
     "store": "Kedai",
     "storeNo": "No. Kedai",
     "amountType": "Jenis Amaun",

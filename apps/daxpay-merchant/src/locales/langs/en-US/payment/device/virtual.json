@@ -1,9 +1,10 @@
 {
   "field": {
     "deviceNo": "Device No.",
-    "appId": "App",
-    "storeNo": "Store",
-    "enable": "Status"
+    "app": "App",
+    "store": "Store",
+    "enable": "Status",
+    "merchant": "Merchant"
   },
   "column": {
     "device": "Device",

@@ -597,19 +597,19 @@
 
               <a-row :gutter="16">
                 <a-col :span="8">
-                  <a-form-item :label="$t('payment.develop.trade.field.mchNo')" name="mchNo">
+                  <a-form-item :label="$t('payment.develop.trade.field.merchant')" name="mchNo">
                     <!-- 商户端登录态绑定商户, 只读展示 -->
                     <a-input :value="mchNameDisplay" disabled />
                   </a-form-item>
                 </a-col>
                 <!-- 路由模式: 应用(可选, 决定使用哪个应用的路由策略) -->
                 <a-col v-if="routeMode === 'route'" :span="8">
-                  <a-form-item :label="$t('payment.develop.trade.field.appId')" name="appId">
+                  <a-form-item :label="$t('payment.develop.trade.field.app')" name="appId">
                     <a-select
                       v-model:value="form.appId"
                       show-search
                       :options="mchAppOptions"
-                      :placeholder="$t('payment.develop.trade.field.appId')"
+                      :placeholder="$t('payment.develop.trade.field.app')"
                       :filter-option="filterOption"
                       allow-clear
                     />
@@ -634,11 +634,11 @@
                 </a-col>
                 <!-- 直接指定: 通道商户(必填) -->
                 <a-col v-if="routeMode === 'direct'" :span="8">
-                  <a-form-item :label="$t('payment.develop.trade.field.channelMchNo')" name="channelMchNo">
+                  <a-form-item :label="$t('payment.develop.trade.field.channelMerchant')" name="channelMchNo">
                     <ChannelMerchantSelect
                       v-model:value="form.channelMchNo"
                       :options="channelMchNoOptions"
-                      :placeholder="$t('payment.develop.trade.field.channelMchNo')"
+                      :placeholder="$t('payment.develop.trade.field.channelMerchant')"
                       @change="channelMchNoChange"
                     />
                   </a-form-item>

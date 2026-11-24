@@ -12,7 +12,6 @@
   "confirmDelete": "Are you sure to delete this verification file?",
   "field": {
     "fileName": "File Name",
-    "mchNo": "Merchant No.",
     "belong": "Belong",
     "verifyCode": "Verify Content",
     "remark": "Remark",

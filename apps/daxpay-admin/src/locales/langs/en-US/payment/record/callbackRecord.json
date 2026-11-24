@@ -13,6 +13,6 @@
   "typeTransfer": "Transfer",
   "typeAlloc": "Allocation",
   "detail": "Callback Detail",
-  "channelMchNo": "Channel Merchant",
+  "channelMchNo": "Channel Merchant No.",
   "placeholderChannelMchNo": "Enter channel merchant no."
 }

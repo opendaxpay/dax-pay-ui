@@ -54,9 +54,8 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
     {
       type: 'merchant',
       field: 'mchNo',
-      // 商户号
-      name: $t('payment.risk.hit.field.mchNo'),
-      placeholder: $t('common.pleaseInput'),
+      // 商户
+      name: $t('payment.risk.hit.field.merchant'),
     },
   ]);
 

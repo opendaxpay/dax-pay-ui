@@ -12,7 +12,6 @@
   "confirmDelete": "이 확인 파일을 삭제하시겠습니까?",
   "field": {
     "fileName": "파일 이름",
-    "mchNo": "판매자 번호",
     "belong": "제자리에 있다",
     "verifyCode": "콘텐츠 확인",
     "remark": "주목",

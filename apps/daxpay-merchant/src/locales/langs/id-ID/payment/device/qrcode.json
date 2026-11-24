@@ -4,7 +4,7 @@
     "name": "Nama",
     "programType": "Tipe Kode",
     "batchNo": "No. Batch",
-    "appId": "Aplikasi",
+    "app": "Aplikasi",
     "store": "Toko",
     "storeNo": "No. Toko",
     "amountType": "Tipe Jumlah",

@@ -71,8 +71,7 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
     {
       type: 'merchant',
       field: 'mchNo',
-      name: $t('payment.wxVerify.field.mchNo'),
-      placeholder: $t('common.pleaseInput'),
+      name: $t('payment.wxVerify.field.merchant'),
     },
   ]);
 

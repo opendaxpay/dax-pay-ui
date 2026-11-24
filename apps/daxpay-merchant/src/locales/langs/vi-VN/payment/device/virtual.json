@@ -1,9 +1,10 @@
 {
   "field": {
     "deviceNo": "Số thiết bị",
-    "appId": "Ứng dụng",
-    "storeNo": "Cửa hàng",
-    "enable": "Trạng thái"
+    "app": "Ứng dụng",
+    "store": "Cửa hàng",
+    "enable": "Trạng thái",
+    "merchant": "Thương nhân"
   },
   "column": {
     "device": "Thiết bị",
