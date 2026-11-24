@@ -27,8 +27,8 @@
 
   // 待绑定码牌 id
   const ids = ref<string[]>([]);
-  // 换绑警示: 勾选中已绑定商户的牌数与原商户名(>0 时弹窗顶部警示覆盖语义)
-  const bindWarn = ref<null | { boundCount: number; boundMchNames: string[] }>(null);
+  // 换绑警示: 勾选中已绑定商户的牌数(>0 时弹窗顶部警示覆盖语义)
+  const bindWarn = ref<null | { boundCount: number }>(null);
   // 应用下拉(随商户级联, 可空=支付走默认应用)
   const appOptions = ref<EntitySelectOption[]>([]);
   // 门店下拉(随商户级联, 可空)
@@ -107,7 +107,7 @@
    */
   async function show(
     selectedIds: string[],
-    warn?: { boundCount: number; boundMchNames: string[] },
+    warn?: { boundCount: number },
   ) {
     ids.value = selectedIds;
     bindWarn.value = warn && warn.boundCount > 0 ? warn : null;
@@ -168,16 +168,11 @@
     @cancel="handleCancel"
   >
     <a-spin :spinning="confirmLoading">
-      <!-- 换绑警示: 仅勾选中含已绑定牌时显示 -->
+      <!-- 换绑警示: 仅勾选中已绑定牌时显示(不列原商户名, 商户多时列表会撑爆警示条) -->
       <div v-if="bindWarn" class="mb-4">
         <a-alert type="warning" show-icon>
           <template #message>
-            {{
-              $t('payment.device.qrcode.rebindWarn', {
-                count: bindWarn.boundCount,
-                names: bindWarn.boundMchNames.join('、') || '-',
-              })
-            }}
+            {{ $t('payment.device.qrcode.rebindWarn', { count: bindWarn.boundCount }) }}
           </template>
         </a-alert>
       </div>

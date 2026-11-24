@@ -81,5 +81,5 @@
   "export": "导出",
   "exportFileName": "码牌清单",
   "exportFailed": "导出失败",
-  "rebindWarn": "勾选中 {count} 张码牌已绑定商户({names}), 本次绑定将覆盖原归属, 并清空其应用/门店设置。"
+  "rebindWarn": "勾选中 {count} 张码牌已绑定其他商户, 本次绑定将覆盖原归属, 并清空应用/门店设置。"
 }

@@ -81,5 +81,5 @@
   "export": "匯出",
   "exportFileName": "碼牌清單",
   "exportFailed": "匯出失敗",
-  "rebindWarn": "勾選中 {count} 張碼牌已綁定商戶({names}), 本次綁定將覆蓋原歸屬, 並清空其應用/門市設定。"
+  "rebindWarn": "勾選中 {count} 張碼牌已綁定其他商戶, 本次綁定將覆蓋原歸屬, 並清空應用/門市設定。"
 }

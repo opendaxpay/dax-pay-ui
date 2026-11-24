@@ -81,5 +81,5 @@
   "export": "Eksport",
   "exportFileName": "Senarai Kod QR",
   "exportFailed": "Eksport gagal. Sila cuba lagi kemudian.",
-  "rebindWarn": "{count} of the selected QR code boards are already bound to a merchant ({names}). This binding will overwrite the original assignment and clear their app/store settings."
+  "rebindWarn": "{count} of the selected QR code boards are already bound to another merchant. This binding will overwrite the original assignment and clear the app/store settings."
 }

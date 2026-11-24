@@ -239,7 +239,6 @@
     }
     bindMerchantRef.value?.show(ids, {
       boundCount: boundRows.value.length,
-      boundMchNames: [...new Set(boundRows.value.map((row) => row.mchName).filter((name): name is string => !!name))],
     });
   }
 
