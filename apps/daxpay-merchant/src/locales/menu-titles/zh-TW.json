@@ -2,6 +2,7 @@
   "menu.dashboard": "儀表板",
   "menu.dashboard.workspace": "工作臺",
   "menu.dashboard.analytics": "分析頁",
+  "menu.dashboard.functions": "功能導航",
   "menu.trade": "交易訂單",
   "menu.trade.payTrade": "支付交易",
   "menu.trade.normalPay": "普通訂單",

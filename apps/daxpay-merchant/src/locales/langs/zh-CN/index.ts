@@ -15,6 +15,7 @@ import mComponentsQuery from './components/query.json';
 import mComponentsUpload from './components/upload.json';
 import mConfigCheck from './configCheck.json';
 import mDashboardAnalytics from './dashboard/analytics.json';
+import mDashboardFunctions from './dashboard/functions.json';
 import mDashboardIndex from './dashboard/index.json';
 import mDashboardWorkspace from './dashboard/workspace.json';
 import mDict from './dict.json';
@@ -89,6 +90,7 @@ const entries: LocaleEntry[] = [
   [['components', 'upload'], mComponentsUpload],
   [['configCheck'], mConfigCheck],
   [['dashboard', 'analytics'], mDashboardAnalytics],
+  [['dashboard', 'functions'], mDashboardFunctions],
   [['dashboard', 'index'], mDashboardIndex],
   [['dashboard', 'workspace'], mDashboardWorkspace],
   [['dict'], mDict],

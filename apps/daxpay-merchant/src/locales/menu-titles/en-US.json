@@ -2,6 +2,7 @@
   "menu.dashboard": "Dashboard",
   "menu.dashboard.workspace": "Workspace",
   "menu.dashboard.analytics": "Analytics",
+  "menu.dashboard.functions": "Function Navigator",
   "menu.trade": "Trade Orders",
   "menu.trade.payTrade": "Payment Transactions",
   "menu.trade.normalPay": "Normal Orders",

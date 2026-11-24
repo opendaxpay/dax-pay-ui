@@ -2,6 +2,7 @@
   "menu.dashboard": "계기반",
   "menu.dashboard.workspace": "작업공간",
   "menu.dashboard.analytics": "해석학",
+  "menu.dashboard.functions": "기능 탐색",
   "menu.trade": "거래 주문",
   "menu.trade.payTrade": "결제 거래",
   "menu.trade.normalPay": "일반 주문",
