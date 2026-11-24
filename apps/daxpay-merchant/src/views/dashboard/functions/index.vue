@@ -318,6 +318,7 @@
           icon: 'lucide:globe',
           titleKey: 'menu.develop.gateway',
           descKey: 'dashboard.functions.cardDevelopGatewayDesc',
+          featured: true,
         },
         {
           path: '/develop/auth',
@@ -330,6 +331,7 @@
           icon: 'lucide:pen-tool',
           titleKey: 'menu.develop.sign',
           descKey: 'dashboard.functions.cardDevelopSignDesc',
+          featured: true,
         },
       ],
     },
