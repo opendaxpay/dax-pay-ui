@@ -3,11 +3,11 @@
     "deviceNo": "No. Perangkat",
     "name": "Nama Perangkat",
     "batchNo": "No. Batch",
-    "mchNo": "No. Merchant",
+    "merchant": "Merchant",
     "enable": "Status",
-    "appName": "Aplikasi",
-    "storeName": "Toko",
-    "storeNo": "No. Toko"
+    "app": "Aplikasi",
+    "storeNo": "No. Toko",
+    "store": "Toko"
   },
   "enableTitle": "Aktif",
   "enabled": "Aktif",
@@ -49,7 +49,14 @@
     "confirmContent": "Akan membuat {count} perangkat virtual (batch {batchNo}). Langsung masuk stok platform tanpa ikatan merchant; sesuaikan kepemilikan melalui Ikat Merchant di halaman daftar.",
     "emptyResult": "Tidak ada no. perangkat yang dibuat, coba lagi",
     "success": "Berhasil membuat {count} perangkat virtual (batch {batchNo})",
-    "submit": "Buat & Simpan"
+    "submit": "Buat & Simpan",
+    "ownerBind": "Ikat ke pedagang saat ini",
+    "ownerStock": "Masuk stok platform",
+    "ownerBindHint": "Pedagang saat ini: {mchName}. Perangkat langsung menjadi milik pedagang ini saat dibuat; aplikasi/toko boleh kosong (kosong = semua aplikasi / perangkat umum pedagang).",
+    "ownerStockHint": "Setelah dibuat perangkat belum memiliki pemilik dan tidak terlihat di tampilan pedagang saat ini; daftar akan otomatis beralih menampilkan semua perangkat pada batch ini.",
+    "confirmContentBind": "Akan membuat {count} perangkat virtual (batch {batchNo}) dan langsung diikat ke pedagang \"{mchName}\". Aplikasi/toko kosong berarti semua aplikasi / perangkat umum pedagang.",
+    "successBind": "Berhasil membuat {count} perangkat virtual (batch {batchNo}) dan mengikatnya ke pedagang \"{mchName}\"",
+    "rule3Bind": "Setelah dibuat langsung menjadi milik pedagang saat ini; aplikasi/toko dapat disesuaikan kemudian dari halaman daftar"
   },
   "edit": {
     "title": "Edit Perangkat Virtual",
@@ -102,5 +109,8 @@
     "storePlaceholder": "Pilih toko (opsional, perangkat umum merchant)",
     "mchLockedHint": "Untuk mengganti merchant, lepaskan ikatan terlebih dahulu",
     "batchBoundIntercept": "Dari {total} perangkat yang dipilih, {bound} sudah terikat ke merchant. Lepaskan ikatan sebelum mengikat massal; penyesuaian aplikasi/toko perangkat yang sudah terikat dilakukan satu per satu."
-  }
+  },
+  "contextNotice": "Saat ini hanya menampilkan perangkat virtual milik pedagang \"{mchName}\". Perangkat yang dibuat di halaman ini otomatis diikat ke pedagang tersebut; dapat diganti ke stok platform.",
+  "stockCreatedInfo": "Perangkat baru masuk stok platform (tanpa pemilik). Filter pedagang/toko dihapus dan daftar menampilkan batch ini.",
+  "viewAllDevices": "Lihat semua perangkat"
 }

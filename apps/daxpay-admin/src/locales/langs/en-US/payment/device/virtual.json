@@ -3,11 +3,11 @@
     "deviceNo": "Device No.",
     "name": "Device Name",
     "batchNo": "Batch No.",
-    "mchNo": "Merchant No.",
+    "merchant": "Merchant",
     "enable": "Status",
-    "appName": "App",
-    "storeName": "Store",
-    "storeNo": "Store No."
+    "app": "App",
+    "storeNo": "Store No.",
+    "store": "Store"
   },
   "enableTitle": "Enabled",
   "enabled": "Enabled",
@@ -49,7 +49,14 @@
     "confirmContent": "About to generate {count} virtual devices (batch {batchNo}). They will be stored as platform stock without binding to any merchant. Adjust ownership via Bind Merchant on the list page.",
     "emptyResult": "No device numbers generated, please retry",
     "success": "Generated {count} virtual devices (batch {batchNo})",
-    "submit": "Generate"
+    "submit": "Generate",
+    "ownerBind": "Bind to current merchant",
+    "ownerStock": "Store as platform stock",
+    "ownerBindHint": "Current merchant: {mchName}. Devices belong to this merchant once generated; app/store can be left empty (empty = all apps / merchant-wide device).",
+    "ownerStockHint": "Generated devices are unassigned and invisible in the current merchant view; the list will automatically switch to all devices of this batch.",
+    "confirmContentBind": "About to generate {count} virtual devices (batch {batchNo}), bound to merchant \"{mchName}\" immediately. Empty app/store means all apps / merchant-wide device.",
+    "successBind": "Generated {count} virtual devices (batch {batchNo}) and bound them to merchant \"{mchName}\"",
+    "rule3Bind": "Devices belong to the current merchant right after generation; adjust app/store later from the list"
   },
   "edit": {
     "title": "Edit Virtual Device",
@@ -102,5 +109,8 @@
     "storePlaceholder": "Select a store (optional, general-purpose device of the merchant)",
     "mchLockedHint": "To change the merchant, unbind first",
     "batchBoundIntercept": "{bound} of the {total} selected devices are already bound to a merchant. Unbind them before batch binding; to adjust the app/store of bound devices, operate one device at a time."
-  }
+  },
+  "contextNotice": "Showing only virtual devices bound to merchant \"{mchName}\". Devices generated on this page are bound to this merchant by default; you can switch to platform stock.",
+  "stockCreatedInfo": "New devices are stored as platform stock (unassigned). Merchant/store filters were cleared and the list shows this batch.",
+  "viewAllDevices": "View all devices"
 }

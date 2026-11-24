@@ -5,8 +5,8 @@
 
   import type { VirtualDeviceResult } from '#/api/payment/device/virtual.api';
 
-  import { computed, onMounted, ref } from 'vue';
-  import { useRoute } from 'vue-router';
+  import { computed, onMounted, ref, watch } from 'vue';
+  import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
@@ -15,10 +15,11 @@
   import { DeviceTestDialog } from '@daxpay/ui-biz/components/device-test';
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+  import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
   import { confirmExport } from '@daxpay/ui-biz/utils/export-download';
 
   import { VirtualDeviceApi } from '#/api/payment/device/virtual.api';
-  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
+  import { MerchantApi, merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
@@ -41,6 +42,13 @@
   defineOptions({ name: 'VirtualDeviceList' });
 
   const route = useRoute();
+  const router = useRouter();
+  // 从商户/门店工作台带参跳入时, 页签标题动态化为「{商户名} · 菜单名」; 直连进入不设置, 保持菜单标题
+  const { setTabObjectTitle, resetTabTitle } = useDynamicTabTitle($t('menu.device.virtual'));
+  // URL 预置的商户号(仅用于页签标题动态化, 手动改筛选不改标题)
+  const presetMchNo = ref('');
+  // 当前筛选商户名(跟随商户筛选变化查询, 页头提示与动态页签共用)
+  const currentMchName = ref('');
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
 
@@ -67,6 +75,29 @@
 
   const queryForm = ref<Record<string, any>>({});
 
+  // 当前筛选商户名: 跟随商户筛选查询(供页头提示与预置页签标题展示); 手动改筛选不改页签标题
+  watch(
+    () => queryForm.value.mchNo,
+    (mchNo) => {
+      currentMchName.value = '';
+      if (!mchNo) {
+        return;
+      }
+      const target = String(mchNo);
+      MerchantApi.findByMchNo(target).then(({ data }) => {
+        // 查询期间筛选已切换到其他商户时不回填(防异步竞态串显)
+        if (String(queryForm.value.mchNo) === target) {
+          currentMchName.value = data?.mchName || '';
+          // 仅 URL 预置的商户上下文动态化页签标题
+          if (target === presetMchNo.value) {
+            setTabObjectTitle(currentMchName.value);
+          }
+        }
+      });
+    },
+    { immediate: true },
+  );
+
   const queryFields = computed<QueryField[]>(() => [
     {
       type: 'string',
@@ -85,9 +116,8 @@
     {
       type: 'merchant',
       field: 'mchNo',
-      // 商户号
-      name: $t('payment.device.virtual.field.mchNo'),
-      placeholder: $t('common.pleaseInput'),
+      // 商户
+      name: $t('payment.device.virtual.field.merchant'),
     },
     {
       type: 'string',
@@ -162,9 +192,11 @@
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
     // 商户工作台/门店工作台跳转入口带 mchNo/storeNo 时预置筛选(直达菜单访问则不带, 展示全量)
-    const presetMchNo = normalizeRouteQueryValue(route.query.mchNo);
-    if (presetMchNo) {
-      queryForm.value.mchNo = presetMchNo;
+    const urlMchNo = normalizeRouteQueryValue(route.query.mchNo);
+    if (urlMchNo) {
+      // 记录预置商户号: 页签标题仅在 URL 预置的商户上下文下动态化(手动改筛选不改标题)
+      presetMchNo.value = urlMchNo;
+      queryForm.value.mchNo = urlMchNo;
     }
     const presetStoreNo = normalizeRouteQueryValue(route.query.storeNo);
     if (presetStoreNo) {
@@ -175,20 +207,89 @@
 
   /**
    * 打开生成抽屉(原子产号+入库)
+   *
+   * 带商户/门店筛选时把上下文带入抽屉: 默认生成即绑定当前商户, 也可切换为入平台库存
    */
   function handleGenerate() {
-    generateRef.value?.show();
+    generateRef.value?.show({
+      mchNo: queryForm.value.mchNo ? String(queryForm.value.mchNo) : undefined,
+      storeNo: queryForm.value.storeNo ? String(queryForm.value.storeNo) : undefined,
+    });
   }
 
   /**
-   * 生成完成: 按本批批次号筛选并刷新, 便于立即核对/导出新生成的设备
+   * 清除 URL 上指定的筛选参数(防刷新后重新预置筛选挡住新设备)
    */
-  function handleGenerateOk(batchNo?: string) {
-    if (batchNo) {
-      queryForm.value.batchNo = batchNo;
-      pageConfig.value.currentPage = 1;
+  function clearUrlQuery(keys: string[]) {
+    const rest = { ...route.query };
+    keys.forEach((key) => delete rest[key]);
+    router.replace({ query: rest });
+  }
+
+  /**
+   * 清除 URL 上的商户上下文参数(防刷新后重新预置商户/门店筛选挡住平台库存设备)
+   */
+  function clearMerchantQueryFromUrl() {
+    // 上下文已失效: 之后手动选商户不再动态化页签标题
+    presetMchNo.value = '';
+    clearUrlQuery(['appId', 'mchNo', 'storeNo']);
+  }
+
+  /**
+   * 生成完成: 按本批批次号筛选并刷新
+   *
+   * 绑定当前商户生成: 商户筛选保持当前上下文并把应用/门店筛选同步为本次生成值, 新设备直接可见;
+   * 入平台库存生成: 当前带商户/门店/应用筛选时新设备必被挡住,
+   * 清除筛选(含 URL 参数)后按批次号展示, 并把页签标题恢复为菜单标题。
+   */
+  function handleGenerateOk(payload: { appId?: string; batchNo: string; mchNo?: string; storeNo?: string }) {
+    pageConfig.value.currentPage = 1;
+    queryForm.value.batchNo = payload.batchNo;
+    if (payload.mchNo) {
+      syncGenerateOwnerQuery(payload);
+      queryPage();
+      return;
+    }
+    if (queryForm.value.mchNo || queryForm.value.storeNo || queryForm.value.appId) {
+      delete queryForm.value.mchNo;
+      delete queryForm.value.storeNo;
+      delete queryForm.value.appId;
+      resetTabTitle();
+      clearMerchantQueryFromUrl();
+      message.info($t('payment.device.virtual.stockCreatedInfo'));
     }
     queryPage();
+  }
+
+  /**
+   * 生成即绑定后的筛选与 URL 同步
+   *
+   * 商户/应用/门店筛选对齐为本次生成值(空值=全部应用/商户通用, 从筛选与 URL 移除),
+   * 保证刷新后新设备仍在当前视图可见
+   */
+  function syncGenerateOwnerQuery(payload: { appId?: string; mchNo?: string; storeNo?: string }) {
+    const urlQuery: Record<string, any> = { ...route.query };
+    const bindFields: Array<'appId' | 'mchNo' | 'storeNo'> = ['appId', 'mchNo', 'storeNo'];
+    bindFields.forEach((field) => {
+      const value = payload[field];
+      if (value) {
+        queryForm.value[field] = value;
+        urlQuery[field] = value;
+      } else {
+        delete queryForm.value[field];
+        delete urlQuery[field];
+      }
+    });
+    router.replace({ query: urlQuery });
+  }
+
+  /**
+   * 查看全部设备: 清除全部筛选与商户上下文, 回到全局虚拟设备台账
+   */
+  function handleShowAllDevices() {
+    resetQuery();
+    resetTabTitle();
+    clearMerchantQueryFromUrl();
   }
 
   /**
@@ -471,6 +572,15 @@
 
 <template>
   <div class="list-page-compact m-3 rounded-lg bg-background p-3">
+    <!-- 商户上下文提示: 查询区商户字段默认折叠, 显式告知当前筛选口径(可一键回到全局台账) -->
+    <div v-if="queryForm.mchNo" class="mb-4">
+      <a-alert type="info" show-icon>
+        <template #message>
+          {{ $t('payment.device.virtual.contextNotice', { mchName: currentMchName || queryForm.mchNo }) }}
+          <a @click="handleShowAllDevices">{{ $t('payment.device.virtual.viewAllDevices') }}</a>
+        </template>
+      </a-alert>
+    </div>
     <a-card>
       <BQuery
         :fields="queryFields"

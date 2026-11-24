@@ -3,11 +3,11 @@
     "deviceNo": "设备号",
     "name": "设备名称",
     "batchNo": "批次号",
-    "mchNo": "商户编号",
+    "merchant": "商户",
     "enable": "状态",
-    "appName": "应用",
-    "storeName": "门店",
-    "storeNo": "门店号"
+    "app": "应用",
+    "storeNo": "门店号",
+    "store": "门店"
   },
   "enableTitle": "启用",
   "enabled": "启用",
@@ -49,7 +49,14 @@
     "confirmContent": "即将生成 {count} 台虚拟设备(批次 {batchNo})。生成后直接入库至平台库存, 未绑定商户, 归属调整请在本页列表的「绑定商户」操作。",
     "emptyResult": "未生成设备号, 请重试",
     "success": "已生成 {count} 台虚拟设备(批次 {batchNo})",
-    "submit": "生成并入库"
+    "submit": "生成并入库",
+    "ownerBind": "绑定到当前商户",
+    "ownerStock": "入平台库存",
+    "ownerBindHint": "当前商户: {mchName}。生成即归属该商户, 应用/门店可空(空=全部应用/商户通用)。",
+    "ownerStockHint": "生成后为未分配设备, 当前商户视图看不到, 列表将自动切换为本批次全部设备。",
+    "confirmContentBind": "即将生成 {count} 台虚拟设备(批次 {batchNo})。生成后直接绑定到商户「{mchName}」, 应用/门店为空时分别为全部应用/商户通用。",
+    "successBind": "已生成 {count} 台虚拟设备(批次 {batchNo}), 已绑定商户「{mchName}」",
+    "rule3Bind": "生成后直接归属当前商户, 应用/门店可后续在列表「调整应用/门店」"
   },
   "edit": {
     "title": "编辑虚拟设备",
@@ -102,5 +109,8 @@
     "storePlaceholder": "请选择门店(可空则为商户通用设备)",
     "mchLockedHint": "更换商户需先解绑后再绑定",
     "batchBoundIntercept": "所选 {total} 台中有 {bound} 台已绑定商户, 请先「解绑商户」后再批量绑定; 调整已绑定设备的应用/门店请单台操作"
-  }
+  },
+  "contextNotice": "当前仅显示已绑定商户「{mchName}」名下的虚拟设备。在本页生成的设备默认绑定到该商户, 可切换为入平台库存。",
+  "stockCreatedInfo": "新设备归属平台库存(未分配), 已清除商户/门店筛选并按本批次查看",
+  "viewAllDevices": "查看全部设备"
 }

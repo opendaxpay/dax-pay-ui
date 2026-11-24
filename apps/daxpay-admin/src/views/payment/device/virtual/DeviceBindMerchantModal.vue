@@ -181,9 +181,9 @@
   >
     <a-spin :spinning="confirmLoading">
       <a-form ref="formRef" :model="formState" :rules="formRules" layout="vertical">
-        <!-- 商户号(调整模式锁定, 换商户须先解绑) -->
+        <!-- 商户(调整模式锁定, 换商户须先解绑) -->
         <a-form-item
-          :label="$t('payment.device.virtual.field.mchNo')"
+          :label="$t('payment.device.virtual.field.merchant')"
           name="mchNo"
           :extra="boundMode ? $t('payment.device.virtual.bind.mchLockedHint') : undefined"
         >
@@ -197,7 +197,7 @@
           />
         </a-form-item>
         <!-- 应用(可空=默认应用) -->
-        <a-form-item :label="$t('payment.device.virtual.field.appName')" name="appId">
+        <a-form-item :label="$t('payment.device.virtual.field.app')" name="appId">
           <EntitySelect
             v-model:value="formState.appId"
             :options="appOptions"
@@ -207,7 +207,7 @@
           />
         </a-form-item>
         <!-- 门店(可空=商户通用设备) -->
-        <a-form-item :label="$t('payment.device.virtual.field.storeName')" name="storeNo">
+        <a-form-item :label="$t('payment.device.virtual.field.store')" name="storeNo">
           <EntitySelect
             v-model:value="formState.storeNo"
             :options="storeOptions"

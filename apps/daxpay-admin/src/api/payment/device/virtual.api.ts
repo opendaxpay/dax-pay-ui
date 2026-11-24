@@ -144,6 +144,12 @@ export interface VirtualDeviceGenerateParam {
   batchNo?: string;
   /** 生成数量(1~5000) */
   count?: number;
+  /** 绑定商户号(空=平台库存) */
+  mchNo?: string;
+  /** 关联应用号(仅绑定商户时有效, 空=全部应用) */
+  appId?: string;
+  /** 使用门店号(仅绑定商户时有效, 空=商户通用) */
+  storeNo?: string;
 }
 
 /** 虚拟设备编辑参数(运营端只维护台账名称/启停) */

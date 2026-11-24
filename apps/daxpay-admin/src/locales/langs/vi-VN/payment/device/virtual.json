@@ -3,11 +3,11 @@
     "deviceNo": "Số thiết bị",
     "name": "Tên thiết bị",
     "batchNo": "Số lô",
-    "mchNo": "Số merchant",
+    "merchant": "Thương nhân",
     "enable": "Trạng thái",
-    "appName": "Ứng dụng",
-    "storeName": "Cửa hàng",
-    "storeNo": "Số cửa hàng"
+    "app": "Ứng dụng",
+    "storeNo": "Số cửa hàng",
+    "store": "Cửa hàng"
   },
   "enableTitle": "Bật",
   "enabled": "Bật",
@@ -49,7 +49,14 @@
     "confirmContent": "Sẽ tạo {count} thiết bị ảo (lô {batchNo}) vào kho nền tảng, chưa gắn merchant; điều chỉnh sở hữu qua Gắn merchant ở trang danh sách.",
     "emptyResult": "Chưa tạo được số thiết bị, thử lại",
     "success": "Đã tạo {count} thiết bị ảo (lô {batchNo})",
-    "submit": "Tạo & lưu"
+    "submit": "Tạo & lưu",
+    "ownerBind": "Gắn vào merchant hiện tại",
+    "ownerStock": "Vào kho nền tảng",
+    "ownerBindHint": "Merchant hiện tại: {mchName}. Thiết bị thuộc merchant này ngay khi tạo; ứng dụng/cửa hàng có thể bỏ trống (trống = tất cả ứng dụng / thiết bị chung của merchant).",
+    "ownerStockHint": "Sau khi tạo, thiết bị chưa được gán và không hiển thị trong chế độ xem merchant hiện tại; danh sách sẽ tự động chuyển sang hiển thị toàn bộ thiết bị của lô này.",
+    "confirmContentBind": "Sắp tạo {count} thiết bị ảo (lô {batchNo}) và gắn ngay vào merchant \"{mchName}\". Ứng dụng/cửa hàng để trống nghĩa là tất cả ứng dụng / thiết bị chung của merchant.",
+    "successBind": "Đã tạo {count} thiết bị ảo (lô {batchNo}) và gắn vào merchant \"{mchName}\"",
+    "rule3Bind": "Sau khi tạo thuộc merchant hiện tại ngay; ứng dụng/cửa hàng có thể chỉnh sau tại danh sách"
   },
   "edit": {
     "title": "Sửa thiết bị ảo",
@@ -102,5 +109,8 @@
     "storePlaceholder": "Chọn cửa hàng (có thể bỏ trống, thiết bị chung của merchant)",
     "mchLockedHint": "Muốn đổi merchant, hãy bỏ gắn trước",
     "batchBoundIntercept": "Trong {total} thiết bị đã chọn có {bound} thiết bị đã gắn merchant. Hãy bỏ gắn trước khi gắn hàng loạt; điều chỉnh ứng dụng/cửa hàng của thiết bị đã gắn cần làm từng thiết bị."
-  }
+  },
+  "contextNotice": "Chỉ hiển thị thiết bị ảo thuộc merchant \"{mchName}\". Thiết bị tạo trên trang này mặc định gắn vào merchant đó; có thể chuyển sang kho nền tảng.",
+  "stockCreatedInfo": "Thiết bị mới vào kho nền tảng (chưa gán). Đã xóa bộ lọc merchant/cửa hàng và xem theo lô này.",
+  "viewAllDevices": "Xem tất cả thiết bị"
 }

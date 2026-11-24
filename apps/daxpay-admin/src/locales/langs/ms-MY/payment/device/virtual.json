@@ -3,11 +3,11 @@
     "deviceNo": "No. Peranti",
     "name": "Nama Peranti",
     "batchNo": "No. Kelompok",
-    "mchNo": "No. Pedagang",
+    "merchant": "Peniaga",
     "enable": "Status",
-    "appName": "Aplikasi",
-    "storeName": "Kedai",
-    "storeNo": "No. Kedai"
+    "app": "Aplikasi",
+    "storeNo": "No. Kedai",
+    "store": "Kedai"
   },
   "enableTitle": "Aktif",
   "enabled": "Aktif",
@@ -49,7 +49,14 @@
     "confirmContent": "Akan menjana {count} peranti maya (kelompok {batchNo}) ke stok platform tanpa ikatan pedagang; laraskan kepemilikan melalui Ikat Pedagang di halaman senarai.",
     "emptyResult": "Tiada no. peranti dijana, cuba lagi",
     "success": "Telah menjana {count} peranti maya (kelompok {batchNo})",
-    "submit": "Jana & Simpan"
+    "submit": "Jana & Simpan",
+    "ownerBind": "Ikat kepada pedagang semasa",
+    "ownerStock": "Masuk stok platform",
+    "ownerBindHint": "Pedagang semasa: {mchName}. Peranti terus dimiliki pedagang ini selepas dijana; aplikasi/kedai boleh dibiarkan kosong (kosong = semua aplikasi / peranti umum pedagang).",
+    "ownerStockHint": "Selepas dijana peranti tidak mempunyai pemilik dan tidak kelihatan dalam paparan pedagang semasa; senarai akan beralih automatik kepada semua peranti kelompok ini.",
+    "confirmContentBind": "Akan menjana {count} peranti maya (kelompok {batchNo}) dan terus mengikatnya kepada pedagang \"{mchName}\". Aplikasi/kedai kosong bermaksud semua aplikasi / peranti umum pedagang.",
+    "successBind": "Telah menjana {count} peranti maya (kelompok {batchNo}) dan mengikatnya kepada pedagang \"{mchName}\"",
+    "rule3Bind": "Selepas dijana terus dimiliki pedagang semasa; aplikasi/kedai boleh dilaraskan kemudian dari halaman senarai"
   },
   "edit": {
     "title": "Edit Peranti Maya",
@@ -102,5 +109,8 @@
     "storePlaceholder": "Pilih kedai (boleh kosong, peranti umum pedagang)",
     "mchLockedHint": "Untuk tukar pedagang, nyahikat dahulu",
     "batchBoundIntercept": "Daripada {total} peranti dipilih, {bound} telah diikat kepada pedagang. Nyahikat sebelum ikat pukal; pelarasan aplikasi/kedai peranti yang telah diikat dibuat satu demi satu."
-  }
+  },
+  "contextNotice": "Hanya memaparkan peranti maya milik pedagang \"{mchName}\". Peranti yang dijana di halaman ini diikat kepada pedagang tersebut secara lalai; boleh ditukar kepada stok platform.",
+  "stockCreatedInfo": "Peranti baharu masuk stok platform (tanpa pemilik). Penapis pedagang/kedai dikosongkan dan senarai memaparkan kelompok ini.",
+  "viewAllDevices": "Lihat semua peranti"
 }
