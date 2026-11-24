@@ -40,8 +40,12 @@
   "unitCopy": "部",
   "unitSheet": "枚",
   "unitDevice": "台",
-  "more": "その他の機能（{n}）",
-  "collapseMore": "その他の機能を折りたたむ",
+  "modeFeatured": "おすすめ",
+  "modeAll": "すべて",
+  "groupMore": "ほか {n} 件",
+  "groupCollapse": "折りたたむ",
+  "groupMoreDesc": "このグループのすべての機能を表示",
+  "groupCollapseDesc": "おすすめのみ表示",
   "channelMerchantPending": "{n} 件未設定",
   "channelMerchantPendingTip": "設定待ちのチャネルマーチャント：{names}"
 }

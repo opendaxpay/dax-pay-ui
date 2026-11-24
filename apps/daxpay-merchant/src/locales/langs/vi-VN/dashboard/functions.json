@@ -40,8 +40,12 @@
   "unitCopy": "bản",
   "unitSheet": "tờ",
   "unitDevice": "máy",
-  "more": "Chức năng khác ({n})",
-  "collapseMore": "Thu gọn chức năng khác",
+  "modeFeatured": "Nổi bật",
+  "modeAll": "Tất cả",
+  "groupMore": "Còn {n} mục",
+  "groupCollapse": "Thu gọn",
+  "groupMoreDesc": "Hiện tất cả chức năng của nhóm này",
+  "groupCollapseDesc": "Chỉ hiện mục nổi bật",
   "channelMerchantPending": "{n} mục chờ cấu hình",
   "channelMerchantPendingTip": "Merchant kênh chờ cấu hình: {names}"
 }

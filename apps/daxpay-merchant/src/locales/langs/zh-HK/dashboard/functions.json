@@ -40,8 +40,12 @@
   "unitCopy": "份",
   "unitSheet": "張",
   "unitDevice": "台",
-  "more": "更多功能（{n}）",
-  "collapseMore": "收起更多功能",
+  "modeFeatured": "精選",
+  "modeAll": "全部",
+  "groupMore": "還有 {n} 個",
+  "groupCollapse": "收起",
+  "groupMoreDesc": "展開該分組全部功能",
+  "groupCollapseDesc": "只顯示精選功能",
   "channelMerchantPending": "{n} 待配置",
   "channelMerchantPendingTip": "待配置通道商戶：{names}"
 }

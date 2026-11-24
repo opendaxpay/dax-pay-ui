@@ -49,5 +49,9 @@
     <span v-if="name" class="text-sm text-muted-foreground">({{ name }})</span>
     <!-- 标签位（如"默认应用""产品类型"等） -->
     <slot />
+    <!-- 右侧操作区（如功能导航的精选/全部切换） -->
+    <div v-if="$slots.actions" class="ml-auto">
+      <slot name="actions" />
+    </div>
   </div>
 </template>

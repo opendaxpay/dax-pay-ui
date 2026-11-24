@@ -29,6 +29,8 @@
   export type TileColor = 'blue' | 'gray' | 'green' | 'orange' | 'purple' | 'red';
 
   export type WorkbenchTile = {
+    /** 组内操作磁贴(如「还有 N 个」展开/收起): 虚线边框 + 弱化配色, 点击由调用方按 key 处理, 不跳转 */
+    action?: boolean;
     /**
      * 当前生效态强调, 主色系: 浅主色图标底(图标本身用实心符号, 如实心星) + 主色标题 + 常显主色底条
      *
@@ -101,7 +103,12 @@
         <a-card
           v-for="card in group.cards"
           :key="card.key"
-          class="tile-card group relative overflow-hidden rounded-2xl border-none bg-card shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+          class="tile-card group relative overflow-hidden rounded-2xl transition-all duration-300"
+          :class="
+            card.action
+              ? 'border-2 border-dashed border-border bg-muted/30 shadow-none hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-sm'
+              : 'border-none bg-card shadow-md hover:-translate-y-1.5 hover:shadow-xl'
+          "
           :styles="{ body: { padding: '24px 20px' } }"
           @click="handleCardClick(card)"
         >
@@ -119,11 +126,13 @@
             <div
               class="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:shadow-md"
               :class="
-                card.danger
-                  ? 'bg-destructive/10 text-destructive'
-                  : card.active
-                    ? 'bg-primary/10 text-primary'
-                    : iconBgColorMap[group.color]
+                card.action
+                  ? 'bg-muted text-muted-foreground'
+                  : card.danger
+                    ? 'bg-destructive/10 text-destructive'
+                    : card.active
+                      ? 'bg-primary/10 text-primary'
+                      : iconBgColorMap[group.color]
               "
             >
               <IconifyIcon :icon="card.icon" class="h-7 w-7" />
@@ -132,11 +141,13 @@
             <div
               class="mb-1.5 flex items-center justify-center gap-1.5 text-base font-bold transition-colors duration-300"
               :class="
-                card.danger
-                  ? 'text-destructive'
-                  : card.active
-                    ? 'text-primary'
-                    : 'text-foreground group-hover:text-primary'
+                card.action
+                  ? 'text-muted-foreground group-hover:text-primary'
+                  : card.danger
+                    ? 'text-destructive'
+                    : card.active
+                      ? 'text-primary'
+                      : 'text-foreground group-hover:text-primary'
               "
             >
               <span class="truncate">{{ card.title }}</span>
@@ -152,11 +163,13 @@
               <div
                 class="card-desc line-clamp-1 text-xs leading-relaxed transition-colors duration-300"
                 :class="
-                  card.danger
-                    ? 'text-destructive/80 group-hover:text-destructive'
-                    : card.active
-                      ? 'text-primary/80 group-hover:text-primary'
-                      : 'text-muted-foreground group-hover:text-foreground'
+                  card.action
+                    ? 'text-muted-foreground/80 group-hover:text-primary/80'
+                    : card.danger
+                      ? 'text-destructive/80 group-hover:text-destructive'
+                      : card.active
+                        ? 'text-primary/80 group-hover:text-primary'
+                        : 'text-muted-foreground group-hover:text-foreground'
                 "
               >
                 {{ card.description }}
@@ -167,11 +180,13 @@
           <div
             class="absolute bottom-0 left-0 h-1.5 transition-all duration-300"
             :class="
-              card.danger
-                ? 'w-0 bg-destructive group-hover:w-full'
-                : card.active
-                  ? 'w-full bg-primary'
-                  : ['w-0 group-hover:w-full', groupBarColorMap[group.color]]
+              card.action
+                ? 'w-0 bg-muted-foreground/40 group-hover:w-full'
+                : card.danger
+                  ? 'w-0 bg-destructive group-hover:w-full'
+                  : card.active
+                    ? 'w-full bg-primary'
+                    : ['w-0 group-hover:w-full', groupBarColorMap[group.color]]
             "
           />
         </a-card>

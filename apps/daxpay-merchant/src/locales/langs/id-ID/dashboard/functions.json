@@ -40,8 +40,12 @@
   "unitCopy": "salinan",
   "unitSheet": "lembar",
   "unitDevice": "unit",
-  "more": "Fungsi lainnya ({n})",
-  "collapseMore": "Ciutkan fungsi lainnya",
+  "modeFeatured": "Unggulan",
+  "modeAll": "Semua",
+  "groupMore": "{n} lainnya",
+  "groupCollapse": "Ciutkan",
+  "groupMoreDesc": "Tampilkan semua fitur grup ini",
+  "groupCollapseDesc": "Hanya tampilkan unggulan",
   "channelMerchantPending": "{n} menunggu konfigurasi",
   "channelMerchantPendingTip": "Merchant saluran menunggu konfigurasi: {names}"
 }

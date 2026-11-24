@@ -40,8 +40,12 @@
   "unitCopy": "",
   "unitSheet": "",
   "unitDevice": "",
-  "more": "More functions ({n})",
-  "collapseMore": "Collapse more functions",
+  "modeFeatured": "Featured",
+  "modeAll": "All",
+  "groupMore": "{n} more",
+  "groupCollapse": "Collapse",
+  "groupMoreDesc": "Show all features in this group",
+  "groupCollapseDesc": "Show featured only",
   "channelMerchantPending": "{n} pending config",
   "channelMerchantPendingTip": "Channel merchants pending configuration: {names}"
 }

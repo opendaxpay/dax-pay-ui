@@ -40,8 +40,12 @@
   "unitCopy": "부",
   "unitSheet": "장",
   "unitDevice": "대",
-  "more": "추가 기능({n})",
-  "collapseMore": "추가 기능 접기",
+  "modeFeatured": "추천",
+  "modeAll": "전체",
+  "groupMore": "{n}개 더",
+  "groupCollapse": "접기",
+  "groupMoreDesc": "이 그룹의 모든 기능 표시",
+  "groupCollapseDesc": "추천만 표시",
   "channelMerchantPending": "{n}개 미설정",
   "channelMerchantPendingTip": "설정 대기 중인 채널 가맹점: {names}"
 }

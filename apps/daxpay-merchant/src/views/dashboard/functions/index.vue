@@ -6,7 +6,6 @@
   import { computed, onMounted, ref } from 'vue';
   import { useRouter } from 'vue-router';
 
-  import { IconifyIcon } from '@vben/icons';
   import { $t } from '@vben/locales';
 
   import { PageTitleBar } from '@daxpay/ui-biz/components/page-title-bar';
@@ -22,7 +21,9 @@
    * 分组磁贴卡片墙, 点击卡片直达对应菜单页(路由 name 即菜单 path, 不带 query);
    * 卡片按当前用户菜单下发情况过滤(router.hasRoute), 未下发的页面不出卡, 空分组不渲染;
    * 数量角标取自聚合接口, 请求失败仅缺省数字, 不影响卡片与跳转。
-   * 分两级展示: 配置与接入三组直出, 交易/日志/调试/插件四组收进「更多功能」默认折叠。
+   * 卡片级精选: 顶部「精选 / 全部」全局切换(默认精选), 每组只出精选卡;
+   * 组头「还有 N 个」可单组展开/收起; 带待处理角标的卡视为精选, 不允许被折叠隐藏;
+   * 某组一张精选卡都没有时回退全出, 避免整组消失; 切换全局模式会重置所有组内展开。
    */
 
   /** 数字角标字段(排除摘要列表字段) */
@@ -34,6 +35,8 @@
     countKey?: CountField;
     /** 卡片描述 i18n key */
     descKey: string;
+    /** 精选卡(精选模式下默认展示; 带待处理角标的卡自动视为精选) */
+    featured?: boolean;
     /** 卡片图标(与菜单种子保持一致) */
     icon: string;
     /** 目标菜单路径(路由 name 与菜单 path 一致) */
@@ -50,8 +53,6 @@
     color: TileColor;
     /** 分组标题 i18n key */
     groupKey: string;
-    /** 归入「更多功能」折叠区(交易/日志/调试/插件, 不占首屏) */
-    more?: boolean;
   }
 
   const UNIT_PIECE = 'dashboard.functions.unitPiece';
@@ -70,6 +71,7 @@
           icon: 'lucide:badge-info',
           titleKey: 'menu.payment.merchant.profile',
           descKey: 'dashboard.functions.cardMchInfoDesc',
+          featured: true,
         },
         {
           path: '/mch/user',
@@ -78,6 +80,7 @@
           descKey: 'dashboard.functions.cardUserDesc',
           countKey: 'merchantUserCount',
           unitKey: UNIT_PIECE,
+          featured: true,
         },
         {
           path: '/mch/store',
@@ -86,6 +89,7 @@
           descKey: 'dashboard.functions.cardStoreDesc',
           countKey: 'storeCount',
           unitKey: UNIT_PIECE,
+          featured: true,
         },
       ],
     },
@@ -100,6 +104,7 @@
           descKey: 'dashboard.functions.cardChannelMerchantDesc',
           countKey: 'channelMerchantCount',
           unitKey: UNIT_PIECE,
+          featured: true,
         },
         {
           path: '/mch/app',
@@ -108,6 +113,7 @@
           descKey: 'dashboard.functions.cardAppDesc',
           countKey: 'appCount',
           unitKey: UNIT_PIECE,
+          featured: true,
         },
         {
           path: '/mch/wx-app',
@@ -130,6 +136,7 @@
           icon: 'lucide:key',
           titleKey: 'menu.payment.merchant.credential',
           descKey: 'dashboard.functions.cardCredentialDesc',
+          featured: true,
         },
         {
           path: '/mch/wx-verify',
@@ -152,6 +159,7 @@
           descKey: 'dashboard.functions.cardQrcodeDesc',
           countKey: 'qrCodeCount',
           unitKey: UNIT_SHEET,
+          featured: true,
         },
         {
           path: '/mch/device/virtual',
@@ -160,6 +168,7 @@
           descKey: 'dashboard.functions.cardVirtualDesc',
           countKey: 'virtualDeviceCount',
           unitKey: UNIT_DEVICE,
+          featured: true,
         },
         {
           path: '/mch/device/terminal',
@@ -168,25 +177,27 @@
           descKey: 'dashboard.functions.cardTerminalDesc',
           countKey: 'terminalCount',
           unitKey: UNIT_DEVICE,
+          featured: true,
         },
       ],
     },
     {
       groupKey: 'menu.trade',
       color: 'blue',
-      more: true,
       cards: [
         {
           path: '/trade/pay-trade',
           icon: 'lucide:arrow-left-right',
           titleKey: 'menu.trade.payTrade',
           descKey: 'dashboard.functions.cardPayTradeDesc',
+          featured: true,
         },
         {
           path: '/trade/pay-order/normal',
           icon: 'lucide:file-text',
           titleKey: 'menu.trade.normalPay',
           descKey: 'dashboard.functions.cardNormalOrderDesc',
+          featured: true,
         },
         {
           path: '/trade/pay-order/gateway',
@@ -199,6 +210,7 @@
           icon: 'lucide:rotate-ccw',
           titleKey: 'menu.trade.refundOrder',
           descKey: 'dashboard.functions.cardRefundOrderDesc',
+          featured: true,
         },
         {
           path: '/trade/alloc-order',
@@ -211,6 +223,7 @@
           icon: 'lucide:triangle-alert',
           titleKey: 'menu.trade.abnormalOrder',
           descKey: 'dashboard.functions.cardAbnormalOrderDesc',
+          featured: true,
         },
         {
           path: '/trade/transfer/create',
@@ -247,13 +260,13 @@
     {
       groupKey: 'dashboard.functions.groupFundLog',
       color: 'gray',
-      more: true,
       cards: [
         {
           path: '/trade/record/fund-flow',
           icon: 'lucide:coins',
           titleKey: 'menu.trade.fundFlow',
           descKey: 'dashboard.functions.cardFundFlowDesc',
+          featured: true,
         },
         {
           path: '/trade/unipay-log',
@@ -266,6 +279,7 @@
           icon: 'lucide:bell-ring',
           titleKey: 'menu.trade.mchNotice',
           descKey: 'dashboard.functions.cardMchNoticeDesc',
+          featured: true,
         },
         {
           path: '/trade/record/callback-record',
@@ -278,6 +292,7 @@
           icon: 'lucide:log-in',
           titleKey: 'menu.log.login',
           descKey: 'dashboard.functions.cardLoginLogDesc',
+          featured: true,
         },
         {
           path: '/log/operate',
@@ -290,13 +305,13 @@
     {
       groupKey: 'menu.develop',
       color: 'purple',
-      more: true,
       cards: [
         {
           path: '/develop/trade',
           icon: 'lucide:credit-card',
           titleKey: 'menu.develop.trade',
           descKey: 'dashboard.functions.cardDevelopTradeDesc',
+          featured: true,
         },
         {
           path: '/develop/gateway',
@@ -321,13 +336,13 @@
     {
       groupKey: 'menu.plugin',
       color: 'green',
-      more: true,
       cards: [
         {
           path: '/plugin/easypay/order',
           icon: 'lucide:credit-card',
           titleKey: 'menu.plugin.easypay.order',
           descKey: 'dashboard.functions.cardEasypayOrderDesc',
+          featured: true,
         },
         {
           path: '/plugin/easypay/refund-order',
@@ -344,8 +359,14 @@
   /** 计数结果(接口未返回或失败时为空对象, 卡片不显示数字) */
   const counts = ref<MchDashboardMerchantCountResult>({});
 
-  /** 「更多功能」折叠区展开状态(默认收起, 首屏只展示配置与接入三组) */
-  const moreExpanded = ref(false);
+  /** 全局展示模式: 精选(默认) / 全部 */
+  const displayMode = ref<'all' | 'featured'>('featured');
+
+  /** 组内手动展开状态(仅精选模式生效; 切换全局模式时重置) */
+  const expandedGroups = ref<Record<string, boolean>>({});
+
+  /** 组内「还有 N 个 / 收起」操作磁贴的 key 前缀(与真实菜单 path 区分) */
+  const GROUP_ACTION_PREFIX = '__group_action__:';
 
   /** 通道商户待配置数量(计数未加载时按 0 处理) */
   const channelMerchantUnconfiguredCount = computed(() => counts.value.channelMerchantUnconfiguredCount ?? 0);
@@ -364,6 +385,59 @@
     return typeof value === 'number' ? value : undefined;
   }
 
+  /** 卡片是否精选: 显式标记精选, 或带待处理角标(角标卡不允许被折叠隐藏) */
+  function isFeatured(card: FunctionCard): boolean {
+    return (
+      Boolean(card.featured) || (card.path === '/mch/channel-merchant' && channelMerchantUnconfiguredCount.value > 0)
+    );
+  }
+
+  /** 分组卡片(按菜单下发过滤, 路由 name 即菜单 path) */
+  function routeCards(group: FunctionGroup): FunctionCard[] {
+    return group.cards.filter((card) => router.hasRoute(card.path));
+  }
+
+  /** 分组精选卡片(一张精选卡都没有时回退全出, 避免整组在精选模式下消失) */
+  function featuredCards(group: FunctionGroup): FunctionCard[] {
+    const cards = routeCards(group);
+    const featured = cards.filter((card) => isFeatured(card));
+    return featured.length > 0 ? featured : cards;
+  }
+
+  /** 组内可折叠卡片数(精选模式下隐藏的卡片数, 组头「还有 N 个」取数) */
+  function hideableCount(group: FunctionGroup): number {
+    return routeCards(group).length - featuredCards(group).length;
+  }
+
+  /** 组内当前应展示的卡片: 全部模式或手动展开时全出, 否则只出精选 */
+  function visibleCards(group: FunctionGroup): FunctionCard[] {
+    if (displayMode.value === 'all' || expandedGroups.value[group.groupKey]) {
+      return routeCards(group);
+    }
+    return featuredCards(group);
+  }
+
+  /** 当前渲染的分组磁贴(卡片按菜单下发情况出卡, 空分组不渲染; 精选模式下末尾追加「还有 N 个」操作磁贴) */
+  const visibleGroups = computed<WorkbenchTileGroup[]>(() =>
+    FUNCTION_GROUPS.map((group) => {
+      const cards = visibleCards(group).map((card) => toTile(card));
+      const hidden = hideableCount(group);
+      if (displayMode.value === 'featured' && hidden > 0) {
+        const expanded = Boolean(expandedGroups.value[group.groupKey]);
+        cards.push({
+          action: true,
+          description: expanded ? $t('dashboard.functions.groupCollapseDesc') : $t('dashboard.functions.groupMoreDesc'),
+          icon: expanded ? 'lucide:chevrons-up' : 'lucide:ellipsis',
+          key: `${GROUP_ACTION_PREFIX}${group.groupKey}`,
+          title: expanded
+            ? $t('dashboard.functions.groupCollapse')
+            : $t('dashboard.functions.groupMore', { n: hidden }),
+        });
+      }
+      return { cards, color: group.color, group: $t(group.groupKey) };
+    }).filter((group) => group.cards.length > 0),
+  );
+
   /** 静态卡片拼装为磁贴 */
   function toTile(card: FunctionCard): WorkbenchTile {
     return {
@@ -376,28 +450,15 @@
     };
   }
 
-  /** 组装指定层级的分组磁贴: 按菜单下发过滤卡片, 整组无卡时该分组不渲染 */
-  function buildTileGroups(more: boolean): WorkbenchTileGroup[] {
-    return FUNCTION_GROUPS.filter((group) => Boolean(group.more) === more)
-      .map((group) => ({
-        cards: group.cards.filter((card) => router.hasRoute(card.path)).map((card) => toTile(card)),
-        color: group.color,
-        group: $t(group.groupKey),
-      }))
-      .filter((group) => group.cards.length > 0);
+  /** 切换单组展开状态(仅影响该组) */
+  function toggleGroup(groupKey: string) {
+    expandedGroups.value = { ...expandedGroups.value, [groupKey]: !expandedGroups.value[groupKey] };
   }
 
-  /** 核心分组(基础/支付与接入/收银与设备): 默认直出 */
-  const coreGroups = computed<WorkbenchTileGroup[]>(() => buildTileGroups(false));
-
-  /** 更多功能分组(交易/资金与日志/开发调试/扩展插件): 默认折叠 */
-  const moreGroups = computed<WorkbenchTileGroup[]>(() => buildTileGroups(true));
-
-  /** 更多功能区的卡片总数(为 0 时不渲染展开按钮) */
-  const moreCardCount = computed(() => moreGroups.value.reduce((sum, group) => sum + group.cards.length, 0));
-
-  /** 更多功能区是否可见: 手动展开, 或当前角色没有任何核心卡时强制可见(避免整页空态) */
-  const moreVisible = computed(() => moreExpanded.value || coreGroups.value.length === 0);
+  /** 切换全局模式时清空组内手动展开, 保持语义可预期 */
+  function resetGroupExpansion() {
+    expandedGroups.value = {};
+  }
 
   /** 加载计数(失败保持空对象, 不影响卡片主体) */
   function loadCounts() {
@@ -410,9 +471,13 @@
       });
   }
 
-  /** 卡片点击: 跳转对应菜单页(路由 name 即菜单 path, 不带 query) */
-  function handleSelect(path: string) {
-    router.push({ name: path }).catch(() => {});
+  /** 磁贴点击: 操作磁贴切换组内展开, 普通卡片跳转对应菜单页(路由 name 即菜单 path, 不带 query) */
+  function handleSelect(key: string) {
+    if (key.startsWith(GROUP_ACTION_PREFIX)) {
+      toggleGroup(key.slice(GROUP_ACTION_PREFIX.length));
+      return;
+    }
+    router.push({ name: key }).catch(() => {});
   }
 
   onMounted(() => {
@@ -424,12 +489,19 @@
   <div class="m-3">
     <a-card variant="borderless" class="rounded-xl shadow-sm">
       <template #title>
-        <!-- 页头与菜单一致: 功能导航 -->
-        <PageTitleBar :title="$t('menu.dashboard.functions')" />
+        <!-- 页头与菜单一致: 功能导航; 右侧为精选/全部全局切换 -->
+        <PageTitleBar :title="$t('menu.dashboard.functions')">
+          <template #actions>
+            <a-radio-group v-model:value="displayMode" button-style="solid" size="small" @change="resetGroupExpansion">
+              <a-radio-button value="featured">{{ $t('dashboard.functions.modeFeatured') }}</a-radio-button>
+              <a-radio-button value="all">{{ $t('dashboard.functions.modeAll') }}</a-radio-button>
+            </a-radio-group>
+          </template>
+        </PageTitleBar>
       </template>
 
-      <!-- 核心分组磁贴(卡片按菜单下发情况出卡, 空分组不渲染) -->
-      <WorkbenchTileGrid v-if="coreGroups.length > 0" :groups="coreGroups" @select="handleSelect">
+      <!-- 分组磁贴: 精选模式只出各组精选卡, 组末尾「还有 N 个 / 收起」操作磁贴可单组展开; 空分组不渲染 -->
+      <WorkbenchTileGrid :groups="visibleGroups" @select="handleSelect">
         <template #badge="{ card }">
           <!-- 通道商户卡片右上角: 有配置不完整项时显示「N 待配置」, 悬浮列出通道商户名称 -->
           <a-tooltip
@@ -446,28 +518,6 @@
           </a-tooltip>
         </template>
       </WorkbenchTileGrid>
-
-      <!-- 更多功能(交易/资金与日志/开发调试/扩展插件): 默认折叠; 无核心卡的角色直接展示, 避免整页空态 -->
-      <div v-if="moreCardCount > 0" class="flex flex-col gap-6" :class="coreGroups.length > 0 ? 'mt-6' : ''">
-        <div v-if="coreGroups.length > 0" class="flex justify-center">
-          <a-button type="link" @click="moreExpanded = !moreExpanded">
-            <span>
-              {{
-                moreExpanded
-                  ? $t('dashboard.functions.collapseMore')
-                  : $t('dashboard.functions.more', { n: moreCardCount })
-              }}
-            </span>
-            <IconifyIcon
-              :icon="moreExpanded ? 'lucide:chevron-up' : 'lucide:chevron-down'"
-              class="ml-1 inline size-4"
-            />
-          </a-button>
-        </div>
-        <div v-show="moreVisible">
-          <WorkbenchTileGrid :groups="moreGroups" @select="handleSelect" />
-        </div>
-      </div>
     </a-card>
   </div>
 </template>

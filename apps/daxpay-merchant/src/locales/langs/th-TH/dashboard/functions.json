@@ -40,8 +40,12 @@
   "unitCopy": "ชุด",
   "unitSheet": "ใบ",
   "unitDevice": "เครื่อง",
-  "more": "ฟังก์ชันเพิ่มเติม ({n})",
-  "collapseMore": "ย่อฟังก์ชันเพิ่มเติม",
+  "modeFeatured": "แนะนำ",
+  "modeAll": "ทั้งหมด",
+  "groupMore": "อีก {n} รายการ",
+  "groupCollapse": "ย่อ",
+  "groupMoreDesc": "แสดงฟังก์ชันทั้งหมดในกลุ่มนี้",
+  "groupCollapseDesc": "แสดงเฉพาะรายการแนะนำ",
   "channelMerchantPending": "{n} รายการรอตั้งค่า",
   "channelMerchantPendingTip": "ร้านค้าช่องทางที่รอตั้งค่า: {names}"
 }

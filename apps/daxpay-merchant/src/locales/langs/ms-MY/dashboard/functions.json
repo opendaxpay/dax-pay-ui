@@ -40,8 +40,12 @@
   "unitCopy": "salinan",
   "unitSheet": "helai",
   "unitDevice": "peranti",
-  "more": "Fungsi lain ({n})",
-  "collapseMore": "Runtuhkan fungsi lain",
+  "modeFeatured": "Pilihan",
+  "modeAll": "Semua",
+  "groupMore": "{n} lagi",
+  "groupCollapse": "Kecilkan",
+  "groupMoreDesc": "Tunjukkan semua ciri kumpulan ini",
+  "groupCollapseDesc": "Tunjuk pilihan sahaja",
   "channelMerchantPending": "{n} menunggu konfigurasi",
   "channelMerchantPendingTip": "Pedagang saluran menunggu konfigurasi: {names}"
 }
