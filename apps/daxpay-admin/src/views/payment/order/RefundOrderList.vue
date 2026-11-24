@@ -4,15 +4,13 @@
   import type { LabelValue } from '#/types/web';
 
   import { computed, onMounted, ref, watch } from 'vue';
-  import { useRoute } from 'vue-router';
+  import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
-  import { formatDateTime } from '@vben/utils';
 
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
   import { REFUND_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
-  import { currencyLabel } from '@daxpay/ui-biz/utils/currency';
   import { buildExportFileName, confirmExport } from '@daxpay/ui-biz/utils/export-download';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
@@ -25,8 +23,6 @@
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
 
-  import { useOrderLabels } from './composables/useOrderLabels';
-
   defineOptions({ name: 'RefundOrderList' });
 
   const { confirm, message } = useMessage();
@@ -35,9 +31,7 @@
   // 操作列宽度按界面语言补偿(日/韩/泰等语言操作文案更长, 固定宽度会裁掉第 3 个按钮)
   const actionColumnWidth = useActionColumnWidth(200);
   const route = useRoute();
-
-  // 订单详情编码字段展示名(支付通道)
-  const { channelLabel } = useOrderLabels();
+  const router = useRouter();
 
   const loading = ref(false);
   const xTable = ref<VxeTableInstance>();
@@ -74,9 +68,6 @@
 
   const tableData = ref<RefundOrderResult[]>([]);
 
-  const drawerVisible = ref(false);
-  const drawerLoading = ref(false);
-  const detail = ref<RefundOrderResult>({});
   const actionLoading = ref(false);
 
   // 退款状态（无 init）
@@ -219,15 +210,11 @@
     return text && text !== `payment.order.tradeType.${code}` ? text : code;
   }
 
-  async function handleView(row: RefundOrderResult) {
-    drawerVisible.value = true;
-    drawerLoading.value = true;
-    try {
-      const { data } = await RefundOrderApi.getById(row.id!);
-      detail.value = data || {};
-    } finally {
-      drawerLoading.value = false;
-    }
+  /**
+   * 查看详情(跳转退款详情页)
+   */
+  function handleView(row: RefundOrderResult) {
+    router.push({ path: '/trade/refund-order/detail', query: { id: row.id } });
   }
 
   function handleSync(row: RefundOrderResult) {
@@ -274,11 +261,6 @@
           });
       },
     });
-  }
-
-  function handleDrawerClose() {
-    drawerVisible.value = false;
-    detail.value = {};
   }
 
   // 商户变更: 清空应用, 重载应用下拉
@@ -421,126 +403,5 @@
         />
       </a-card>
     </div>
-
-    <a-drawer
-      v-model:open="drawerVisible"
-      :title="$t('payment.order.refund.detail')"
-      :default-size="720"
-      @close="handleDrawerClose"
-    >
-      <a-spin :spinning="drawerLoading">
-        <!-- 身份信息 -->
-        <div class="mb-4 text-sm font-medium">{{ $t('payment.order.refund.section.identity') }}</div>
-        <a-descriptions :column="2" size="small" bordered class="mb-4">
-          <a-descriptions-item :label="$t('payment.order.field.merchant')">
-            <NameNoCell :name="detail.mchName" :no="detail.mchNo" />
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.appId')">
-            {{ detail.appId || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.refundNo')">
-            {{ detail.refundNo || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.bizRefundNo')">
-            {{ detail.bizRefundNo || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.title')" :span="2">
-            {{ detail.title || '-' }}
-          </a-descriptions-item>
-        </a-descriptions>
-
-        <!-- 关联资金 -->
-        <div class="mb-4 text-sm font-medium">{{ $t('payment.order.refund.section.fund') }}</div>
-        <a-descriptions :column="2" size="small" bordered class="mb-4">
-          <a-descriptions-item :label="$t('payment.order.field.tradeNo')">
-            {{ detail.tradeNo || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.tradeType')">
-            {{ tradeTypeLabel(detail.tradeType) }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.bizOrderNo')">
-            {{ detail.bizOrderNo || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.outOrderNo')">
-            {{ detail.outOrderNo || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.relationOrderNo')">
-            {{ detail.relationOrderNo || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.outRefundNo')">
-            {{ detail.outRefundNo || '-' }}
-          </a-descriptions-item>
-        </a-descriptions>
-
-        <!-- 金额与状态 -->
-        <div class="mb-4 text-sm font-medium">{{ $t('payment.order.refund.section.amount') }}</div>
-        <a-descriptions :column="2" size="small" bordered class="mb-4">
-          <a-descriptions-item :label="$t('payment.order.refund.statusLabel')">
-            <a-tag :color="statusColor(detail.status)">
-              {{ detail.status ? $t(`payment.order.refund.status.${detail.status}`) : '-' }}
-            </a-tag>
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.currency')">
-            {{ currencyLabel(detail.currency) }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.amount')">
-            {{ formatAmount(detail.amount) }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.orderAmount')">
-            {{ formatAmount(detail.orderAmount) }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.reason')" :span="2">
-            {{ detail.reason || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.finishTime')">
-            {{ formatDateTime(detail.finishTime) || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.createTime')">
-            {{ formatDateTime(detail.createTime) || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.errorMsg')" :span="2">
-            {{ detail.errorMsg || '-' }}
-          </a-descriptions-item>
-        </a-descriptions>
-
-        <!-- 通道快照（产品为主，不展示能力） -->
-        <div class="mb-4 text-sm font-medium">{{ $t('payment.order.refund.section.channel') }}</div>
-        <a-descriptions :column="2" size="small" bordered class="mb-4">
-          <a-descriptions-item :label="$t('payment.order.field.product')">
-            {{ productLabel(detail.product) }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.channel')">
-            {{ channelLabel(detail.channel) }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.channelMchNo')">
-            {{ detail.channelMchNo || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.channelAppId')">
-            {{ detail.channelAppId || '-' }}
-          </a-descriptions-item>
-        </a-descriptions>
-
-        <!-- 通知与审计 -->
-        <div class="mb-4 text-sm font-medium">{{ $t('payment.order.refund.section.notify') }}</div>
-        <a-descriptions :column="2" size="small" bordered>
-          <a-descriptions-item :label="$t('payment.order.field.notifyUrl')" :span="2">
-            {{ detail.notifyUrl || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.attach')" :span="2">
-            {{ detail.attach || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.clientIp')">
-            {{ detail.clientIp || '-' }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.field.storeNo')">
-            {{ detail.storeNo || '-' }}
-          </a-descriptions-item>
-        </a-descriptions>
-      </a-spin>
-
-      <template #footer>
-        <a-button @click="handleDrawerClose">{{ $t('common.close') }}</a-button>
-      </template>
-    </a-drawer>
   </div>
 </template>

@@ -1,0 +1,370 @@
+<script lang="ts" setup>
+  import type { DetailStep, TimelineEvent } from './types';
+
+  import type { MchNoticeTaskResult } from '#/api/payment/notice/mch-notice.api';
+
+  import { ref } from 'vue';
+  import { useRouter } from 'vue-router';
+
+  import { $t } from '@vben/locales';
+
+  import { useClipboard } from '@vueuse/core';
+
+  import { MchNoticeApi } from '#/api/payment/notice/mch-notice.api';
+  import { OrderCloseApi } from '#/api/payment/order/close.api';
+  import { PayTradeApi } from '#/api/payment/order/pay-trade.api';
+  import RouteQueryMissingState from '#/components/route/RouteQueryMissingState.vue';
+  import { useMessage } from '#/hooks/useMessage';
+
+  import AllocDrawer from '../components/AllocDrawer.vue';
+  import RefundModal from '../components/RefundModal.vue';
+  import DetailSteps from './components/DetailSteps.vue';
+  import PayDetailHeader from './components/PayDetailHeader.vue';
+  import PayDetailRail from './components/PayDetailRail.vue';
+  import PayAllocTab from './components/tabs/PayAllocTab.vue';
+  import PayFundTab from './components/tabs/PayFundTab.vue';
+  import PayMessageTab from './components/tabs/PayMessageTab.vue';
+  import PayOrderInfoTab from './components/tabs/PayOrderInfoTab.vue';
+  import PayOverviewTab from './components/tabs/PayOverviewTab.vue';
+  import PayRawTab from './components/tabs/PayRawTab.vue';
+  import { usePayDetailData } from './composables/usePayDetailData';
+  import { formatMoney } from './constants';
+
+  defineOptions({ name: 'PayOrderDetail' });
+
+  /** 详情缺失时的兜底列表(普通支付订单) */
+  const FALLBACK_PATH = '/trade/pay-order/normal';
+  /** 退款详情路由 */
+  const REFUND_DETAIL_PATH = '/trade/refund-order/detail';
+
+  const router = useRouter();
+  const { confirm, message } = useMessage();
+  const { copy } = useClipboard();
+
+  // 详情数据模型(聚合加载/派生数据/Tab 裁剪)
+  const {
+    abnormalOrders,
+    activeTab,
+    allocs,
+    callbacks,
+    canResendNotice,
+    errorMessage,
+    fundFlows,
+    gatewayOrder,
+    handleTabChange,
+    isValid,
+    loadDetail,
+    loading,
+    metaItems,
+    moreActions,
+    normalOrder,
+    notices,
+    order,
+    orderAmount,
+    orderStatus,
+    orderType,
+    overviewKeyInfo,
+    primaryActions,
+    railAmountInfo,
+    railChannelInfo,
+    refunds,
+    routeContext,
+    selectTab,
+    statusTags,
+    steps,
+    timelineEvents,
+    trade,
+    visibleTabs,
+  } = usePayDetailData();
+
+  // 退款弹窗 / 分账抽屉
+  const refundModalRef = ref();
+  const allocDrawerRef = ref();
+
+  /**
+   * 打开退款详情
+   */
+  function openRefundDetail(id?: string) {
+    if (!id) {
+      message.warning($t('payment.order.detail.msg.missingRefundId'));
+      return;
+    }
+    router.push({ path: REFUND_DETAIL_PATH, query: { id } });
+  }
+
+  /**
+   * 步骤条节点点击(退款节点优先跳退款详情)
+   */
+  function handleStepSelect(step: DetailStep) {
+    if (step.refundId) {
+      openRefundDetail(step.refundId);
+      return;
+    }
+    if (step.tab) {
+      selectTab(step.tab);
+    }
+  }
+
+  /**
+   * 时间线事件点击(退款事件跳退款详情, 其余切 Tab)
+   */
+  function handleEventSelect(event: TimelineEvent) {
+    if (event.refundId) {
+      openRefundDetail(event.refundId);
+      return;
+    }
+    if (event.tab) {
+      selectTab(event.tab);
+    }
+  }
+
+  /**
+   * 退款弹窗/分账抽屉共用取详情: 命中当前聚合交易时直接用, 否则回查交易详情
+   */
+  function fetchTradeDetail(id: string) {
+    if (trade.value?.id === id) {
+      return Promise.resolve(trade.value);
+    }
+    return PayTradeApi.getById(id).then((res) => res.data);
+  }
+
+  /**
+   * 发起退款
+   */
+  function openRefund() {
+    const tradeId = trade.value?.id;
+    if (!tradeId) {
+      message.warning($t('payment.order.detail.msg.missingTrade'));
+      return;
+    }
+    refundModalRef.value?.open({ id: tradeId });
+  }
+
+  /**
+   * 发起分账
+   */
+  function openAlloc() {
+    const tradeId = trade.value?.id;
+    if (!tradeId) {
+      message.warning($t('payment.order.detail.msg.missingTrade'));
+      return;
+    }
+    allocDrawerRef.value?.open({ id: tradeId });
+  }
+
+  /**
+   * 关闭订单(按订单主键 + 类型调用统一关单入口)
+   */
+  function handleClose() {
+    const containerId = order.value?.id;
+    if (!containerId) {
+      message.warning($t('payment.order.detail.msg.missingOrderId'));
+      return;
+    }
+    confirm({
+      content: $t('payment.order.action.closeConfirmContent'),
+      okType: 'danger',
+      onOk() {
+        return OrderCloseApi.close(containerId, orderType.value).then(() => {
+          message.success($t('payment.order.action.closeSuccess'));
+          loadDetail();
+        });
+      },
+      title: $t('payment.order.action.closeConfirmTitle'),
+    });
+  }
+
+  /**
+   * 同步支付状态(主动向通道查询)
+   */
+  function handleSync() {
+    const tradeId = trade.value?.id;
+    if (!tradeId) {
+      message.warning($t('payment.order.detail.msg.missingTrade'));
+      return;
+    }
+    confirm({
+      content: $t('payment.order.action.syncConfirmContent'),
+      onOk() {
+        return PayTradeApi.sync(tradeId).then(() => {
+          message.success($t('payment.order.action.syncSuccess'));
+          loadDetail();
+        });
+      },
+      title: $t('payment.order.action.syncConfirmTitle'),
+    });
+  }
+
+  /**
+   * 复制资金交易号
+   */
+  function copyTradeNo() {
+    const tradeNo = trade.value?.tradeNo ?? order.value?.tradeNo;
+    if (!tradeNo) {
+      return;
+    }
+    copy(tradeNo);
+    message.success($t('common.copySuccess'));
+  }
+
+  /**
+   * 头部操作分发
+   */
+  function handleAction(key: string) {
+    switch (key) {
+      case 'alloc': {
+        openAlloc();
+        break;
+      }
+      case 'close': {
+        handleClose();
+        break;
+      }
+      case 'copy-trade-no': {
+        copyTradeNo();
+        break;
+      }
+      case 'refund': {
+        openRefund();
+        break;
+      }
+      case 'sync': {
+        handleSync();
+        break;
+      }
+    }
+  }
+
+  /**
+   * 重发商户通知(成功后刷新聚合详情看投递次数)
+   */
+  function handleResendNotice(notice: MchNoticeTaskResult) {
+    if (!notice.id) {
+      return;
+    }
+    confirm({
+      content: $t('payment.order.detail.msg.resendConfirmContent'),
+      onOk() {
+        return MchNoticeApi.resend(notice.id!).then(() => {
+          message.success($t('payment.order.detail.msg.resendSuccess'));
+          loadDetail();
+        });
+      },
+      title: $t('payment.order.detail.msg.resendConfirmTitle'),
+    });
+  }
+
+  /**
+   * 返回列表(有历史记录时后退以保留筛选条件与页码, 直接进入时回列表; 由头部卡的返回区触发)
+   */
+  function goBack() {
+    if (window.history.state?.back) {
+      router.back();
+      return;
+    }
+    router.push(FALLBACK_PATH);
+  }
+</script>
+
+<template>
+  <RouteQueryMissingState
+    v-if="!isValid"
+    :description="$t('payment.order.detail.msg.missingContext')"
+    :back-text="$t('payment.order.detail.action.back')"
+    @back="routeContext.goFallback"
+  />
+  <div v-else class="m-3">
+    <PayDetailHeader
+      :amount-text="formatMoney(orderAmount)"
+      :back-text="$t('payment.order.detail.action.back')"
+      :loading="loading"
+      :meta-items="metaItems"
+      :more-actions="moreActions"
+      :page-title="$t('payment.order.detail.page.pay')"
+      :primary-actions="primaryActions"
+      :subject="order?.title"
+      :tags="statusTags"
+      @action="handleAction"
+      @back="goBack"
+    >
+      <!-- 生命周期步骤条(并入头部卡) -->
+      <template #steps>
+        <DetailSteps :steps="steps" @select="handleStepSelect" />
+      </template>
+    </PayDetailHeader>
+
+    <!-- 支付失败: 错误信息置顶(状态矩阵) -->
+    <div v-if="orderStatus === 'failed' && errorMessage" class="mt-4">
+      <a-alert type="error" show-icon :message="$t('payment.order.detail.msg.payFailed', { message: errorMessage })" />
+    </div>
+
+    <!-- 主体: 右卡随行高拉伸(内容短时与左栏底边对齐, 内容长时由它撑开行高); 左栏保持自然高度并吸顶 -->
+    <div class="mt-4 flex flex-col gap-4 xl:flex-row">
+      <!-- 左栏摘要 -->
+      <aside class="w-full shrink-0 self-start xl:sticky xl:top-3 xl:w-[296px]">
+        <PayDetailRail :amount-info="railAmountInfo" :channel-info="railChannelInfo" />
+      </aside>
+
+      <!-- 右侧 Tab -->
+      <div class="min-w-0 flex-1">
+        <a-card variant="borderless" class="h-full rounded-xl shadow-sm">
+          <a-tabs :active-key="activeTab" :animated="{ inkBar: true, tabPane: false }" @change="handleTabChange">
+            <a-tab-pane v-for="tab in visibleTabs" :key="tab.key">
+              <template #tab>
+                <span class="inline-flex items-center gap-1">
+                  {{ tab.label }}
+                  <a-badge v-if="tab.count" :count="tab.count" :number-style="{ fontSize: '10px' }" />
+                </span>
+              </template>
+            </a-tab-pane>
+          </a-tabs>
+
+          <div class="pt-2">
+            <PayOverviewTab
+              v-if="activeTab === 'overview'"
+              :events="timelineEvents"
+              :key-info="overviewKeyInfo"
+              @select="handleEventSelect"
+            />
+            <PayOrderInfoTab
+              v-else-if="activeTab === 'order'"
+              :gateway-order="gatewayOrder"
+              :normal-order="normalOrder"
+              :order-type="orderType"
+            />
+            <PayFundTab
+              v-else-if="activeTab === 'fund'"
+              :fund-flows="fundFlows"
+              :refunds="refunds"
+              :trade="trade"
+              @view-refund="(refund) => openRefundDetail(refund.id ?? undefined)"
+            />
+            <PayAllocTab v-else-if="activeTab === 'alloc'" :alloc-status="trade?.allocStatus" :allocs="allocs" />
+            <PayMessageTab
+              v-else-if="activeTab === 'msg'"
+              :abnormal-orders="abnormalOrders"
+              :callbacks="callbacks"
+              :can-resend="canResendNotice"
+              :notices="notices"
+              @resend="handleResendNotice"
+            />
+            <PayRawTab
+              v-else-if="activeTab === 'raw'"
+              :order-error-msg="order?.errorMsg"
+              :order-pay-body="order?.payBody"
+              :order-pay-body-type="order?.payBodyType"
+              :trade-error-msg="trade?.errorMsg"
+              :trade-pay-body="trade?.payBody"
+              :trade-pay-body-type="trade?.payBodyType"
+            />
+          </div>
+        </a-card>
+      </div>
+    </div>
+
+    <!-- 退款弹窗 -->
+    <RefundModal ref="refundModalRef" :fetch-detail="fetchTradeDetail" @success="loadDetail" />
+    <!-- 发起分账抽屉 -->
+    <AllocDrawer ref="allocDrawerRef" :fetch-detail="fetchTradeDetail" @success="loadDetail" />
+  </div>
+</template>

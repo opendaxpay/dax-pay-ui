@@ -5,6 +5,8 @@
   "menu.dashboard.functions": "功能導航",
   "menu.trade": "交易訂單",
   "menu.trade.payTrade": "支付交易",
+  "menu.trade.payDetail": "支付詳情",
+  "menu.trade.refundDetail": "退款詳情",
   "menu.trade.normalPay": "普通訂單",
   "menu.trade.refundOrder": "退款訂單",
   "menu.trade.payOrder": "支付訂單",

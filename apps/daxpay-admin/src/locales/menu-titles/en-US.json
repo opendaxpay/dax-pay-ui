@@ -116,5 +116,7 @@
   "menu.trade.abnormalOrder": "Abnormal Orders",
   "menu.trade.fundFlow": "Fund Flows",
   "menu.system.notify.mailTemplate": "Mail Templates",
-  "menu.device.virtual": "Virtual Devices"
+  "menu.device.virtual": "Virtual Devices",
+  "menu.trade.payDetail": "Payment Details",
+  "menu.trade.refundDetail": "Refund Details"
 }

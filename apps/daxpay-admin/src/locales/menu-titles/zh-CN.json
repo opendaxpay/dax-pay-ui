@@ -117,5 +117,7 @@
   "menu.trade.abnormalOrder": "异常订单",
   "menu.trade.fundFlow": "资金流水",
   "menu.system.notify.mailTemplate": "邮件模板",
-  "menu.device.virtual": "虚拟设备"
+  "menu.device.virtual": "虚拟设备",
+  "menu.trade.payDetail": "支付详情",
+  "menu.trade.refundDetail": "退款详情"
 }

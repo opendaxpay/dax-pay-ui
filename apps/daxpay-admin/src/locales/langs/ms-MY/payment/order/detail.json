@@ -1,0 +1,215 @@
+{
+  "page": {
+    "pay": "Butiran Pembayaran",
+    "refund": "Butiran Bayaran Balik"
+  },
+  "action": {
+    "back": "Kembali ke Senarai",
+    "copyRefundNo": "Salin No. Bayaran Balik",
+    "copyTradeNo": "Salin No. Transaksi",
+    "refund": "Mula Bayaran Balik",
+    "viewPayload": "Lihat Mesej"
+  },
+  "msg": {
+    "missingContext": "Jenis atau ID pesanan tiada. Sila buka dari senarai pesanan.",
+    "missingOrderId": "ID pesanan tiada, tidak dapat menutup.",
+    "missingRefundContext": "ID bayaran balik tiada. Sila buka dari senarai bayaran balik.",
+    "missingRefundId": "ID bayaran balik tiada, tidak dapat membuka butiran.",
+    "missingRelatedOrder": "Maklumat pesanan pembayaran asal tiada, tidak dapat menavigasi.",
+    "missingTrade": "Maklumat transaksi dana tiada.",
+    "missingTradeOrder": "Transaksi ini tiada pesanan berkaitan, tidak dapat membuka butiran.",
+    "payFailed": "Pembayaran gagal: {message}",
+    "refundSyncConfirmContent": "Akan menyemak status bayaran balik terkini daripada saluran. Teruskan?",
+    "refundTabUnsupported": "Bahagian ini tidak disokong untuk bayaran balik ini.",
+    "resendConfirmContent": "Akan menghantar semula pemberitahuan ini kepada peniaga. Teruskan?",
+    "resendConfirmTitle": "Sahkan Hantar Semula Pemberitahuan",
+    "resendSuccess": "Penghantaran semula dicetuskan",
+    "tabUnsupported": "Bahagian ini tidak disokong untuk pesanan ini."
+  },
+  "tab": {
+    "alloc": "Peruntukan",
+    "fund": "Dana & Bayaran Balik",
+    "info": "Info Bayaran Balik",
+    "msg": "Mesej & Panggil Balik",
+    "order": "Info Pesanan",
+    "overview": "Gambaran Keseluruhan",
+    "raw": "Data Mentah"
+  },
+  "tag": {
+    "fullRefund": "Bayaran Balik Penuh",
+    "fundAbnormal": "Dana {status}",
+    "partialRefund": "Bayaran Balik Separa"
+  },
+  "section": {
+    "keyInfo": "Maklumat Utama",
+    "recent": "Aktiviti Terkini",
+    "business": "Maklumat Perniagaan",
+    "payParam": "Parameter Pembayaran",
+    "notifyReturn": "Pemberitahuan & Ubah Hala",
+    "channelReceipt": "Resit Saluran",
+    "fundFlow": "Aliran Dana",
+    "allocRecords": "Rekod Peruntukan",
+    "allocDetails": "Butiran Peruntukan",
+    "callbacks": "Panggil Balik Saluran",
+    "notices": "Pemberitahuan Peniaga",
+    "abnormals": "Pesanan Tidak Normal",
+    "refundInfo": "Info Bayaran Balik",
+    "notifyAudit": "Pemberitahuan & Audit",
+    "relatedOrder": "Pesanan Asal",
+    "callbackPayload": "Mesej Panggil Balik"
+  },
+  "rail": {
+    "amount": "Pecahan Amaun",
+    "orderAmount": "Amaun Pesanan",
+    "postedAmount": "Amaun Masuk",
+    "refunded": "Telah Dibayar Balik",
+    "refundable": "Boleh Dibayar Balik",
+    "remainingRefundable": "Baki Boleh Dibayar Balik",
+    "refundAmount": "Amaun Bayaran Balik",
+    "refundCount": "{count} rekod",
+    "originalPay": "Pembayaran Asal",
+    "channel": "Info Saluran"
+  },
+  "field": {
+    "clientEnv": "Persekitaran Klien",
+    "device": "Jenis Peranti",
+    "extraParam": "Parameter Tambahan",
+    "limitPay": "Hadkan Kaedah Bayar",
+    "mchApp": "Aplikasi Peniaga",
+    "promotionType": "Jenis Promosi",
+    "qrStore": "QR / Kedai",
+    "relatedBizOrderNo": "No. Pesanan Peniaga Asal",
+    "relatedOrderNo": "No. Pesanan Asal"
+  },
+  "empty": {
+    "allocUnsupported": "Peruntukan tidak disokong oleh produk ini",
+    "noAbnormal": "Tiada pesanan tidak normal",
+    "noAlloc": "Belum memulakan peruntukan untuk dana ini",
+    "noCallback": "Tiada panggil balik saluran",
+    "noError": "Tiada maklumat ralat",
+    "noEvents": "Belum ada aktiviti",
+    "noFundTrade": "Transaksi dana belum dijana",
+    "noNotice": "Tiada pemberitahuan peniaga: URL pemberitahuan tak segerak belum dikonfigurasi",
+    "noPayBody": "Tiada mesej parameter pembayaran",
+    "noPayload": "Tiada kandungan mesej",
+    "noRefund": "Tiada rekod bayaran balik",
+    "noRefundCallback": "Tiada panggil balik bayaran balik",
+    "noRefundError": "Tiada maklumat ralat bayaran balik",
+    "noRefundNotice": "Tiada pemberitahuan peniaga untuk bayaran balik ini: URL pemberitahuan tak segerak belum dikonfigurasi"
+  },
+  "step": {
+    "callback": "Panggil Balik Saluran",
+    "create": "Pesanan Dicipta",
+    "notice": "Pemberitahuan Peniaga",
+    "paySuccess": "Pembayaran Berjaya",
+    "pendingFailed": "Pembayaran Gagal",
+    "pendingNoRefund": "Belum Dibayar Balik",
+    "pendingNotConfigured": "Belum Dikonfigurasi",
+    "pendingNotNotified": "Belum Diberitahu",
+    "pendingPaying": "Sedang Membayar",
+    "pendingReceived": "Belum Diterima",
+    "pendingRefundFailed": "Bayaran Balik Gagal",
+    "pendingRefunding": "Sedang Membayar Balik",
+    "pendingUnpaid": "Belum Dibayar",
+    "raiseRefund": "Bayaran Balik Dimulakan",
+    "refund": "Bayaran Balik",
+    "refundFull": "Bayaran Balik Penuh",
+    "refundPartial": "Bayaran Balik Separa",
+    "refundResult": "Keputusan Bayaran Balik"
+  },
+  "column": {
+    "allocAmount": "Amaun Peruntukan",
+    "allocTitle": "Tajuk Peruntukan",
+    "amount": "Amaun",
+    "finishTime": "Masa Selesai",
+    "no": "No.",
+    "receiveTime": "Masa Diterima",
+    "receiverName": "Nama Penerima",
+    "remark": "Catatan",
+    "status": "Status",
+    "time": "Masa",
+    "tradeStatus": "Status Transaksi",
+    "type": "Jenis"
+  },
+  "link": {
+    "alloc": "Lihat Peruntukan →",
+    "callbackPayload": "Lihat Mesej Panggil Balik →",
+    "fund": "Lihat Dana →",
+    "noticeTask": "Lihat Tugasan Pemberitahuan →",
+    "orderInfo": "Lihat Info Pesanan →",
+    "refundDetail": "Lihat Butiran Bayaran Balik →",
+    "refundInfo": "Lihat Info Bayaran Balik →",
+    "view": "Lihat →"
+  },
+  "meta": {
+    "relatedPay": "Pembayaran Asal"
+  },
+  "count": "{count} item",
+  "timeline": {
+    "alloc": "Peruntukan {status}, amaun {amount}",
+    "callbackReceived": "Panggil balik {type} diterima ({status})",
+    "channelOrderNo": "No. pesanan saluran {no}",
+    "closed": "Pesanan ditutup",
+    "created": "Pesanan dicipta",
+    "createdWithAmount": "Pesanan dicipta, amaun {amount}",
+    "noticeFail": "Pemberitahuan peniaga gagal (penghantaran ke-{count})",
+    "noticeSuccess": "Pemberitahuan peniaga berjaya (penghantaran ke-{count})",
+    "paid": "Pembayaran berjaya, masuk {amount}",
+    "refund": "Bayaran balik {status}, No. {no}, amaun {amount}",
+    "refundCreated": "Bayaran balik dimulakan, amaun {amount}",
+    "refundFinished": "{status}",
+    "refundFinishedWithChannelNo": "{status}, No. bayaran balik saluran {no}"
+  },
+  "fund": {
+    "hint": "{pay} pembayaran",
+    "hintWithRefund": "{pay} pembayaran · {refund} bayaran balik"
+  },
+  "raw": {
+    "errorTitle": "Maklumat Ralat",
+    "orderPayBody": "Parameter Pembayaran Pesanan (payBody)",
+    "payloadHint": "Dipaparkan bertopeng",
+    "payloadTitle": "Parameter Pembayaran (payBody)",
+    "refundPayBody": "Mesej Pesanan Pembayaran Asal",
+    "refundPayBodyTitle": "Mesej Pesanan Pembayaran Asal",
+    "tradePayBody": "Parameter Pembayaran Transaksi Dana (payBody)"
+  },
+  "dict": {
+    "abnormalType": {
+      "cancel_paid": "Dibayar Selepas Dibatalkan",
+      "close_paid": "Dibayar Selepas Ditutup",
+      "fail_paid": "Dibayar Selepas Gagal"
+    },
+    "noticeEvent": {
+      "alloc": {
+        "fail": "Peruntukan Gagal",
+        "success": "Peruntukan Berjaya"
+      },
+      "pay": {
+        "cancel": "Pembayaran Dibatalkan",
+        "close": "Pembayaran Ditutup",
+        "fail": "Pembayaran Gagal",
+        "success": "Pembayaran Berjaya",
+        "timeout": "Pembayaran Tamat Masa Ditutup"
+      },
+      "refund": {
+        "close": "Bayaran Balik Ditutup",
+        "fail": "Bayaran Balik Gagal",
+        "success": "Bayaran Balik Berjaya"
+      },
+      "transfer": {
+        "close": "Pemindahan Ditutup",
+        "fail": "Pemindahan Gagal",
+        "success": "Pemindahan Berjaya"
+      }
+    },
+    "source": {
+      "aggress_pay": "QR Agregat",
+      "cashier": "Kaunter",
+      "cashier_code": "Kod QR",
+      "easy_pay": "EasyPay",
+      "mch_api": "API Peniaga",
+      "mch_cashier": "Kaunter Peniaga",
+      "user": "Tindakan Pengguna"
+    }
+  }
+}

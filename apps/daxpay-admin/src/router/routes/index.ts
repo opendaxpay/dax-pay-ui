@@ -2,7 +2,15 @@ import type { RouteRecordRaw } from 'vue-router';
 
 import { traverseTreeValues } from '@vben/utils';
 
-import { coreRoutes, fallbackNotFoundRoute, notifyCenterRoute, profileRoute, storeWorkbenchRoute } from './core';
+import {
+  coreRoutes,
+  fallbackNotFoundRoute,
+  notifyCenterRoute,
+  payOrderDetailRoute,
+  profileRoute,
+  refundOrderDetailRoute,
+  storeWorkbenchRoute,
+} from './core';
 
 // 基本路由名称集合（coreRoutes 不含 Profile，这些路由不走权限拦截）
 const coreRouteNames = traverseTreeValues(coreRoutes, (route) => route.name);
@@ -10,10 +18,17 @@ const coreRouteNames = traverseTreeValues(coreRoutes, (route) => route.name);
 // 路由列表
 const routes: RouteRecordRaw[] = [...coreRoutes, fallbackNotFoundRoute];
 
-// 将 Profile、通知中心注入 Root children（使用 BasicLayout，走完整认证流程）
+// 将 Profile、通知中心与交易详情静态隐藏子页注入 Root children（使用 BasicLayout，走完整认证流程）
 const rootRoute = routes.find((r) => r.name === 'Root');
 if (rootRoute) {
-  rootRoute.children = [...(rootRoute.children || []), profileRoute, notifyCenterRoute, storeWorkbenchRoute];
+  rootRoute.children = [
+    ...(rootRoute.children || []),
+    profileRoute,
+    notifyCenterRoute,
+    storeWorkbenchRoute,
+    payOrderDetailRoute,
+    refundOrderDetailRoute,
+  ];
 }
 
 export { coreRouteNames, routes };

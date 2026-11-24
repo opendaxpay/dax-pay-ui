@@ -116,5 +116,7 @@
   "menu.trade.abnormalOrder": "비정상 주문",
   "menu.trade.fundFlow": "자금 흐름",
   "menu.system.notify.mailTemplate": "메일 템플릿",
-  "menu.device.virtual": "가상 디바이스"
+  "menu.device.virtual": "가상 디바이스",
+  "menu.trade.payDetail": "결제 상세",
+  "menu.trade.refundDetail": "환불 상세"
 }

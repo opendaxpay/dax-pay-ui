@@ -5,6 +5,8 @@
   "menu.dashboard.functions": "Navigasi Fungsi",
   "menu.trade": "Pesanan Transaksi",
   "menu.trade.payTrade": "Transaksi Pembayaran",
+  "menu.trade.payDetail": "Detail Pembayaran",
+  "menu.trade.refundDetail": "Detail Pengembalian Dana",
   "menu.trade.normalPay": "Pesanan Normal",
   "menu.trade.refundOrder": "Pesanan Refund",
   "menu.trade.payOrder": "Pesanan Pembayaran",

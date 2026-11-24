@@ -116,5 +116,7 @@
   "menu.trade.abnormalOrder": "คำสั่งซื้อผิดปกติ",
   "menu.trade.fundFlow": "กระแสเงินสด",
   "menu.system.notify.mailTemplate": "เทมเพลตอีเมล",
-  "menu.device.virtual": "อุปกรณ์เสมือน"
+  "menu.device.virtual": "อุปกรณ์เสมือน",
+  "menu.trade.payDetail": "รายละเอียดการชำระเงิน",
+  "menu.trade.refundDetail": "รายละเอียดการคืนเงิน"
 }

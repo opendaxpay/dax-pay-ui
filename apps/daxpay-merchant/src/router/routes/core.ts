@@ -216,11 +216,47 @@ const storeWorkbenchRoute: RouteRecordRaw = {
   },
 };
 
+/**
+ * 支付详情路由（需要登录，从普通/网关订单列表与资金交易列表「详情」进入，无菜单种子，前端静态注册）
+ *
+ * fullPathKey: false 让页签按 path 记账: 切 ?tab= 不新开页签、不整页重挂。
+ */
+const payOrderDetailRoute: RouteRecordRaw = {
+  name: 'MchPayOrderDetail',
+  path: 'trade/order/detail',
+  component: () => import('#/views/payment/order/detail/PayOrderDetail.vue'),
+  meta: {
+    // 支付详情(隐藏子页, 侧栏高亮回落到普通订单)
+    title: 'menu.trade.payDetail',
+    hideInMenu: true,
+    hideInBreadcrumb: true,
+    fullPathKey: false,
+    activePath: '/trade/pay-order/normal',
+  },
+};
+
+/** 退款详情路由（需要登录，从退款订单列表「详情」进入，无菜单种子，前端静态注册） */
+const refundOrderDetailRoute: RouteRecordRaw = {
+  name: 'MchRefundOrderDetail',
+  path: 'trade/refund-order/detail',
+  component: () => import('#/views/payment/order/detail/RefundOrderDetail.vue'),
+  meta: {
+    // 退款详情(隐藏子页, 侧栏高亮回落到退款订单)
+    title: 'menu.trade.refundDetail',
+    hideInMenu: true,
+    hideInBreadcrumb: true,
+    fullPathKey: false,
+    activePath: '/trade/refund-order',
+  },
+};
+
 export {
   coreRoutes,
   fallbackNotFoundRoute,
   notifyCenterRoute,
+  payOrderDetailRoute,
   profileRoute,
+  refundOrderDetailRoute,
   socialBindCallbackRoute,
   storeWorkbenchRoute,
 };

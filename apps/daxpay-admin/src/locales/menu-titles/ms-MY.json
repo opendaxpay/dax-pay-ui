@@ -116,5 +116,7 @@
   "menu.trade.abnormalOrder": "Pesanan Tidak Normal",
   "menu.trade.fundFlow": "Aliran Dana",
   "menu.system.notify.mailTemplate": "Templat E-mel",
-  "menu.device.virtual": "Peranti Maya"
+  "menu.device.virtual": "Peranti Maya",
+  "menu.trade.payDetail": "Butiran Pembayaran",
+  "menu.trade.refundDetail": "Butiran Bayaran Balik"
 }

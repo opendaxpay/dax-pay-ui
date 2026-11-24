@@ -5,6 +5,8 @@
   "menu.dashboard.functions": "機能ナビ",
   "menu.trade": "取引注文",
   "menu.trade.payTrade": "支払取引",
+  "menu.trade.payDetail": "支払い詳細",
+  "menu.trade.refundDetail": "返金詳細",
   "menu.trade.normalPay": "通常注文",
   "menu.trade.refundOrder": "返金注文",
   "menu.trade.payOrder": "支払注文",

@@ -5,6 +5,8 @@
   "menu.dashboard.functions": "Điều hướng chức năng",
   "menu.trade": "Đơn giao dịch",
   "menu.trade.payTrade": "Giao dịch thanh toán",
+  "menu.trade.payDetail": "Chi tiết thanh toán",
+  "menu.trade.refundDetail": "Chi tiết hoàn tiền",
   "menu.trade.normalPay": "Đơn thường",
   "menu.trade.refundOrder": "Đơn hoàn tiền",
   "menu.trade.payOrder": "Đơn thanh toán",

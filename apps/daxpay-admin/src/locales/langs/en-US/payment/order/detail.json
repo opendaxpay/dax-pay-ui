@@ -1,0 +1,215 @@
+{
+  "page": {
+    "pay": "Payment Details",
+    "refund": "Refund Details"
+  },
+  "action": {
+    "back": "Back to List",
+    "copyRefundNo": "Copy Refund No.",
+    "copyTradeNo": "Copy Trade No.",
+    "refund": "Refund",
+    "viewPayload": "View Payload"
+  },
+  "msg": {
+    "missingContext": "Missing order type or order ID. Please open from the order list.",
+    "missingOrderId": "Missing order ID, cannot close.",
+    "missingRefundContext": "Missing refund ID. Please open from the refund list.",
+    "missingRefundId": "Missing refund ID, cannot open refund details.",
+    "missingRelatedOrder": "Missing original payment order, cannot navigate.",
+    "missingTrade": "Missing fund trade info.",
+    "missingTradeOrder": "This trade has no linked order, cannot open payment details.",
+    "payFailed": "Payment failed: {message}",
+    "refundSyncConfirmContent": "Query the channel for the latest refund status now?",
+    "refundTabUnsupported": "This section is not available for this refund.",
+    "resendConfirmContent": "Resend this notice to the merchant now?",
+    "resendConfirmTitle": "Confirm Resend Notice",
+    "resendSuccess": "Resend triggered",
+    "tabUnsupported": "This section is not available for this order."
+  },
+  "tab": {
+    "alloc": "Allocation",
+    "fund": "Funds & Refunds",
+    "info": "Refund Info",
+    "msg": "Messages & Callbacks",
+    "order": "Order Info",
+    "overview": "Overview",
+    "raw": "Raw Data"
+  },
+  "tag": {
+    "fullRefund": "Full Refund",
+    "fundAbnormal": "Fund {status}",
+    "partialRefund": "Partial Refund"
+  },
+  "section": {
+    "keyInfo": "Key Info",
+    "recent": "Recent Activity",
+    "business": "Business Info",
+    "payParam": "Payment Params",
+    "notifyReturn": "Notify & Return",
+    "channelReceipt": "Channel Receipt",
+    "fundFlow": "Fund Flows",
+    "allocRecords": "Allocations",
+    "allocDetails": "Allocation Details",
+    "callbacks": "Channel Callbacks",
+    "notices": "Merchant Notices",
+    "abnormals": "Abnormal Orders",
+    "refundInfo": "Refund Info",
+    "notifyAudit": "Notify & Audit",
+    "relatedOrder": "Original Order",
+    "callbackPayload": "Callback Payload"
+  },
+  "rail": {
+    "amount": "Amount Breakdown",
+    "orderAmount": "Order Amount",
+    "postedAmount": "Posted Amount",
+    "refunded": "Refunded",
+    "refundable": "Refundable",
+    "remainingRefundable": "Remaining Refundable",
+    "refundAmount": "Refund Amount",
+    "refundCount": "{count} record(s)",
+    "originalPay": "Original Payment",
+    "channel": "Channel Info"
+  },
+  "field": {
+    "clientEnv": "Client Env",
+    "device": "Device Type",
+    "extraParam": "Extra Params",
+    "limitPay": "Limit Pay Method",
+    "mchApp": "Merchant App",
+    "promotionType": "Promotion Type",
+    "qrStore": "QR / Store",
+    "relatedBizOrderNo": "Original Merchant Order No.",
+    "relatedOrderNo": "Original Order No."
+  },
+  "empty": {
+    "allocUnsupported": "Allocation is not supported by this product",
+    "noAbnormal": "No abnormal orders",
+    "noAlloc": "No allocation initiated for this trade",
+    "noCallback": "No channel callback received",
+    "noError": "No error info",
+    "noEvents": "No activity yet",
+    "noFundTrade": "Fund trade not created yet",
+    "noNotice": "No merchant notice was generated: no async notify URL configured",
+    "noPayBody": "No payment payload",
+    "noPayload": "No payload content",
+    "noRefund": "No refund records",
+    "noRefundCallback": "No refund callback received",
+    "noRefundError": "No refund error info",
+    "noRefundNotice": "No merchant notice was generated for this refund: no async notify URL configured"
+  },
+  "step": {
+    "callback": "Channel Callback",
+    "create": "Order Created",
+    "notice": "Merchant Notice",
+    "paySuccess": "Payment Success",
+    "pendingFailed": "Payment Failed",
+    "pendingNoRefund": "Not Refunded",
+    "pendingNotConfigured": "Not Configured",
+    "pendingNotNotified": "Not Notified",
+    "pendingPaying": "Paying",
+    "pendingReceived": "Not Received",
+    "pendingRefundFailed": "Refund Failed",
+    "pendingRefunding": "Refunding",
+    "pendingUnpaid": "Unpaid",
+    "raiseRefund": "Refund Initiated",
+    "refund": "Refund",
+    "refundFull": "Full Refund",
+    "refundPartial": "Partial Refund",
+    "refundResult": "Refund Result"
+  },
+  "column": {
+    "allocAmount": "Alloc Amount",
+    "allocTitle": "Alloc Title",
+    "amount": "Amount",
+    "finishTime": "Finish Time",
+    "no": "No.",
+    "receiveTime": "Received At",
+    "receiverName": "Receiver Name",
+    "remark": "Remark",
+    "status": "Status",
+    "time": "Time",
+    "tradeStatus": "Trade Status",
+    "type": "Type"
+  },
+  "link": {
+    "alloc": "View Allocation →",
+    "callbackPayload": "View Callback Payload →",
+    "fund": "View Funds →",
+    "noticeTask": "View Notice Tasks →",
+    "orderInfo": "View Order Info →",
+    "refundDetail": "View Refund Details →",
+    "refundInfo": "View Refund Info →",
+    "view": "View →"
+  },
+  "meta": {
+    "relatedPay": "Original Payment"
+  },
+  "count": "{count} item(s)",
+  "timeline": {
+    "alloc": "Allocation {status}, amount {amount}",
+    "callbackReceived": "{type} callback received ({status})",
+    "channelOrderNo": "Channel order No. {no}",
+    "closed": "Order closed",
+    "created": "Order created",
+    "createdWithAmount": "Order created, amount {amount}",
+    "noticeFail": "Merchant notice failed (attempt {count})",
+    "noticeSuccess": "Merchant notice succeeded (attempt {count})",
+    "paid": "Payment succeeded, posted {amount}",
+    "refund": "Refund {status}, refund No. {no}, amount {amount}",
+    "refundCreated": "Refund initiated, amount {amount}",
+    "refundFinished": "{status}",
+    "refundFinishedWithChannelNo": "{status}, channel refund No. {no}"
+  },
+  "fund": {
+    "hint": "{pay} payment(s)",
+    "hintWithRefund": "{pay} payment(s) · {refund} refund(s)"
+  },
+  "raw": {
+    "errorTitle": "Error Info",
+    "orderPayBody": "Order Payment Params (payBody)",
+    "payloadHint": "Masked",
+    "payloadTitle": "Payment Params (payBody)",
+    "refundPayBody": "Original Payment Payload",
+    "refundPayBodyTitle": "Original Payment Payload",
+    "tradePayBody": "Trade Payment Params (payBody)"
+  },
+  "dict": {
+    "abnormalType": {
+      "cancel_paid": "Paid After Cancel",
+      "close_paid": "Paid After Close",
+      "fail_paid": "Paid After Fail"
+    },
+    "noticeEvent": {
+      "alloc": {
+        "fail": "Allocation Failed",
+        "success": "Allocation Success"
+      },
+      "pay": {
+        "cancel": "Payment Cancelled",
+        "close": "Payment Closed",
+        "fail": "Payment Failed",
+        "success": "Payment Success",
+        "timeout": "Payment Timeout Closed"
+      },
+      "refund": {
+        "close": "Refund Closed",
+        "fail": "Refund Failed",
+        "success": "Refund Success"
+      },
+      "transfer": {
+        "close": "Transfer Closed",
+        "fail": "Transfer Failed",
+        "success": "Transfer Success"
+      }
+    },
+    "source": {
+      "aggress_pay": "Aggregate QR",
+      "cashier": "Cashier",
+      "cashier_code": "QR Code",
+      "easy_pay": "EasyPay",
+      "mch_api": "Merchant API",
+      "mch_cashier": "Merchant Cashier",
+      "user": "User Action"
+    }
+  }
+}

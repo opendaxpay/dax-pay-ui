@@ -1,0 +1,384 @@
+import type { DescItem, DetailStep, MetaItem, StatusTag, TimelineEvent } from '../types';
+
+import type { MchNoticeTaskResult } from '#/api/payment/notice/mch-notice.api';
+import type { AllocOrderResult } from '#/api/payment/order/alloc-order.api';
+import type { GatewayOrderResult } from '#/api/payment/order/gateway-order.api';
+import type { NormalOrderResult } from '#/api/payment/order/normal-order.api';
+import type { PayTradeResult } from '#/api/payment/order/pay-trade.api';
+import type { RefundOrderResult } from '#/api/payment/order/refund-order.api';
+import type { PayCallbackRecordResult } from '#/api/payment/record/callback-record.api';
+
+import { $t } from '@vben/locales';
+
+import {
+  allocStatusText,
+  bizStatusColorMap,
+  bizStatusText,
+  callbackStatusText,
+  callbackTypeText,
+  capabilityText,
+  formatMoney,
+  formatTime,
+  fundStatusText,
+  noticeEventText,
+  refundStatusText,
+  sourceText,
+  tradeTypeText,
+} from '../constants';
+
+/** 支付详情视图模型上下文(聚合详情派生数据的入参) */
+export interface PayDetailViewContext {
+  /** 分账记录 */
+  allocs: AllocOrderResult[];
+  /** 商户业务单号 */
+  bizOrderNo?: string;
+  /** 通道回调 */
+  callbacks: PayCallbackRecordResult[];
+  /** 商户通知 */
+  notices: MchNoticeTaskResult[];
+  /** 当前订单(普通/网关) */
+  order?: GatewayOrderResult | NormalOrderResult;
+  /** 订单金额(分) */
+  orderAmount?: number;
+  /** 平台业务单号 */
+  orderNo?: string;
+  /** 业务状态 */
+  orderStatus?: string;
+  /** 订单类型(normal/gateway) */
+  orderType: string;
+  /** 商户异步通知地址(步骤条「商户通知」节点未发生时区分「未通知」与「未配置」) */
+  notifyUrl?: string;
+  /** 支付成功时间 */
+  payTime?: string;
+  /** 已退金额(分) */
+  refundedAmount: number;
+  /** 可退余额(分) */
+  refundableAmount?: number;
+  /** 退款记录 */
+  refunds: RefundOrderResult[];
+  /** 资金交易 */
+  trade?: PayTradeResult;
+  /** 资金交易号 */
+  tradeNo?: string;
+  /** 资金状态 */
+  tradeStatus?: string;
+  /** 编码字段展示名解析 */
+  labels: {
+    channelLabel: (code?: string) => string;
+    methodLabel: (code?: string) => string;
+    productLabel: (code?: string) => string;
+  };
+}
+
+/**
+ * 取一组时间串中的最大值(空值忽略; yyyy-MM-dd HH:mm:ss 字典序即时间序)
+ */
+function latestTime(times: Array<null | string | undefined>): string {
+  let latest = '';
+  for (const time of times) {
+    if (time && time > latest) {
+      latest = time;
+    }
+  }
+  return latest;
+}
+
+/** 是否全额退款(已退金额达到订单金额) */
+function isFullyRefunded(ctx: PayDetailViewContext): boolean {
+  return ctx.orderAmount !== undefined && ctx.refundedAmount >= ctx.orderAmount;
+}
+
+/**
+ * 交易形态展示名(缺失返回 undefined, 头部不渲染空值项)
+ */
+function tradeTypeLabel(orderType?: string): string | undefined {
+  return orderType ? tradeTypeText(orderType) : undefined;
+}
+
+/**
+ * 「支付成功」节点未发生时的事实说明
+ */
+function payPendingText(orderStatus?: string): string {
+  if (orderStatus === 'paying') {
+    return $t('payment.order.detail.step.pendingPaying');
+  }
+  if (orderStatus === 'failed') {
+    return $t('payment.order.detail.step.pendingFailed');
+  }
+  return $t('payment.order.detail.step.pendingUnpaid');
+}
+
+/**
+ * 头部状态标签(首项为业务状态, 其后为资金异常 / 退款进度等异常态; 交易形态在要素行展示)
+ */
+export function buildStatusTags(ctx: PayDetailViewContext): StatusTag[] {
+  const tags: StatusTag[] = [];
+  if (ctx.orderStatus) {
+    tags.push({
+      color: bizStatusColorMap[ctx.orderStatus] ?? 'default',
+      text: bizStatusText(ctx.orderStatus),
+    });
+  }
+  if (ctx.tradeStatus && ctx.tradeStatus !== 'success') {
+    tags.push({
+      color: 'red',
+      text: $t('payment.order.detail.tag.fundAbnormal', { status: fundStatusText(ctx.tradeStatus) }),
+    });
+  }
+  if (ctx.refundedAmount > 0) {
+    const fullyRefunded = isFullyRefunded(ctx);
+    tags.push({
+      color: fullyRefunded ? 'default' : 'orange',
+      text: fullyRefunded ? $t('payment.order.detail.tag.fullRefund') : $t('payment.order.detail.tag.partialRefund'),
+    });
+  }
+  return tags;
+}
+
+/**
+ * 头部要素行(交易形态 / 商户 / 平台单号 / 商户单号 / 资金交易号)
+ */
+export function buildMetaItems(ctx: PayDetailViewContext): MetaItem[] {
+  return [
+    { label: $t('payment.order.field.tradeType'), value: tradeTypeLabel(ctx.orderType) },
+    {
+      label: $t('payment.order.field.merchant'),
+      value: ctx.order?.mchName
+        ? `${ctx.order.mchName}${ctx.order.mchNo ? ` (${ctx.order.mchNo})` : ''}`
+        : ctx.order?.mchNo,
+    },
+    { label: $t('payment.order.field.orderNo'), mono: true, value: ctx.orderNo },
+    { label: $t('payment.order.field.bizOrderNo'), mono: true, value: ctx.bizOrderNo },
+    { label: $t('payment.order.field.tradeNo'), mono: true, value: ctx.tradeNo },
+  ];
+}
+
+/**
+ * 概览关键信息(只放头部 / 左栏 / 步骤条没有覆盖的事实, 其余不在页签内重复)
+ */
+export function buildOverviewKeyInfo(ctx: PayDetailViewContext): DescItem[] {
+  const order = ctx.order;
+  const qrCode = (order as NormalOrderResult | undefined)?.qrCode;
+  const items: DescItem[] = [
+    { label: $t('payment.order.field.title'), value: order?.title },
+    { label: $t('payment.order.field.capability'), value: capabilityText(order?.capability) },
+    { label: $t('payment.order.field.expiredTime'), mono: true, value: formatTime(order?.expiredTime) },
+  ];
+  // 码牌 / 门店合并为一项, 二者都为空则不放该项
+  if (qrCode || order?.storeNo) {
+    items.push({
+      label: $t('payment.order.detail.field.qrStore'),
+      mono: true,
+      value: `${qrCode ?? '-'} / ${order?.storeNo ?? '-'}`,
+    });
+  }
+  return items;
+}
+
+/**
+ * 生命周期步骤条(创建/支付/回调/通知/退款五源聚合)
+ *
+ * 已发生节点带时间; 未发生节点用 pendingText 写事实(如未配置 / 未通知 / 未退款),
+ * 支付失败节点带 error 标记(红色叉号)。
+ */
+export function buildSteps(ctx: PayDetailViewContext): DetailStep[] {
+  const latestCallbackTime = latestTime(ctx.callbacks.map((item) => item.createTime));
+  const latestNoticeTime = latestTime(ctx.notices.map((item) => item.latestTime || item.createTime));
+  const latestSuccessRefund = ctx.refunds
+    .filter((item) => item.status === 'success')
+    .toSorted((a, b) => (b.finishTime ?? b.createTime ?? '').localeCompare(a.finishTime ?? a.createTime ?? ''))[0];
+  // 最近一笔退款(含退款中/失败), 用于未完成节点写事实说明
+  const latestRefund = ctx.refunds.toSorted((a, b) => (b.createTime ?? '').localeCompare(a.createTime ?? ''))[0];
+  const refundName =
+    ctx.refundedAmount > 0
+      ? isFullyRefunded(ctx)
+        ? $t('payment.order.detail.step.refundFull')
+        : $t('payment.order.detail.step.refundPartial')
+      : $t('payment.order.detail.step.refund');
+  const refundPendingText = latestRefund
+    ? latestRefund.status === 'progress'
+      ? $t('payment.order.detail.step.pendingRefunding')
+      : latestRefund.status === 'fail'
+        ? $t('payment.order.detail.step.pendingRefundFailed')
+        : $t('payment.order.detail.step.pendingNoRefund')
+    : $t('payment.order.detail.step.pendingNoRefund');
+  return [
+    {
+      done: !!ctx.order?.createTime,
+      key: 'create',
+      name: $t('payment.order.detail.step.create'),
+      tab: 'order',
+      time: ctx.order?.createTime ?? undefined,
+    },
+    {
+      done: !!ctx.payTime,
+      error: !ctx.payTime && ctx.orderStatus === 'failed',
+      key: 'pay',
+      name: $t('payment.order.detail.step.paySuccess'),
+      pendingText: ctx.payTime ? undefined : payPendingText(ctx.orderStatus),
+      tab: 'fund',
+      time: ctx.payTime,
+    },
+    {
+      done: !!latestCallbackTime,
+      key: 'callback',
+      name: $t('payment.order.detail.step.callback'),
+      pendingText: latestCallbackTime ? undefined : $t('payment.order.detail.step.pendingReceived'),
+      tab: 'msg',
+      time: latestCallbackTime,
+    },
+    {
+      done: !!latestNoticeTime,
+      key: 'notice',
+      name: $t('payment.order.detail.step.notice'),
+      pendingText: latestNoticeTime
+        ? undefined
+        : ctx.notifyUrl
+          ? $t('payment.order.detail.step.pendingNotNotified')
+          : $t('payment.order.detail.step.pendingNotConfigured'),
+      tab: 'msg',
+      time: latestNoticeTime,
+    },
+    {
+      done: !!latestSuccessRefund,
+      error: !latestSuccessRefund && latestRefund?.status === 'fail',
+      key: 'refund',
+      name: refundName,
+      pendingText: latestSuccessRefund ? undefined : refundPendingText,
+      refundId: latestSuccessRefund?.id ?? undefined,
+      tab: latestSuccessRefund ? undefined : 'fund',
+      time: latestSuccessRefund?.finishTime ?? latestSuccessRefund?.createTime,
+    },
+  ];
+}
+
+/**
+ * 最近动态时间线(订单/交易/退款/回调/通知/分账, 时间倒序)
+ */
+export function buildTimelineEvents(ctx: PayDetailViewContext): TimelineEvent[] {
+  const events: TimelineEvent[] = [];
+  if (ctx.order?.createTime) {
+    events.push({
+      key: 'create',
+      linkText: $t('payment.order.detail.link.orderInfo'),
+      sub: [sourceText(ctx.order.source), ctx.order.title].filter((item) => !!item && item !== '-').join(' / '),
+      tab: 'order',
+      time: ctx.order.createTime,
+      title:
+        ctx.orderAmount === undefined
+          ? $t('payment.order.detail.timeline.created')
+          : $t('payment.order.detail.timeline.createdWithAmount', { amount: formatMoney(ctx.orderAmount) }),
+    });
+  }
+  if (ctx.payTime) {
+    events.push({
+      key: 'pay',
+      linkText: $t('payment.order.detail.link.fund'),
+      sub: ctx.trade?.outOrderNo
+        ? $t('payment.order.detail.timeline.channelOrderNo', { no: ctx.trade.outOrderNo })
+        : undefined,
+      tab: 'fund',
+      time: ctx.payTime,
+      title: $t('payment.order.detail.timeline.paid', {
+        amount: formatMoney(ctx.trade?.postedAmount ?? ctx.orderAmount),
+      }),
+    });
+  }
+  for (const callback of ctx.callbacks) {
+    if (!callback.createTime) {
+      continue;
+    }
+    events.push({
+      key: `callback-${callback.id ?? callback.createTime}`,
+      linkText: $t('payment.order.detail.link.callbackPayload'),
+      tab: 'msg',
+      time: callback.createTime,
+      title: $t('payment.order.detail.timeline.callbackReceived', {
+        status: callbackStatusText(callback.status),
+        type: callbackTypeText(callback.callbackType),
+      }),
+    });
+  }
+  for (const notice of ctx.notices) {
+    const time = notice.latestTime || notice.createTime;
+    if (!time) {
+      continue;
+    }
+    events.push({
+      key: `notice-${notice.id ?? time}`,
+      linkText: $t('payment.order.detail.link.noticeTask'),
+      sub: noticeEventText(notice.event),
+      tab: 'msg',
+      time,
+      title: notice.success
+        ? $t('payment.order.detail.timeline.noticeSuccess', { count: notice.sendCount ?? 0 })
+        : $t('payment.order.detail.timeline.noticeFail', { count: notice.sendCount ?? 0 }),
+    });
+  }
+  for (const refund of ctx.refunds) {
+    const time = refund.finishTime || refund.createTime;
+    if (!time) {
+      continue;
+    }
+    events.push({
+      key: `refund-${refund.id ?? time}`,
+      refundId: refund.id ?? undefined,
+      sub: refund.reason,
+      time,
+      title: $t('payment.order.detail.timeline.refund', {
+        amount: formatMoney(refund.amount),
+        no: refund.refundNo ?? '-',
+        status: refundStatusText(refund.status),
+      }),
+    });
+  }
+  for (const alloc of ctx.allocs) {
+    const time = alloc.finishTime || alloc.createTime;
+    if (!time) {
+      continue;
+    }
+    events.push({
+      key: `alloc-${alloc.id ?? time}`,
+      linkText: $t('payment.order.detail.link.alloc'),
+      tab: 'alloc',
+      time,
+      title: $t('payment.order.detail.timeline.alloc', {
+        amount: formatMoney(alloc.amount),
+        status: allocStatusText(alloc.status),
+      }),
+    });
+  }
+  if (ctx.order?.closeTime) {
+    events.push({
+      key: 'close',
+      tab: 'order',
+      time: ctx.order.closeTime,
+      title: $t('payment.order.detail.timeline.closed'),
+    });
+  }
+  return events.toSorted((a, b) => b.time.localeCompare(a.time));
+}
+
+/**
+ * 左栏摘要(金额构成 / 通道信息)
+ */
+export function buildRailInfo(ctx: PayDetailViewContext) {
+  return {
+    amountInfo: {
+      orderAmount: ctx.orderAmount,
+      postedAmount: ctx.trade?.postedAmount,
+      refundableAmount: ctx.refundableAmount,
+      // 只数成功退款, 与「已退款」金额(成功退款合计)口径一致
+      refundCount: ctx.refunds.filter((item) => item.status === 'success').length,
+      refundedAmount: ctx.refundedAmount,
+    },
+    channelInfo: {
+      channelAppId: ctx.trade?.channelAppId ?? ctx.order?.channelAppId,
+      channelLabel: ctx.labels.channelLabel(ctx.trade?.channel ?? ctx.order?.channel),
+      channelMchNo: ctx.trade?.channelMchNo ?? ctx.order?.channelMchNo,
+      methodLabel: ctx.labels.methodLabel(ctx.trade?.method ?? ctx.order?.method),
+      outOrderNo: ctx.trade?.outOrderNo ?? ctx.order?.outOrderNo,
+      productLabel: ctx.labels.productLabel(ctx.trade?.product ?? ctx.order?.product),
+    },
+  };
+}

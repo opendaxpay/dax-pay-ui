@@ -5,6 +5,8 @@
   "menu.dashboard.functions": "นำทางฟังก์ชัน",
   "menu.trade": "คำสั่งธุรกรรม",
   "menu.trade.payTrade": "ธุรกรรมการชำระเงิน",
+  "menu.trade.payDetail": "รายละเอียดการชำระเงิน",
+  "menu.trade.refundDetail": "รายละเอียดการคืนเงิน",
   "menu.trade.normalPay": "คำสั่งปกติ",
   "menu.trade.refundOrder": "คำสั่งคืนเงิน",
   "menu.trade.payOrder": "คำสั่งชำระเงิน",

@@ -1,0 +1,215 @@
+{
+  "page": {
+    "pay": "支払い詳細",
+    "refund": "返金詳細"
+  },
+  "action": {
+    "back": "一覧に戻る",
+    "copyRefundNo": "返金番号をコピー",
+    "copyTradeNo": "取引番号をコピー",
+    "refund": "返金を開始",
+    "viewPayload": "メッセージを表示"
+  },
+  "msg": {
+    "missingContext": "注文種別または注文IDがありません。注文一覧から開いてください。",
+    "missingOrderId": "注文IDがないため閉じられません。",
+    "missingRefundContext": "返金IDがありません。返金一覧から開いてください。",
+    "missingRefundId": "返金IDがないため返金詳細を開けません。",
+    "missingRelatedOrder": "元の支払い注文情報がないため遷移できません。",
+    "missingTrade": "資金取引情報がありません。",
+    "missingTradeOrder": "この取引には関連注文がないため支払い詳細を開けません。",
+    "payFailed": "支払い失敗：{message}",
+    "refundSyncConfirmContent": "チャネルに最新の返金状態を問い合わせます。続行しますか？",
+    "refundTabUnsupported": "この返金ではこのセクションを利用できません。",
+    "resendConfirmContent": "この通知を加盟店へ再送します。続行しますか？",
+    "resendConfirmTitle": "通知の再送確認",
+    "resendSuccess": "再送を実行しました",
+    "tabUnsupported": "この注文ではこのセクションを利用できません。"
+  },
+  "tab": {
+    "alloc": "精算",
+    "fund": "資金と返金",
+    "info": "返金情報",
+    "msg": "メッセージとコールバック",
+    "order": "注文情報",
+    "overview": "概要",
+    "raw": "生データ"
+  },
+  "tag": {
+    "fullRefund": "全額返金",
+    "fundAbnormal": "資金{status}",
+    "partialRefund": "一部返金"
+  },
+  "section": {
+    "keyInfo": "重要情報",
+    "recent": "最近の動き",
+    "business": "業務情報",
+    "payParam": "支払いパラメータ",
+    "notifyReturn": "通知とリダイレクト",
+    "channelReceipt": "チャネル応答",
+    "fundFlow": "資金フロー",
+    "allocRecords": "精算記録",
+    "allocDetails": "精算明細",
+    "callbacks": "チャネルコールバック",
+    "notices": "加盟店通知",
+    "abnormals": "異常注文",
+    "refundInfo": "返金情報",
+    "notifyAudit": "通知と監査",
+    "relatedOrder": "元の支払い注文",
+    "callbackPayload": "コールバックメッセージ"
+  },
+  "rail": {
+    "amount": "金額内訳",
+    "orderAmount": "注文金額",
+    "postedAmount": "入金金額",
+    "refunded": "返金済み",
+    "refundable": "返金可能額",
+    "remainingRefundable": "残り返金可能",
+    "refundAmount": "返金金額",
+    "refundCount": "計{count}件",
+    "originalPay": "元の支払い",
+    "channel": "チャネル情報"
+  },
+  "field": {
+    "clientEnv": "クライアント環境",
+    "device": "デバイス種別",
+    "extraParam": "拡張パラメータ",
+    "limitPay": "制限支払い方法",
+    "mchApp": "加盟店アプリ",
+    "promotionType": "優待種別",
+    "qrStore": "QR / 店舗",
+    "relatedBizOrderNo": "元の加盟店注文番号",
+    "relatedOrderNo": "元の注文番号"
+  },
+  "empty": {
+    "allocUnsupported": "この決済製品は精算に対応していません",
+    "noAbnormal": "異常注文はありません",
+    "noAlloc": "この資金では精算を開始していません",
+    "noCallback": "チャネルコールバックは未受信です",
+    "noError": "エラー情報はありません",
+    "noEvents": "動きはまだありません",
+    "noFundTrade": "資金取引はまだ生成されていません",
+    "noNotice": "加盟店通知は発生していません：非同期通知URLが未設定です",
+    "noPayBody": "支払いパラメータのメッセージはありません",
+    "noPayload": "メッセージはありません",
+    "noRefund": "返金記録はありません",
+    "noRefundCallback": "返金コールバックは未受信です",
+    "noRefundError": "返金エラー情報はありません",
+    "noRefundNotice": "この返金の加盟店通知は発生していません：非同期通知URLが未設定です"
+  },
+  "step": {
+    "callback": "チャネルコールバック",
+    "create": "注文作成",
+    "notice": "加盟店通知",
+    "paySuccess": "支払い成功",
+    "pendingFailed": "支払い失敗",
+    "pendingNoRefund": "未返金",
+    "pendingNotConfigured": "未設定",
+    "pendingNotNotified": "未通知",
+    "pendingPaying": "支払い中",
+    "pendingReceived": "未受信",
+    "pendingRefundFailed": "返金失敗",
+    "pendingRefunding": "返金中",
+    "pendingUnpaid": "未払い",
+    "raiseRefund": "返金開始",
+    "refund": "返金",
+    "refundFull": "全額返金",
+    "refundPartial": "一部返金",
+    "refundResult": "返金結果"
+  },
+  "column": {
+    "allocAmount": "精算金額",
+    "allocTitle": "精算タイトル",
+    "amount": "金額",
+    "finishTime": "完了時間",
+    "no": "番号",
+    "receiveTime": "受信時間",
+    "receiverName": "受取人名",
+    "remark": "備考",
+    "status": "ステータス",
+    "time": "時間",
+    "tradeStatus": "取引ステータス",
+    "type": "種別"
+  },
+  "link": {
+    "alloc": "精算を見る →",
+    "callbackPayload": "コールバックメッセージを見る →",
+    "fund": "資金を見る →",
+    "noticeTask": "通知タスクを見る →",
+    "orderInfo": "注文情報を見る →",
+    "refundDetail": "返金詳細を見る →",
+    "refundInfo": "返金情報を見る →",
+    "view": "見る →"
+  },
+  "meta": {
+    "relatedPay": "元の支払い"
+  },
+  "count": "計{count}件",
+  "timeline": {
+    "alloc": "精算{status}、金額 {amount}",
+    "callbackReceived": "{type}コールバックを受信（{status}）",
+    "channelOrderNo": "チャネル注文番号 {no}",
+    "closed": "注文はクローズ済み",
+    "created": "注文作成",
+    "createdWithAmount": "注文作成、金額 {amount}",
+    "noticeFail": "加盟店通知失敗（{count}回目の送信）",
+    "noticeSuccess": "加盟店通知成功（{count}回目の送信）",
+    "paid": "支払い成功、入金 {amount}",
+    "refund": "返金{status}、返金番号 {no}、金額 {amount}",
+    "refundCreated": "返金開始、金額 {amount}",
+    "refundFinished": "{status}",
+    "refundFinishedWithChannelNo": "{status}、チャネル返金番号 {no}"
+  },
+  "fund": {
+    "hint": "{pay}件の入金",
+    "hintWithRefund": "{pay}件の入金・{refund}件の返金"
+  },
+  "raw": {
+    "errorTitle": "エラー情報",
+    "orderPayBody": "注文支払いパラメータ（payBody）",
+    "payloadHint": "マスク表示",
+    "payloadTitle": "支払いパラメータ（payBody）",
+    "refundPayBody": "元の支払い注文メッセージ",
+    "refundPayBodyTitle": "元の支払い注文メッセージ",
+    "tradePayBody": "資金取引支払いパラメータ（payBody）"
+  },
+  "dict": {
+    "abnormalType": {
+      "cancel_paid": "取消後入金",
+      "close_paid": "クローズ後入金",
+      "fail_paid": "失敗後入金"
+    },
+    "noticeEvent": {
+      "alloc": {
+        "fail": "精算失敗",
+        "success": "精算成功"
+      },
+      "pay": {
+        "cancel": "支払い取消",
+        "close": "支払いクローズ",
+        "fail": "支払い失敗",
+        "success": "支払い成功",
+        "timeout": "支払いタイムアウトクローズ"
+      },
+      "refund": {
+        "close": "返金クローズ",
+        "fail": "返金失敗",
+        "success": "返金成功"
+      },
+      "transfer": {
+        "close": "振込クローズ",
+        "fail": "振込失敗",
+        "success": "振込成功"
+      }
+    },
+    "source": {
+      "aggress_pay": "集約QR",
+      "cashier": "レジ",
+      "cashier_code": "QRコード",
+      "easy_pay": "易支付",
+      "mch_api": "加盟店API",
+      "mch_cashier": "加盟店レジ",
+      "user": "ユーザー操作"
+    }
+  }
+}

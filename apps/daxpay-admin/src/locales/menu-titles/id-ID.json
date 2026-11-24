@@ -116,5 +116,7 @@
   "menu.trade.abnormalOrder": "Pesanan Abnormal",
   "menu.trade.fundFlow": "Arus Dana",
   "menu.system.notify.mailTemplate": "Templat Email",
-  "menu.device.virtual": "Perangkat Virtual"
+  "menu.device.virtual": "Perangkat Virtual",
+  "menu.trade.payDetail": "Detail Pembayaran",
+  "menu.trade.refundDetail": "Detail Pengembalian Dana"
 }

@@ -57,6 +57,7 @@ import mPaymentMerchantWorkbench from './payment/merchant/workbench.json';
 import mPaymentNoticeMchNotice from './payment/notice/mchNotice.json';
 import mPaymentOrder from './payment/order.json';
 import mPaymentOrderAbnormalOrder from './payment/order/abnormalOrder.json';
+import mPaymentOrderDetail from './payment/order/detail.json';
 import mPaymentProduct from './payment/product.json';
 import mPaymentProviderCommon from './payment/provider/common.json';
 import mPaymentRecordCallbackRecord from './payment/record/callbackRecord.json';
@@ -132,6 +133,7 @@ const entries: LocaleEntry[] = [
   [['payment', 'notice', 'mchNotice'], mPaymentNoticeMchNotice],
   [['payment', 'order'], mPaymentOrder],
   [['payment', 'order', 'abnormalOrder'], mPaymentOrderAbnormalOrder],
+  [['payment', 'order', 'detail'], mPaymentOrderDetail],
   [['payment', 'product'], mPaymentProduct],
   [['payment', 'provider', 'common'], mPaymentProviderCommon],
   [['payment', 'record', 'callbackRecord'], mPaymentRecordCallbackRecord],

@@ -1,0 +1,215 @@
+{
+  "page": {
+    "pay": "Detail Pembayaran",
+    "refund": "Detail Pengembalian Dana"
+  },
+  "action": {
+    "back": "Kembali ke Daftar",
+    "copyRefundNo": "Salin No. Pengembalian Dana",
+    "copyTradeNo": "Salin No. Transaksi",
+    "refund": "Mulai Pengembalian Dana",
+    "viewPayload": "Lihat Pesan"
+  },
+  "msg": {
+    "missingContext": "Tipe atau ID pesanan tidak ada. Silakan buka dari daftar pesanan.",
+    "missingOrderId": "ID pesanan tidak ada, tidak dapat menutup.",
+    "missingRefundContext": "ID pengembalian dana tidak ada. Silakan buka dari daftar pengembalian dana.",
+    "missingRefundId": "ID pengembalian dana tidak ada, tidak dapat membuka detail.",
+    "missingRelatedOrder": "Informasi pesanan pembayaran asli tidak ada, tidak dapat berpindah.",
+    "missingTrade": "Informasi transaksi dana tidak ada.",
+    "missingTradeOrder": "Transaksi ini tidak memiliki pesanan tertaut, tidak dapat membuka detail.",
+    "payFailed": "Pembayaran gagal: {message}",
+    "refundSyncConfirmContent": "Akan menanyakan status pengembalian dana terbaru ke saluran. Lanjutkan?",
+    "refundTabUnsupported": "Bagian ini tidak tersedia untuk pengembalian dana ini.",
+    "resendConfirmContent": "Akan mengirim ulang pemberitahuan ini ke pedagang. Lanjutkan?",
+    "resendConfirmTitle": "Konfirmasi Kirim Ulang Pemberitahuan",
+    "resendSuccess": "Pengiriman ulang dipicu",
+    "tabUnsupported": "Bagian ini tidak tersedia untuk pesanan ini."
+  },
+  "tab": {
+    "alloc": "Alokasi",
+    "fund": "Dana & Pengembalian Dana",
+    "info": "Info Pengembalian Dana",
+    "msg": "Pesan & Panggilan Balik",
+    "order": "Info Pesanan",
+    "overview": "Ringkasan",
+    "raw": "Data Mentah"
+  },
+  "tag": {
+    "fullRefund": "Pengembalian Penuh",
+    "fundAbnormal": "Dana {status}",
+    "partialRefund": "Pengembalian Sebagian"
+  },
+  "section": {
+    "keyInfo": "Info Kunci",
+    "recent": "Aktivitas Terbaru",
+    "business": "Info Bisnis",
+    "payParam": "Parameter Pembayaran",
+    "notifyReturn": "Notifikasi & Pengalihan",
+    "channelReceipt": "Tanda Terima Saluran",
+    "fundFlow": "Arus Dana",
+    "allocRecords": "Catatan Alokasi",
+    "allocDetails": "Rincian Alokasi",
+    "callbacks": "Panggilan Balik Saluran",
+    "notices": "Pemberitahuan Pedagang",
+    "abnormals": "Pesanan Abnormal",
+    "refundInfo": "Info Pengembalian Dana",
+    "notifyAudit": "Notifikasi & Audit",
+    "relatedOrder": "Pesanan Asli",
+    "callbackPayload": "Pesan Panggilan Balik"
+  },
+  "rail": {
+    "amount": "Rincian Jumlah",
+    "orderAmount": "Jumlah Pesanan",
+    "postedAmount": "Jumlah Masuk",
+    "refunded": "Sudah Dikembalikan",
+    "refundable": "Dapat Dikembalikan",
+    "remainingRefundable": "Sisa Dapat Dikembalikan",
+    "refundAmount": "Jumlah Pengembalian Dana",
+    "refundCount": "{count} catatan",
+    "originalPay": "Pembayaran Asli",
+    "channel": "Info Saluran"
+  },
+  "field": {
+    "clientEnv": "Lingkungan Klien",
+    "device": "Tipe Perangkat",
+    "extraParam": "Parameter Tambahan",
+    "limitPay": "Batasi Metode Bayar",
+    "mchApp": "Aplikasi Pedagang",
+    "promotionType": "Tipe Promosi",
+    "qrStore": "QR / Toko",
+    "relatedBizOrderNo": "No. Pesanan Pedagang Asli",
+    "relatedOrderNo": "No. Pesanan Asli"
+  },
+  "empty": {
+    "allocUnsupported": "Alokasi tidak didukung oleh produk ini",
+    "noAbnormal": "Tidak ada pesanan abnormal",
+    "noAlloc": "Belum ada alokasi untuk dana ini",
+    "noCallback": "Tidak ada panggilan balik saluran",
+    "noError": "Tidak ada info kesalahan",
+    "noEvents": "Belum ada aktivitas",
+    "noFundTrade": "Transaksi dana belum dibuat",
+    "noNotice": "Tidak ada pemberitahuan pedagang: URL notifikasi asinkron belum dikonfigurasi",
+    "noPayBody": "Tidak ada pesan parameter pembayaran",
+    "noPayload": "Tidak ada isi pesan",
+    "noRefund": "Tidak ada catatan pengembalian dana",
+    "noRefundCallback": "Tidak ada panggilan balik pengembalian dana",
+    "noRefundError": "Tidak ada info kesalahan pengembalian dana",
+    "noRefundNotice": "Tidak ada pemberitahuan pedagang untuk pengembalian dana ini: URL notifikasi asinkron belum dikonfigurasi"
+  },
+  "step": {
+    "callback": "Panggilan Balik Saluran",
+    "create": "Pesanan Dibuat",
+    "notice": "Pemberitahuan Pedagang",
+    "paySuccess": "Pembayaran Berhasil",
+    "pendingFailed": "Pembayaran Gagal",
+    "pendingNoRefund": "Belum Dikembalikan",
+    "pendingNotConfigured": "Belum Dikonfigurasi",
+    "pendingNotNotified": "Belum Diberitahukan",
+    "pendingPaying": "Sedang Membayar",
+    "pendingReceived": "Belum Diterima",
+    "pendingRefundFailed": "Pengembalian Dana Gagal",
+    "pendingRefunding": "Sedang Mengembalikan",
+    "pendingUnpaid": "Belum Dibayar",
+    "raiseRefund": "Pengembalian Dana Dimulai",
+    "refund": "Pengembalian Dana",
+    "refundFull": "Pengembalian Penuh",
+    "refundPartial": "Pengembalian Sebagian",
+    "refundResult": "Hasil Pengembalian Dana"
+  },
+  "column": {
+    "allocAmount": "Jumlah Alokasi",
+    "allocTitle": "Judul Alokasi",
+    "amount": "Jumlah",
+    "finishTime": "Waktu Selesai",
+    "no": "No.",
+    "receiveTime": "Waktu Diterima",
+    "receiverName": "Nama Penerima",
+    "remark": "Keterangan",
+    "status": "Status",
+    "time": "Waktu",
+    "tradeStatus": "Status Transaksi",
+    "type": "Tipe"
+  },
+  "link": {
+    "alloc": "Lihat Alokasi →",
+    "callbackPayload": "Lihat Pesan Panggilan Balik →",
+    "fund": "Lihat Dana →",
+    "noticeTask": "Lihat Tugas Pemberitahuan →",
+    "orderInfo": "Lihat Info Pesanan →",
+    "refundDetail": "Lihat Detail Pengembalian Dana →",
+    "refundInfo": "Lihat Info Pengembalian Dana →",
+    "view": "Lihat →"
+  },
+  "meta": {
+    "relatedPay": "Pembayaran Asli"
+  },
+  "count": "{count} item",
+  "timeline": {
+    "alloc": "Alokasi {status}, jumlah {amount}",
+    "callbackReceived": "Panggilan balik {type} diterima ({status})",
+    "channelOrderNo": "No. pesanan saluran {no}",
+    "closed": "Pesanan ditutup",
+    "created": "Pesanan dibuat",
+    "createdWithAmount": "Pesanan dibuat, jumlah {amount}",
+    "noticeFail": "Pemberitahuan pedagang gagal (pengiriman ke-{count})",
+    "noticeSuccess": "Pemberitahuan pedagang berhasil (pengiriman ke-{count})",
+    "paid": "Pembayaran berhasil, masuk {amount}",
+    "refund": "Pengembalian dana {status}, No. {no}, jumlah {amount}",
+    "refundCreated": "Pengembalian dana dimulai, jumlah {amount}",
+    "refundFinished": "{status}",
+    "refundFinishedWithChannelNo": "{status}, No. bayaran balik saluran {no}"
+  },
+  "fund": {
+    "hint": "{pay} pembayaran",
+    "hintWithRefund": "{pay} pembayaran · {refund} pengembalian dana"
+  },
+  "raw": {
+    "errorTitle": "Info Kesalahan",
+    "orderPayBody": "Parameter Pembayaran Pesanan (payBody)",
+    "payloadHint": "Ditampilkan tersamarkan",
+    "payloadTitle": "Parameter Pembayaran (payBody)",
+    "refundPayBody": "Pesan Pesanan Pembayaran Asli",
+    "refundPayBodyTitle": "Pesan Pesanan Pembayaran Asli",
+    "tradePayBody": "Parameter Pembayaran Transaksi Dana (payBody)"
+  },
+  "dict": {
+    "abnormalType": {
+      "cancel_paid": "Dibayar Setelah Dibatalkan",
+      "close_paid": "Dibayar Setelah Ditutup",
+      "fail_paid": "Dibayar Setelah Gagal"
+    },
+    "noticeEvent": {
+      "alloc": {
+        "fail": "Alokasi Gagal",
+        "success": "Alokasi Berhasil"
+      },
+      "pay": {
+        "cancel": "Pembayaran Dibatalkan",
+        "close": "Pembayaran Ditutup",
+        "fail": "Pembayaran Gagal",
+        "success": "Pembayaran Berhasil",
+        "timeout": "Pembayaran Kedaluwarsa Ditutup"
+      },
+      "refund": {
+        "close": "Pengembalian Dana Ditutup",
+        "fail": "Pengembalian Dana Gagal",
+        "success": "Pengembalian Dana Berhasil"
+      },
+      "transfer": {
+        "close": "Transfer Ditutup",
+        "fail": "Transfer Gagal",
+        "success": "Transfer Berhasil"
+      }
+    },
+    "source": {
+      "aggress_pay": "QR Agregat",
+      "cashier": "Kasir",
+      "cashier_code": "QR Code",
+      "easy_pay": "EasyPay",
+      "mch_api": "API Pedagang",
+      "mch_cashier": "Kasir Pedagang",
+      "user": "Tindakan Pengguna"
+    }
+  }
+}

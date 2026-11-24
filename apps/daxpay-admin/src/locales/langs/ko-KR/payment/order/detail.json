@@ -1,0 +1,215 @@
+{
+  "page": {
+    "pay": "결제 상세",
+    "refund": "환불 상세"
+  },
+  "action": {
+    "back": "목록으로",
+    "copyRefundNo": "환불번호 복사",
+    "copyTradeNo": "거래번호 복사",
+    "refund": "환불 시작",
+    "viewPayload": "메시지 보기"
+  },
+  "msg": {
+    "missingContext": "주문 유형 또는 주문 ID가 없습니다. 주문 목록에서 진입하세요.",
+    "missingOrderId": "주문 ID가 없어 닫을 수 없습니다.",
+    "missingRefundContext": "환불 ID가 없습니다. 환불 목록에서 진입하세요.",
+    "missingRefundId": "환불 ID가 없어 환불 상세를 열 수 없습니다.",
+    "missingRelatedOrder": "원 결제 주문 정보가 없어 이동할 수 없습니다.",
+    "missingTrade": "자금 거래 정보가 없습니다.",
+    "missingTradeOrder": "이 거래에 연결된 주문이 없어 결제 상세를 열 수 없습니다.",
+    "payFailed": "결제 실패: {message}",
+    "refundSyncConfirmContent": "채널에 환불 최신 상태를 조회합니다. 계속하시겠습니까?",
+    "refundTabUnsupported": "이 환불은 해당 구역을 지원하지 않습니다.",
+    "resendConfirmContent": "이 알림을 가맹점에 다시 전송합니다. 계속하시겠습니까?",
+    "resendConfirmTitle": "알림 재전송 확인",
+    "resendSuccess": "재전송을 실행했습니다",
+    "tabUnsupported": "이 주문은 해당 구역을 지원하지 않습니다."
+  },
+  "tab": {
+    "alloc": "분할",
+    "fund": "자금 및 환불",
+    "info": "환불 정보",
+    "msg": "메시지 및 콜백",
+    "order": "주문 정보",
+    "overview": "개요",
+    "raw": "원본 데이터"
+  },
+  "tag": {
+    "fullRefund": "전액 환불",
+    "fundAbnormal": "자금 {status}",
+    "partialRefund": "부분 환불"
+  },
+  "section": {
+    "keyInfo": "주요 정보",
+    "recent": "최근 동향",
+    "business": "비즈니스 정보",
+    "payParam": "결제 파라미터",
+    "notifyReturn": "알림 및 리다이렉트",
+    "channelReceipt": "채널 응답",
+    "fundFlow": "자금 흐름",
+    "allocRecords": "분할 기록",
+    "allocDetails": "분할 명세",
+    "callbacks": "채널 콜백",
+    "notices": "가맹점 알림",
+    "abnormals": "이상 주문",
+    "refundInfo": "환불 정보",
+    "notifyAudit": "알림 및 감사",
+    "relatedOrder": "원 결제 주문",
+    "callbackPayload": "콜백 메시지"
+  },
+  "rail": {
+    "amount": "금액 구성",
+    "orderAmount": "주문 금액",
+    "postedAmount": "입금 금액",
+    "refunded": "환불 완료",
+    "refundable": "환불 가능액",
+    "remainingRefundable": "잔여 환불 가능",
+    "refundAmount": "환불 금액",
+    "refundCount": "총 {count}건",
+    "originalPay": "원 결제",
+    "channel": "채널 정보"
+  },
+  "field": {
+    "clientEnv": "클라이언트 환경",
+    "device": "기기 유형",
+    "extraParam": "확장 파라미터",
+    "limitPay": "제한 결제 수단",
+    "mchApp": "가맹점 앱",
+    "promotionType": "프로모션 유형",
+    "qrStore": "QR / 매장",
+    "relatedBizOrderNo": "원 가맹점 주문번호",
+    "relatedOrderNo": "원 주문번호"
+  },
+  "empty": {
+    "allocUnsupported": "현재 결제 상품은 분할을 지원하지 않습니다",
+    "noAbnormal": "이상 주문이 없습니다",
+    "noAlloc": "이 자금은 분할을 시작하지 않았습니다",
+    "noCallback": "채널 콜백이 없습니다",
+    "noError": "오류 정보가 없습니다",
+    "noEvents": "동향이 없습니다",
+    "noFundTrade": "자금 거래가 아직 생성되지 않았습니다",
+    "noNotice": "가맹점 알림이 발생하지 않았습니다: 비동기 알림 URL이 설정되지 않았습니다",
+    "noPayBody": "결제 파라미터 메시지가 없습니다",
+    "noPayload": "메시지가 없습니다",
+    "noRefund": "환불 기록이 없습니다",
+    "noRefundCallback": "환불 콜백이 없습니다",
+    "noRefundError": "환불 오류 정보가 없습니다",
+    "noRefundNotice": "이 환불의 가맹점 알림이 발생하지 않았습니다: 비동기 알림 URL이 설정되지 않았습니다"
+  },
+  "step": {
+    "callback": "채널 콜백",
+    "create": "주문 생성",
+    "notice": "가맹점 알림",
+    "paySuccess": "결제 성공",
+    "pendingFailed": "결제 실패",
+    "pendingNoRefund": "환불 안 됨",
+    "pendingNotConfigured": "미설정",
+    "pendingNotNotified": "미발송",
+    "pendingPaying": "결제 중",
+    "pendingReceived": "미수신",
+    "pendingRefundFailed": "환불 실패",
+    "pendingRefunding": "환불 중",
+    "pendingUnpaid": "미결제",
+    "raiseRefund": "환불 시작",
+    "refund": "환불",
+    "refundFull": "전액 환불",
+    "refundPartial": "부분 환불",
+    "refundResult": "환불 결과"
+  },
+  "column": {
+    "allocAmount": "분할 금액",
+    "allocTitle": "분할 제목",
+    "amount": "금액",
+    "finishTime": "완료 시간",
+    "no": "번호",
+    "receiveTime": "수신 시간",
+    "receiverName": "수취인 이름",
+    "remark": "비고",
+    "status": "상태",
+    "time": "시간",
+    "tradeStatus": "거래 상태",
+    "type": "유형"
+  },
+  "link": {
+    "alloc": "분할 보기 →",
+    "callbackPayload": "콜백 메시지 보기 →",
+    "fund": "자금 보기 →",
+    "noticeTask": "알림 작업 보기 →",
+    "orderInfo": "주문 정보 보기 →",
+    "refundDetail": "환불 상세 보기 →",
+    "refundInfo": "환불 정보 보기 →",
+    "view": "보기 →"
+  },
+  "meta": {
+    "relatedPay": "원 결제"
+  },
+  "count": "총 {count}건",
+  "timeline": {
+    "alloc": "분할 {status}, 금액 {amount}",
+    "callbackReceived": "{type} 콜백 수신({status})",
+    "channelOrderNo": "채널 주문번호 {no}",
+    "closed": "주문이 종료되었습니다",
+    "created": "주문 생성",
+    "createdWithAmount": "주문 생성, 금액 {amount}",
+    "noticeFail": "가맹점 알림 실패({count}회차 발송)",
+    "noticeSuccess": "가맹점 알림 성공({count}회차 발송)",
+    "paid": "결제 성공, 입금 {amount}",
+    "refund": "환불 {status}, 환불번호 {no}, 금액 {amount}",
+    "refundCreated": "환불 시작, 금액 {amount}",
+    "refundFinished": "{status}",
+    "refundFinishedWithChannelNo": "{status}, 채널 환불번호 {no}"
+  },
+  "fund": {
+    "hint": "입금 {pay}건",
+    "hintWithRefund": "입금 {pay}건 · 환불 {refund}건"
+  },
+  "raw": {
+    "errorTitle": "오류 정보",
+    "orderPayBody": "주문 결제 파라미터(payBody)",
+    "payloadHint": "마스킹 표시",
+    "payloadTitle": "결제 파라미터(payBody)",
+    "refundPayBody": "원 결제 주문 메시지",
+    "refundPayBodyTitle": "원 결제 주문 메시지",
+    "tradePayBody": "자금 거래 결제 파라미터(payBody)"
+  },
+  "dict": {
+    "abnormalType": {
+      "cancel_paid": "취소 후 입금",
+      "close_paid": "종료 후 입금",
+      "fail_paid": "실패 후 입금"
+    },
+    "noticeEvent": {
+      "alloc": {
+        "fail": "분할 실패",
+        "success": "분할 성공"
+      },
+      "pay": {
+        "cancel": "결제 취소",
+        "close": "결제 종료",
+        "fail": "결제 실패",
+        "success": "결제 성공",
+        "timeout": "결제 시간 초과 종료"
+      },
+      "refund": {
+        "close": "환불 종료",
+        "fail": "환불 실패",
+        "success": "환불 성공"
+      },
+      "transfer": {
+        "close": "이체 종료",
+        "fail": "이체 실패",
+        "success": "이체 성공"
+      }
+    },
+    "source": {
+      "aggress_pay": "통합 QR",
+      "cashier": "계산대",
+      "cashier_code": "QR 코드",
+      "easy_pay": "이지페이",
+      "mch_api": "가맹점 API",
+      "mch_cashier": "가맹점 계산대",
+      "user": "사용자 작업"
+    }
+  }
+}

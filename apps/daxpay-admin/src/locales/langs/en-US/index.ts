@@ -95,6 +95,7 @@ import mPaymentMobileApp from './payment/mobileApp.json';
 import mPaymentNoticeMchNotice from './payment/notice/mchNotice.json';
 import mPaymentOrder from './payment/order.json';
 import mPaymentOrderAbnormalOrder from './payment/order/abnormalOrder.json';
+import mPaymentOrderDetail from './payment/order/detail.json';
 import mPaymentPayCapability from './payment/payCapability.json';
 import mPaymentProduct from './payment/product.json';
 import mPaymentProviderCommon from './payment/provider/common.json';
@@ -230,6 +231,7 @@ const entries: LocaleEntry[] = [
   [['payment', 'notice', 'mchNotice'], mPaymentNoticeMchNotice],
   [['payment', 'order'], mPaymentOrder],
   [['payment', 'order', 'abnormalOrder'], mPaymentOrderAbnormalOrder],
+  [['payment', 'order', 'detail'], mPaymentOrderDetail],
   [['payment', 'payCapability'], mPaymentPayCapability],
   [['payment', 'product'], mPaymentProduct],
   [['payment', 'provider', 'common'], mPaymentProviderCommon],

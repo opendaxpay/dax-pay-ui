@@ -116,5 +116,7 @@
   "menu.trade.abnormalOrder": "異常注文",
   "menu.trade.fundFlow": "資金フロー",
   "menu.system.notify.mailTemplate": "メールテンプレート",
-  "menu.device.virtual": "仮想デバイス"
+  "menu.device.virtual": "仮想デバイス",
+  "menu.trade.payDetail": "支払い詳細",
+  "menu.trade.refundDetail": "返金詳細"
 }

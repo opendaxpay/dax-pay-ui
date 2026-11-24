@@ -1,0 +1,215 @@
+{
+  "page": {
+    "pay": "支付詳情",
+    "refund": "退款詳情"
+  },
+  "action": {
+    "back": "返回列表",
+    "copyRefundNo": "複製退款號",
+    "copyTradeNo": "複製交易號",
+    "refund": "發起退款",
+    "viewPayload": "查看報文"
+  },
+  "msg": {
+    "missingContext": "缺少訂單類型或訂單ID，請從訂單列表進入",
+    "missingOrderId": "缺少訂單ID，無法關閉",
+    "missingRefundContext": "缺少退款單ID，請從退款訂單列表進入",
+    "missingRefundId": "缺少退款單ID，無法打開退款詳情",
+    "missingRelatedOrder": "缺少原支付訂單信息，無法跳轉",
+    "missingTrade": "缺少資金交易信息",
+    "missingTradeOrder": "該交易缺少關聯訂單信息，無法打開支付詳情",
+    "payFailed": "支付失敗：{message}",
+    "refundSyncConfirmContent": "將主動向支付通道查詢該退款單的最新狀態，是否繼續？",
+    "refundTabUnsupported": "當前退款單不支援該區塊",
+    "resendConfirmContent": "將立即向商戶重新投遞該通知，是否繼續？",
+    "resendConfirmTitle": "確認重發通知",
+    "resendSuccess": "已觸發重發",
+    "tabUnsupported": "當前訂單不支援該區塊"
+  },
+  "tab": {
+    "alloc": "分帳",
+    "fund": "資金與退款",
+    "info": "退款信息",
+    "msg": "消息與回調",
+    "order": "訂單信息",
+    "overview": "概覽",
+    "raw": "原始數據"
+  },
+  "tag": {
+    "fullRefund": "全額退款",
+    "fundAbnormal": "資金{status}",
+    "partialRefund": "部分退款"
+  },
+  "section": {
+    "keyInfo": "關鍵信息",
+    "recent": "最近動態",
+    "business": "業務信息",
+    "payParam": "支付參數",
+    "notifyReturn": "通知與回跳",
+    "channelReceipt": "通道回執",
+    "fundFlow": "資金流水",
+    "allocRecords": "分帳記錄",
+    "allocDetails": "分帳明細",
+    "callbacks": "通道回調",
+    "notices": "商戶通知",
+    "abnormals": "異常訂單",
+    "refundInfo": "退款信息",
+    "notifyAudit": "通知與審計",
+    "relatedOrder": "原支付訂單",
+    "callbackPayload": "回調報文"
+  },
+  "rail": {
+    "amount": "金額構成",
+    "orderAmount": "訂單金額",
+    "postedAmount": "入帳金額",
+    "refunded": "已退款",
+    "refundable": "可退餘額",
+    "remainingRefundable": "剩餘可退",
+    "refundAmount": "退款金額",
+    "refundCount": "共{count}筆",
+    "originalPay": "原支付",
+    "channel": "通道信息"
+  },
+  "field": {
+    "clientEnv": "客戶端環境",
+    "device": "設備類型",
+    "extraParam": "擴展參數",
+    "limitPay": "限制支付方式",
+    "mchApp": "商戶應用",
+    "promotionType": "優惠類型",
+    "qrStore": "碼牌 / 門店",
+    "relatedBizOrderNo": "原商戶訂單號",
+    "relatedOrderNo": "原訂單號"
+  },
+  "empty": {
+    "allocUnsupported": "當前支付產品不支援分帳",
+    "noAbnormal": "無異常訂單",
+    "noAlloc": "該筆資金未發起分帳",
+    "noCallback": "未收到通道回調",
+    "noError": "無錯誤信息",
+    "noEvents": "暫無動態",
+    "noFundTrade": "尚未生成資金交易",
+    "noNotice": "該訂單沒有產生商戶通知：應用未配置異步通知地址",
+    "noPayBody": "無支付參數報文",
+    "noPayload": "暫無報文內容",
+    "noRefund": "無退款記錄",
+    "noRefundCallback": "未收到通道退款回調",
+    "noRefundError": "無退款錯誤信息",
+    "noRefundNotice": "該退款沒有產生商戶通知：應用未配置異步通知地址"
+  },
+  "step": {
+    "callback": "通道回調",
+    "create": "創建訂單",
+    "notice": "商戶通知",
+    "paySuccess": "支付成功",
+    "pendingFailed": "支付失敗",
+    "pendingNoRefund": "未退款",
+    "pendingNotConfigured": "未配置",
+    "pendingNotNotified": "未通知",
+    "pendingPaying": "支付中",
+    "pendingReceived": "未收到",
+    "pendingRefundFailed": "退款失敗",
+    "pendingRefunding": "退款中",
+    "pendingUnpaid": "未支付",
+    "raiseRefund": "發起退款",
+    "refund": "退款",
+    "refundFull": "全額退款",
+    "refundPartial": "部分退款",
+    "refundResult": "退款結果"
+  },
+  "column": {
+    "allocAmount": "分帳金額",
+    "allocTitle": "分帳標題",
+    "amount": "金額",
+    "finishTime": "完成時間",
+    "no": "單號",
+    "receiveTime": "接收時間",
+    "receiverName": "接收方姓名",
+    "remark": "說明",
+    "status": "狀態",
+    "time": "時間",
+    "tradeStatus": "交易狀態",
+    "type": "類型"
+  },
+  "link": {
+    "alloc": "查看分帳 →",
+    "callbackPayload": "查看回調報文 →",
+    "fund": "查看資金 →",
+    "noticeTask": "查看通知任務 →",
+    "orderInfo": "查看訂單信息 →",
+    "refundDetail": "查看退款詳情 →",
+    "refundInfo": "查看退款信息 →",
+    "view": "查看 →"
+  },
+  "meta": {
+    "relatedPay": "原支付單"
+  },
+  "count": "共{count}條",
+  "timeline": {
+    "alloc": "分帳{status}，金額 {amount}",
+    "callbackReceived": "{type}回調已接收（{status}）",
+    "channelOrderNo": "通道訂單號 {no}",
+    "closed": "訂單已關閉",
+    "created": "創建訂單",
+    "createdWithAmount": "創建訂單，金額 {amount}",
+    "noticeFail": "商戶通知失敗（第 {count} 次投遞）",
+    "noticeSuccess": "商戶通知成功（第 {count} 次投遞）",
+    "paid": "支付成功，入帳 {amount}",
+    "refund": "退款{status}，退款單 {no}，金額 {amount}",
+    "refundCreated": "發起退款，金額 {amount}",
+    "refundFinished": "{status}",
+    "refundFinishedWithChannelNo": "{status}，通道退款號 {no}"
+  },
+  "fund": {
+    "hint": "{pay} 筆收款",
+    "hintWithRefund": "{pay} 筆收款 · {refund} 筆退款"
+  },
+  "raw": {
+    "errorTitle": "錯誤信息",
+    "orderPayBody": "訂單支付參數（payBody）",
+    "payloadHint": "脫敏展示",
+    "payloadTitle": "支付參數（payBody）",
+    "refundPayBody": "原支付下單報文",
+    "refundPayBodyTitle": "原支付下單報文",
+    "tradePayBody": "資金交易支付參數（payBody）"
+  },
+  "dict": {
+    "abnormalType": {
+      "cancel_paid": "撤銷後收款",
+      "close_paid": "關單後收款",
+      "fail_paid": "失敗後收款"
+    },
+    "noticeEvent": {
+      "alloc": {
+        "fail": "分帳失敗",
+        "success": "分帳成功"
+      },
+      "pay": {
+        "cancel": "支付撤銷",
+        "close": "支付關閉",
+        "fail": "支付失敗",
+        "success": "支付成功",
+        "timeout": "支付超時關閉"
+      },
+      "refund": {
+        "close": "退款關閉",
+        "fail": "退款失敗",
+        "success": "退款成功"
+      },
+      "transfer": {
+        "close": "轉賬關閉",
+        "fail": "轉賬失敗",
+        "success": "轉賬成功"
+      }
+    },
+    "source": {
+      "aggress_pay": "聚合掃碼",
+      "cashier": "收銀台",
+      "cashier_code": "碼牌",
+      "easy_pay": "易支付",
+      "mch_api": "商戶接口",
+      "mch_cashier": "商戶收銀",
+      "user": "用戶操作"
+    }
+  }
+}

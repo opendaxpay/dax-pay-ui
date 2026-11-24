@@ -1,0 +1,215 @@
+{
+  "page": {
+    "pay": "รายละเอียดการชำระเงิน",
+    "refund": "รายละเอียดการคืนเงิน"
+  },
+  "action": {
+    "back": "กลับไปยังรายการ",
+    "copyRefundNo": "คัดลอกเลขที่คืนเงิน",
+    "copyTradeNo": "คัดลอกเลขที่ธุรกรรม",
+    "refund": "เริ่มคืนเงิน",
+    "viewPayload": "ดูข้อความ"
+  },
+  "msg": {
+    "missingContext": "ไม่พบประเภทหรือรหัสคำสั่งซื้อ กรุณาเปิดจากรายการคำสั่งซื้อ",
+    "missingOrderId": "ไม่พบรหัสคำสั่งซื้อ ไม่สามารถปิดได้",
+    "missingRefundContext": "ไม่พบรหัสการคืนเงิน กรุณาเปิดจากรายการคืนเงิน",
+    "missingRefundId": "ไม่พบรหัสการคืนเงิน ไม่สามารถเปิดรายละเอียดได้",
+    "missingRelatedOrder": "ไม่พบข้อมูลคำสั่งซื้อที่ชำระเดิม ไม่สามารถนำทางได้",
+    "missingTrade": "ไม่พบข้อมูลธุรกรรมเงิน",
+    "missingTradeOrder": "ธุรกรรมนี้ไม่มีคำสั่งซื้อที่เชื่อมโยง ไม่สามารถเปิดรายละเอียดได้",
+    "payFailed": "การชำระเงินล้มเหลว: {message}",
+    "refundSyncConfirmContent": "ระบบจะสอบถามสถานะการคืนเงินล่าสุดจากช่องทาง ดำเนินการต่อหรือไม่",
+    "refundTabUnsupported": "รายการคืนเงินนี้ไม่รองรับส่วนนี้",
+    "resendConfirmContent": "ระบบจะส่งการแจ้งเตือนนี้ไปยังร้านค้าอีกครั้ง ดำเนินการต่อหรือไม่",
+    "resendConfirmTitle": "ยืนยันส่งการแจ้งเตือนอีกครั้ง",
+    "resendSuccess": "เริ่มส่งซ้ำแล้ว",
+    "tabUnsupported": "คำสั่งซื้อนี้ไม่รองรับส่วนนี้"
+  },
+  "tab": {
+    "alloc": "การแบ่งเงิน",
+    "fund": "เงินและการคืนเงิน",
+    "info": "ข้อมูลการคืนเงิน",
+    "msg": "ข้อความและการเรียกกลับ",
+    "order": "ข้อมูลคำสั่งซื้อ",
+    "overview": "ภาพรวม",
+    "raw": "ข้อมูลดิบ"
+  },
+  "tag": {
+    "fullRefund": "คืนเงินเต็มจำนวน",
+    "fundAbnormal": "เงิน {status}",
+    "partialRefund": "คืนเงินบางส่วน"
+  },
+  "section": {
+    "keyInfo": "ข้อมูลสำคัญ",
+    "recent": "กิจกรรมล่าสุด",
+    "business": "ข้อมูลธุรกิจ",
+    "payParam": "พารามิเตอร์การชำระเงิน",
+    "notifyReturn": "การแจ้งเตือนและการเปลี่ยนเส้นทาง",
+    "channelReceipt": "ใบตอบรับช่องทาง",
+    "fundFlow": "กระแสเงิน",
+    "allocRecords": "บันทึกการแบ่งเงิน",
+    "allocDetails": "รายละเอียดการแบ่งเงิน",
+    "callbacks": "การเรียกกลับจากช่องทาง",
+    "notices": "การแจ้งเตือนร้านค้า",
+    "abnormals": "คำสั่งซื้อผิดปกติ",
+    "refundInfo": "ข้อมูลการคืนเงิน",
+    "notifyAudit": "การแจ้งเตือนและการตรวจสอบ",
+    "relatedOrder": "คำสั่งซื้อที่ชำระเดิม",
+    "callbackPayload": "ข้อความเรียกกลับ"
+  },
+  "rail": {
+    "amount": "โครงสร้างจำนวนเงิน",
+    "orderAmount": "จำนวนคำสั่งซื้อ",
+    "postedAmount": "จำนวนที่เข้าบัญชี",
+    "refunded": "คืนเงินแล้ว",
+    "refundable": "สามารถคืนได้",
+    "remainingRefundable": "ยอดคงเหลือที่คืนได้",
+    "refundAmount": "จำนวนที่คืน",
+    "refundCount": "{count} รายการ",
+    "originalPay": "การชำระเดิม",
+    "channel": "ข้อมูลช่องทาง"
+  },
+  "field": {
+    "clientEnv": "สภาพแวดล้อมไคลเอนต์",
+    "device": "ประเภทอุปกรณ์",
+    "extraParam": "พารามิเตอร์เพิ่มเติม",
+    "limitPay": "จำกัดวิธีชำระเงิน",
+    "mchApp": "แอปร้านค้า",
+    "promotionType": "ประเภทโปรโมชัน",
+    "qrStore": "QR / ร้านค้า",
+    "relatedBizOrderNo": "เลขที่คำสั่งซื้อร้านค้าเดิม",
+    "relatedOrderNo": "เลขที่คำสั่งซื้อเดิม"
+  },
+  "empty": {
+    "allocUnsupported": "ผลิตภัณฑ์นี้ไม่รองรับการแบ่งเงิน",
+    "noAbnormal": "ไม่มีคำสั่งซื้อผิดปกติ",
+    "noAlloc": "ยังไม่เริ่มแบ่งเงินสำหรับเงินนี้",
+    "noCallback": "ไม่ได้รับการเรียกกลับจากช่องทาง",
+    "noError": "ไม่มีข้อมูลข้อผิดพลาด",
+    "noEvents": "ยังไม่มีกิจกรรม",
+    "noFundTrade": "ยังไม่สร้างธุรกรรมเงิน",
+    "noNotice": "ไม่มีการแจ้งเตือนร้านค้า: ยังไม่ได้ตั้งค่า URL แจ้งเตือนแบบอะซิงโครนัส",
+    "noPayBody": "ไม่มีข้อความพารามิเตอร์การชำระเงิน",
+    "noPayload": "ไม่มีเนื้อหาข้อความ",
+    "noRefund": "ไม่มีบันทึกการคืนเงิน",
+    "noRefundCallback": "ไม่ได้รับการเรียกกลับการคืนเงิน",
+    "noRefundError": "ไม่มีข้อมูลข้อผิดพลาดการคืนเงิน",
+    "noRefundNotice": "ไม่มีการแจ้งเตือนร้านค้าสำหรับการคืนเงินนี้: ยังไม่ได้ตั้งค่า URL แจ้งเตือนแบบอะซิงโครนัส"
+  },
+  "step": {
+    "callback": "การเรียกกลับจากช่องทาง",
+    "create": "สร้างคำสั่งซื้อ",
+    "notice": "การแจ้งเตือนร้านค้า",
+    "paySuccess": "ชำระเงินสำเร็จ",
+    "pendingFailed": "ชำระเงินล้มเหลว",
+    "pendingNoRefund": "ยังไม่คืนเงิน",
+    "pendingNotConfigured": "ยังไม่ตั้งค่า",
+    "pendingNotNotified": "ยังไม่แจ้งเตือน",
+    "pendingPaying": "กำลังชำระเงิน",
+    "pendingReceived": "ยังไม่ได้รับ",
+    "pendingRefundFailed": "คืนเงินล้มเหลว",
+    "pendingRefunding": "กำลังคืนเงิน",
+    "pendingUnpaid": "ยังไม่ชำระ",
+    "raiseRefund": "เริ่มคืนเงิน",
+    "refund": "คืนเงิน",
+    "refundFull": "คืนเงินเต็มจำนวน",
+    "refundPartial": "คืนเงินบางส่วน",
+    "refundResult": "ผลการคืนเงิน"
+  },
+  "column": {
+    "allocAmount": "จำนวนแบ่งเงิน",
+    "allocTitle": "หัวข้อแบ่งเงิน",
+    "amount": "จำนวนเงิน",
+    "finishTime": "เวลาที่เสร็จสิ้น",
+    "no": "เลขที่",
+    "receiveTime": "เวลาที่รับ",
+    "receiverName": "ชื่อผู้รับ",
+    "remark": "หมายเหตุ",
+    "status": "สถานะ",
+    "time": "เวลา",
+    "tradeStatus": "สถานะธุรกรรม",
+    "type": "ประเภท"
+  },
+  "link": {
+    "alloc": "ดูการแบ่งเงิน →",
+    "callbackPayload": "ดูข้อความเรียกกลับ →",
+    "fund": "ดูเงิน →",
+    "noticeTask": "ดูงานแจ้งเตือน →",
+    "orderInfo": "ดูข้อมูลคำสั่งซื้อ →",
+    "refundDetail": "ดูรายละเอียดการคืนเงิน →",
+    "refundInfo": "ดูข้อมูลการคืนเงิน →",
+    "view": "ดู →"
+  },
+  "meta": {
+    "relatedPay": "การชำระเดิม"
+  },
+  "count": "{count} รายการ",
+  "timeline": {
+    "alloc": "แบ่งเงิน {status} จำนวน {amount}",
+    "callbackReceived": "ได้รับการเรียกกลับ {type} ({status})",
+    "channelOrderNo": "เลขที่คำสั่งซื้อช่องทาง {no}",
+    "closed": "คำสั่งซื้อปิดแล้ว",
+    "created": "สร้างคำสั่งซื้อ",
+    "createdWithAmount": "สร้างคำสั่งซื้อ จำนวน {amount}",
+    "noticeFail": "การแจ้งเตือนร้านค้าล้มเหลว (ครั้งที่ {count})",
+    "noticeSuccess": "การแจ้งเตือนร้านค้าสำเร็จ (ครั้งที่ {count})",
+    "paid": "ชำระเงินสำเร็จ เข้าบัญชี {amount}",
+    "refund": "คืนเงิน {status} เลขที่ {no} จำนวน {amount}",
+    "refundCreated": "เริ่มคืนเงิน จำนวน {amount}",
+    "refundFinished": "{status}",
+    "refundFinishedWithChannelNo": "{status} เลขที่คืนเงินช่องทาง {no}"
+  },
+  "fund": {
+    "hint": "{pay} รายการรับเงิน",
+    "hintWithRefund": "{pay} รายการรับเงิน · {refund} รายการคืนเงิน"
+  },
+  "raw": {
+    "errorTitle": "ข้อมูลข้อผิดพลาด",
+    "orderPayBody": "พารามิเตอร์การชำระเงินคำสั่งซื้อ (payBody)",
+    "payloadHint": "แสดงแบบปิดบัง",
+    "payloadTitle": "พารามิเตอร์การชำระเงิน (payBody)",
+    "refundPayBody": "ข้อความคำสั่งซื้อที่ชำระเดิม",
+    "refundPayBodyTitle": "ข้อความคำสั่งซื้อที่ชำระเดิม",
+    "tradePayBody": "พารามิเตอร์การชำระเงินธุรกรรมเงิน (payBody)"
+  },
+  "dict": {
+    "abnormalType": {
+      "cancel_paid": "รับเงินหลังยกเลิก",
+      "close_paid": "รับเงินหลังปิด",
+      "fail_paid": "รับเงินหลังล้มเหลว"
+    },
+    "noticeEvent": {
+      "alloc": {
+        "fail": "แบ่งเงินล้มเหลว",
+        "success": "แบ่งเงินสำเร็จ"
+      },
+      "pay": {
+        "cancel": "ยกเลิกการชำระเงิน",
+        "close": "ปิดการชำระเงิน",
+        "fail": "ชำระเงินล้มเหลว",
+        "success": "ชำระเงินสำเร็จ",
+        "timeout": "ปิดเนื่องหมดเวลาชำระ"
+      },
+      "refund": {
+        "close": "ปิดการคืนเงิน",
+        "fail": "คืนเงินล้มเหลว",
+        "success": "คืนเงินสำเร็จ"
+      },
+      "transfer": {
+        "close": "ปิดการโอนเงิน",
+        "fail": "โอนเงินล้มเหลว",
+        "success": "โอนเงินสำเร็จ"
+      }
+    },
+    "source": {
+      "aggress_pay": "คิวอาร์รวม",
+      "cashier": "เครื่องเก็บเงิน",
+      "cashier_code": "คิวอาร์โค้ด",
+      "easy_pay": "EasyPay",
+      "mch_api": "API ร้านค้า",
+      "mch_cashier": "เครื่องเก็บเงินร้านค้า",
+      "user": "การกระทำของผู้ใช้"
+    }
+  }
+}

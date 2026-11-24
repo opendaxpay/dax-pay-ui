@@ -1,0 +1,215 @@
+{
+  "page": {
+    "pay": "Chi tiết thanh toán",
+    "refund": "Chi tiết hoàn tiền"
+  },
+  "action": {
+    "back": "Quay lại danh sách",
+    "copyRefundNo": "Sao chép số hoàn tiền",
+    "copyTradeNo": "Sao chép số giao dịch",
+    "refund": "Bắt đầu hoàn tiền",
+    "viewPayload": "Xem thông điệp"
+  },
+  "msg": {
+    "missingContext": "Thiếu loại hoặc ID đơn hàng. Vui lòng mở từ danh sách đơn hàng.",
+    "missingOrderId": "Thiếu ID đơn hàng, không thể đóng.",
+    "missingRefundContext": "Thiếu ID hoàn tiền. Vui lòng mở từ danh sách hoàn tiền.",
+    "missingRefundId": "Thiếu ID hoàn tiền, không thể mở chi tiết.",
+    "missingRelatedOrder": "Thiếu thông tin đơn thanh toán gốc, không thể chuyển.",
+    "missingTrade": "Thiếu thông tin giao dịch quỹ.",
+    "missingTradeOrder": "Giao dịch này thiếu đơn hàng liên quan, không thể mở chi tiết.",
+    "payFailed": "Thanh toán thất bại: {message}",
+    "refundSyncConfirmContent": "Sẽ truy vấn trạng thái hoàn tiền mới nhất từ kênh. Tiếp tục?",
+    "refundTabUnsupported": "Phiếu hoàn tiền này không hỗ trợ mục này.",
+    "resendConfirmContent": "Sẽ gửi lại thông báo này cho người bán. Tiếp tục?",
+    "resendConfirmTitle": "Xác nhận gửi lại thông báo",
+    "resendSuccess": "Đã kích hoạt gửi lại",
+    "tabUnsupported": "Đơn hàng này không hỗ trợ mục này."
+  },
+  "tab": {
+    "alloc": "Phân bổ",
+    "fund": "Quỹ & Hoàn tiền",
+    "info": "Thông tin hoàn tiền",
+    "msg": "Thông điệp & Gọi lại",
+    "order": "Thông tin đơn hàng",
+    "overview": "Tổng quan",
+    "raw": "Dữ liệu gốc"
+  },
+  "tag": {
+    "fullRefund": "Hoàn tiền toàn bộ",
+    "fundAbnormal": "Quỹ {status}",
+    "partialRefund": "Hoàn tiền một phần"
+  },
+  "section": {
+    "keyInfo": "Thông tin chính",
+    "recent": "Hoạt động gần đây",
+    "business": "Thông tin nghiệp vụ",
+    "payParam": "Tham số thanh toán",
+    "notifyReturn": "Thông báo & Chuyển hướng",
+    "channelReceipt": "Xác nhận kênh",
+    "fundFlow": "Dòng tiền",
+    "allocRecords": "Bản ghi phân bổ",
+    "allocDetails": "Chi tiết phân bổ",
+    "callbacks": "Gọi lại kênh",
+    "notices": "Thông báo người bán",
+    "abnormals": "Đơn hàng bất thường",
+    "refundInfo": "Thông tin hoàn tiền",
+    "notifyAudit": "Thông báo & Kiểm toán",
+    "relatedOrder": "Đơn thanh toán gốc",
+    "callbackPayload": "Thông điệp gọi lại"
+  },
+  "rail": {
+    "amount": "Cơ cấu số tiền",
+    "orderAmount": "Số tiền đơn hàng",
+    "postedAmount": "Số tiền vào",
+    "refunded": "Đã hoàn",
+    "refundable": "Có thể hoàn",
+    "remainingRefundable": "Số dư có thể hoàn",
+    "refundAmount": "Số tiền hoàn",
+    "refundCount": "{count} bản ghi",
+    "originalPay": "Thanh toán gốc",
+    "channel": "Thông tin kênh"
+  },
+  "field": {
+    "clientEnv": "Môi trường khách hàng",
+    "device": "Loại thiết bị",
+    "extraParam": "Tham số mở rộng",
+    "limitPay": "Hạn chế phương thức thanh toán",
+    "mchApp": "Ứng dụng người bán",
+    "promotionType": "Loại khuyến mãi",
+    "qrStore": "QR / Cửa hàng",
+    "relatedBizOrderNo": "Số đơn người bán gốc",
+    "relatedOrderNo": "Số đơn gốc"
+  },
+  "empty": {
+    "allocUnsupported": "Sản phẩm thanh toán này không hỗ trợ phân bổ",
+    "noAbnormal": "Không có đơn hàng bất thường",
+    "noAlloc": "Chưa khởi tạo phân bổ cho khoản tiền này",
+    "noCallback": "Chưa nhận gọi lại kênh",
+    "noError": "Không có thông tin lỗi",
+    "noEvents": "Chưa có hoạt động",
+    "noFundTrade": "Chưa tạo giao dịch quỹ",
+    "noNotice": "Không có thông báo người bán: chưa cấu hình URL thông báo bất đồng bộ",
+    "noPayBody": "Không có thông điệp tham số thanh toán",
+    "noPayload": "Không có nội dung thông điệp",
+    "noRefund": "Không có bản ghi hoàn tiền",
+    "noRefundCallback": "Chưa nhận gọi lại hoàn tiền",
+    "noRefundError": "Không có thông tin lỗi hoàn tiền",
+    "noRefundNotice": "Không có thông báo người bán cho lần hoàn tiền này: chưa cấu hình URL thông báo bất đồng bộ"
+  },
+  "step": {
+    "callback": "Gọi lại kênh",
+    "create": "Đã tạo đơn hàng",
+    "notice": "Thông báo người bán",
+    "paySuccess": "Thanh toán thành công",
+    "pendingFailed": "Thanh toán thất bại",
+    "pendingNoRefund": "Chưa hoàn tiền",
+    "pendingNotConfigured": "Chưa cấu hình",
+    "pendingNotNotified": "Chưa thông báo",
+    "pendingPaying": "Đang thanh toán",
+    "pendingReceived": "Chưa nhận",
+    "pendingRefundFailed": "Hoàn tiền thất bại",
+    "pendingRefunding": "Đang hoàn tiền",
+    "pendingUnpaid": "Chưa thanh toán",
+    "raiseRefund": "Bắt đầu hoàn tiền",
+    "refund": "Hoàn tiền",
+    "refundFull": "Hoàn tiền toàn bộ",
+    "refundPartial": "Hoàn tiền một phần",
+    "refundResult": "Kết quả hoàn tiền"
+  },
+  "column": {
+    "allocAmount": "Số tiền phân bổ",
+    "allocTitle": "Tiêu đề phân bổ",
+    "amount": "Số tiền",
+    "finishTime": "Thời gian hoàn tất",
+    "no": "Số",
+    "receiveTime": "Thời gian nhận",
+    "receiverName": "Tên người nhận",
+    "remark": "Ghi chú",
+    "status": "Trạng thái",
+    "time": "Thời gian",
+    "tradeStatus": "Trạng thái giao dịch",
+    "type": "Loại"
+  },
+  "link": {
+    "alloc": "Xem phân bổ →",
+    "callbackPayload": "Xem thông điệp gọi lại →",
+    "fund": "Xem quỹ →",
+    "noticeTask": "Xem tác vụ thông báo →",
+    "orderInfo": "Xem thông tin đơn hàng →",
+    "refundDetail": "Xem chi tiết hoàn tiền →",
+    "refundInfo": "Xem thông tin hoàn tiền →",
+    "view": "Xem →"
+  },
+  "meta": {
+    "relatedPay": "Thanh toán gốc"
+  },
+  "count": "{count} mục",
+  "timeline": {
+    "alloc": "Phân bổ {status}, số tiền {amount}",
+    "callbackReceived": "Đã nhận gọi lại {type} ({status})",
+    "channelOrderNo": "Số đơn kênh {no}",
+    "closed": "Đơn hàng đã đóng",
+    "created": "Đã tạo đơn hàng",
+    "createdWithAmount": "Đã tạo đơn hàng, số tiền {amount}",
+    "noticeFail": "Thông báo người bán thất bại (lần {count})",
+    "noticeSuccess": "Thông báo người bán thành công (lần {count})",
+    "paid": "Thanh toán thành công, vào {amount}",
+    "refund": "Hoàn tiền {status}, số {no}, số tiền {amount}",
+    "refundCreated": "Bắt đầu hoàn tiền, số tiền {amount}",
+    "refundFinished": "{status}",
+    "refundFinishedWithChannelNo": "{status}, số hoàn tiền kênh {no}"
+  },
+  "fund": {
+    "hint": "{pay} khoản thu",
+    "hintWithRefund": "{pay} khoản thu · {refund} khoản hoàn"
+  },
+  "raw": {
+    "errorTitle": "Thông tin lỗi",
+    "orderPayBody": "Tham số thanh toán đơn hàng (payBody)",
+    "payloadHint": "Hiển thị che dữ liệu",
+    "payloadTitle": "Tham số thanh toán (payBody)",
+    "refundPayBody": "Thông điệp đơn thanh toán gốc",
+    "refundPayBodyTitle": "Thông điệp đơn thanh toán gốc",
+    "tradePayBody": "Tham số thanh toán giao dịch quỹ (payBody)"
+  },
+  "dict": {
+    "abnormalType": {
+      "cancel_paid": "Thu sau khi hủy",
+      "close_paid": "Thu sau khi đóng",
+      "fail_paid": "Thu sau khi thất bại"
+    },
+    "noticeEvent": {
+      "alloc": {
+        "fail": "Phân bổ thất bại",
+        "success": "Phân bổ thành công"
+      },
+      "pay": {
+        "cancel": "Thanh toán đã hủy",
+        "close": "Thanh toán đã đóng",
+        "fail": "Thanh toán thất bại",
+        "success": "Thanh toán thành công",
+        "timeout": "Thanh toán hết hạn đóng"
+      },
+      "refund": {
+        "close": "Hoàn tiền đã đóng",
+        "fail": "Hoàn tiền thất bại",
+        "success": "Hoàn tiền thành công"
+      },
+      "transfer": {
+        "close": "Chuyển khoản đã đóng",
+        "fail": "Chuyển khoản thất bại",
+        "success": "Chuyển khoản thành công"
+      }
+    },
+    "source": {
+      "aggress_pay": "QR tổng hợp",
+      "cashier": "Máy thu ngân",
+      "cashier_code": "Mã QR",
+      "easy_pay": "EasyPay",
+      "mch_api": "API người bán",
+      "mch_cashier": "Thu ngân người bán",
+      "user": "Thao tác người dùng"
+    }
+  }
+}
