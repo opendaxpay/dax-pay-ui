@@ -2,7 +2,7 @@
   import { computed, ref, watch } from 'vue';
   import { useRouter } from 'vue-router';
 
-  import { $t } from '@vben/locales';
+  import { $t, $te } from '@vben/locales';
   import { useAccessStore } from '@vben/stores';
 
   import { useIntervalFn } from '@vueuse/core';
@@ -40,8 +40,14 @@
   const accessStore = useAccessStore();
   const authStore = useAuthStore();
 
-  // 平台显示名(与面板 tooltip 同源, 翻译缺失时回退原始编码)
-  const platformName = computed(() => $t(`iam.social.platform.${props.source}`));
+  // 平台显示名(与面板 tooltip 同源): source 为空时不取词条(避免拼出空后缀 key), 翻译缺失时回退原始编码
+  const platformName = computed(() => {
+    if (!props.source) {
+      return '';
+    }
+    const key = `iam.social.platform.${props.source}`;
+    return $te(key) ? $t(key) : props.source;
+  });
 
   /** 二维码生成中 */
   const generating = ref(false);

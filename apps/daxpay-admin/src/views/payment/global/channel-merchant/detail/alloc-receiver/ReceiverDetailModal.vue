@@ -71,7 +71,7 @@
       </a-descriptions-item>
       <a-descriptions-item :label="$t('payment.channel.allocReceiver.statusLabel')">
         <a-tag :color="STATUS_COLOR[row.status ?? ''] ?? 'default'">
-          {{ $t(`payment.channel.allocReceiver.status.${row.status ?? ''}`) }}
+          {{ row.status ? $t(`payment.channel.allocReceiver.status.${row.status}`) : '-' }}
         </a-tag>
       </a-descriptions-item>
       <!-- 账号完整展示(openid 等长串不截断) -->
