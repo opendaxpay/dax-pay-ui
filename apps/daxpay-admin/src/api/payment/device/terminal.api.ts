@@ -1,3 +1,9 @@
+import type {
+  TerminalOptionItem,
+  TerminalOptionLoader,
+  TerminalOptionQuery,
+} from '@daxpay/ui-biz/components/terminal-select';
+
 import type { BaseEntity, PageResult, Result } from '#/types/web';
 
 import { defHttp } from '#/api/request';
@@ -11,6 +17,14 @@ export const TerminalDeviceApi = {
     params: TerminalDeviceQuery & { current?: number; size?: number },
   ): Promise<Result<PageResult<TerminalDeviceResult>>> {
     return defHttp.get({ url: '/admin/device/terminal/system/page', params });
+  },
+  /**
+   * 终端下拉选项(选择器远程搜索用)
+   *
+   * silentError: 选择器为辅助控件, 权限不足或网络异常由前端降级为空列表, 不弹全局提示
+   */
+  options(params: TerminalOptionQuery): Promise<Result<PageResult<TerminalOptionResult>>> {
+    return defHttp.get({ url: '/admin/device/terminal/system/options', params, silentError: true });
   },
   /** 商户终端总览分页(只读, 含关联通道终端) */
   overviewPage(
@@ -268,3 +282,39 @@ export interface TerminalChannelBindParam {
   systemTerminalNo: string;
   channelTerminalId: string;
 }
+
+/** 终端下拉选项(精简结构, 仅选择器展示所需字段) */
+export interface TerminalOptionResult {
+  /** 终端号(全平台唯一) */
+  terminalNo: string;
+  /** 主键(门店默认终端等以主键提交的场景使用) */
+  id?: string;
+  /** 终端名称 */
+  name?: string;
+  /** 归属商户号 */
+  mchNo?: string;
+  /** 归属商户名称 */
+  mchName?: string;
+  /** 归属门店号(空=未分配门店) */
+  storeNo?: string;
+  /** 归属门店名称 */
+  storeName?: string;
+  /** 是否启用 */
+  enable?: boolean;
+  /** 是否门店默认终端 */
+  defaultTerminal?: boolean;
+}
+
+/** 运营端终端选择器数据加载器(远程搜索; 默认仅启用, 门店默认终端场景由组件传 includeDisabled) */
+export const terminalOptionLoader: TerminalOptionLoader = async (query) => {
+  const { data } = await TerminalDeviceApi.options({
+    includeDisabled: query.includeDisabled === true,
+    keyword: query.keyword || undefined,
+    limit: query.limit ?? 20,
+    mchNo: query.mchNo,
+    storeNo: query.storeNo,
+    storeUnassigned: query.storeUnassigned,
+  });
+  const records: TerminalOptionItem[] = data?.records ?? [];
+  return { records, total: Number(data?.total) || 0 };
+};

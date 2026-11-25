@@ -1,6 +1,6 @@
 <script lang="ts" setup>
   import { computed, onMounted, ref, watch } from 'vue';
-  import { useRoute, useRouter } from 'vue-router';
+  import { useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
@@ -8,6 +8,7 @@
 
   import { MerchantSelect } from '@daxpay/ui-biz/components/merchant-select';
   import { ResourceAddCard, ResourceCardGrid } from '@daxpay/ui-biz/components/resource-card';
+  import { useOwnRouteQuery } from '@daxpay/ui-biz/hooks/useOwnRouteQuery';
 
   import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { type WxMchApp, WxMchAppApi } from '#/api/payment/wx/mch-app.api';
@@ -26,8 +27,12 @@
     initialMchNo?: string;
   }>();
 
-  const route = useRoute();
+  /** 所属 Hub 菜单路由(与 WxAppHub 同路径, 单页签) */
+  const HUB_PATH = '/payment/wx/app';
+
   const router = useRouter();
+  // 本页签的路由参数: 仅本页签激活时有值(缓存态为 undefined, 防把别的页面的 query 抄进来)
+  const ownQuery = useOwnRouteQuery(HUB_PATH);
   const { hasPermission } = usePermission();
   const { message } = useMessage();
   const { openDeleteConfirm } = useDeleteConfirm();
@@ -68,16 +73,25 @@
       });
   }
 
-  /** 同步商户号到路由 query，便于旧页跳转带回 */
+  /** 同步商户号到本页路由 query，便于旧页跳转带回 */
   function syncMchNoQuery(mchNo: string) {
-    // 显式 Record 类型，允许动态写入 mchNo 字段
-    const nextQuery: Record<string, any> = { ...route.query, tab: 'merchant' as const };
+    const current = ownQuery.value;
+    // 本页签未激活时不回写(避免把别的页面的 query 抄进来)
+    if (!current) {
+      return;
+    }
+    // 显式 Record 类型，允许动态写入 mchNo 字段; Hub 单页签下页内换商户允许回写(不裂页签)
+    const nextQuery: Record<string, any> = { ...current, tab: 'merchant' as const };
     if (mchNo) {
       nextQuery.mchNo = mchNo;
     } else {
       delete nextQuery.mchNo;
     }
-    router.replace({ path: route.path, query: nextQuery });
+    // 值未变不重复导航(避免回写触发 Hub 重算预填后再引起一轮重查)
+    if ((current.mchNo ?? '') === (nextQuery.mchNo ?? '')) {
+      return;
+    }
+    router.replace({ path: HUB_PATH, query: nextQuery });
   }
 
   function handleMchChange() {

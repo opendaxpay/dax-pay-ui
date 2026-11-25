@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-  import type { EntitySelectOption } from '@daxpay/ui-biz/components/entity-select';
   import type { TileColor, WorkbenchTile, WorkbenchTileGroup } from '@daxpay/ui-biz/components/workbench-tile';
 
   import type { MchStoreInfoResult, StoreOverviewResult } from '#/api/payment/merchant/store.api';
@@ -9,13 +8,13 @@
 
   import { $t } from '@vben/locales';
 
-  import { EntitySelect } from '@daxpay/ui-biz/components/entity-select';
+  import { AppSelect } from '@daxpay/ui-biz/components/app-select';
   import { PageTitleBar } from '@daxpay/ui-biz/components/page-title-bar';
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
 
   import { VirtualDeviceApi } from '#/api/payment/device/virtual.api';
-  import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
+  import { appOptionLoader } from '#/api/payment/merchant/mch-app-info.api';
   import { MchStoreInfoApi } from '#/api/payment/merchant/store.api';
   import RouteQueryMissingState from '#/components/route/RouteQueryMissingState.vue';
   import { PermCodes } from '#/constants/perm-codes';
@@ -71,7 +70,6 @@
   const appModalOpen = ref(false);
   const appSaving = ref(false);
   const selectedAppId = ref<string | undefined>();
-  const appOptions = ref<EntitySelectOption[]>([]);
 
   const storeId = computed(() => routeContext.query.value.id);
   const storeNo = computed(() => routeContext.query.value.storeNo);
@@ -290,23 +288,11 @@
   }
 
   /**
-   * 打开「设置默认支付应用」弹窗(该商户启用应用)并回显本店当前应用
+   * 打开「设置默认支付应用」弹窗并回显本店当前应用(选项由 AppSelect 按商户远程搜索)
    */
-  async function openAppModal() {
+  function openAppModal() {
     selectedAppId.value = overview.value.storeAppId ?? undefined;
     appModalOpen.value = true;
-    const { data } = await MchAppInfoApi.enableList(mchNo.value, true);
-    // label 保留「应用名 (应用号)」完整串供本地搜索; name/no 供下拉项与选中态双列展示
-    appOptions.value = (data || [])
-      .filter((item) => !!item.appId)
-      .map((item) => ({
-        label: item.appName || item.appId!,
-        value: item.appId!,
-        name: item.appName || item.appId!,
-        no: item.appId!,
-        // 默认应用灰签(复用商户应用模块既有词条, 不新增文案)
-        tag: item.defaultApp ? $t('payment.merchant.app.app.defaultApp') : undefined,
-      }));
   }
 
   /**
@@ -527,11 +513,12 @@
       :confirm-loading="appSaving"
       @ok="handleSaveApp"
     >
-      <EntitySelect
-        v-model:value="selectedAppId"
-        :options="appOptions"
-        style="width: 100%"
+      <AppSelect
+        v-model="selectedAppId"
+        :loader="appOptionLoader"
+        :mch-no="mchNo"
         :placeholder="$t('payment.merchant.store.store.defaultAppPlaceholder')"
+        style="width: 100%"
       />
       <div class="mt-2 text-xs text-muted-foreground">
         {{ $t('payment.merchant.store.store.defaultAppTip') }}

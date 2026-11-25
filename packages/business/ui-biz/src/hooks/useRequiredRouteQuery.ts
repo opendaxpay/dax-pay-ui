@@ -2,6 +2,7 @@ import { type MaybeRefOrGetter, computed, toValue, watch } from 'vue';
 import { type LocationQueryRaw, useRoute, useRouter } from 'vue-router';
 
 import { $t } from '@vben/locales';
+import { getTabKey } from '@vben/stores';
 
 import { useMessage } from './useMessage';
 
@@ -34,24 +35,40 @@ export function useRequiredRouteQuery<K extends string = string>(options: UseReq
   const router = useRouter();
   const { message } = useMessage();
 
-  // 组件 setup 时捕获所属 path，keep-alive 缓存页离开后不参与全局路由校验
+  // 组件 setup 时捕获所属 path 与本实例的页签 key, keep-alive 缓存页离开后不参与全局路由校验;
+  // 同一路由按 query 开多个页签时只比较 path 会把别的实例也判成激活
   const ownedPath = options.matchPath ?? route.path;
+  const ownedTabKey = getTabKey(route);
 
-  const isRouteActive = computed(() => route.path === ownedPath);
+  const isRouteActive = computed(
+    () => route.path === ownedPath && getTabKey(route) === ownedTabKey,
+  );
 
+  // 本页签未激活时沿用最近一次激活时的取值: 直接读全局 route.query 会跟着当前页签的参数变化,
+  // 依赖它的派生状态(如按商户号加载的门店下拉)会在后台被改写成别的页签的数据, 切回后回显丢失
+  let lastActiveQuery: Record<K, string> | undefined;
   const query = computed((): Record<K, string> => {
+    if (!isRouteActive.value && lastActiveQuery) {
+      return lastActiveQuery;
+    }
     const result = {} as Record<K, string>;
     for (const key of options.keys) {
       result[key] = normalizeRouteQueryValue(route.query[key]);
     }
+    lastActiveQuery = result;
     return result;
   });
 
+  // 本页签未激活时沿用最近一次激活时的结论(与 query 的冻结口径一致): 失活时若恒返回 true,
+  // 缓存中的缺参页会在切走的瞬间把占位换成正文——离场过渡中整页正文被挂载一遍、子组件带着空参数发请求,
+  // 根节点上叠了两次离开过渡, 补丁还会报 insertBefore 错误
+  let lastActiveValid = true;
   const isValid = computed(() => {
     if (!isRouteActive.value) {
-      return true;
+      return lastActiveValid;
     }
-    return options.keys.every((key) => !!query.value[key]);
+    lastActiveValid = options.keys.every((key) => !!query.value[key]);
+    return lastActiveValid;
   });
 
   /** 跳转至 fallback 页面（支持字符串或 { path, query } 对象） */

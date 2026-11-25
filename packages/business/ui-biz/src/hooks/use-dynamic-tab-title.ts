@@ -1,4 +1,7 @@
+import { useRoute } from 'vue-router';
+
 import { useTabs } from '@vben/hooks';
+import { getTabKey } from '@vben/stores';
 
 /**
  * 动态页签标题: 将「对象名 · 功能名」写入当前页签
@@ -8,19 +11,33 @@ import { useTabs } from '@vben/hooks';
  * 对象名不在此截断: 页签栏组件对超长标题做 CSS 截断(省略号),
  * 并将完整标题挂 title 属性供悬浮查看, JS 层截断反而会丢失悬浮全名
  *
- * @param suffix 功能名后缀(如「服务商工作台」)
+ * 写入只作用于本页签: setTabTitle 打在全局当前路由的页签上, 而名称解析是异步的,
+ * 缓存实例迟到的回调会把标题写到别的页签上; 这里按页签 key 判断, 本页签未激活时直接跳过。
+ *
+ * @param suffix 功能名后缀(如「服务商工作台」); 缺省取菜单标题, 保证与侧栏一致
  */
-export function useDynamicTabTitle(suffix: string) {
+export function useDynamicTabTitle(suffix?: string) {
+  const route = useRoute();
   const { setTabTitle } = useTabs();
+  const titleSuffix = suffix ?? String(route.meta.title ?? '');
+  // 组件 setup 时捕获本实例的页签 key(实例存活期间不变)
+  const ownedTabKey = getTabKey(route);
+
+  /**
+   * 本页签是否处于激活态(非激活时不改标题, 防止写到全局当前页签上)
+   */
+  function isOwnTabActive() {
+    return getTabKey(route) === ownedTabKey;
+  }
 
   /**
    * 设置当前页签标题为「对象名 · 功能名」, 名字为空时不设置
    */
   function setTabObjectTitle(name: string) {
-    if (!name) {
+    if (!name || !isOwnTabActive()) {
       return;
     }
-    setTabTitle(`${name} · ${suffix}`);
+    setTabTitle(`${name} · ${titleSuffix}`);
   }
 
   /**
@@ -30,7 +47,10 @@ export function useDynamicTabTitle(suffix: string) {
    * 参数移除后(切 Tab/菜单直连复用同一页签)须恢复菜单标题, 防止动态标题残留
    */
   function resetTabTitle() {
-    setTabTitle(suffix);
+    if (!isOwnTabActive()) {
+      return;
+    }
+    setTabTitle(titleSuffix);
   }
 
   return { setTabObjectTitle, resetTabTitle };

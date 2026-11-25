@@ -1,0 +1,20 @@
+{
+  "mch": "Merchant",
+  "store": "Store",
+  "app": "App",
+  "segment": "{label} “{value}”",
+  "scopeAlertPrefix": "Currently showing only",
+  "showAll": "View all",
+  "outOfScope": "The newly created item is outside the filter scope of the current {scope}, so this tab stays unchanged",
+  "goView": "View it",
+  "stayHere": "Stay on this page",
+  "alertBody": "Currently showing only {target} under {scope}.",
+  "targetQrCode": "QR code plates",
+  "targetVirtualDevice": "virtual devices",
+  "targetTerminal": "terminals",
+  "outOfScopeJumpAll": "Go to view all data?",
+  "outOfScopeJumpMch": "Go to view this merchant's list?",
+  "outOfScopeJumpStore": "Go to view this store's list?",
+  "outOfScopeJumpApp": "Go to view this app's list?",
+  "manualFilterCleared": "Manual filters cleared and list refreshed for this operation"
+}

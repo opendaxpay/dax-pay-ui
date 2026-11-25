@@ -131,18 +131,14 @@
    * 加载应用信息（页头展示名）
    */
   async function loadAppInfo() {
-    if (!mchNo.value || !appId.value) {
+    if (!appId.value) {
       return;
     }
-    const { data } = await MchAppInfoApi.page({
-      mchNo: mchNo.value,
-      current: 1,
-      size: 200,
-    });
-    const app = data?.records?.find((a) => a.appId === appId.value);
-    appInfo.value = app || {};
+    // 按应用号精确取用, 无需拉取商户应用全量列表
+    const { data } = await MchAppInfoApi.getByAppId(appId.value);
+    appInfo.value = data || {};
     // 页签标题动态化为「{应用名} · 功能名」
-    setTabObjectTitle(app?.appName || '');
+    setTabObjectTitle(appInfo.value.appName || '');
   }
 
   /**

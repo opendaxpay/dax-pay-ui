@@ -1,0 +1,19 @@
+{
+  "mch": "Thương nhân",
+  "store": "Cửa hàng",
+  "app": "Ứng dụng",
+  "segment": "{label} “{value}”",
+  "scopeAlertPrefix": "Hiện chỉ hiển thị",
+  "showAll": "Xem tất cả",
+  "outOfScope": "Đối tượng vừa tạo nằm ngoài phạm vi lọc của {scope} hiện tại, tab này được giữ nguyên",
+  "goView": "Đến xem",
+  "stayHere": "Ở lại trang này",
+  "alertBody": "Hiện chỉ hiển thị {target} của {scope}.",
+  "targetQrCode": "bảng mã QR",
+  "targetVirtualDevice": "thiết bị ảo",
+  "targetTerminal": "thiết bị đầu cuối",
+  "outOfScopeJumpAll": "Xem tất cả dữ liệu?",
+  "outOfScopeJumpMch": "Xem danh sách của thương nhân này?",
+  "outOfScopeJumpStore": "Xem danh sách của cửa hàng này?",
+  "manualFilterCleared": "Đã xóa bộ lọc thủ công và tải lại theo thao tác này"
+}

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-  import type { EntitySelectOption } from '@daxpay/ui-biz/components/entity-select';
   import type { MerchantOptionItem } from '@daxpay/ui-biz/components/merchant-select';
   import type { FormInstance } from 'antdv-next';
 
@@ -15,12 +14,12 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
-  import { EntitySelect } from '@daxpay/ui-biz/components/entity-select';
+  import { AppSelect } from '@daxpay/ui-biz/components/app-select';
   import { MerchantSelect } from '@daxpay/ui-biz/components/merchant-select';
   import { BIZ_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
 
   import { DevelopGatewayApi } from '#/api/payment/develop/develop-gateway.api';
-  import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
+  import { appOptionLoader } from '#/api/payment/merchant/mch-app-info.api';
   import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { uniGatewayPrePay } from '#/api/payment/unipay/unipay-trade.api';
   import { QrCode } from '#/components/qrcode';
@@ -77,7 +76,7 @@
   // ===== 表单数据 =====
   const form = reactive<GatewayPrePayParam>({
     mchNo: '',
-    appId: '',
+    appId: undefined,
     bizOrderNo: '',
     title: genDefaultTitle(),
     amount: 1,
@@ -91,8 +90,6 @@
   });
 
   // ===== 下拉选项 =====
-  // 应用候选(含应用名/应用号, 供 EntitySelect 双列展示; label 保留原「名称 (应用号)」串)
-  const mchAppOptions = ref<EntitySelectOption[]>([]);
   // 当前选中商户(结果摘要展示商户简称, 不依赖已移除的商户下拉 options)
   const mchSelected = ref<MerchantOptionItem>();
 
@@ -154,25 +151,12 @@
     }
   }
 
-  /** 商户变更: 刷新应用列表 */
+  /** 商户变更: 清空应用已选(应用下拉按商户远程搜索) */
   function merchantChange(item?: MerchantOptionItem) {
     // 清空时组件透出 undefined, 统一归一为空串
     form.mchNo = item?.mchNo ?? '';
     mchSelected.value = item;
-    form.appId = '';
-    mchAppOptions.value = [];
-    if (!form.mchNo) return;
-    // 应用列表(仅启用状态)
-    MchAppInfoApi.enableList(form.mchNo).then(({ data }) => {
-      mchAppOptions.value =
-        data?.map((item) => ({
-          // label 保留「应用名 (应用号)」完整串, 本地搜索依赖它
-          label: item.appName ? `${item.appName} (${item.appId})` : (item.appId ?? ''),
-          name: item.appName || item.appId || '',
-          no: item.appId ?? '',
-          value: item.appId ?? '',
-        })) ?? [];
-    });
+    form.appId = undefined;
   }
 
   // ===== 私钥相关 =====
@@ -390,7 +374,7 @@
   function handleReset() {
     Object.assign(form, {
       mchNo: '',
-      appId: '',
+      appId: undefined,
       bizOrderNo: '',
       title: genDefaultTitle(),
       amount: 1,
@@ -405,7 +389,6 @@
       storeNo: undefined,
     });
     mchSelected.value = undefined;
-    mchAppOptions.value = [];
     qrTab.value = 'h5';
     genBizOrderNo();
   }
@@ -548,9 +531,11 @@
                 </a-col>
                 <a-col :span="12">
                   <a-form-item :label="$t('payment.develop.gateway.field.app')" name="appId">
-                    <EntitySelect
-                      v-model:value="form.appId"
-                      :options="mchAppOptions"
+                    <AppSelect
+                      v-model="form.appId"
+                      :disabled="!form.mchNo"
+                      :loader="appOptionLoader"
+                      :mch-no="form.mchNo"
                       :placeholder="$t('payment.develop.gateway.field.app')"
                     />
                   </a-form-item>

@@ -3,9 +3,12 @@
 
   import { $t } from '@vben/locales';
 
+  import { AppSelect } from '@daxpay/ui-biz/components/app-select';
+  import { StoreSelect } from '@daxpay/ui-biz/components/store-select';
+
   import { DeviceQrCodeApi, type DeviceQrCodeParam, type DeviceQrCodeResult } from '#/api/payment/device/qrcode.api';
-  import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
-  import { MchStoreInfoApi } from '#/api/payment/merchant/store.api';
+  import { appOptionLoader } from '#/api/payment/merchant/mch-app-info.api';
+  import { storeOptionLoader } from '#/api/payment/merchant/store.api';
   import { FormEditType } from '#/enums/formEditType';
   import { useFormEdit } from '#/hooks/useFormEdit';
   import { useMessage } from '#/hooks/useMessage';
@@ -22,8 +25,6 @@
   const editProgramType = ref('h5');
 
   // 归属设置: 应用/门店下拉(可清空; 空=支付时走默认应用/默认门店)
-  const appOptions = ref<{ label: string; value: string }[]>([]);
-  const storeOptions = ref<{ label: string; value: string }[]>([]);
   // 打开时记录原归属, 提交时 diff 决定 bind/unbind
   const originalAppId = ref<string>();
   const originalStoreNo = ref<string>();
@@ -75,28 +76,6 @@
   }
 
   /**
-   * 加载应用下拉(当前商户启用应用, 无需传 mchNo)
-   */
-  async function loadAppOptions() {
-    const { data } = await MchAppInfoApi.enableList();
-    appOptions.value = (data || []).map((item) => ({
-      label: item.appName ? `${item.appName} (${item.appId})` : item.appId!,
-      value: item.appId!,
-    }));
-  }
-
-  /**
-   * 加载门店下拉(当前商户门店, 后端按上下文隔离)
-   */
-  async function loadStoreOptions() {
-    const { data } = await MchStoreInfoApi.page({ current: 1, size: 200 });
-    storeOptions.value = (data?.records || []).map((item) => ({
-      label: item.storeName ? `${item.storeName} (${item.storeNo})` : item.storeNo!,
-      value: item.storeNo!,
-    }));
-  }
-
-  /**
    * 打开编辑弹窗(归属可调整: 应用/门店)
    */
   async function showEdit(record: DeviceQrCodeResult) {
@@ -104,7 +83,7 @@
     resetForm();
     confirmLoading.value = true;
     try {
-      const [{ data }, ,] = await Promise.all([DeviceQrCodeApi.get(record.id!), loadAppOptions(), loadStoreOptions()]);
+      const { data } = await DeviceQrCodeApi.get(record.id!);
       const row = data || record;
       formState.value = {
         id: row.id!,
@@ -228,24 +207,18 @@
         </a-form-item>
         <!-- 归属设置: 应用(空=支付时走默认应用) -->
         <a-form-item :label="$t('payment.device.qrcode.field.app')">
-          <a-select
-            v-model:value="bindAppId"
-            :options="appOptions"
+          <AppSelect
+            v-model="bindAppId"
+            :loader="appOptionLoader"
             :placeholder="$t('payment.device.qrcode.pleaseSelectApp')"
-            allow-clear
-            show-search
-            option-filter-prop="label"
           />
         </a-form-item>
         <!-- 归属设置: 门店(空=默认门店, 支付侧 resolve) -->
         <a-form-item :label="$t('payment.device.qrcode.field.store')">
-          <a-select
-            v-model:value="bindStoreNo"
-            :options="storeOptions"
+          <StoreSelect
+            v-model="bindStoreNo"
+            :loader="storeOptionLoader"
             :placeholder="$t('payment.device.qrcode.pleaseSelectStore')"
-            allow-clear
-            show-search
-            option-filter-prop="label"
           />
         </a-form-item>
         <!-- 备注 -->

@@ -5,13 +5,13 @@
 
   import dayjs from 'dayjs';
 
-  import {
-    DeviceQrCodeApi,
-    type DeviceQrCodeBatchParam,
-  } from '#/api/payment/device/qrcode.api';
+  import { DeviceQrCodeApi, type DeviceQrCodeBatchParam } from '#/api/payment/device/qrcode.api';
   import { useMessage } from '#/hooks/useMessage';
 
-  const emit = defineEmits(['ok']);
+  // 生成成功回传本批批次号: 列表页据此按批次筛选展示新牌(或判定为不在锁定范围内)
+  const emit = defineEmits<{
+    (e: 'ok', payload: { batchNo?: string }): void;
+  }>();
 
   const { message } = useMessage();
 
@@ -130,11 +130,9 @@
         return;
       }
       await DeviceQrCodeApi.createBatch(payload);
-      message.success(
-        $t('payment.device.qrcode.batchCreateSuccess', { count: payload.count ?? 0 }),
-      );
+      message.success($t('payment.device.qrcode.batchCreateSuccess', { count: payload.count ?? 0 }));
       handleCancel();
-      emit('ok');
+      emit('ok', { batchNo: payload.batchNo });
     } finally {
       confirmLoading.value = false;
     }

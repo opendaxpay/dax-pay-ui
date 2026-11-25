@@ -1,7 +1,10 @@
 <script lang="ts" setup>
   import type { RangePickerProps } from 'antdv-next';
 
+  import type { AppOptionLoader } from '../app-select';
   import type { MerchantOptionLoader } from '../merchant-select';
+  import type { StoreOptionLoader } from '../store-select';
+  import type { UserOptionLoader } from '../user-select';
   import type { QueryField } from './query';
 
   import { computed } from 'vue';
@@ -10,20 +13,32 @@
 
   import dayjs from 'dayjs';
 
+  import AppSelect from '../app-select/AppSelect.vue';
   import MerchantSelect from '../merchant-select/MerchantSelect.vue';
-  import { BOOLEAN, DATE, DATE_RANGE, DATE_TIME, DATE_TIME_RANGE, LIST, MERCHANT, NUMBER, NUMBER_RANGE, STRING, TIME } from './query';
+  import StoreSelect from '../store-select/StoreSelect.vue';
+  import UserSelect from '../user-select/UserSelect.vue';
+  import { APP, BOOLEAN, DATE, DATE_RANGE, DATE_TIME, DATE_TIME_RANGE, LIST, MERCHANT, NUMBER, NUMBER_RANGE, STORE, STRING, TIME, USER } from './query';
 
   const props = withDefaults(
     defineProps<{
+      /** 应用选择器数据加载器(仅 type=app 时必传) */
+      appLoader?: AppOptionLoader;
       field: QueryField;
       md?: number;
       /** 商户选择器数据加载器(仅 type=merchant 时必传) */
       merchantLoader?: MerchantOptionLoader;
       queryParams: Record<string, any>;
+      /** 门店选择器数据加载器(仅 type=store 时必传) */
+      storeLoader?: StoreOptionLoader;
+      /** 用户选择器数据加载器(仅 type=user 时必传) */
+      userLoader?: UserOptionLoader;
     }>(),
     {
+      appLoader: undefined,
       md: 6,
       merchantLoader: undefined,
+      storeLoader: undefined,
+      userLoader: undefined,
     },
   );
 
@@ -37,6 +52,39 @@
 
   /** 商户选择器双向绑定(同步到 queryParams 对应字段) */
   const merchantValue = computed({
+    get: () => props.queryParams[props.field.field!],
+    set: (val) => {
+      if (!props.field.field) {
+        return;
+      }
+      props.queryParams[props.field.field!]! = val;
+    },
+  });
+
+  /** 应用选择器双向绑定(同步到 queryParams 对应字段) */
+  const appValue = computed({
+    get: () => props.queryParams[props.field.field!],
+    set: (val) => {
+      if (!props.field.field) {
+        return;
+      }
+      props.queryParams[props.field.field!]! = val;
+    },
+  });
+
+  /** 门店选择器双向绑定(同步到 queryParams 对应字段) */
+  const storeValue = computed({
+    get: () => props.queryParams[props.field.field!],
+    set: (val) => {
+      if (!props.field.field) {
+        return;
+      }
+      props.queryParams[props.field.field!]! = val;
+    },
+  });
+
+  /** 用户选择器双向绑定(同步到 queryParams 对应字段) */
+  const userValue = computed({
     get: () => props.queryParams[props.field.field!],
     set: (val) => {
       if (!props.field.field) {
@@ -161,6 +209,7 @@
         v-if="field.type === STRING"
         v-model:value="queryParams[field.field!]!"
         allow-clear
+        :disabled="field.disabled"
         :placeholder="field.placeholder || $t('components.query.inputQueryValue')"
         @keyup.enter="query"
       />
@@ -170,6 +219,7 @@
         v-else-if="field.type === NUMBER"
         v-model:value="queryParams[field.field!]!"
         allow-clear
+        :disabled="field.disabled"
         style="width: 100%"
         :precision="field.precision ?? 0"
         :placeholder="field.placeholder || $t('components.query.inputQueryValue')"
@@ -180,6 +230,7 @@
           v-model:value="queryParams[field.startField!]!"
           allow-clear
           class="number-range-item"
+          :disabled="field.disabled"
           :precision="field.precision ?? 0"
           :placeholder="getNumberRangePlaceholder(0)"
           @keyup.enter="query"
@@ -189,12 +240,18 @@
           v-model:value="queryParams[field.endField!]!"
           allow-clear
           class="number-range-item"
+          :disabled="field.disabled"
           :precision="field.precision ?? 0"
           :placeholder="getNumberRangePlaceholder(1)"
           @keyup.enter="query"
         />
       </div>
-      <a-radio-group v-else-if="field.type === BOOLEAN" v-model:value="queryParams[field.field!]!" button-style="solid">
+      <a-radio-group
+        v-else-if="field.type === BOOLEAN"
+        v-model:value="queryParams[field.field!]!"
+        button-style="solid"
+        :disabled="field.disabled"
+      >
         <a-radio :value="true">{{ $t('common.yes') }}</a-radio>
         <a-radio :value="false">{{ $t('common.no') }}</a-radio>
       </a-radio-group>
@@ -202,6 +259,7 @@
       <MerchantSelect
         v-else-if="field.type === MERCHANT && merchantLoader"
         v-model="merchantValue"
+        :disabled="field.disabled"
         :extra-options="field.merchantExtraOptions"
         :include-disabled="field.merchantIncludeDisabled !== false"
         :loader="merchantLoader"
@@ -212,11 +270,57 @@
         disabled
         :placeholder="$t('components.query.merchantSelectUnconfigured')"
       />
+      <!-- 应用远程搜索选择器(未注入加载器时降级为禁用输入框) -->
+      <AppSelect
+        v-else-if="field.type === APP && appLoader"
+        v-model="appValue"
+        :disabled="field.disabled"
+        :include-disabled="field.appIncludeDisabled !== false"
+        :loader="appLoader"
+        :mch-no="field.appMchNo"
+        :placeholder="typeof field.placeholder === 'string' ? field.placeholder : $t('components.query.appSearchPlaceholder')"
+      />
+      <a-input
+        v-else-if="field.type === APP"
+        disabled
+        :placeholder="$t('components.query.appSelectUnconfigured')"
+      />
+      <!-- 门店远程搜索选择器(未注入加载器时降级为禁用输入框) -->
+      <StoreSelect
+        v-else-if="field.type === STORE && storeLoader"
+        v-model="storeValue"
+        :disabled="field.disabled"
+        :include-disabled="field.storeIncludeDisabled !== false"
+        :loader="storeLoader"
+        :mch-no="field.storeMchNo"
+        :placeholder="typeof field.placeholder === 'string' ? field.placeholder : $t('components.query.storeSearchPlaceholder')"
+      />
+      <a-input
+        v-else-if="field.type === STORE"
+        disabled
+        :placeholder="$t('components.query.storeSelectUnconfigured')"
+      />
+      <!-- 用户远程搜索选择器(单选; 未注入加载器时降级为禁用输入框) -->
+      <UserSelect
+        v-else-if="field.type === USER && userLoader"
+        v-model="userValue"
+        :client-code="field.userClientCode"
+        :disabled="field.disabled"
+        :include-disabled="field.userIncludeDisabled !== false"
+        :loader="userLoader"
+        :placeholder="typeof field.placeholder === 'string' ? field.placeholder : $t('components.query.userSearchPlaceholder')"
+      />
+      <a-input
+        v-else-if="field.type === USER"
+        disabled
+        :placeholder="$t('components.query.userSelectUnconfigured')"
+      />
       <!-- 国际化：下拉选择框占位符 -->
       <a-select
         v-else-if="field.type === LIST"
         v-model:value="queryParams[field.field!]!"
         allow-clear
+        :disabled="field.disabled"
         :placeholder="field.placeholder || $t('components.query.selectQueryValue')"
         :options="field.selectList || []"
       />
@@ -226,6 +330,7 @@
         v-else-if="field.type === DATE"
         v-model:value="queryParams[field.field!]!"
         allow-clear
+        :disabled="field.disabled"
         style="width: 100%"
         :placeholder="field.placeholder || $t('components.query.selectDate')"
         :value-format="field.format || 'YYYY-MM-DD'"
@@ -236,6 +341,7 @@
         v-else-if="field.type === TIME"
         v-model:value="queryParams[field.field!]!"
         allow-clear
+        :disabled="field.disabled"
         style="width: 100%"
         :placeholder="field.placeholder || $t('components.query.selectTime')"
         :value-format="field.format || 'HH:mm:ss'"
@@ -246,6 +352,7 @@
         v-else-if="field.type === DATE_TIME"
         v-model:value="queryParams[field.field!]!"
         allow-clear
+        :disabled="field.disabled"
         show-time
         style="width: 100%"
         :placeholder="field.placeholder || $t('components.query.selectDateTime')"
@@ -255,6 +362,7 @@
         v-else-if="field.type === DATE_RANGE"
         v-model:value="rangeValue"
         allow-clear
+        :disabled="field.disabled"
         style="width: 100%"
         :value-format="field.format || 'YYYY-MM-DD'"
         :placeholder="getRangePlaceholder()"
@@ -265,6 +373,7 @@
         v-else-if="field.type === DATE_TIME_RANGE"
         v-model:value="rangeValue"
         allow-clear
+        :disabled="field.disabled"
         show-time
         style="width: 100%"
         :value-format="field.format || 'YYYY-MM-DD HH:mm:ss'"
@@ -277,6 +386,7 @@
         v-else
         v-model:value="queryParams[field.field!]!"
         allow-clear
+        :disabled="field.disabled"
         :placeholder="field.placeholder || $t('components.query.inputQueryValue')"
         @keyup.enter="query"
       />

@@ -1,3 +1,5 @@
+import type { AppOptionItem, AppOptionLoader, AppOptionQuery } from '@daxpay/ui-biz/components/app-select';
+
 import type { BaseEntity, PageResult, Result } from '#/types/web';
 
 import { defHttp } from '#/api/request';
@@ -11,6 +13,15 @@ export const MchAppInfoApi = {
    */
   page(params: MchAppInfoQuery & { current?: number; size?: number }): Promise<Result<PageResult<MchAppInfoResult>>> {
     return defHttp.get({ url: '/admin/merchant/app-info/page', params });
+  },
+
+  /**
+   * 应用下拉选项(选择器远程搜索用)
+   *
+   * silentError: 选择器为辅助控件, 权限不足或网络异常由前端降级为空列表, 不弹全局提示
+   */
+  options(params: AppOptionQuery): Promise<Result<PageResult<AppOptionResult>>> {
+    return defHttp.get({ url: '/admin/merchant/app-info/options', params, silentError: true });
   },
 
   /**
@@ -116,3 +127,29 @@ export interface MchAppInfoResult extends BaseEntity {
   /** 是否分账应用(该应用下扫码支付默认透传分账标识) */
   allocation?: boolean;
 }
+
+/** 应用下拉选项(精简结构, 仅选择器展示所需字段) */
+export interface AppOptionResult {
+  /** 应用号 */
+  appId: string;
+  /** 应用名称 */
+  appName?: string;
+  /** 是否默认应用 */
+  defaultApp?: boolean;
+  /** 所属商户号 */
+  mchNo?: string;
+  /** 状态 enable / disabled */
+  status?: string;
+}
+
+/** 运营端应用选择器数据加载器(远程搜索; 默认仅启用, 查询场景由组件传 includeDisabled) */
+export const appOptionLoader: AppOptionLoader = async (query) => {
+  const { data } = await MchAppInfoApi.options({
+    includeDisabled: query.includeDisabled === true,
+    keyword: query.keyword || undefined,
+    limit: query.limit ?? 20,
+    mchNo: query.mchNo,
+  });
+  const records: AppOptionItem[] = data?.records ?? [];
+  return { records, total: Number(data?.total) || 0 };
+};

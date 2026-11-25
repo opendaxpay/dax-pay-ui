@@ -3,20 +3,23 @@
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
   import { computed, onMounted, ref } from 'vue';
-  import { useRoute } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { AppSelect } from '@daxpay/ui-biz/components/app-select';
+  import { ContextScopeAlert } from '@daxpay/ui-biz/components/context-scope-alert';
+  import { StoreSelect } from '@daxpay/ui-biz/components/store-select';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+  import { useContextScope } from '@daxpay/ui-biz/hooks/useContextScope';
   import { confirmExport } from '@daxpay/ui-biz/utils/export-download';
 
   import { DeviceQrCodeApi, type DeviceQrCodeResult } from '#/api/payment/device/qrcode.api';
-  import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
-  import { MchStoreInfoApi } from '#/api/payment/merchant/store.api';
+  import { appOptionLoader, MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
+  import { MchStoreInfoApi, storeOptionLoader } from '#/api/payment/merchant/store.api';
   import { QrCode } from '#/components/qrcode';
-  import { BQuery, type QueryField } from '#/components/query';
+  import { BQuery, type QueryField, STORE } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
@@ -30,7 +33,6 @@
 
   // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
   const actionColumnWidth = useActionColumnWidth(140);
-  const route = useRoute();
 
   const loading = ref(false);
   const xTable = ref<VxeTableInstance>();
@@ -69,64 +71,90 @@
 
   const queryForm = ref<Record<string, any>>({});
 
+  // 门店上下文: 门店工作台跳入时锁定门店筛选并前置回显, 重置只清其他筛选项,
+  // 提示条「查看全部」是唯一退出出口(另开页签, 当前页签原样保留)。
+  // 一个上下文 = 一个独立页签 = 一个独立组件实例(菜单 query_sync=false + keep_alive=true):
+  // 页内不得改 URL, 退出上下文与认领后的跳转统一走 exitScope; 页签标题「主体名 · 菜单名」由 hook 处理, 本页不设置。
+  const scope = useContextScope({
+    routePath: '/mch/device/qrcode',
+    entryKeys: ['storeNo'],
+    queryForm,
+    // 主体名称解析: 查不到(或无查看权限)时由 hook 回落为门店号
+    resolveName: {
+      // 门店名: 按门店号等值分页查询一次(后端 storeNo 为 EQ 条件); 下拉选项截断 200 条, 不复用
+      storeNo: async (storeNo) => {
+        const { data } = await MchStoreInfoApi.page({ current: 1, size: 1, storeNo });
+        return data?.records?.[0]?.storeName;
+      },
+    },
+    reload: () => {
+      pageConfig.value.currentPage = 1;
+      queryPage();
+    },
+  });
+  // 作用域状态取成顶层绑定: ComputedRef 嵌在普通对象上不会被模板自动解包; 行为方法统一经 scope 调用
+  const { active: scopeActive, scopeText } = scope;
+
   // 查询字段(商户号由后端强制隔离, 不提供 mchNo 条件)
-  const queryFields = computed<QueryField[]>(() => [
-    {
-      type: 'string',
-      field: 'storeNo',
-      // 门店号
-      name: $t('payment.device.qrcode.field.storeNo'),
-      placeholder: $t('common.pleaseInput'),
-    },
-    {
-      type: 'string',
-      field: 'batchNo',
-      name: $t('payment.device.qrcode.field.batchNo'),
-      placeholder: $t('common.pleaseInput'),
-    },
-    {
-      type: 'string',
-      field: 'code',
-      name: $t('payment.device.qrcode.field.code'),
-      placeholder: $t('common.pleaseInput'),
-    },
-    {
-      type: 'string',
-      field: 'name',
-      name: $t('payment.device.qrcode.field.name'),
-      placeholder: $t('common.pleaseInput'),
-    },
-    {
-      type: 'list',
-      field: 'programType',
-      name: $t('payment.device.qrcode.field.programType'),
-      placeholder: $t('common.pleaseSelect'),
-      selectList: [
-        { label: $t('payment.device.qrcode.programType.h5'), value: 'h5' },
-        { label: $t('payment.device.qrcode.programType.mini_app'), value: 'mini_app' },
-      ],
-    },
-    {
-      type: 'list',
-      field: 'amountType',
-      name: $t('payment.device.qrcode.field.amountType'),
-      placeholder: $t('common.pleaseSelect'),
-      selectList: [
-        { label: $t('payment.device.qrcode.amountType.random'), value: 'random' },
-        { label: $t('payment.device.qrcode.amountType.fixed'), value: 'fixed' },
-      ],
-    },
-    {
-      type: 'list',
-      field: 'status',
-      name: $t('payment.device.qrcode.field.status'),
-      placeholder: $t('common.pleaseSelect'),
-      selectList: [
-        { label: $t('payment.device.qrcode.status.enabled'), value: 'enabled' },
-        { label: $t('payment.device.qrcode.status.disabled'), value: 'disabled' },
-      ],
-    },
-  ]);
+  const queryFields = computed<QueryField[]>(() =>
+    scope.applyLock([
+      {
+        type: STORE,
+        field: 'storeNo',
+        // 门店号
+        name: $t('payment.device.qrcode.field.storeNo'),
+        placeholder: $t('common.pleaseSelect'),
+      },
+      {
+        type: 'string',
+        field: 'batchNo',
+        name: $t('payment.device.qrcode.field.batchNo'),
+        placeholder: $t('common.pleaseInput'),
+      },
+      {
+        type: 'string',
+        field: 'code',
+        name: $t('payment.device.qrcode.field.code'),
+        placeholder: $t('common.pleaseInput'),
+      },
+      {
+        type: 'string',
+        field: 'name',
+        name: $t('payment.device.qrcode.field.name'),
+        placeholder: $t('common.pleaseInput'),
+      },
+      {
+        type: 'list',
+        field: 'programType',
+        name: $t('payment.device.qrcode.field.programType'),
+        placeholder: $t('common.pleaseSelect'),
+        selectList: [
+          { label: $t('payment.device.qrcode.programType.h5'), value: 'h5' },
+          { label: $t('payment.device.qrcode.programType.mini_app'), value: 'mini_app' },
+        ],
+      },
+      {
+        type: 'list',
+        field: 'amountType',
+        name: $t('payment.device.qrcode.field.amountType'),
+        placeholder: $t('common.pleaseSelect'),
+        selectList: [
+          { label: $t('payment.device.qrcode.amountType.random'), value: 'random' },
+          { label: $t('payment.device.qrcode.amountType.fixed'), value: 'fixed' },
+        ],
+      },
+      {
+        type: 'list',
+        field: 'status',
+        name: $t('payment.device.qrcode.field.status'),
+        placeholder: $t('common.pleaseSelect'),
+        selectList: [
+          { label: $t('payment.device.qrcode.status.enabled'), value: 'enabled' },
+          { label: $t('payment.device.qrcode.status.disabled'), value: 'disabled' },
+        ],
+      },
+    ]),
+  );
 
   const pageConfig = ref({
     currentPage: 1,
@@ -140,10 +168,10 @@
   const codeVisible = ref(false);
   const qrCodeUrl = ref('');
 
-  // 绑定码牌弹窗
+  // 绑定码牌弹窗(码牌编号 + 可选归属: 应用/门店留空 = 支付时取默认值)
   const claimVisible = ref(false);
   const claimLoading = ref(false);
-  const claimCode = ref('');
+  const claimForm = ref<{ appId?: string; code?: string; storeNo?: string }>({});
 
   /**
    * 同步勾选行
@@ -175,10 +203,18 @@
       });
   }
 
+  /** 重置: 只清其他筛选项, 保留门店锁定值(退出上下文走提示条「查看全部」) */
   function resetQuery() {
-    queryForm.value = {};
+    scope.resetQuery();
     pageConfig.value.currentPage = 1;
     queryPage();
+  }
+
+  /**
+   * 查看全部: 在新页签打开不带门店参数的本页(已有则激活), 当前带参页签原样保留(不清筛选、不改标题、不重查)
+   */
+  function handleShowAll() {
+    void scope.exitScope();
   }
 
   function handlePageChange({ currentPage, pageSize }: any) {
@@ -189,10 +225,7 @@
 
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
-    // URL 携带 storeNo 时预置门店筛选(门店工作台跳转带入)
-    if (route.query.storeNo) {
-      queryForm.value.storeNo = String(route.query.storeNo);
-    }
+    // URL 上下文(storeNo)预置已由 useContextScope 在 setup 阶段完成(锁定并回显), 这里只发起首次查询
     loadSelectOptions();
     queryPage();
   });
@@ -253,7 +286,7 @@
   }
 
   /**
-   * 提交批量绑定(应用空=全部应用由编辑页处理, 批量须显式选择)
+   * 提交批量绑定(应用空=默认应用由编辑页处理, 批量须显式选择)
    */
   async function handleBatchOk() {
     const ids = getSelectedIds();
@@ -342,30 +375,70 @@
   }
 
   /**
-   * 打开绑定码牌弹窗(平台空白码 → 当前商户名下)
+   * 打开绑定码牌弹窗(平台空白码 → 当前商户名下, 每次进入重置表单)
    */
   function handleClaimOpen() {
-    claimCode.value = '';
+    claimForm.value = {};
     claimVisible.value = true;
   }
 
   /**
-   * 提交绑定
+   * 提交绑定(应用/门店可选, 留空由后端按默认应用/默认门店兜底)
+   *
+   * 成功后的列表处理见 handleClaimSuccess, 归属取弹窗实际提交的门店值。
    */
   async function handleClaimOk() {
-    if (!claimCode.value.trim()) {
+    const code = claimForm.value.code?.trim();
+    if (!code) {
       message.warning($t('payment.device.qrcode.claimRequired'));
       return;
     }
+    // 归属取弹窗实际提交的值: 判定与提交共用同一份, 避免口径不一
+    const owner = { storeNo: claimForm.value.storeNo || undefined };
     claimLoading.value = true;
     try {
-      await DeviceQrCodeApi.claim({ code: claimCode.value.trim() });
+      await DeviceQrCodeApi.claim({
+        code,
+        appId: claimForm.value.appId || undefined,
+        storeNo: owner.storeNo,
+      });
       message.success($t('payment.device.qrcode.claimSuccess'));
       claimVisible.value = false;
-      queryPage();
+      handleClaimSuccess(owner);
     } finally {
       claimLoading.value = false;
     }
+  }
+
+  /**
+   * 认领成功后的列表处理: 按新码牌是否落在当前锁定范围分两种处理
+   *
+   * 页内不改 URL(一个上下文 = 一个独立页签):
+   * - 在范围内: 清掉会挡住新码牌的手动门店筛选(不动锁定值)后重查当前页签
+   * - 不在范围内(门店上下文里认领时改选了其它门店或留空): 当前页签原样不动, 弹确认框提供跳转——
+   *   跳到新码牌所属门店的上下文页签; 未选门店时跳到全部码牌(均由 exitScope 在新页签打开)
+   */
+  function handleClaimSuccess(owner: Record<string, string | undefined>) {
+    if (!scope.blockedByLock(owner)) {
+      if (scope.clearManualFilters()) {
+        message.info($t('components.contextScope.manualFilterCleared'));
+      }
+      queryPage();
+      return;
+    }
+    const storeNo = owner.storeNo;
+    const jumpText = storeNo
+      ? $t('components.contextScope.outOfScopeJumpStore')
+      : $t('components.contextScope.outOfScopeJumpAll');
+    confirm({
+      okText: $t('components.contextScope.goView'),
+      cancelText: $t('components.contextScope.stayHere'),
+      content: `${$t('components.contextScope.outOfScope', { scope: scopeText.value })}。${jumpText}`,
+      // 未选门店时不带上下文键(查看全部码牌); 目标页签此前已打开时让它重查, 才能看到新码牌
+      onOk() {
+        return scope.exitScope(storeNo ? { storeNo } : undefined, { reload: true });
+      },
+    });
   }
 
   /**
@@ -417,8 +490,26 @@
 
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
+    <!-- 上下文提示: 仅在带参进入(门店被锁定)时显示, 页内手动筛选不触发; 锁定字段已前置, 「查看全部」在新页签打开, 当前页签原样保留 -->
+    <div v-if="scopeActive" class="mb-4">
+      <ContextScopeAlert @show-all="handleShowAll">
+        {{
+          $t('components.contextScope.alertBody', {
+            scope: scopeText,
+            target: $t('components.contextScope.targetQrCode'),
+          })
+        }}
+      </ContextScopeAlert>
+    </div>
+
     <a-card>
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :fields="queryFields"
+        :query-params="queryForm"
+        :store-loader="storeOptionLoader"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">
@@ -600,7 +691,7 @@
       </div>
     </a-modal>
 
-    <!-- 认领码牌弹窗: 输入码牌编号将平台空白码认领到当前商户 -->
+    <!-- 认领码牌弹窗: 输入码牌编号, 可选同时落应用/门店归属 -->
     <a-modal
       v-model:open="claimVisible"
       :title="$t('payment.device.qrcode.claimTitle')"
@@ -610,18 +701,28 @@
       :mask-closable="false"
       @ok="handleClaimOk"
     >
-      <a-form :label-col="{ span: 6 }" :wrapper-col="{ span: 16 }" class="form-compact">
+      <a-form layout="vertical" class="form-compact">
         <a-form-item :label="$t('payment.device.qrcode.field.code')" required>
           <a-input
-            v-model:value="claimCode"
+            v-model:value="claimForm.code"
             :placeholder="$t('payment.device.qrcode.claimCodePlaceholder')"
             :maxlength="100"
             allow-clear
             @press-enter="handleClaimOk"
           />
+          <!-- 扫码物料二维码或手输编号均可 -->
+          <div class="mt-1 text-xs text-muted-foreground">{{ $t('payment.device.qrcode.claimTip') }}</div>
+        </a-form-item>
+        <!-- 可选归属: 留空则支付时使用默认应用/默认门店 -->
+        <a-form-item :label="$t('payment.device.qrcode.field.app')">
+          <AppSelect v-model="claimForm.appId" :loader="appOptionLoader" />
+        </a-form-item>
+        <a-form-item :label="$t('payment.device.qrcode.field.store')">
+          <StoreSelect v-model="claimForm.storeNo" :loader="storeOptionLoader" />
         </a-form-item>
       </a-form>
-      <div class="px-2 text-xs text-muted-foreground">{{ $t('payment.device.qrcode.claimTip') }}</div>
+      <!-- 应用/门店为可选归属: 留空则支付时使用默认应用/默认门店 -->
+      <div class="px-2 text-xs text-muted-foreground">{{ $t('payment.device.qrcode.claimBindTip') }}</div>
     </a-modal>
 
     <!-- 查看码牌弹窗: 二维码 + 下方扫码地址 -->

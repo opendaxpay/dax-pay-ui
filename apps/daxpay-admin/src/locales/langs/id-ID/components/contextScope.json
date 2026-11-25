@@ -1,0 +1,19 @@
+{
+  "mch": "Merchant",
+  "store": "Toko",
+  "app": "Aplikasi",
+  "segment": "{label} “{value}”",
+  "scopeAlertPrefix": "Saat ini hanya menampilkan",
+  "showAll": "Lihat semua",
+  "outOfScope": "Objek yang baru dibuat berada di luar cakupan filter {scope} saat ini, tab ini tetap tidak berubah",
+  "goView": "Lihat",
+  "stayHere": "Tetap di halaman ini",
+  "alertBody": "Saat ini hanya menampilkan {target} milik {scope}.",
+  "targetQrCode": "papan kode QR",
+  "targetVirtualDevice": "perangkat virtual",
+  "targetTerminal": "terminal",
+  "outOfScopeJumpAll": "Lihat semua data?",
+  "outOfScopeJumpMch": "Lihat daftar merchant ini?",
+  "outOfScopeJumpStore": "Lihat daftar toko ini?",
+  "manualFilterCleared": "Filter manual dihapus dan daftar dimuat ulang sesuai operasi ini"
+}

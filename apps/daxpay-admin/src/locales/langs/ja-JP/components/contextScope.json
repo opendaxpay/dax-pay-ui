@@ -1,0 +1,19 @@
+{
+  "mch": "加盟店",
+  "store": "店舗",
+  "app": "アプリ",
+  "segment": "{label}「{value}」",
+  "scopeAlertPrefix": "現在表示中の",
+  "showAll": "すべて表示",
+  "outOfScope": "新しく作成したデータは現在の{scope}の絞り込み範囲外のため、このタブは変更しません",
+  "goView": "表示する",
+  "stayHere": "このページに留まる",
+  "alertBody": "現在表示中の{scope}の{target}のみです。",
+  "targetQrCode": "QRコードプレート",
+  "targetVirtualDevice": "仮想デバイス",
+  "targetTerminal": "端末",
+  "outOfScopeJumpAll": "すべてのデータを表示しますか？",
+  "outOfScopeJumpMch": "この加盟店の一覧を表示しますか？",
+  "outOfScopeJumpStore": "この店舗の一覧を表示しますか？",
+  "manualFilterCleared": "手動の絞り込みを解除し、今回の操作で再読み込みしました"
+}

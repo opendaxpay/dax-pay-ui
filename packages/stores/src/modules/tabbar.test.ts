@@ -109,6 +109,72 @@ describe('useAccessStore', () => {
     expect(store.getCachedTabs).toEqual(['Home', 'About']);
   });
 
+  it('names cache entries per tab instance when a route opens multiple tabs', async () => {
+    const store = useTabbarStore();
+    const base: any = {
+      meta: { keepAlive: true },
+      name: 'QrCode',
+      path: '/qrcode/list',
+    };
+    store.addTab({
+      ...base,
+      fullPath: '/qrcode/list?mchNo=A',
+      query: { mchNo: 'A' },
+    });
+    store.addTab({
+      ...base,
+      fullPath: '/qrcode/list?mchNo=B',
+      query: { mchNo: 'B' },
+    });
+    store.addTab({ ...base, fullPath: '/qrcode/list', query: {} });
+    // 带参数的页签用实例名, 不带参数的沿用路由名
+    expect(store.getCachedTabs).toEqual([
+      'QrCode@@/qrcode/list?mchNo=A',
+      'QrCode@@/qrcode/list?mchNo=B',
+      'QrCode',
+    ]);
+    // 关闭其中一个带参页签: 只有该实例名退出名单, 同一路由的其它实例保留
+    store._close(store.tabs[0]!);
+    await store.updateCacheTabs();
+    expect(store.getCachedTabs).not.toContain('QrCode@@/qrcode/list?mchNo=A');
+    expect(store.getCachedTabs).toContain('QrCode@@/qrcode/list?mchNo=B');
+    expect(store.getCachedTabs).toContain('QrCode');
+  });
+
+  it('drops the plain route name from cache tabs once its tab is closed', async () => {
+    const store = useTabbarStore();
+    // 路由链三层: 根布局(不进名单)、中间层(进名单)、页面路由自身(按实例名进名单)
+    const routeRecord = { meta: {}, name: 'QrCode' };
+    const base: any = {
+      matched: [
+        { meta: {}, name: 'Root' },
+        { meta: {}, name: 'BasicLayout' },
+        routeRecord,
+      ],
+      meta: { keepAlive: true },
+      name: 'QrCode',
+      path: '/qrcode/list',
+    };
+    store.addTab({ ...base, fullPath: '/qrcode/list', query: {} });
+    store.addTab({
+      ...base,
+      fullPath: '/qrcode/list?mchNo=A',
+      query: { mchNo: 'A' },
+    });
+    expect(store.getCachedTabs).toEqual([
+      'BasicLayout',
+      'QrCode',
+      'QrCode@@/qrcode/list?mchNo=A',
+    ]);
+    // 关闭无参页签: 裸路由名必须退出名单(带参页签不得把它带回来), 否则无参实例的缓存清不掉、重开会复活旧状态
+    store._close(store.tabs[0]!);
+    await store.updateCacheTabs();
+    expect(store.getCachedTabs).toEqual([
+      'BasicLayout',
+      'QrCode@@/qrcode/list?mchNo=A',
+    ]);
+  });
+
   it('returns all tabs, including affix tabs', () => {
     const store = useTabbarStore();
     const normalTab: any = {

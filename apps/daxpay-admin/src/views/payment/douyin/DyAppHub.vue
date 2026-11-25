@@ -1,20 +1,23 @@
 <script lang="ts" setup>
   import { computed, ref, watch } from 'vue';
-  import { useRoute, useRouter } from 'vue-router';
+  import { useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
-  import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
-
-  import { MerchantApi } from '#/api/payment/merchant/merchant.api';
+  import { useOwnRouteQuery } from '@daxpay/ui-biz/hooks/useOwnRouteQuery';
 
   import MchAppPanel from './mch/DyMchAppPanel.vue';
   import DyPlatformAppPanel from './platform/DyPlatformAppPanel.vue';
 
   defineOptions({ name: 'DyAppHub' });
 
-  const route = useRoute();
+  /** 本 Hub 菜单路由(页签 key 恒等于 path: 菜单 query_sync=true 单页签) */
+  const HUB_PATH = '/payment/douyin/app';
+
   const router = useRouter();
+
+  // 本页签的路由参数: 仅本页签激活时有值(keep_alive 缓存态/切到别的页面时为 undefined, 防串页)
+  const ownQuery = useOwnRouteQuery(HUB_PATH);
 
   type HubTab = 'merchant' | 'platform';
 
@@ -23,15 +26,35 @@
     return raw === 'merchant' ? 'merchant' : 'platform';
   }
 
-  const activeTab = ref<HubTab>(resolveTab(route.query.tab));
+  /** 商户页签可透传 mchNo: 只做商户应用面板的筛选预填(选择器可改), 不锁定、不提示条 */
+  const initialMchNo = computed(() => {
+    const raw = ownQuery.value?.mchNo;
+    return typeof raw === 'string' ? raw : Array.isArray(raw) ? (raw[0] ?? '') : '';
+  });
 
-  /** 同步 ?tab= 到路由（meta.fullPathKey=false 已在 menu.api.ts 的 QUERY_SYNC_PATHS 登记, 否则切 Tab 多页签+整页重挂） */
+  const activeTab = ref<HubTab>(resolveTab(ownQuery.value?.tab));
+
+  /**
+   * 同步 ?tab= 到路由
+   *
+   * 本菜单开启 query_sync(meta.fullPathKey=false), 页签 key 不含 query, 回写不会裂页签也不会重挂组件;
+   * 切到非商户页签时清掉透传的 mchNo, 避免商户参数跨页签残留。
+   */
   function syncTabQuery(tab: HubTab) {
-    if (route.query.tab === tab) {
+    const current = ownQuery.value;
+    // 本页签未激活时不回写(避免把别的页面的 query 抄进来)
+    if (!current) {
       return;
     }
-    const nextQuery = { ...route.query, tab };
-    router.replace({ path: route.path, query: nextQuery });
+    const nextQuery: Record<string, any> = { ...current, tab };
+    if (tab !== 'merchant') {
+      delete nextQuery.mchNo;
+    }
+    // 已在目标页签且 mchNo 无需清理时不再导航, 避免重复 replace
+    if (current.tab === tab && (tab === 'merchant' || !current.mchNo)) {
+      return;
+    }
+    router.replace({ path: HUB_PATH, query: nextQuery });
   }
 
   function handleTabChange(key: number | string) {
@@ -40,41 +63,26 @@
     syncTabQuery(tab);
   }
 
-  // 外部导航带 ?tab= 时跟随
-  watch(
-    () => route.query.tab,
-    (tab) => {
-      const next = resolveTab(tab);
-      if (next !== activeTab.value) {
-        activeTab.value = next;
-      }
-    },
-  );
+  /**
+   * 跟随本页 query(外部导航带 ?tab=/?mchNo= 时)
+   *
+   * 只响应本页 query: 缓存态为 undefined 直接跳过, 不被其他页面的 query 触发。
+   */
+  function followOwnQuery() {
+    if (!ownQuery.value) {
+      return;
+    }
+    const next = resolveTab(ownQuery.value.tab);
+    if (next !== activeTab.value) {
+      activeTab.value = next;
+    }
+    // 外部带入 ?mchNo= 时直开商户页签(回写 query 时 mchNo 保留, 面板据此预填筛选)
+    if (initialMchNo.value && activeTab.value !== 'merchant') {
+      handleTabChange('merchant');
+    }
+  }
 
-  // 商户 Tab 可透传 mchNo
-  const initialMchNo = computed(() => {
-    const raw = route.query.mchNo;
-    return typeof raw === 'string' ? raw : Array.isArray(raw) ? (raw[0] ?? '') : '';
-  });
-
-  // 商户工作台带 mchNo 进入时页签动态化为「{商户名} · 支付应用」; 本菜单开启 query_sync 单页签复用,
-  // 参数移除后(切 Tab/菜单直连)须恢复菜单标题, 并对异步返回做竞态守卫
-  const { setTabObjectTitle, resetTabTitle } = useDynamicTabTitle($t('payment.merchant.workbench.workbench.cardDyApp'));
-  watch(
-    initialMchNo,
-    (mchNo) => {
-      if (!mchNo) {
-        resetTabTitle();
-        return;
-      }
-      MerchantApi.findByMchNo(mchNo).then(({ data }) => {
-        if (initialMchNo.value === mchNo && data?.mchName) {
-          setTabObjectTitle(data.mchName);
-        }
-      });
-    },
-    { immediate: true },
-  );
+  watch(ownQuery, followOwnQuery, { immediate: true });
 </script>
 
 <template>

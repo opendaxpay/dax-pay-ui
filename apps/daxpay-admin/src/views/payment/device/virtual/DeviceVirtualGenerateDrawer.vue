@@ -1,19 +1,18 @@
 <script lang="ts" setup>
-  import type { EntitySelectOption } from '@daxpay/ui-biz/components/entity-select';
-
   import type { VirtualDeviceGenerateParam } from '#/api/payment/device/virtual.api';
 
   import { computed, nextTick, ref } from 'vue';
 
   import { $t } from '@vben/locales';
 
-  import { EntitySelect } from '@daxpay/ui-biz/components/entity-select';
+  import { AppSelect } from '@daxpay/ui-biz/components/app-select';
+  import { StoreSelect } from '@daxpay/ui-biz/components/store-select';
   import dayjs from 'dayjs';
 
   import { VirtualDeviceApi } from '#/api/payment/device/virtual.api';
-  import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
+  import { appOptionLoader } from '#/api/payment/merchant/mch-app-info.api';
   import { MerchantApi } from '#/api/payment/merchant/merchant.api';
-  import { MchStoreInfoApi } from '#/api/payment/merchant/store.api';
+  import { storeOptionLoader } from '#/api/payment/merchant/store.api';
   import { useMessage } from '#/hooks/useMessage';
 
   /** 生成上下文(由列表页按当前筛选带入) */
@@ -54,10 +53,6 @@
   const ownerMode = ref<'bind' | 'stock'>('stock');
   // 当前商户名(上下文商户名查询结果, 查询失败回落商户号展示)
   const mchName = ref('');
-  // 应用下拉(绑定当前商户时按商户级联, 可空=全部应用)
-  const appOptions = ref<EntitySelectOption[]>([]);
-  // 门店下拉(绑定当前商户时按商户级联, 可空=商户通用)
-  const storeOptions = ref<EntitySelectOption[]>([]);
 
   const formState = ref<{
     appId?: string;
@@ -107,31 +102,30 @@
   }
 
   /**
-   * 加载商户可用应用下拉(可空=全部应用)
+   * 预填商户默认应用与默认门店(可空=未分配)
+   *
+   * 应用/门店改为远程搜索选择器, 选项按需加载; 这里仅取一次默认值用于预填,
+   * 归属为强制维度, 不预填生成后该设备即静默。
    */
-  async function loadAppOptions(mchNo: string) {
-    appOptions.value = [];
-    const { data } = await MchAppInfoApi.enableList(mchNo);
-    appOptions.value = (data || []).map((item) => ({
-      label: item.appName ? `${item.appName} (${item.appId})` : (item.appId as string),
-      value: item.appId as string,
-      name: item.appName || (item.appId as string),
-      no: item.appId as string,
-    }));
-  }
-
-  /**
-   * 加载商户门店下拉(可空=商户通用设备)
-   */
-  async function loadStoreOptions(mchNo: string) {
-    storeOptions.value = [];
-    const { data } = await MchStoreInfoApi.page({ mchNo, current: 1, size: 200 });
-    storeOptions.value = (data?.records || []).map((item: any) => ({
-      label: item.storeName ? `${item.storeName} (${item.storeNo})` : (item.storeNo as string),
-      value: item.storeNo as string,
-      name: item.storeName || (item.storeNo as string),
-      no: item.storeNo as string,
-    }));
+  async function prefillDefaults(mchNo: string) {
+    const [appResult, storeResult] = await Promise.all([
+      appOptionLoader({ limit: 50, mchNo }),
+      storeOptionLoader({ includeDisabled: false, limit: 50, mchNo }),
+    ]);
+    // 加载期间上下文已切换时不回填(防异步竞态串显)
+    if (context.value.mchNo !== mchNo) {
+      return;
+    }
+    // 预填商户默认应用: 归属为强制维度, 不预填生成后该设备即静默
+    if (!formState.value.appId) {
+      formState.value.appId = appResult.records.find((item) => item.defaultApp)?.appId;
+    }
+    // 预填商户默认门店: 同上
+    if (!formState.value.storeNo) {
+      formState.value.storeNo = storeResult.records.find(
+        (item) => (item as { defaultStore?: boolean; storeNo?: string }).defaultStore,
+      )?.storeNo;
+    }
   }
 
   /**
@@ -144,8 +138,6 @@
     // 带商户上下文默认生成即绑定当前商户; 全局台账进入固定入平台库存
     ownerMode.value = ctx?.mchNo ? 'bind' : 'stock';
     mchName.value = '';
-    appOptions.value = [];
-    storeOptions.value = [];
     formState.value = { appId: undefined, batchNo: undefined, count: 10, storeNo: undefined };
     visible.value = true;
     await nextTick();
@@ -155,10 +147,11 @@
     if (!mchNo) {
       return;
     }
-    await Promise.all([loadMchName(mchNo), loadAppOptions(mchNo), loadStoreOptions(mchNo)]);
-    // 门店工作台进入时预置该门店(门店下拉分页未含该店也保留, 后端生成阶段做归属校验)
+    await Promise.all([loadMchName(mchNo), prefillDefaults(mchNo)]);
+    // 门店工作台进入时预置该门店(门店下拉分页未含该店也保留, 后端生成阶段做归属校验);
+    // 未带门店时保留默认门店预填, 不覆盖为空
     if (context.value.mchNo === mchNo) {
-      formState.value.storeNo = ctx?.storeNo;
+      formState.value.storeNo = ctx?.storeNo || formState.value.storeNo;
     }
   }
 
@@ -280,22 +273,22 @@
             </template>
           </div>
         </a-form-item>
-        <!-- 应用(仅绑定当前商户时可选, 空=全部应用) -->
+        <!-- 应用(仅绑定当前商户时可选, 空=未分配) -->
         <a-form-item v-if="bindMerchant" :label="$t('payment.device.virtual.field.app')" name="appId">
-          <EntitySelect
-            v-model:value="formState.appId"
-            :options="appOptions"
+          <AppSelect
+            v-model="formState.appId"
+            :loader="appOptionLoader"
+            :mch-no="context.mchNo"
             :placeholder="$t('payment.device.virtual.bind.appPlaceholder')"
-            allow-clear
           />
         </a-form-item>
-        <!-- 门店(仅绑定当前商户时可选, 空=商户通用设备) -->
+        <!-- 门店(仅绑定当前商户时可选, 空=未分配) -->
         <a-form-item v-if="bindMerchant" :label="$t('payment.device.virtual.field.store')" name="storeNo">
-          <EntitySelect
-            v-model:value="formState.storeNo"
-            :options="storeOptions"
+          <StoreSelect
+            v-model="formState.storeNo"
+            :loader="storeOptionLoader"
+            :mch-no="context.mchNo"
             :placeholder="$t('payment.device.virtual.bind.storePlaceholder')"
-            allow-clear
           />
         </a-form-item>
         <!-- 批次号(自动生成, 可改) -->

@@ -1,8 +1,6 @@
 <script lang="ts" setup>
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
-  import type { LabelValue } from '#/types/web';
-
   import { computed, onMounted, ref } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
 
@@ -13,14 +11,14 @@
   import { buildExportFileName, confirmExport } from '@daxpay/ui-biz/utils/export-download';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
-  import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
+  import { appOptionLoader } from '#/api/payment/merchant/mch-app-info.api';
   import { OrderCloseApi } from '#/api/payment/order/close.api';
   import {
     GatewayOrderApi,
     type GatewayOrderQuery,
     type GatewayOrderResult,
   } from '#/api/payment/order/gateway-order.api';
-  import { BQuery, type QueryField } from '#/components/query';
+  import { APP, BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { productI18nMap, productNameMap } from '#/enums/payment';
   import { usePermission } from '#/hooks/usePermission';
@@ -94,9 +92,6 @@
     })),
   );
 
-  // 应用下拉(当前商户下启用应用)
-  const appOptions = ref<LabelValue[]>([]);
-
   const queryFields = computed<QueryField[]>(() => [
     {
       type: 'string',
@@ -111,10 +106,9 @@
       placeholder: $t('payment.order.placeholder.bizOrderNo'),
     },
     {
-      type: 'list',
+      type: APP,
       field: 'appId',
       name: $t('payment.order.field.app'),
-      selectList: appOptions.value,
     },
     {
       type: 'list',
@@ -224,13 +218,6 @@
 
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
-    MchAppInfoApi.enableList(true).then(({ data }) => {
-      appOptions.value =
-        data?.map((item) => ({
-          label: item.appName ? `${item.appName} (${item.appId})` : (item.appId ?? ''),
-          value: item.appId ?? '',
-        })) ?? [];
-    });
     // 支付订单列表「订单明细」下钻: 按路由携带的业务单号预填查询
     const routeBizOrderNo = route.query.bizOrderNo;
     if (typeof routeBizOrderNo === 'string' && routeBizOrderNo) {
@@ -243,7 +230,13 @@
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
-      <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
+      <BQuery
+        :app-loader="appOptionLoader"
+        :fields="queryFields"
+        :query-params="queryForm"
+        @query="queryPage"
+        @reset="resetQuery"
+      />
     </a-card>
 
     <div class="mt-4">

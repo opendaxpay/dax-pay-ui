@@ -3,7 +3,9 @@
 
   import { $t } from '@vben/locales';
 
-  import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
+  import { AppSelect } from '@daxpay/ui-biz/components/app-select';
+
+  import { appOptionLoader } from '#/api/payment/merchant/mch-app-info.api';
   import { MchStoreInfoApi, type MchStoreInfoParam, type MchStoreInfoResult } from '#/api/payment/merchant/store.api';
   import { RegionCascader } from '#/components/region';
   import { FormEditType } from '#/enums/formEditType';
@@ -29,9 +31,6 @@
   // 编辑场景下记录原始状态, 用于检测「默认门店从启用变为停用」以触发二次确认
   const originalStatus = ref<string>('enable');
 
-  // 默认支付应用下拉(当前商户启用应用, 商户端后端按登录商户过滤)
-  const appOptions = ref<{ label: string; value: string }[]>([]);
-
   const statusOptions = computed(() => [
     // 启用
     { label: $t('payment.merchant.store.store.status.enable'), value: 'enable' },
@@ -47,23 +46,9 @@
   }));
 
   /**
-   * 加载应用下拉(当前商户的启用应用)
-   */
-  function loadAppOptions() {
-    MchAppInfoApi.enableList(true).then(({ data }) => {
-      appOptions.value = (data || [])
-        .filter((item) => !!item.appId)
-        .map((item) => ({
-          label: item.appName || item.appId!,
-          value: item.appId!,
-        }));
-    });
-  }
-
-  /**
    * 重置表单
    *
-   * 顺带刷新应用下拉, 保证新增/编辑/查看三种打开方式都有可选项。
+   * 应用下拉改由 AppSelect 打开时远程搜索, 无需预加载选项。
    */
   function resetForm() {
     formState.value = {
@@ -74,7 +59,6 @@
       appId: undefined,
     };
     formRef.value?.resetFields();
-    loadAppOptions();
   }
 
   /**
@@ -232,11 +216,10 @@
           v-if="formEditType === FormEditType.Add"
           :label="$t('payment.merchant.store.store.field.defaultApp')"
         >
-          <a-select
-            v-model:value="formState.appId"
-            :options="appOptions"
+          <AppSelect
+            v-model="formState.appId"
             :disabled="showable"
-            allow-clear
+            :loader="appOptionLoader"
             :placeholder="$t('payment.merchant.store.store.defaultAppPlaceholder')"
             style="width: 100%"
           />

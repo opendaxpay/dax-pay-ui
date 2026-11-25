@@ -1,13 +1,11 @@
 <script lang="ts" setup>
-  import type { EntitySelectOption } from '@daxpay/ui-biz/components/entity-select';
-
   import { computed, ref } from 'vue';
 
   import { $t } from '@vben/locales';
 
-  import { EntitySelect } from '@daxpay/ui-biz/components/entity-select';
+  import { AppSelect } from '@daxpay/ui-biz/components/app-select';
 
-  import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
+  import { appOptionLoader } from '#/api/payment/merchant/mch-app-info.api';
   import { MchStoreInfoApi, type MchStoreInfoParam, type MchStoreInfoResult } from '#/api/payment/merchant/store.api';
   import { RegionCascader } from '#/components/region';
   import { FormEditType } from '#/enums/formEditType';
@@ -33,9 +31,6 @@
   // 编辑场景下记录原始状态, 用于检测"默认门店从启用变为停用"以触发二次确认
   const originalStatus = ref<string>('enable');
 
-  // 默认支付应用下拉(指定商户的启用应用)
-  const appOptions = ref<EntitySelectOption[]>([]);
-
   const statusOptions = computed(() => [
     { label: $t('payment.merchant.store.store.status.enable'), value: 'enable' },
     { label: $t('payment.merchant.store.store.status.disabled'), value: 'disabled' },
@@ -49,28 +44,9 @@
   }));
 
   /**
-   * 加载应用下拉(指定商户的启用应用)
-   */
-  function loadAppOptions() {
-    MchAppInfoApi.enableList(mchNo.value, true).then(({ data }) => {
-      // label 保留「应用名 (应用号)」完整串供本地搜索; name/no 供下拉项与选中态双列展示
-      appOptions.value = (data || [])
-        .filter((item) => !!item.appId)
-        .map((item) => ({
-          label: item.appName || item.appId!,
-          value: item.appId!,
-          name: item.appName || item.appId!,
-          no: item.appId!,
-          // 默认应用灰签(复用商户应用模块既有词条, 不新增文案)
-          tag: item.defaultApp ? $t('payment.merchant.app.app.defaultApp') : undefined,
-        }));
-    });
-  }
-
-  /**
    * 重置表单
    *
-   * 顺带刷新应用下拉, 保证新增/编辑/查看三种打开方式都有可选项。
+   * 应用下拉改由 AppSelect 打开时按商户远程搜索, 无需预加载选项。
    */
   function resetForm() {
     formState.value = {
@@ -81,7 +57,6 @@
       appId: undefined,
     };
     formRef.value?.resetFields();
-    loadAppOptions();
   }
 
   /**
@@ -239,10 +214,11 @@
           v-if="formEditType === FormEditType.Add"
           :label="$t('payment.merchant.store.store.field.defaultApp')"
         >
-          <EntitySelect
-            v-model:value="formState.appId"
-            :options="appOptions"
+          <AppSelect
+            v-model="formState.appId"
             :disabled="showable"
+            :loader="appOptionLoader"
+            :mch-no="mchNo"
             :placeholder="$t('payment.merchant.store.store.defaultAppPlaceholder')"
             style="width: 100%"
           />

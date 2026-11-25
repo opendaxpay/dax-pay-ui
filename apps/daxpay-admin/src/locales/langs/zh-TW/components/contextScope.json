@@ -1,0 +1,19 @@
+{
+  "mch": "商戶",
+  "store": "門店",
+  "app": "應用",
+  "segment": "{label}「{value}」",
+  "scopeAlertPrefix": "目前僅顯示",
+  "showAll": "查看全部",
+  "outOfScope": "新生成的對象不在目前{scope}的篩選範圍內, 目前頁面保持不變",
+  "goView": "前往查看",
+  "stayHere": "留在本頁",
+  "alertBody": "目前僅顯示{scope}的{target}。",
+  "targetQrCode": "碼牌",
+  "targetVirtualDevice": "虛擬設備",
+  "targetTerminal": "終端",
+  "outOfScopeJumpAll": "是否前往查看全部資料？",
+  "outOfScopeJumpMch": "是否前往該商戶的列表查看？",
+  "outOfScopeJumpStore": "是否前往該門店的列表查看？",
+  "manualFilterCleared": "已清除手動篩選並按本次操作重新整理"
+}

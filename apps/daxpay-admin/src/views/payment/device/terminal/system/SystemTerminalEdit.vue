@@ -1,29 +1,29 @@
 <script lang="ts" setup>
-  import type { EntitySelectOption } from '@daxpay/ui-biz/components/entity-select';
-
   import { computed, ref } from 'vue';
 
   import { $t } from '@vben/locales';
 
-  import { EntitySelect } from '@daxpay/ui-biz/components/entity-select';
+  import { StoreSelect } from '@daxpay/ui-biz/components/store-select';
 
   import {
     TerminalDeviceApi,
     type TerminalDeviceParam,
     type TerminalDeviceResult,
   } from '#/api/payment/device/terminal.api';
-  import { MchStoreInfoApi } from '#/api/payment/merchant/store.api';
+  import { storeOptionLoader } from '#/api/payment/merchant/store.api';
   import { FormEditType } from '#/enums/formEditType';
   import { useFormEdit } from '#/hooks/useFormEdit';
   import { useMessage } from '#/hooks/useMessage';
 
-  const emit = defineEmits(['ok']);
+  // 保存成功回传本次新增终端的归属门店号(编辑不回传): 列表页据此判定新终端是否落在上下文锁定范围内
+  const emit = defineEmits<{
+    (e: 'ok', payload?: { storeNo?: string }): void;
+  }>();
 
   const { message } = useMessage();
   const formRef = ref();
   const { visible, confirmLoading, title, initFormEditType, handleCancel, addable } = useFormEdit();
 
-  const storeOptions = ref<EntitySelectOption[]>([]);
   const editTerminalNo = ref('');
   // 编辑态回显: 是否所属门店的默认终端(只读展示, 设置/取消默认入口在门店工作台)
   const editDefaultTerminal = ref(false);
@@ -40,45 +40,25 @@
     enable: [{ required: true, message: $t('payment.device.terminal.validateEnable') }],
   }));
 
-  /**
-   * 按商户加载门店
-   */
-  async function loadStoreOptions(mchNo?: string, keepStoreNo?: string) {
-    storeOptions.value = [];
-    if (!keepStoreNo) {
-      formState.value.storeNo = undefined;
-    }
-    if (!mchNo) {
-      return;
-    }
-    const { data } = await MchStoreInfoApi.page({ mchNo, current: 1, size: 200 });
-    // label 保留「名称 (编号)」完整串供本地搜索; name/no 供下拉项与选中态双列展示
-    storeOptions.value = (data?.records || []).map((item) => ({
-      label: item.storeName ? `${item.storeName} (${item.storeNo})` : (item.storeNo as string),
-      value: item.storeNo as string,
-      name: item.storeName || (item.storeNo as string),
-      no: item.storeNo as string,
-    }));
-  }
-
   function resetForm() {
     formState.value = { name: '', enable: true };
     editTerminalNo.value = '';
     editDefaultTerminal.value = false;
-    storeOptions.value = [];
     formRef.value?.resetFields();
   }
 
   /**
-   * 打开新增(传入锁定商户号)
+   * 打开新增(传入锁定商户号; 门店层上下文进入时带默认归属门店)
    */
-  async function showAdd(mchNo: string) {
+  function showAdd(mchNo: string, storeNo?: string) {
     initFormEditType(FormEditType.Add);
     resetForm();
     lockedMchNo.value = mchNo;
     formState.value.mchNo = mchNo;
+    if (storeNo) {
+      formState.value.storeNo = storeNo;
+    }
     visible.value = true;
-    await loadStoreOptions(mchNo);
   }
 
   /**
@@ -103,7 +83,6 @@
       };
       editTerminalNo.value = row.terminalNo || '';
       editDefaultTerminal.value = !!row.defaultTerminal;
-      await loadStoreOptions(row.mchNo, row.storeNo);
     } finally {
       confirmLoading.value = false;
     }
@@ -120,10 +99,14 @@
     }
     confirmLoading.value = true;
     try {
-      await (addable.value ? TerminalDeviceApi.add(formState.value) : TerminalDeviceApi.update(formState.value));
+      const isAdd = addable.value;
+      // 归属门店号须在关闭前取: 空=未分配
+      const storeNo = formState.value.storeNo || undefined;
+      await (isAdd ? TerminalDeviceApi.add(formState.value) : TerminalDeviceApi.update(formState.value));
       message.success($t('common.operationSuccess'));
       handleCancel();
-      emit('ok');
+      // 新增回传归属门店号, 编辑只通知刷新
+      emit('ok', isAdd ? { storeNo } : undefined);
     } finally {
       confirmLoading.value = false;
     }
@@ -160,9 +143,10 @@
       </a-form-item>
       <!-- 门店(可选), 位于启用之后 -->
       <a-form-item :label="$t('payment.device.terminal.field.store')" name="storeNo">
-        <EntitySelect
-          v-model:value="formState.storeNo"
-          :options="storeOptions"
+        <StoreSelect
+          v-model="formState.storeNo"
+          :loader="storeOptionLoader"
+          :mch-no="lockedMchNo"
           :placeholder="$t('payment.device.terminal.pleaseSelectStore')"
         />
       </a-form-item>

@@ -14,8 +14,10 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { AppSelect } from '@daxpay/ui-biz/components/app-select';
+
   import { DevelopTradeApi } from '#/api/payment/develop/develop-trade.api';
-  import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
+  import { appOptionLoader } from '#/api/payment/merchant/mch-app-info.api';
   import { uniPay } from '#/api/payment/unipay/unipay-trade.api';
   import ChannelMerchantSelect from '#/components/channel/ChannelMerchantSelect.vue';
   import { QrCode } from '#/components/qrcode';
@@ -100,7 +102,7 @@
   // ===== 表单数据 =====
   const form = reactive<PayParam>({
     mchNo: '',
-    appId: '',
+    appId: undefined,
     channelMchNo: '',
     bizOrderNo: '',
     title: genDefaultTitle(),
@@ -124,7 +126,6 @@
   // ===== 下拉选项 =====
   // 商户端登录态绑定商户, 只读展示(无商户选择)
   const mchNameDisplay = ref('');
-  const mchAppOptions = ref<LabelValue[]>([]);
   const methodOptions = ref<LabelValue[]>([]);
   const channelMchNoOptions = ref<ChannelMchOption[]>([]);
   const capabilityOptions = ref<LabelValue[]>([]);
@@ -197,23 +198,14 @@
     }
   }
 
-  /** 商户就绪: 加载自身应用列表, 直接指定下加载通道商户候选 */
+  /** 商户就绪: 清空应用已选(下拉按登录态远程搜索), 直接指定下加载通道商户候选 */
   function loadMerchantScope() {
-    form.appId = '';
+    form.appId = undefined;
     form.channelMchNo = '';
     form.capability = '';
-    mchAppOptions.value = [];
     channelMchNoOptions.value = [];
     capabilityOptions.value = [];
     if (!form.mchNo) return;
-    // 应用列表(仅启用状态, 路由模式使用; 商户端按登录态过滤, 不传商户号)
-    MchAppInfoApi.enableList().then(({ data }) => {
-      mchAppOptions.value =
-        data?.map((item) => ({
-          label: item.appName ? `${item.appName} (${item.appId})` : (item.appId ?? ''),
-          value: item.appId ?? '',
-        })) ?? [];
-    });
     // 直接指定: 商户就绪即加载通道商户候选(不依赖支付方式)
     if (routeMode.value === 'direct') {
       loadChannelMchCandidates(form.mchNo);
@@ -472,7 +464,7 @@
   function handleReset() {
     Object.assign(form, {
       // 商户由登录态绑定, 重置不清空
-      appId: '',
+      appId: undefined,
       channelMchNo: '',
       bizOrderNo: '',
       title: genDefaultTitle(),
@@ -492,7 +484,6 @@
       expiredTime: undefined,
     });
     routeMode.value = 'route';
-    mchAppOptions.value = [];
     channelMchNoOptions.value = [];
     capabilityOptions.value = [];
     genBizOrderNo();
@@ -605,13 +596,10 @@
                 <!-- 路由模式: 应用(可选, 决定使用哪个应用的路由策略) -->
                 <a-col v-if="routeMode === 'route'" :span="8">
                   <a-form-item :label="$t('payment.develop.trade.field.app')" name="appId">
-                    <a-select
-                      v-model:value="form.appId"
-                      show-search
-                      :options="mchAppOptions"
+                    <AppSelect
+                      v-model="form.appId"
+                      :loader="appOptionLoader"
                       :placeholder="$t('payment.develop.trade.field.app')"
-                      :filter-option="filterOption"
-                      allow-clear
                     />
                   </a-form-item>
                 </a-col>

@@ -5,26 +5,27 @@
 
   import type { VirtualDeviceResult } from '#/api/payment/device/virtual.api';
 
-  import { computed, onMounted, ref, watch } from 'vue';
-  import { useRoute, useRouter } from 'vue-router';
+  import { computed, onMounted, ref } from 'vue';
 
   import { $t } from '@vben/locales';
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { ContextScopeAlert } from '@daxpay/ui-biz/components/context-scope-alert';
   import { DeviceTestDialog } from '@daxpay/ui-biz/components/device-test';
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
-  import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
+  import { useContextScope } from '@daxpay/ui-biz/hooks/useContextScope';
   import { confirmExport } from '@daxpay/ui-biz/utils/export-download';
 
   import { VirtualDeviceApi } from '#/api/payment/device/virtual.api';
+  import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
   import { MerchantApi, merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
+  import { MchStoreInfoApi, storeOptionLoader } from '#/api/payment/merchant/store.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
-  import { normalizeRouteQueryValue } from '#/hooks/useRequiredRouteQuery';
 
   import ActivationQrModal from './components/ActivationQrModal.vue';
   import DeviceBindMerchantModal from './DeviceBindMerchantModal.vue';
@@ -41,14 +42,6 @@
    */
   defineOptions({ name: 'VirtualDeviceList' });
 
-  const route = useRoute();
-  const router = useRouter();
-  // 从商户/门店工作台带参跳入时, 页签标题动态化为「{商户名} · 菜单名」; 直连进入不设置, 保持菜单标题
-  const { setTabObjectTitle, resetTabTitle } = useDynamicTabTitle($t('menu.device.virtual'));
-  // URL 预置的商户号(仅用于页签标题动态化, 手动改筛选不改标题)
-  const presetMchNo = ref('');
-  // 当前筛选商户名(跟随商户筛选变化查询, 页头提示与动态页签共用)
-  const currentMchName = ref('');
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
 
@@ -74,70 +67,87 @@
   const testDevice = ref<VirtualDeviceResult>();
 
   const queryForm = ref<Record<string, any>>({});
+  // 上下文作用域: URL 带 mchNo/storeNo/appId 进入时锁定商户/门店/应用, 下级筛选保持可选;
+  // 菜单直连(无上下文参数)保持全部可选。一个上下文 = 一个独立页签 = 一个独立组件实例(菜单 query_sync=false + keep_alive=true):
+  // 页内不得改 URL(会裂出新页签并重建实例), 退出上下文(查看全部/生成后跳转)统一走 exitScope 在新页签打开;
+  // 页签标题「主体名 · 菜单名」由 hook 处理, 本页不设置。
+  const scope = useContextScope({
+    routePath: '/device/virtual',
+    entryKeys: ['mchNo', 'storeNo', 'appId'],
+    queryForm,
+    resolveMerchant: (mchNo) => MerchantApi.findByMchNo(mchNo).then((res) => res.data),
+    // 主体名称解析: 查不到(或无查看权限)时由 hook 回落为编号
+    resolveName: {
+      // 应用名: 复用应用管理的按应用号查询接口(应用无独立筛选框, 名称只在提示条与页签标题展示)
+      appId: async (appId) => {
+        const { data } = await MchAppInfoApi.getByAppId(appId);
+        return data?.appName;
+      },
+      // 门店名: 按门店号精确查一次, 失败回落门店号
+      storeNo: async (storeNo, values) => {
+        const { data } = await MchStoreInfoApi.page({
+          current: 1,
+          size: 1,
+          mchNo: values.mchNo,
+          storeNo,
+        });
+        return data?.records?.[0]?.storeName || undefined;
+      },
+    },
+    reload: () => {
+      pageConfig.value.currentPage = 1;
+      queryPage();
+    },
+  });
+  // 作用域状态取成顶层绑定: ComputedRef 嵌在普通对象上不会被模板自动解包; 行为方法统一经 scope 调用
+  const { active: scopeActive, applyLock, blockedByLock, exitScope, lockedKeys, scopeText } = scope;
 
-  // 当前筛选商户名: 跟随商户筛选查询(供页头提示与预置页签标题展示); 手动改筛选不改页签标题
-  watch(
-    () => queryForm.value.mchNo,
-    (mchNo) => {
-      currentMchName.value = '';
-      if (!mchNo) {
-        return;
-      }
-      const target = String(mchNo);
-      MerchantApi.findByMchNo(target).then(({ data }) => {
-        // 查询期间筛选已切换到其他商户时不回填(防异步竞态串显)
-        if (String(queryForm.value.mchNo) === target) {
-          currentMchName.value = data?.mchName || '';
-          // 仅 URL 预置的商户上下文动态化页签标题
-          if (target === presetMchNo.value) {
-            setTabObjectTitle(currentMchName.value);
-          }
-        }
-      });
-    },
-    { immediate: true },
-  );
+  const queryFields = computed<QueryField[]>(() => {
+    const fields: QueryField[] = [
+      {
+        type: 'string',
+        field: 'deviceNo',
+        // 设备号
+        name: $t('payment.device.virtual.field.deviceNo'),
+        placeholder: $t('common.pleaseInput'),
+      },
+      {
+        type: 'string',
+        field: 'batchNo',
+        // 批次号
+        name: $t('payment.device.virtual.field.batchNo'),
+        placeholder: $t('common.pleaseInput'),
+      },
+      {
+        type: 'merchant',
+        field: 'mchNo',
+        // 商户
+        name: $t('payment.device.virtual.field.merchant'),
+      },
+      {
+        type: 'store',
+        field: 'storeNo',
+        // 门店
+        name: $t('payment.device.virtual.field.store'),
+        placeholder: $t('common.pleaseSelect'),
+        // 门店选择随商户级联(未选商户时可跨商户搜索)
+        storeMchNo: queryForm.value.mchNo ? String(queryForm.value.mchNo) : undefined,
+      },
+      {
+        type: 'list',
+        field: 'enable',
+        // 状态
+        name: $t('payment.device.virtual.field.enable'),
+        placeholder: $t('common.pleaseSelect'),
+        selectList: [
+          { label: $t('payment.device.virtual.enabled'), value: 'true' },
+          { label: $t('payment.device.virtual.disabled'), value: 'false' },
+        ],
+      },
+    ];
 
-  const queryFields = computed<QueryField[]>(() => [
-    {
-      type: 'string',
-      field: 'deviceNo',
-      // 设备号
-      name: $t('payment.device.virtual.field.deviceNo'),
-      placeholder: $t('common.pleaseInput'),
-    },
-    {
-      type: 'string',
-      field: 'batchNo',
-      // 批次号
-      name: $t('payment.device.virtual.field.batchNo'),
-      placeholder: $t('common.pleaseInput'),
-    },
-    {
-      type: 'merchant',
-      field: 'mchNo',
-      // 商户
-      name: $t('payment.device.virtual.field.merchant'),
-    },
-    {
-      type: 'string',
-      field: 'storeNo',
-      // 门店号
-      name: $t('payment.device.virtual.field.storeNo'),
-      placeholder: $t('common.pleaseInput'),
-    },
-    {
-      type: 'list',
-      field: 'enable',
-      // 状态
-      name: $t('payment.device.virtual.field.enable'),
-      placeholder: $t('common.pleaseSelect'),
-      selectList: [
-        { label: $t('payment.device.virtual.enabled'), value: 'true' },
-        { label: $t('payment.device.virtual.disabled'), value: 'false' },
-      ],
-    },
-  ]);
+    return applyLock(fields);
+  });
 
   const pageConfig = ref({
     currentPage: 1,
@@ -178,7 +188,8 @@
   }
 
   function resetQuery() {
-    queryForm.value = {};
+    // 锁定态只清可选字段, 保留上下文锁定值(不退出作用域)
+    scope.resetQuery();
     pageConfig.value.currentPage = 1;
     queryPage();
   }
@@ -191,17 +202,7 @@
 
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
-    // 商户工作台/门店工作台跳转入口带 mchNo/storeNo 时预置筛选(直达菜单访问则不带, 展示全量)
-    const urlMchNo = normalizeRouteQueryValue(route.query.mchNo);
-    if (urlMchNo) {
-      // 记录预置商户号: 页签标题仅在 URL 预置的商户上下文下动态化(手动改筛选不改标题)
-      presetMchNo.value = urlMchNo;
-      queryForm.value.mchNo = urlMchNo;
-    }
-    const presetStoreNo = normalizeRouteQueryValue(route.query.storeNo);
-    if (presetStoreNo) {
-      queryForm.value.storeNo = presetStoreNo;
-    }
+    // URL 上下文(mchNo/storeNo/appId)预置已由 useContextScope 在 setup 阶段完成(锁定并回显), 这里只发起首次查询
     queryPage();
   });
 
@@ -218,78 +219,61 @@
   }
 
   /**
-   * 清除 URL 上指定的筛选参数(防刷新后重新预置筛选挡住新设备)
-   */
-  function clearUrlQuery(keys: string[]) {
-    const rest = { ...route.query };
-    keys.forEach((key) => delete rest[key]);
-    router.replace({ query: rest });
-  }
-
-  /**
-   * 清除 URL 上的商户上下文参数(防刷新后重新预置商户/门店筛选挡住平台库存设备)
-   */
-  function clearMerchantQueryFromUrl() {
-    // 上下文已失效: 之后手动选商户不再动态化页签标题
-    presetMchNo.value = '';
-    clearUrlQuery(['appId', 'mchNo', 'storeNo']);
-  }
-
-  /**
-   * 生成完成: 按本批批次号筛选并刷新
+   * 生成完成: 新设备能否在当前锁定范围内可见决定处理方式
    *
-   * 绑定当前商户生成: 商户筛选保持当前上下文并把应用/门店筛选同步为本次生成值, 新设备直接可见;
-   * 入平台库存生成: 当前带商户/门店/应用筛选时新设备必被挡住,
-   * 清除筛选(含 URL 参数)后按批次号展示, 并把页签标题恢复为菜单标题。
+   * 未被锁定挡住: 把商户/应用/门店筛选对齐为本次生成值后按本批批次号刷新当前页签, 新设备直接可见;
+   * 被锁定挡住(如门店上下文里生成时未选或改选了门店、任意上下文里切换为入平台库存): 当前页签原样不动,
+   * 弹确认框提供跳转——新设备归属商户的跳到该商户的上下文页签, 库存设备跳到全局台账(均由 exitScope 在新页签打开)。
    */
   function handleGenerateOk(payload: { appId?: string; batchNo: string; mchNo?: string; storeNo?: string }) {
-    pageConfig.value.currentPage = 1;
-    queryForm.value.batchNo = payload.batchNo;
-    if (payload.mchNo) {
-      syncGenerateOwnerQuery(payload);
-      queryPage();
+    if (blockedByLock({ appId: payload.appId, mchNo: payload.mchNo, storeNo: payload.storeNo })) {
+      // 新设备不在当前锁定范围: 不动当前页签(筛选与数据保持原样), 由用户决定是否跳转查看
+      const jumpText = payload.mchNo
+        ? $t('components.contextScope.outOfScopeJumpMch')
+        : $t('components.contextScope.outOfScopeJumpAll');
+      confirm({
+        okText: $t('components.contextScope.goView'),
+        cancelText: $t('components.contextScope.stayHere'),
+        content: `${$t('components.contextScope.outOfScope', { scope: scopeText.value })}。${jumpText}`,
+        onOk() {
+          // 新设备归属商户: 跳到该商户的上下文页签(不带门店/应用层); 库存设备无归属: 跳到全局台账;
+          // 目标页签此前已打开时让它重查, 才能看到新设备
+          return payload.mchNo
+            ? exitScope({ mchNo: payload.mchNo }, { reload: true })
+            : exitScope(undefined, { reload: true });
+        },
+      });
       return;
     }
-    if (queryForm.value.mchNo || queryForm.value.storeNo || queryForm.value.appId) {
-      delete queryForm.value.mchNo;
-      delete queryForm.value.storeNo;
-      delete queryForm.value.appId;
-      resetTabTitle();
-      clearMerchantQueryFromUrl();
-      message.info($t('payment.device.virtual.stockCreatedInfo'));
-    }
+    pageConfig.value.currentPage = 1;
+    queryForm.value.batchNo = payload.batchNo;
+    syncGenerateOwnerQuery(payload);
     queryPage();
   }
 
   /**
-   * 生成即绑定后的筛选与 URL 同步
+   * 生成即绑定后的筛选对齐
    *
-   * 商户/应用/门店筛选对齐为本次生成值(空值=全部应用/商户通用, 从筛选与 URL 移除),
-   * 保证刷新后新设备仍在当前视图可见
+   * 商户/应用/门店筛选对齐为本次生成值(空值=未分配, 从筛选移除),
+   * 保证新设备仍在当前视图可见; 页内不改 URL(一个上下文 = 一个独立页签)
    */
   function syncGenerateOwnerQuery(payload: { appId?: string; mchNo?: string; storeNo?: string }) {
-    const urlQuery: Record<string, any> = { ...route.query };
     const bindFields: Array<'appId' | 'mchNo' | 'storeNo'> = ['appId', 'mchNo', 'storeNo'];
     bindFields.forEach((field) => {
       const value = payload[field];
       if (value) {
         queryForm.value[field] = value;
-        urlQuery[field] = value;
       } else {
         delete queryForm.value[field];
-        delete urlQuery[field];
       }
     });
-    router.replace({ query: urlQuery });
   }
 
   /**
-   * 查看全部设备: 清除全部筛选与商户上下文, 回到全局虚拟设备台账
+   * 查看全部设备: 在新页签打开不带上下文的全局虚拟设备台账(已有则激活), 当前带参页签原样保留(不清筛选、不改标题、不重查)
    */
   function handleShowAllDevices() {
-    resetQuery();
-    resetTabTitle();
-    clearMerchantQueryFromUrl();
+    void exitScope();
   }
 
   /**
@@ -572,20 +556,24 @@
 
 <template>
   <div class="list-page-compact m-3 rounded-lg bg-background p-3">
-    <!-- 商户上下文提示: 查询区商户字段默认折叠, 显式告知当前筛选口径(可一键回到全局台账) -->
-    <div v-if="queryForm.mchNo" class="mb-4">
-      <a-alert type="info" show-icon>
-        <template #message>
-          {{ $t('payment.device.virtual.contextNotice', { mchName: currentMchName || queryForm.mchNo }) }}
-          <a @click="handleShowAllDevices">{{ $t('payment.device.virtual.viewAllDevices') }}</a>
-        </template>
-      </a-alert>
+    <!-- 上下文提示: 仅在带参进入(上下文键被锁定)时显示, 页内手动筛选不触发; 正文只描述锁定的主体, 锁定字段已前置, 「查看全部」在新页签打开全局台账、当前页签原样保留 -->
+    <div v-if="scopeActive" class="mb-4">
+      <ContextScopeAlert @show-all="handleShowAllDevices">
+        {{
+          $t('components.contextScope.alertBody', {
+            scope: scopeText,
+            target: $t('components.contextScope.targetVirtualDevice'),
+          })
+        }}
+      </ContextScopeAlert>
     </div>
     <a-card>
       <BQuery
+        :default-item-count="Math.max(2, lockedKeys.length)"
         :fields="queryFields"
         :merchant-loader="merchantOptionLoader"
         :query-params="queryForm"
+        :store-loader="storeOptionLoader"
         @query="queryPage"
         @reset="resetQuery"
       />

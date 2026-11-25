@@ -2,11 +2,12 @@
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
   import { computed, onMounted, ref } from 'vue';
-  import { useRoute } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
+  import { ContextScopeAlert } from '@daxpay/ui-biz/components/context-scope-alert';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+  import { useContextScope } from '@daxpay/ui-biz/hooks/useContextScope';
 
   import { TerminalDeviceApi, type TerminalDeviceResult } from '#/api/payment/device/terminal.api';
   import { MchStoreInfoApi } from '#/api/payment/merchant/store.api';
@@ -14,15 +15,12 @@
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
-  import { normalizeRouteQueryValue } from '#/hooks/useRequiredRouteQuery';
   import { useMerchantContextStore } from '#/store/merchant-context';
 
   import TerminalChannelDrawer from '../components/TerminalChannelDrawer.vue';
   import SystemTerminalEdit from './SystemTerminalEdit.vue';
 
   defineOptions({ name: 'SystemTerminalList' });
-
-  const route = useRoute();
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
@@ -47,41 +45,67 @@
   // 门店下拉(商户端由登录态隔离, 只需基础信息)
   const storeOptions = ref<{ label: string; value: string }[]>([]);
 
-  const queryFields = computed<QueryField[]>(() => [
-    {
-      type: 'string',
-      field: 'terminalNo',
-      // 终端编码
-      name: $t('payment.device.terminal.field.terminalNo'),
-      placeholder: $t('common.pleaseInput'),
+  // 门店上下文: 门店工作台跳入时锁定门店筛选并前置回显, 重置只清其他筛选项,
+  // 提示条「查看全部」是唯一退出出口(另开页签, 当前页签原样保留)。
+  // 一个上下文 = 一个独立页签 = 一个独立组件实例(菜单 query_sync=false + keep_alive=true):
+  // 页内不得改 URL, 退出上下文与新增后的跳转统一走 exitScope; 页签标题「主体名 · 菜单名」由 hook 处理, 本页不设置。
+  const scope = useContextScope({
+    routePath: '/mch/device/terminal',
+    entryKeys: ['storeNo'],
+    queryForm,
+    // 主体名称解析: 查不到(或无查看权限)时由 hook 回落为门店号
+    resolveName: {
+      // 门店名: 按门店号等值分页查询一次(后端 storeNo 为 EQ 条件); 下拉选项截断 200 条, 不复用
+      storeNo: async (storeNo) => {
+        const { data } = await MchStoreInfoApi.page({ current: 1, size: 1, storeNo });
+        return data?.records?.[0]?.storeName;
+      },
     },
-    {
-      type: 'string',
-      field: 'name',
-      // 终端名称
-      name: $t('payment.device.terminal.field.name'),
-      placeholder: $t('common.pleaseInput'),
+    reload: () => {
+      pageConfig.value.currentPage = 1;
+      queryPage();
     },
-    {
-      type: 'list',
-      field: 'storeNo',
-      // 门店
-      name: $t('payment.device.terminal.field.store'),
-      placeholder: $t('common.pleaseSelect'),
-      selectList: storeOptions.value,
-    },
-    {
-      type: 'list',
-      field: 'enable',
-      // 启用
-      name: $t('payment.device.terminal.field.enable'),
-      placeholder: $t('common.pleaseSelect'),
-      selectList: [
-        { label: $t('payment.device.terminal.enableYes'), value: true },
-        { label: $t('payment.device.terminal.enableNo'), value: false },
-      ],
-    },
-  ]);
+  });
+  // 作用域状态取成顶层绑定: ComputedRef 嵌在普通对象上不会被模板自动解包; 行为方法统一经 scope 调用
+  const { active: scopeActive, scopeText } = scope;
+
+  const queryFields = computed<QueryField[]>(() =>
+    scope.applyLock([
+      {
+        type: 'string',
+        field: 'terminalNo',
+        // 终端编码
+        name: $t('payment.device.terminal.field.terminalNo'),
+        placeholder: $t('common.pleaseInput'),
+      },
+      {
+        type: 'string',
+        field: 'name',
+        // 终端名称
+        name: $t('payment.device.terminal.field.name'),
+        placeholder: $t('common.pleaseInput'),
+      },
+      {
+        type: 'list',
+        field: 'storeNo',
+        // 门店
+        name: $t('payment.device.terminal.field.store'),
+        placeholder: $t('common.pleaseSelect'),
+        selectList: storeOptions.value,
+      },
+      {
+        type: 'list',
+        field: 'enable',
+        // 启用
+        name: $t('payment.device.terminal.field.enable'),
+        placeholder: $t('common.pleaseSelect'),
+        selectList: [
+          { label: $t('payment.device.terminal.enableYes'), value: true },
+          { label: $t('payment.device.terminal.enableNo'), value: false },
+        ],
+      },
+    ]),
+  );
 
   const pageConfig = ref({
     currentPage: 1,
@@ -109,10 +133,18 @@
       });
   }
 
+  /** 重置: 只清其他筛选项, 保留门店锁定值(退出上下文走提示条「查看全部」) */
   function resetQuery() {
-    queryForm.value = {};
+    scope.resetQuery();
     pageConfig.value.currentPage = 1;
     queryPage();
+  }
+
+  /**
+   * 查看全部: 在新页签打开不带门店参数的本页(已有则激活), 当前带参页签原样保留(不清筛选、不改标题、不重查)
+   */
+  function handleShowAll() {
+    void scope.exitScope();
   }
 
   function handlePageChange({ currentPage, pageSize }: any) {
@@ -127,6 +159,42 @@
 
   function handleEdit(row: TerminalDeviceResult) {
     editRef.value?.showEdit(row);
+  }
+
+  /**
+   * 新增/编辑终端保存成功后的列表处理
+   *
+   * 页内不改 URL(一个上下文 = 一个独立页签)。payload 带归属时按新增终端的归属处理:
+   * - 在当前锁定范围内: 清掉会挡住新终端的手动门店筛选(不动锁定值)后重查当前页签
+   * - 不在范围内(门店上下文里新增时改选了其它门店或留空): 当前页签原样不动, 弹确认框提供跳转——
+   *   跳到新终端所属门店的上下文页签, 未选门店则跳到全部终端
+   * payload 为空(编辑既有终端)时保持原行为, 直接重查
+   */
+  function handleEditOk(payload?: { storeNo?: string }) {
+    if (!payload) {
+      queryPage();
+      return;
+    }
+    const storeNo = payload.storeNo || undefined;
+    if (!scope.blockedByLock({ storeNo })) {
+      if (scope.clearManualFilters()) {
+        message.info($t('components.contextScope.manualFilterCleared'));
+      }
+      queryPage();
+      return;
+    }
+    const jumpText = storeNo
+      ? $t('components.contextScope.outOfScopeJumpStore')
+      : $t('components.contextScope.outOfScopeJumpAll');
+    confirm({
+      okText: $t('components.contextScope.goView'),
+      cancelText: $t('components.contextScope.stayHere'),
+      content: `${$t('components.contextScope.outOfScope', { scope: scopeText.value })}。${jumpText}`,
+      // 未选门店时不带上下文键(查看全部终端); 目标页签此前已打开时让它重查, 才能看到新终端
+      onOk() {
+        return scope.exitScope(storeNo ? { storeNo } : undefined, { reload: true });
+      },
+    });
   }
 
   /** 打开「关联终端」抽屉(只读查看该商户终端关联的通道终端) */
@@ -199,11 +267,7 @@
 
   onMounted(async () => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
-    // 门店工作台跳转入口带 storeNo 时预置筛选(本店终端过滤, 直达则展示当前商户全量)
-    const presetStoreNo = normalizeRouteQueryValue(route.query.storeNo);
-    if (presetStoreNo) {
-      queryForm.value.storeNo = presetStoreNo;
-    }
+    // URL 上下文(storeNo)预置已由 useContextScope 在 setup 阶段完成(锁定并回显), 这里只准备选项与首次查询
     loadStoreOptions();
     await loadMerchantInfo();
     queryPage();
@@ -212,6 +276,18 @@
 
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
+    <!-- 上下文提示: 仅在带参进入(门店被锁定)时显示, 页内手动筛选不触发; 锁定字段已前置, 「查看全部」在新页签打开, 当前页签原样保留 -->
+    <div v-if="scopeActive" class="mb-4">
+      <ContextScopeAlert @show-all="handleShowAll">
+        {{
+          $t('components.contextScope.alertBody', {
+            scope: scopeText,
+            target: $t('components.contextScope.targetTerminal'),
+          })
+        }}
+      </ContextScopeAlert>
+    </div>
+
     <a-card>
       <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
     </a-card>
@@ -345,7 +421,7 @@
       </a-card>
     </div>
 
-    <SystemTerminalEdit ref="editRef" @ok="queryPage" />
+    <SystemTerminalEdit ref="editRef" @ok="handleEditOk" />
     <TerminalChannelDrawer ref="channelRef" />
   </div>
 </template>

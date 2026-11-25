@@ -1,0 +1,20 @@
+{
+  "mch": "Peniaga",
+  "store": "Kedai",
+  "app": "Aplikasi",
+  "segment": "{label} “{value}”",
+  "scopeAlertPrefix": "Kini hanya memaparkan",
+  "showAll": "Lihat semua",
+  "outOfScope": "Objek yang baru dijana berada di luar skop penapis {scope} semasa, tab ini kekal tidak berubah",
+  "goView": "Lihat",
+  "stayHere": "Kekal di halaman ini",
+  "alertBody": "Kini hanya memaparkan {target} di bawah {scope}.",
+  "targetQrCode": "papan kod QR",
+  "targetVirtualDevice": "peranti maya",
+  "targetTerminal": "terminal",
+  "outOfScopeJumpAll": "Lihat semua data?",
+  "outOfScopeJumpMch": "Lihat senarai peniaga ini?",
+  "outOfScopeJumpStore": "Lihat senarai kedai ini?",
+  "outOfScopeJumpApp": "Lihat senarai aplikasi ini?",
+  "manualFilterCleared": "Penapis manual dikosongkan dan senarai dimuat semula mengikut operasi ini"
+}

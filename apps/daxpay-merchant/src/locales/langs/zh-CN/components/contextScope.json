@@ -1,0 +1,20 @@
+{
+  "mch": "商户",
+  "store": "门店",
+  "app": "应用",
+  "segment": "{label}「{value}」",
+  "scopeAlertPrefix": "当前仅显示",
+  "showAll": "查看全部",
+  "outOfScope": "新生成的对象不在当前{scope}的筛选范围内, 当前页签保持不变",
+  "goView": "前往查看",
+  "stayHere": "留在本页",
+  "alertBody": "当前仅显示{scope}的{target}。",
+  "targetQrCode": "码牌",
+  "targetVirtualDevice": "虚拟设备",
+  "targetTerminal": "终端",
+  "outOfScopeJumpAll": "是否前往查看全部数据？",
+  "outOfScopeJumpMch": "是否前往该商户的台账查看？",
+  "outOfScopeJumpStore": "是否前往该门店的台账查看？",
+  "outOfScopeJumpApp": "是否前往该应用的台账查看？",
+  "manualFilterCleared": "已清除手动筛选并按本次操作刷新"
+}

@@ -3,15 +3,21 @@
 
   import { $t } from '@vben/locales';
 
-  import { TerminalDeviceApi, type TerminalDeviceResult } from '#/api/payment/device/terminal.api';
+  import { type TerminalOptionItem, TerminalSelect } from '@daxpay/ui-biz/components/terminal-select';
+
+  import {
+    TerminalDeviceApi,
+    type TerminalDeviceResult,
+    terminalOptionLoader,
+  } from '#/api/payment/device/terminal.api';
   import { useMessage } from '#/hooks/useMessage';
 
   /**
    * 门店默认终端设置弹窗(门店详情工作台「默认设置」组)
    *
-   * 与本店默认支付应用同款形态: 下拉单选 + 允许清空(留空=清除默认标记, 等价取消默认)。
-   * 候选仅列本店已绑定且启用的商户终端; 默认终端同门店唯一由后端 set-default 先清后设保证;
-   * 当前默认若已停用则不出现在选项中, 但仍可经清空选择清除其默认标记。
+   * 与本店默认支付应用同款形态: 下拉选择 + 允许清空(留空=清除默认标记, 等价取消默认)。
+   * 默认终端同门店唯一由后端 set-default 先清后设保证; 停用终端也可设为默认(选项标注),
+   * 但收银回落只认启用的默认终端。
    */
   defineOptions({ name: 'StoreTerminalDefaultModal' });
 
@@ -26,22 +32,28 @@
   const mchNo = ref('');
   const storeNo = ref('');
   const storeName = ref('');
-  // 空(null, 下拉清空) = 清除本店默认终端标记
-  const selectedId = ref<null | string>();
+  // 空(undefined, 下拉清空) = 清除本店默认终端标记
+  const selectedId = ref<string | undefined>();
   const terminals = ref<TerminalDeviceResult[]>([]);
 
-  /** 本店当前默认终端(含停用, 用于取消默认; 停用项不进下拉选项) */
+  /** 本店当前默认终端(含停用, 用于取消默认与 id 口径回显) */
   const currentDefault = computed(() => terminals.value.find((item) => item.defaultTerminal));
 
-  /** 下拉选项: 本店已绑定且启用的终端(名称 + 终端号) */
-  const terminalOptions = computed(() =>
-    terminals.value
-      .filter((item) => item.enable !== false)
-      .map((item) => ({
-        label: `${item.name || item.terminalNo}（${item.terminalNo}）`,
-        value: item.id!,
-      })),
-  );
+  /** 当前默认终端(供 id 口径回显: 停用终端也能显示名称与终端号) */
+  const defaultTerminalPreset = computed<TerminalOptionItem | undefined>(() => {
+    const current = currentDefault.value;
+    if (!current) {
+      return undefined;
+    }
+    return {
+      defaultTerminal: current.defaultTerminal,
+      enable: current.enable,
+      id: current.id ?? undefined,
+      name: current.name,
+      storeNo: current.storeNo,
+      terminalNo: current.terminalNo || '',
+    };
+  });
 
   /** 弹窗标题(带门店名后缀) */
   const modalTitle = computed(() =>
@@ -63,9 +75,9 @@
         storeNo: storeNo.value,
       });
       terminals.value = data?.records || [];
-      // 回显当前默认(停用的默认不在选项中, 显示为未选)
+      // 回显当前默认(停用的默认也照常回显, 选项带停用标记)
       const current = terminals.value.find((item) => item.defaultTerminal);
-      selectedId.value = current && current.enable !== false && current.id ? String(current.id) : '';
+      selectedId.value = current?.id ? String(current.id) : undefined;
     } finally {
       loading.value = false;
     }
@@ -81,7 +93,7 @@
     storeNo.value = ctx.storeNo;
     storeName.value = ctx.storeName || '';
     terminals.value = [];
-    selectedId.value = null;
+    selectedId.value = undefined;
     visible.value = true;
     await loadTerminals();
   }
@@ -137,11 +149,15 @@
         :message="$t('payment.merchant.store.workbench.defaultTerminalEmpty')"
       />
       <template v-else>
-        <a-select
-          v-model:value="selectedId"
-          :options="terminalOptions"
-          allow-clear
+        <TerminalSelect
+          v-model="selectedId"
+          :include-disabled="true"
+          :loader="terminalOptionLoader"
+          :mch-no="mchNo"
+          :preset="defaultTerminalPreset"
+          :store-no="storeNo"
           :placeholder="$t('payment.merchant.store.workbench.defaultTerminalPlaceholder')"
+          value-key="id"
           style="width: 100%"
         />
         <div class="mt-2 text-xs text-muted-foreground">

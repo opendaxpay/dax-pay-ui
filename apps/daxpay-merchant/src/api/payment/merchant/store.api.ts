@@ -1,3 +1,5 @@
+import type { StoreOptionItem, StoreOptionLoader, StoreOptionQuery } from '@daxpay/ui-biz/components/store-select';
+
 import type { BaseEntity, PageResult, Result } from '#/types/web';
 
 import { defHttp } from '#/api/request';
@@ -13,6 +15,15 @@ export const MchStoreInfoApi = {
     params: MchStoreInfoQuery & { current?: number; size?: number },
   ): Promise<Result<PageResult<MchStoreInfoResult>>> {
     return defHttp.get({ url: '/mch/store/page', params });
+  },
+
+  /**
+   * 门店下拉选项(选择器远程搜索用; 商户号由后端取登录态上下文)
+   *
+   * silentError: 选择器为辅助控件, 权限不足或网络异常由前端降级为空列表, 不弹全局提示
+   */
+  options(params: StoreOptionQuery): Promise<Result<PageResult<StoreOptionResult>>> {
+    return defHttp.get({ url: '/mch/store/options', params, silentError: true });
   },
 
   /**
@@ -184,3 +195,26 @@ export interface StoreOverviewResult {
   /** 本店默认终端是否启用(未设置为 null) */
   defaultTerminalEnable?: boolean | null;
 }
+
+/** 门店下拉选项(精简结构, 仅选择器展示所需字段) */
+export interface StoreOptionResult {
+  /** 门店号 */
+  storeNo: string;
+  /** 门店名称 */
+  storeName?: string;
+  /** 所属商户号 */
+  mchNo?: string;
+  /** 状态 enable / disabled */
+  status?: string;
+}
+
+/** 商户端门店选择器数据加载器(远程搜索; 默认仅启用, 查询场景由组件传 includeDisabled) */
+export const storeOptionLoader: StoreOptionLoader = async (query) => {
+  const { data } = await MchStoreInfoApi.options({
+    includeDisabled: query.includeDisabled === true,
+    keyword: query.keyword || undefined,
+    limit: query.limit ?? 20,
+  });
+  const records: StoreOptionItem[] = data?.records ?? [];
+  return { records, total: Number(data?.total) || 0 };
+};

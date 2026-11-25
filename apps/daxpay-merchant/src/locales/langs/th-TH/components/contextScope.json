@@ -1,0 +1,20 @@
+{
+  "mch": "ร้านค้า",
+  "store": "สาขา",
+  "app": "แอป",
+  "segment": "{label} “{value}”",
+  "scopeAlertPrefix": "กำลังแสดงเฉพาะ",
+  "showAll": "ดูทั้งหมด",
+  "outOfScope": "รายการที่สร้างใหม่ไม่อยู่ในขอบเขตตัวกรองของ{scope}ปัจจุบัน แท็บนี้จึงไม่เปลี่ยนแปลง",
+  "goView": "ไปดู",
+  "stayHere": "อยู่ที่หน้านี้",
+  "alertBody": "กำลังแสดงเฉพาะ{target}ของ{scope}.",
+  "targetQrCode": "ป้ายคิวอาร์โค้ด",
+  "targetVirtualDevice": "อุปกรณ์เสมือน",
+  "targetTerminal": "เครื่องปลายทาง",
+  "outOfScopeJumpAll": "ไปดูข้อมูลทั้งหมดหรือไม่?",
+  "outOfScopeJumpMch": "ไปดูรายการของร้านค้านี้หรือไม่?",
+  "outOfScopeJumpStore": "ไปดูรายการของสาขานี้หรือไม่?",
+  "outOfScopeJumpApp": "ไปดูรายการของแอปนี้หรือไม่?",
+  "manualFilterCleared": "ล้างตัวกรองที่กรอกเองแล้วและโหลดใหม่ตามการดำเนินการนี้"
+}

@@ -456,15 +456,16 @@ export const useTabbarStore = defineStore('core-tabbar', {
       }
 
       const { currentRoute } = router;
-      const { name } = currentRoute.value;
+      // 按实例名排除: 同一路由开着多个页签时只清除当前页签的缓存, 其它页签实例的缓存保留
+      const cacheName = getTabCacheName(currentRoute.value);
 
-      this.excludeCachedTabs.add(name as string);
+      this.excludeCachedTabs.add(cacheName);
       this.renderRouteView = false;
       startProgress();
 
       await new Promise((resolve) => setTimeout(resolve, 200));
 
-      this.excludeCachedTabs.delete(name as string);
+      this.excludeCachedTabs.delete(cacheName);
       this.renderRouteView = true;
       stopProgress();
     },
@@ -599,14 +600,16 @@ export const useTabbarStore = defineStore('core-tabbar', {
         if (!keepAlive) {
           continue;
         }
+        // 路由链上页面路由自身的缓存名统一由下面的 getTabCacheName 决定, 这里只收中间层(嵌套的父级);
+        // 否则同一路由的带参页签会把裸路由名带进名单, 无参页签(缓存名即裸路由名)关闭后清不掉
         (tab.matched || []).forEach((t, i) => {
-          if (i > 0) {
+          if (i > 0 && t.name !== tab.name) {
             cacheMap.add(t.name as string);
           }
         });
 
-        const name = tab.name as string;
-        cacheMap.add(name);
+        // 同一路由按 query 开多个页签时用实例名, 关闭页签才能精确清除该实例的缓存
+        cacheMap.add(getTabCacheName(tab));
       }
       this.cachedTabs = cacheMap;
     },
@@ -810,6 +813,21 @@ function getTabKeyFromTab(tab: TabDefinition): string {
 }
 
 /**
+ * 页签实例在 keep-alive 缓存名单里使用的名字
+ *
+ * 缓存名单按组件名匹配。页签 key 等于 path(单页签菜单, 或不带参数的页签)时沿用路由名, 行为与原先一致;
+ * 同一路由按 query 开多个页签时(页签 key 不等于 path), 各实例用「路由名@@页签 key」区分——
+ * 只用路由名的话, 关闭其中一个页签时路由名仍在名单里, 被关实例的缓存不会被清除, 重新打开会复活旧实例
+ *
+ * @param tab 页签对象或当前路由
+ */
+function getTabCacheName(tab: TabDefinition): string {
+  const name = tab.name as string;
+  const key = getTabKeyFromTab(tab);
+  return key === tab.path ? name : `${name}@@${key}`;
+}
+
+/**
  * 比较两个tab是否相等
  * @param a
  * @param b
@@ -827,4 +845,4 @@ function routeToTab(route: RouteRecordNormalized) {
   } as TabDefinition;
 }
 
-export { getTabKey };
+export { getTabCacheName, getTabKey };

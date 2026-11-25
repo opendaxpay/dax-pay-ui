@@ -1,0 +1,19 @@
+{
+  "mch": "가맹점",
+  "store": "매장",
+  "app": "앱",
+  "segment": "{label} “{value}”",
+  "scopeAlertPrefix": "현재 표시 중인",
+  "showAll": "전체 보기",
+  "outOfScope": "새로 생성된 데이터가 현재 {scope}의 필터 범위에 없어 이 탭은 그대로 유지됩니다",
+  "goView": "보러 가기",
+  "stayHere": "이 페이지에 머무르기",
+  "alertBody": "현재 {scope}의 {target}만 표시 중입니다.",
+  "targetQrCode": "QR 코드 플레이트",
+  "targetVirtualDevice": "가상 기기",
+  "targetTerminal": "단말기",
+  "outOfScopeJumpAll": "전체 데이터를 보시겠습니까?",
+  "outOfScopeJumpMch": "해당 가맹점의 목록을 보시겠습니까?",
+  "outOfScopeJumpStore": "해당 매장의 목록을 보시겠습니까?",
+  "manualFilterCleared": "수동 필터를 지우고 이번 작업 기준으로 새로고침했습니다"
+}

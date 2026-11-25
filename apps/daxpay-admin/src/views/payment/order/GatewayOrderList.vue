@@ -1,9 +1,7 @@
 <script lang="ts" setup>
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
-  import type { LabelValue } from '#/types/web';
-
-  import { computed, onMounted, ref, watch } from 'vue';
+  import { computed, onMounted, ref } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
@@ -14,7 +12,7 @@
   import { buildExportFileName, confirmExport } from '@daxpay/ui-biz/utils/export-download';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
-  import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
+  import { appOptionLoader } from '#/api/payment/merchant/mch-app-info.api';
   import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { OrderCloseApi } from '#/api/payment/order/close.api';
   import {
@@ -22,7 +20,7 @@
     type GatewayOrderQuery,
     type GatewayOrderResult,
   } from '#/api/payment/order/gateway-order.api';
-  import { BQuery, type QueryField } from '#/components/query';
+  import { APP, BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { productI18nMap, productNameMap } from '#/enums/payment';
   import { usePermission } from '#/hooks/usePermission';
@@ -96,9 +94,6 @@
     })),
   );
 
-  // 应用下拉(级联: 跟随商户)
-  const appOptions = ref<LabelValue[]>([]);
-
   const queryFields = computed<QueryField[]>(() => [
     {
       type: 'string',
@@ -119,10 +114,11 @@
       name: $t('payment.order.field.merchant'),
     },
     {
-      type: 'list',
+      type: APP,
       field: 'appId',
       name: $t('payment.order.field.app'),
-      selectList: appOptions.value,
+      appMchNo: queryForm.value.mchNo,
+      disabled: !queryForm.value.mchNo,
     },
     {
       type: 'list',
@@ -230,23 +226,6 @@
     onSuccess: queryPage,
   });
 
-  // 商户变更: 清空应用, 重载应用下拉
-  watch(
-    () => queryForm.value.mchNo,
-    (mchNo) => {
-      queryForm.value.appId = undefined;
-      appOptions.value = [];
-      if (!mchNo) return;
-      MchAppInfoApi.enableList(mchNo, true).then(({ data }) => {
-        appOptions.value =
-          data?.map((item) => ({
-            label: item.appName ? `${item.appName} (${item.appId})` : (item.appId ?? ''),
-            value: item.appId ?? '',
-          })) ?? [];
-      });
-    },
-  );
-
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
     // 支付订单列表「订单明细」下钻: 按路由携带的业务单号预填查询
@@ -262,6 +241,7 @@
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
       <BQuery
+        :app-loader="appOptionLoader"
         :fields="queryFields"
         :merchant-loader="merchantOptionLoader"
         :query-params="queryForm"

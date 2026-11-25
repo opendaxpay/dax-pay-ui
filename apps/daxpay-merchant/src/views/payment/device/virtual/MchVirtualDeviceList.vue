@@ -4,23 +4,24 @@
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
   import { computed, onMounted, ref } from 'vue';
-  import { useRoute } from 'vue-router';
 
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { ContextScopeAlert } from '@daxpay/ui-biz/components/context-scope-alert';
   import { DeviceTestDialog } from '@daxpay/ui-biz/components/device-test';
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+  import { useContextScope } from '@daxpay/ui-biz/hooks/useContextScope';
   import { confirmExport } from '@daxpay/ui-biz/utils/export-download';
 
   import { VirtualDeviceApi, type VirtualDeviceResult } from '#/api/payment/device/virtual.api';
-  import { MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
-  import { MchStoreInfoApi } from '#/api/payment/merchant/store.api';
+  import { appOptionLoader, MchAppInfoApi } from '#/api/payment/merchant/mch-app-info.api';
+  import { MchStoreInfoApi, storeOptionLoader } from '#/api/payment/merchant/store.api';
   import { QrCode } from '#/components/qrcode';
-  import { BQuery, type QueryField } from '#/components/query';
+  import { APP, BQuery, type QueryField, STORE } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
@@ -38,7 +39,6 @@
 
   // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
   const actionColumnWidth = useActionColumnWidth(200);
-  const route = useRoute();
 
   const loading = ref(false);
   // 导出中标记(服务端为内存生成, 期间禁用按钮防重复提交)
@@ -57,46 +57,81 @@
   // 下拉选项(应用/门店仅展示基础信息, 商户号由登录态隔离)
   const appOptions = ref<{ label: string; value: string }[]>([]);
   const storeOptions = ref<{ label: string; value: string }[]>([]);
+  // 商户默认应用/门店: 绑定与认领弹窗的预填来源
+  // 归属为强制维度(未分配即不参与播报), 预填只做界面默认值, 不做服务端回落
+  const defaultAppId = ref('');
+  const defaultStoreNo = ref('');
+  // 下拉数据是否已就绪(绑定弹窗据此决定是否补拉, 避免预填落空)
+  const optionsLoaded = ref(false);
 
   const queryForm = ref<Record<string, any>>({});
 
+  // 上下文作用域: URL 带入 appId/storeNo 时锁定带入层并前置回显(应用与门店为平行维度, 带入哪层锁哪层, 另一层保持可选),
+  // 重置只清可选筛选项, 提示条「查看全部」是唯一退出出口(另开页签, 当前页签原样保留)。
+  // 一个上下文 = 一个独立页签 = 一个独立组件实例(菜单 query_sync=false + keep_alive=true):
+  // 页内不得改 URL, 退出上下文与绑定后的跳转统一走 exitScope; 页签标题「主体名 · 菜单名」由 hook 处理, 本页不设置。
+  const scope = useContextScope({
+    routePath: '/mch/device/virtual',
+    entryKeys: ['appId', 'storeNo'],
+    queryForm,
+    // 主体名称解析: 查不到(或无查看权限)时由 hook 回落为编号
+    resolveName: {
+      // 应用名: 复用商户应用的按应用号查询接口
+      appId: async (appId) => {
+        const { data } = await MchAppInfoApi.getByAppId(appId);
+        return data?.appName;
+      },
+      // 门店名: 按门店号等值分页查询一次(后端 storeNo 为 EQ 条件); 下拉选项截断 200 条, 不复用
+      storeNo: async (storeNo) => {
+        const { data } = await MchStoreInfoApi.page({ current: 1, size: 1, storeNo });
+        return data?.records?.[0]?.storeName;
+      },
+    },
+    reload: () => {
+      pageConfig.value.currentPage = 1;
+      queryPage();
+    },
+  });
+  // 作用域状态取成顶层绑定: ComputedRef 嵌在普通对象上不会被模板自动解包; 行为方法统一经 scope 调用
+  const { active: scopeActive, scopeText } = scope;
+
   // 查询字段(设备号/应用/门店/启用状态)
-  const queryFields = computed<QueryField[]>(() => [
-    {
-      type: 'string',
-      field: 'deviceNo',
-      // 设备号
-      name: $t('payment.device.virtual.field.deviceNo'),
-      placeholder: $t('common.pleaseInput'),
-    },
-    {
-      type: 'list',
-      field: 'appId',
-      // 应用
-      name: $t('payment.device.virtual.field.app'),
-      placeholder: $t('common.pleaseSelect'),
-      selectList: appOptions.value,
-    },
-    {
-      type: 'list',
-      field: 'storeNo',
-      // 门店
-      name: $t('payment.device.virtual.field.store'),
-      placeholder: $t('common.pleaseSelect'),
-      selectList: storeOptions.value,
-    },
-    {
-      type: 'list',
-      field: 'enable',
-      // 状态
-      name: $t('payment.device.virtual.field.enable'),
-      placeholder: $t('common.pleaseSelect'),
-      selectList: [
-        { label: $t('common.enable'), value: true },
-        { label: $t('common.disable'), value: false },
-      ],
-    },
-  ]);
+  const queryFields = computed<QueryField[]>(() =>
+    scope.applyLock([
+      {
+        type: 'string',
+        field: 'deviceNo',
+        // 设备号
+        name: $t('payment.device.virtual.field.deviceNo'),
+        placeholder: $t('common.pleaseInput'),
+      },
+      {
+        type: APP,
+        field: 'appId',
+        // 应用
+        name: $t('payment.device.virtual.field.app'),
+        placeholder: $t('common.pleaseSelect'),
+      },
+      {
+        type: STORE,
+        field: 'storeNo',
+        // 门店
+        name: $t('payment.device.virtual.field.store'),
+        placeholder: $t('common.pleaseSelect'),
+      },
+      {
+        type: 'list',
+        field: 'enable',
+        // 状态
+        name: $t('payment.device.virtual.field.enable'),
+        placeholder: $t('common.pleaseSelect'),
+        selectList: [
+          { label: $t('common.enable'), value: true },
+          { label: $t('common.disable'), value: false },
+        ],
+      },
+    ]),
+  );
 
   const pageConfig = ref({
     currentPage: 1,
@@ -108,19 +143,30 @@
 
   /**
    * 加载应用/门店下拉(商户端由登录态隔离, 无需传 mchNo)
+   *
+   * 同时记录默认应用/默认门店作为绑定预填值: 只认 defaultApp/defaultStore 标记,
+   * 无标记(或默认项未启用)时保持空值, 不猜"第一个", 避免把错误归属当默认。
+   * 返回 Promise 供绑定弹窗在数据未就绪时补拉, 保证预填不落空。
    */
   function loadSelectOptions() {
-    MchAppInfoApi.enableList().then(({ data }) => {
-      appOptions.value = (data || []).map((item) => ({
+    const appTask = MchAppInfoApi.enableList().then(({ data }) => {
+      const list = data || [];
+      appOptions.value = list.map((item) => ({
         label: item.appName ? `${item.appName} (${item.appId})` : item.appId!,
         value: item.appId!,
       }));
+      defaultAppId.value = list.find((item) => item.defaultApp)?.appId || '';
     });
-    MchStoreInfoApi.page({ current: 1, size: 200 }).then(({ data }) => {
-      storeOptions.value = (data?.records || []).map((item) => ({
+    const storeTask = MchStoreInfoApi.page({ current: 1, size: 200 }).then(({ data }) => {
+      const list = data?.records || [];
+      storeOptions.value = list.map((item) => ({
         label: item.storeName ? `${item.storeName} (${item.storeNo})` : item.storeNo!,
         value: item.storeNo!,
       }));
+      defaultStoreNo.value = list.find((item) => item.defaultStore)?.storeNo || '';
+    });
+    return Promise.all([appTask, storeTask]).finally(() => {
+      optionsLoaded.value = true;
     });
   }
 
@@ -147,10 +193,18 @@
       });
   }
 
+  /** 重置: 只清其他筛选项, 保留上下文锁定值(退出上下文走提示条「查看全部」) */
   function resetQuery() {
-    queryForm.value = {};
+    scope.resetQuery();
     pageConfig.value.currentPage = 1;
     queryPage();
+  }
+
+  /**
+   * 查看全部: 在新页签打开不带上下文参数的本页(已有则激活), 当前带参页签原样保留(不清筛选、不改标题、不重查)
+   */
+  function handleShowAll() {
+    void scope.exitScope();
   }
 
   function handlePageChange({ currentPage, pageSize }: any) {
@@ -258,17 +312,22 @@
     }
     configSaving.value = true;
     try {
-      // 应用归属变化: 空值即「全部应用」
+      // 应用归属变化: 空值即未分配(该设备不接收任何应用的播报)
       const appId = configForm.value.appId || undefined;
       if (appId !== originalAppId.value) {
         await VirtualDeviceApi.bindApp({ id, appId });
       }
-      // 门店归属变化: 空值走解绑(未分配, 不参与播报/打印)
+      // 门店归属变化: 空值走解绑(未分配, 不接收任何门店的订单)
       const storeNo = configForm.value.storeNo || undefined;
       if (storeNo !== originalStoreNo.value) {
         await (storeNo ? VirtualDeviceApi.bindStore({ id, storeNo }) : VirtualDeviceApi.unbindStore(id));
       }
-      message.success($t('common.saveSuccess'));
+      // 归属未齐即静默: 明确提示, 避免用户把"不播报"当成设备故障
+      if (!appId || !storeNo) {
+        message.warning($t('payment.device.virtual.unassignedSilent'));
+      } else {
+        message.success($t('common.saveSuccess'));
+      }
       configVisible.value = false;
       queryPage();
     } finally {
@@ -320,30 +379,38 @@
   const batchForm = ref<{ appId?: string; storeNo?: string }>({});
 
   /**
-   * 批量绑定应用(空=全部应用)
+   * 批量绑定应用(预填默认应用; 清空即置为未分配, 设备停止播报)
    */
-  function handleBatchBindApp() {
+  async function handleBatchBindApp() {
     const ids = getSelectedIds();
     if (!ids) {
       return;
     }
+    // 下拉未就绪时补拉, 保证默认应用能预填
+    if (!optionsLoaded.value) {
+      await loadSelectOptions().catch(() => undefined);
+    }
     batchMode.value = 'app';
     batchIds.value = ids;
-    batchForm.value = {};
+    batchForm.value = { appId: defaultAppId.value || undefined };
     batchVisible.value = true;
   }
 
   /**
-   * 批量绑定门店
+   * 批量绑定门店(预填默认门店; 清空即置为未分配, 设备停止播报)
    */
-  function handleBatchBindStore() {
+  async function handleBatchBindStore() {
     const ids = getSelectedIds();
     if (!ids) {
       return;
     }
+    // 下拉未就绪时补拉, 保证默认门店能预填
+    if (!optionsLoaded.value) {
+      await loadSelectOptions().catch(() => undefined);
+    }
     batchMode.value = 'store';
     batchIds.value = ids;
-    batchForm.value = {};
+    batchForm.value = { storeNo: defaultStoreNo.value || undefined };
     batchVisible.value = true;
   }
 
@@ -374,13 +441,18 @@
   async function handleBatchSave() {
     batchSaving.value = true;
     try {
-      // 空应用号即全部应用; 门店号已在提交前校验必选
+      // 空应用号/门店号即置为未分配: 该批设备随即停止播报
       const request =
         batchMode.value === 'app'
           ? VirtualDeviceApi.bindAppBatch({ ids: batchIds.value, appId: batchForm.value.appId || undefined })
           : VirtualDeviceApi.bindStoreBatch({ ids: batchIds.value, storeNo: batchForm.value.storeNo || undefined });
       await request;
-      message.success($t('common.operationSuccess'));
+      const unassigned = batchMode.value === 'app' ? !batchForm.value.appId : !batchForm.value.storeNo;
+      if (unassigned) {
+        message.warning($t('payment.device.virtual.unassignedSilent'));
+      } else {
+        message.success($t('common.operationSuccess'));
+      }
       batchVisible.value = false;
       queryPage();
     } finally {
@@ -457,6 +529,102 @@
     } catch {
       message.error($t('common.copyFail'));
     }
+  }
+
+  // ===== 认领设备弹窗(平台库存设备 → 当前商户) =====
+  const claimVisible = ref(false);
+  const claimSaving = ref(false);
+  const claimForm = ref<{ appId?: string; deviceNo?: string; storeNo?: string }>({});
+
+  /**
+   * 打开认领弹窗(重置表单并预填归属)
+   *
+   * 归属为强制维度, 不预填会绑完即静默; 上下文锁定/已筛选的应用/门店优先预填, 否则用商户默认应用/门店,
+   * 用户可清空, 清空即保持未分配。
+   */
+  async function handleClaimOpen() {
+    // 下拉数据未就绪时补拉一次, 保证默认应用/门店能预填(失败则留空, 用户手动选)
+    if (!optionsLoaded.value) {
+      await loadSelectOptions().catch(() => undefined);
+    }
+    claimForm.value = {
+      appId: queryForm.value.appId || defaultAppId.value || undefined,
+      storeNo: queryForm.value.storeNo || defaultStoreNo.value || undefined,
+    };
+    claimVisible.value = true;
+  }
+
+  /**
+   * 提交认领: 设备号必填, 应用/门店可空(空=未分配, 该设备不参与播报)
+   *
+   * 成功后的列表处理见 handleClaimSuccess, 归属取弹窗实际提交的应用/门店值。
+   */
+  async function handleClaim() {
+    const deviceNo = claimForm.value.deviceNo?.trim();
+    if (!deviceNo) {
+      message.warning($t('payment.device.virtual.claimRequired'));
+      return;
+    }
+    // 归属取弹窗实际提交的值: 判定与提交共用同一份, 避免口径不一
+    const owner = {
+      appId: claimForm.value.appId || undefined,
+      storeNo: claimForm.value.storeNo || undefined,
+    };
+    claimSaving.value = true;
+    try {
+      await VirtualDeviceApi.claim({ deviceNo, appId: owner.appId, storeNo: owner.storeNo });
+      if (!owner.appId || !owner.storeNo) {
+        message.warning($t('payment.device.virtual.unassignedSilent'));
+      } else {
+        message.success($t('payment.device.virtual.claimSuccess'));
+      }
+      claimVisible.value = false;
+      handleClaimSuccess(owner);
+    } finally {
+      claimSaving.value = false;
+    }
+  }
+
+  /**
+   * 绑定成功后的列表处理: 按新设备是否落在当前锁定范围分两种处理
+   *
+   * 页内不改 URL(一个上下文 = 一个独立页签):
+   * - 在范围内: 清掉会挡住新设备的手动归属筛选(应用/门店, 不动锁定值)后重查当前页签
+   * - 不在范围内(如门店上下文里绑定时改选了其它门店或留空): 当前页签原样不动, 弹确认框提供跳转——
+   *   跳到新设备所属的那层上下文页签(只带它有值的归属键); 应用与门店均未分配时跳到全部设备(均由 exitScope 在新页签打开)
+   */
+  function handleClaimSuccess(owner: Record<string, string | undefined>) {
+    if (!scope.blockedByLock(owner)) {
+      if (scope.clearManualFilters()) {
+        message.info($t('components.contextScope.manualFilterCleared'));
+      }
+      queryPage();
+      return;
+    }
+    // 新设备的归属目标: 只带有值的归属键
+    const target: Record<string, string> = {};
+    if (owner.appId) {
+      target.appId = owner.appId;
+    }
+    if (owner.storeNo) {
+      target.storeNo = owner.storeNo;
+    }
+    const hasOwner = Object.keys(target).length > 0;
+    // 跳转提示按最深一层归属取词条(门店 > 应用 > 查看全部)
+    const jumpText = owner.storeNo
+      ? $t('components.contextScope.outOfScopeJumpStore')
+      : owner.appId
+        ? $t('components.contextScope.outOfScopeJumpApp')
+        : $t('components.contextScope.outOfScopeJumpAll');
+    confirm({
+      okText: $t('components.contextScope.goView'),
+      cancelText: $t('components.contextScope.stayHere'),
+      content: `${$t('components.contextScope.outOfScope', { scope: scopeText.value })}。${jumpText}`,
+      // 应用与门店均未分配时不带上下文键(查看全部设备); 目标页签此前已打开时让它重查, 才能看到新设备
+      onOk() {
+        return scope.exitScope(hasOwner ? target : undefined, { reload: true });
+      },
+    });
   }
 
   // ===== 设备操作 =====
@@ -588,10 +756,7 @@
 
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
-    // URL 携带 storeNo 时预置门店筛选(门店工作台跳转带入; 门店下拉异步加载后回显名称)
-    if (route.query.storeNo) {
-      queryForm.value.storeNo = String(route.query.storeNo);
-    }
+    // URL 上下文(appId/storeNo)预置已由 useContextScope 在 setup 阶段完成(锁定并回显), 这里只发起首次查询
     loadSelectOptions();
     queryPage();
   });
@@ -599,11 +764,25 @@
 
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
+    <!-- 上下文提示: 仅在带参进入(应用/门店被锁定)时显示, 页内手动筛选不触发; 锁定字段已前置, 「查看全部」在新页签打开, 当前页签原样保留 -->
+    <div v-if="scopeActive" class="mb-4">
+      <ContextScopeAlert @show-all="handleShowAll">
+        {{
+          $t('components.contextScope.alertBody', {
+            scope: scopeText,
+            target: $t('components.contextScope.targetVirtualDevice'),
+          })
+        }}
+      </ContextScopeAlert>
+    </div>
+
     <a-card>
       <BQuery
+        :app-loader="appOptionLoader"
+        :default-item-count="4"
         :fields="queryFields"
         :query-params="queryForm"
-        :default-item-count="4"
+        :store-loader="storeOptionLoader"
         @query="queryPage"
         @reset="resetQuery"
       />
@@ -614,6 +793,10 @@
         <vxe-toolbar ref="xToolbar" custom refresh :refresh-options="{ queryMethod: queryPage }">
           <template #buttons>
             <a-space>
+              <!-- 绑定设备: 平台库存设备按设备号认领到当前商户名下 -->
+              <a-button v-if="hasPermission(PermCodes.Device.Virtual.MANAGE)" type="primary" @click="handleClaimOpen">
+                {{ $t('payment.device.virtual.claim') }}
+              </a-button>
               <!-- 批量操作: 绑定应用/绑定门店/解绑门店(无权限或无勾选时禁用) -->
               <a-dropdown
                 :disabled="!hasPermission(PermCodes.Device.Virtual.MANAGE) || selectedRows.length === 0"
@@ -652,8 +835,8 @@
           <vxe-column field="appId" :title="$t('payment.device.virtual.column.app')" :min-width="150">
             <template #default="{ row }">
               <span v-if="row.appId">{{ row.appName || row.appId }}</span>
-              <!-- 空应用号表示全部应用 -->
-              <span v-else class="text-muted-foreground">{{ $t('payment.device.virtual.allApps') }}</span>
+              <!-- 空应用号表示未分配(该设备不参与播报) -->
+              <span v-else class="text-muted-foreground">{{ $t('payment.device.virtual.unassigned') }}</span>
             </template>
           </vxe-column>
           <vxe-column field="storeNo" :title="$t('payment.device.virtual.column.store')" :min-width="150">
@@ -749,12 +932,12 @@
             <a-select
               v-model:value="configForm.appId"
               :options="appOptions"
-              :placeholder="$t('payment.device.virtual.allApps')"
+              :placeholder="$t('payment.device.virtual.unassigned')"
               allow-clear
               show-search
               option-filter-prop="label"
             />
-            <!-- 留空表示全部应用 -->
+            <!-- 未选择应用即未分配, 该设备不参与播报 -->
             <div class="mt-1 text-xs text-muted-foreground">{{ $t('payment.device.virtual.config.appHint') }}</div>
           </a-form-item>
           <a-form-item :label="$t('payment.device.virtual.column.store')">
@@ -766,7 +949,7 @@
               show-search
               option-filter-prop="label"
             />
-            <!-- 未分配门店将不参与播报/打印 -->
+            <!-- 未选择门店即未分配, 该设备不接收任何门店订单 -->
             <div class="mt-1 text-xs text-muted-foreground">{{ $t('payment.device.virtual.config.storeHint') }}</div>
           </a-form-item>
         </a-form>
@@ -825,12 +1008,12 @@
           <a-select
             v-model:value="batchForm.appId"
             :options="appOptions"
-            :placeholder="$t('payment.device.virtual.allApps')"
+            :placeholder="$t('payment.device.virtual.unassigned')"
             allow-clear
             show-search
             option-filter-prop="label"
           />
-          <!-- 留空表示全部应用 -->
+          <!-- 未选择应用即未分配, 该设备不参与播报 -->
           <div class="mt-1 text-xs text-muted-foreground">{{ $t('payment.device.virtual.config.appHint') }}</div>
         </a-form-item>
         <a-form-item v-else :label="$t('payment.device.virtual.field.store')">
@@ -842,6 +1025,55 @@
             option-filter-prop="label"
           />
           <!-- 解绑门店请走「解绑门店」操作 -->
+          <div class="mt-1 text-xs text-muted-foreground">{{ $t('payment.device.virtual.config.storeHint') }}</div>
+        </a-form-item>
+      </a-form>
+    </a-modal>
+
+    <!-- 绑定设备弹窗: 输入/粘贴设备号, 把平台库存设备认领到当前商户; 应用与门店可选 -->
+    <a-modal
+      v-model:open="claimVisible"
+      :title="$t('payment.device.virtual.claimTitle')"
+      :width="520"
+      :destroy-on-hidden="true"
+      :confirm-loading="claimSaving"
+      :ok-button-props="{ disabled: !claimForm.deviceNo?.trim() }"
+      @ok="handleClaim"
+    >
+      <a-form layout="vertical" class="form-compact">
+        <a-form-item :label="$t('payment.device.virtual.column.device')" required>
+          <a-input
+            v-model:value="claimForm.deviceNo"
+            :maxlength="120"
+            :placeholder="$t('payment.device.virtual.claimDeviceNoPlaceholder')"
+            allow-clear
+            @press-enter="handleClaim"
+          />
+          <!-- 设备号在设备 APP 上显示, 也可直接粘贴激活二维码内容 -->
+          <div class="mt-1 text-xs text-muted-foreground">{{ $t('payment.device.virtual.claimTip') }}</div>
+        </a-form-item>
+        <a-form-item :label="$t('payment.device.virtual.field.app')">
+          <a-select
+            v-model:value="claimForm.appId"
+            :options="appOptions"
+            :placeholder="$t('payment.device.virtual.unassigned')"
+            allow-clear
+            show-search
+            option-filter-prop="label"
+          />
+          <!-- 未选择应用即未分配, 该设备不参与播报 -->
+          <div class="mt-1 text-xs text-muted-foreground">{{ $t('payment.device.virtual.config.appHint') }}</div>
+        </a-form-item>
+        <a-form-item :label="$t('payment.device.virtual.field.store')">
+          <a-select
+            v-model:value="claimForm.storeNo"
+            :options="storeOptions"
+            :placeholder="$t('payment.device.virtual.unassigned')"
+            allow-clear
+            show-search
+            option-filter-prop="label"
+          />
+          <!-- 未选择门店即未分配, 该设备不接收任何门店订单 -->
           <div class="mt-1 text-xs text-muted-foreground">{{ $t('payment.device.virtual.config.storeHint') }}</div>
         </a-form-item>
       </a-form>

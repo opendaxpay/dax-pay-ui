@@ -1,3 +1,5 @@
+import type { UserOptionItem, UserOptionLoader, UserOptionQuery } from '@daxpay/ui-biz/components/user-select';
+
 import type { PageResult, Result } from '#/types/web';
 
 import { defHttp } from '#/api/request';
@@ -11,6 +13,14 @@ export const UserApi = {
    */
   page(params: UserQuery): Promise<Result<PageResult<User>>> {
     return defHttp.get({ url: '/user/admin/page', params });
+  },
+  /**
+   * 用户下拉选项(选择器远程搜索用; 传 ids 时按 ID 精确回填, 不分页)
+   *
+   * silentError: 选择器为辅助控件, 权限不足或网络异常由前端降级为空列表, 不弹全局提示
+   */
+  options(params: UserOptionQuery): Promise<Result<UserOptionPageResult>> {
+    return defHttp.get({ url: '/user/admin/options', params, silentError: true });
   },
   /**
    * 根据ID查询用户详情
@@ -255,3 +265,32 @@ export interface UserPasswordResult {
   /** 初始密码明文 */
   password?: string;
 }
+
+/** 用户下拉选项(精简结构, 仅选择器展示所需字段) */
+export interface UserOptionResult {
+  /** 用户ID */
+  id: string;
+  /** 用户名称 */
+  name: string;
+  /** 登录账号 */
+  account: string;
+  /** 身份域编码 admin / agent / merchant */
+  clientCode: string;
+  /** 状态 normal / lock / ban */
+  status: string;
+}
+
+/** 用户下拉选项响应(按 ids 回填时不分页, 直接返回 records + total) */
+export interface UserOptionPageResult {
+  /** 用户选项列表 */
+  records: UserOptionResult[];
+  /** 匹配总数 */
+  total: number;
+}
+
+/** 运营端用户选择器数据加载器(共享组件注入用) */
+export const userOptionLoader: UserOptionLoader = async (query) => {
+  const { data } = await UserApi.options(query);
+  const records: UserOptionItem[] = data?.records ?? [];
+  return { records, total: Number(data?.total) || 0 };
+};

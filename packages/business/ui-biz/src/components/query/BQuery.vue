@@ -1,5 +1,8 @@
 <script lang="ts" setup>
+  import type { AppOptionLoader } from '../app-select';
   import type { MerchantOptionLoader } from '../merchant-select';
+  import type { StoreOptionLoader } from '../store-select';
+  import type { UserOptionLoader } from '../user-select';
   import type { QueryField } from './query';
 
   import { ref } from 'vue';
@@ -12,6 +15,8 @@
 
   withDefaults(
     defineProps<{
+      /** 应用选择器数据加载器(type=app 的字段使用) */
+      appLoader?: AppOptionLoader;
       defaultItemCount?: number;
       defaultItemMd?: number;
       disabledQuery?: boolean;
@@ -20,13 +25,20 @@
       /** 商户选择器数据加载器(type=merchant 的字段使用) */
       merchantLoader?: MerchantOptionLoader;
       queryParams: Record<string, any>;
+      /** 门店选择器数据加载器(type=store 的字段使用) */
+      storeLoader?: StoreOptionLoader;
+      /** 用户选择器数据加载器(type=user 的字段使用) */
+      userLoader?: UserOptionLoader;
     }>(),
     {
+      appLoader: undefined,
       defaultItemCount: 2,
       defaultItemMd: 6,
       disabledQuery: false,
       gutter: 10,
       merchantLoader: undefined,
+      storeLoader: undefined,
+      userLoader: undefined,
     },
   );
 
@@ -57,10 +69,13 @@
         v-for="(field, i) in fields"
         :key="i"
         v-show="i < defaultItemCount! || toggleSearchStatus"
+        :app-loader="appLoader"
         :field="field"
         :md="defaultItemMd"
         :merchant-loader="merchantLoader"
         :query-params="queryParams"
+        :store-loader="storeLoader"
+        :user-loader="userLoader"
         @enter-query="query"
       />
       <a-col :md="defaultItemMd" :sm="24">

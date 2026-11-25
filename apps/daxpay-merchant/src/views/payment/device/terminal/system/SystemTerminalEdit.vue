@@ -1,27 +1,29 @@
 <script lang="ts" setup>
-  import type { LabelValue } from '#/types/web';
-
   import { computed, ref } from 'vue';
 
   import { $t } from '@vben/locales';
+
+  import { StoreSelect } from '@daxpay/ui-biz/components/store-select';
 
   import {
     TerminalDeviceApi,
     type TerminalDeviceParam,
     type TerminalDeviceResult,
   } from '#/api/payment/device/terminal.api';
-  import { MchStoreInfoApi } from '#/api/payment/merchant/store.api';
+  import { storeOptionLoader } from '#/api/payment/merchant/store.api';
   import { FormEditType } from '#/enums/formEditType';
   import { useFormEdit } from '#/hooks/useFormEdit';
   import { useMessage } from '#/hooks/useMessage';
 
-  const emit = defineEmits(['ok']);
+  const emit = defineEmits<{
+    /** 保存成功; 新增时回传归属门店号(供列表页按上下文判定可见性), 编辑不回传 */
+    ok: [payload?: { storeNo?: string }];
+  }>();
 
   const { message } = useMessage();
   const formRef = ref();
   const { visible, confirmLoading, title, initFormEditType, handleCancel, addable } = useFormEdit();
 
-  const storeOptions = ref<LabelValue[]>([]);
   const editTerminalNo = ref('');
   // 编辑态回显: 是否所属门店的默认终端(只读展示, 设置/取消默认入口在门店工作台)
   const editDefaultTerminal = ref(false);
@@ -38,35 +40,20 @@
     enable: [{ required: true, message: $t('payment.device.terminal.validateEnable') }],
   }));
 
-  /** 加载门店下拉（当前商户） */
-  async function loadStoreOptions(keepStoreNo?: string) {
-    storeOptions.value = [];
-    if (!keepStoreNo) {
-      formState.value.storeNo = undefined;
-    }
-    const { data } = await MchStoreInfoApi.page({ current: 1, size: 200, mchNo: lockedMchNo.value });
-    storeOptions.value = (data?.records || []).map((item) => ({
-      label: item.storeName ? `${item.storeName} (${item.storeNo})` : (item.storeNo as string),
-      value: item.storeNo as string,
-    }));
-  }
-
   function resetForm() {
     formState.value = { name: '', enable: true };
     editTerminalNo.value = '';
     editDefaultTerminal.value = false;
-    storeOptions.value = [];
     formRef.value?.resetFields();
   }
 
   /** 打开新增 */
-  async function showAdd(mchNo: string) {
+  function showAdd(mchNo: string) {
     initFormEditType(FormEditType.Add);
     resetForm();
     lockedMchNo.value = mchNo;
     formState.value.mchNo = mchNo;
     visible.value = true;
-    await loadStoreOptions();
   }
 
   /** 打开编辑 */
@@ -89,7 +76,6 @@
       };
       editTerminalNo.value = row.terminalNo || '';
       editDefaultTerminal.value = !!row.defaultTerminal;
-      await loadStoreOptions(row.storeNo);
     } finally {
       confirmLoading.value = false;
     }
@@ -104,10 +90,15 @@
     }
     confirmLoading.value = true;
     try {
-      await (addable.value ? TerminalDeviceApi.add(formState.value) : TerminalDeviceApi.update(formState.value));
+      // 是否新增须在 handleCancel 之前取: handleCancel 会把表单类型重置为新增
+      const isAdd = addable.value;
+      // 归属门店号同样须在关闭前取(空=未分配)
+      const storeNo = formState.value.storeNo || undefined;
+      await (isAdd ? TerminalDeviceApi.add(formState.value) : TerminalDeviceApi.update(formState.value));
       message.success($t('common.operationSuccess'));
       handleCancel();
-      emit('ok');
+      // 新增回传归属门店号, 列表页按上下文判定可见性; 编辑既有终端改绑门店后从当前页签消失属正常, 不回传
+      emit('ok', isAdd ? { storeNo } : undefined);
     } finally {
       confirmLoading.value = false;
     }
@@ -144,13 +135,10 @@
       </a-form-item>
       <!-- 门店(可选), 位于启用之后 -->
       <a-form-item :label="$t('payment.device.terminal.field.store')" name="storeNo">
-        <a-select
-          v-model:value="formState.storeNo"
-          :options="storeOptions"
+        <StoreSelect
+          v-model="formState.storeNo"
+          :loader="storeOptionLoader"
           :placeholder="$t('payment.device.terminal.pleaseSelectStore')"
-          allow-clear
-          show-search
-          option-filter-prop="label"
         />
       </a-form-item>
       <a-form-item :label="$t('payment.device.terminal.field.remark')" name="remark">
