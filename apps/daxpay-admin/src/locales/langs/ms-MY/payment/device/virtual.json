@@ -52,9 +52,9 @@
     "submit": "Jana & Simpan",
     "ownerBind": "Ikat kepada pedagang semasa",
     "ownerStock": "Masuk stok platform",
-    "ownerBindHint": "Pedagang semasa: {mchName}. Peranti terus dimiliki pedagang ini selepas dijana; aplikasi/kedai boleh dibiarkan kosong (kosong = semua aplikasi / peranti umum pedagang).",
+    "ownerBindHint": "Merchant semasa: {mchName}. Peranti terus menjadi milik merchant ini selepas dijana; aplikasi/cawangan boleh dibiarkan kosong (kosong = belum ditetapkan, peranti tidak akan menyiarkan).",
     "ownerStockHint": "Selepas dijana peranti tidak mempunyai pemilik dan tidak kelihatan dalam paparan pedagang semasa; senarai akan beralih automatik kepada semua peranti kelompok ini.",
-    "confirmContentBind": "Akan menjana {count} peranti maya (kelompok {batchNo}) dan terus mengikatnya kepada pedagang \"{mchName}\". Aplikasi/kedai kosong bermaksud semua aplikasi / peranti umum pedagang.",
+    "confirmContentBind": "Akan menjana {count} peranti maya (kelompok {batchNo}), terus terikat kepada merchant \"{mchName}\". Aplikasi/cawangan kosong bermaksud belum ditetapkan (peranti tidak akan menyiarkan).",
     "successBind": "Telah menjana {count} peranti maya (kelompok {batchNo}) dan mengikatnya kepada pedagang \"{mchName}\"",
     "rule3Bind": "Selepas dijana terus dimiliki pedagang semasa; aplikasi/kedai boleh dilaraskan kemudian dari halaman senarai"
   },
@@ -86,9 +86,6 @@
     "broadcastHint": "Siarkan jumlah diterima melalui pembesar suara kedai selepas pembayaran",
     "print": "Cetakan Resit",
     "printHint": "Cetak resit secara automatik selepas pembayaran",
-    "storeStrict": "Padanan ketat pesanan cawangan",
-    "storeStrictHint": "Hantar hanya kepada peranti yang terikat pada cawangan",
-    "storeStrictHintFull": "Apabila dihidupkan, pesanan cawangan hanya dihantar kepada peranti yang terikat pada cawangan tersebut; peranti tanpa cawangan terikat tidak lagi terlibat. Apabila dimatikan, peranti tanpa cawangan terikat dianggap umum untuk pedagang dan menerima semua pesanan cawangan.",
     "template": "Templat Resit",
     "templateStandard": "Resit Standard"
   },
@@ -105,12 +102,9 @@
     "title": "Ikat Pedagang",
     "validationMchNo": "Pilih pedagang",
     "defaultApp": "Aplikasi Lalai",
-    "appPlaceholder": "Pilih aplikasi (boleh kosong, guna aplikasi lalai)",
-    "storePlaceholder": "Pilih kedai (boleh kosong, peranti umum pedagang)",
+    "appPlaceholder": "Pilih aplikasi (kosong bermaksud belum ditetapkan)",
+    "storePlaceholder": "Pilih cawangan (kosong bermaksud belum ditetapkan)",
     "mchLockedHint": "Untuk tukar pedagang, nyahikat dahulu",
     "batchBoundIntercept": "Daripada {total} peranti dipilih, {bound} telah diikat kepada pedagang. Nyahikat sebelum ikat pukal; pelarasan aplikasi/kedai peranti yang telah diikat dibuat satu demi satu."
-  },
-  "contextNotice": "Hanya memaparkan peranti maya milik pedagang \"{mchName}\". Peranti yang dijana di halaman ini diikat kepada pedagang tersebut secara lalai; boleh ditukar kepada stok platform.",
-  "stockCreatedInfo": "Peranti baharu masuk stok platform (tanpa pemilik). Penapis pedagang/kedai dikosongkan dan senarai memaparkan kelompok ini.",
-  "viewAllDevices": "Lihat semua peranti"
+  }
 }

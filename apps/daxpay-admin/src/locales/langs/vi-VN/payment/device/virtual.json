@@ -52,9 +52,9 @@
     "submit": "Tạo & lưu",
     "ownerBind": "Gắn vào merchant hiện tại",
     "ownerStock": "Vào kho nền tảng",
-    "ownerBindHint": "Merchant hiện tại: {mchName}. Thiết bị thuộc merchant này ngay khi tạo; ứng dụng/cửa hàng có thể bỏ trống (trống = tất cả ứng dụng / thiết bị chung của merchant).",
+    "ownerBindHint": "Merchant hiện tại: {mchName}. Thiết bị thuộc merchant này ngay sau khi tạo; ứng dụng/cửa hàng có thể để trống (trống = chưa gán, thiết bị sẽ không phát thông báo).",
     "ownerStockHint": "Sau khi tạo, thiết bị chưa được gán và không hiển thị trong chế độ xem merchant hiện tại; danh sách sẽ tự động chuyển sang hiển thị toàn bộ thiết bị của lô này.",
-    "confirmContentBind": "Sắp tạo {count} thiết bị ảo (lô {batchNo}) và gắn ngay vào merchant \"{mchName}\". Ứng dụng/cửa hàng để trống nghĩa là tất cả ứng dụng / thiết bị chung của merchant.",
+    "confirmContentBind": "Sắp tạo {count} thiết bị ảo (lô {batchNo}), gán ngay cho merchant \"{mchName}\". Ứng dụng/cửa hàng để trống nghĩa là chưa gán (thiết bị sẽ không phát thông báo).",
     "successBind": "Đã tạo {count} thiết bị ảo (lô {batchNo}) và gắn vào merchant \"{mchName}\"",
     "rule3Bind": "Sau khi tạo thuộc merchant hiện tại ngay; ứng dụng/cửa hàng có thể chỉnh sau tại danh sách"
   },
@@ -86,9 +86,6 @@
     "broadcastHint": "Phát số tiền nhận được qua loa cửa hàng sau khi thanh toán",
     "print": "In hóa đơn",
     "printHint": "Tự động in hóa đơn sau khi thanh toán",
-    "storeStrict": "Khớp nghiêm ngặt đơn hàng cửa hàng",
-    "storeStrictHint": "Chỉ gửi tới thiết bị đã liên kết cửa hàng",
-    "storeStrictHintFull": "Khi bật, đơn hàng của cửa hàng chỉ được đẩy tới thiết bị đã liên kết với cửa hàng đó; thiết bị chưa liên kết cửa hàng sẽ không tham gia. Khi tắt, thiết bị chưa liên kết cửa hàng được coi là dùng chung cho toàn bộ merchant và nhận tất cả đơn hàng cửa hàng.",
     "template": "Mẫu hóa đơn",
     "templateStandard": "Hóa đơn tiêu chuẩn"
   },
@@ -105,12 +102,9 @@
     "title": "Gắn merchant",
     "validationMchNo": "Chọn merchant",
     "defaultApp": "Ứng dụng mặc định",
-    "appPlaceholder": "Chọn ứng dụng (có thể bỏ trống, dùng ứng dụng mặc định)",
-    "storePlaceholder": "Chọn cửa hàng (có thể bỏ trống, thiết bị chung của merchant)",
+    "appPlaceholder": "Chọn ứng dụng (để trống là chưa gán)",
+    "storePlaceholder": "Chọn cửa hàng (để trống là chưa gán)",
     "mchLockedHint": "Muốn đổi merchant, hãy bỏ gắn trước",
     "batchBoundIntercept": "Trong {total} thiết bị đã chọn có {bound} thiết bị đã gắn merchant. Hãy bỏ gắn trước khi gắn hàng loạt; điều chỉnh ứng dụng/cửa hàng của thiết bị đã gắn cần làm từng thiết bị."
-  },
-  "contextNotice": "Chỉ hiển thị thiết bị ảo thuộc merchant \"{mchName}\". Thiết bị tạo trên trang này mặc định gắn vào merchant đó; có thể chuyển sang kho nền tảng.",
-  "stockCreatedInfo": "Thiết bị mới vào kho nền tảng (chưa gán). Đã xóa bộ lọc merchant/cửa hàng và xem theo lô này.",
-  "viewAllDevices": "Xem tất cả thiết bị"
+  }
 }

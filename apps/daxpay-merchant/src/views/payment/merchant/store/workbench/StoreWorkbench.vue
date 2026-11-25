@@ -46,6 +46,8 @@
     messageKey: 'payment.common.route.missingStoreContext',
     fallbackPath: '/mch/store',
   });
+  // 模板不解包普通对象, 必须解构为顶层绑定, 否则缺参占位恒不渲染
+  const { isValid: routeValid } = routeContext;
 
   const { hasPermission } = usePermission();
   const { confirm, message } = useMessage();
@@ -460,7 +462,7 @@
 
 <template>
   <RouteQueryMissingState
-    v-if="!routeContext.isValid"
+    v-if="!routeValid"
     :description="$t('payment.common.route.missingStoreContext')"
     :back-text="$t('payment.merchant.store.workbench.backToList')"
     @back="routeContext.goFallback"

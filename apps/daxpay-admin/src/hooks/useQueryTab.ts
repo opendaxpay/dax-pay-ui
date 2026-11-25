@@ -3,6 +3,8 @@ import type { Ref } from 'vue';
 import { ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
+import { getTabKey } from '@vben/stores';
+
 /**
  * PageShell 左导航配置页的 ?tab= 双向同步 hook(防裂页签配套)
  *
@@ -26,6 +28,8 @@ export function useQueryTab(getValidKeys: () => string[]): {
 
   // 所属路由在 setup 时捕获: 本页被 keep-alive 缓存后切到别的页面, 不被其他页面的 ?tab= 触发
   const ownedPath = route.path;
+  // 所属页签 key 在 setup 时捕获: 同一路由按 query 开多个页签时 path 相同, 只比较 path 分不开
+  const ownedTabKey = getTabKey(route);
 
   // query 归一: 命中可见分组返回原值, 否则回退首个可见分组
   function normalizeTab(raw: unknown): string {
@@ -51,7 +55,7 @@ export function useQueryTab(getValidKeys: () => string[]): {
   watch(
     () => route.query.tab,
     (raw) => {
-      if (route.path !== ownedPath) {
+      if (route.path !== ownedPath || getTabKey(route) !== ownedTabKey) {
         return;
       }
       const next = normalizeTab(raw);

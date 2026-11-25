@@ -46,6 +46,8 @@
       return no ? { path: '/payment/merchant/app', query: { mchNo: no } } : '/payment/merchant';
     }),
   });
+  // 模板不解包普通对象, 必须解构为顶层绑定, 否则缺参占位恒不渲染
+  const { isValid: routeValid } = routeContext;
 
   const mchNo = computed(() => routeContext.query.value.mchNo);
   const appId = computed(() => routeContext.query.value.appId);
@@ -63,13 +65,13 @@
 
   /**
    * 功能卡片（权限过滤后展示），视觉对齐商户工作台
-   * 按收款业务阶段分组: 收款路由(走哪个通道) → 收款场景(从哪个入口付) → 对外对接(协议接入) → 支付后服务(播报/设备) → 应用管理
+   * 按收款业务阶段分组: 收款路由(通道路由 + 网关支付路由 + 收银台) → 对外对接(协议接入) → 支付后服务(播报/设备) → 应用管理
    * 危险操作卡（删除/取消默认）在数据侧直接标记 danger/active
    */
   const functionCards = computed((): WorkbenchTileGroup[] => {
     const groups: WorkbenchTileGroup[] = [];
 
-    // 收款路由: 钱走哪个通道商户、哪个环境（通道路由 + 网关支付路由）
+    // 收款路由: 钱走哪个通道商户、哪个环境（通道路由 + 网关支付路由 + 收银台）
     const routeCards: WorkbenchTile[] = [];
     if (hasPermission(PermCodes.Merchant.AppRoute.VIEW)) {
       routeCards.push({
@@ -87,29 +89,20 @@
         description: $t('payment.merchant.app.app.gatewayPayConfigDesc'),
       });
     }
-    if (routeCards.length > 0) {
-      groups.push({
-        group: $t('payment.merchant.app.app.groupRoute'),
-        color: 'green',
-        cards: routeCards,
-      });
-    }
-
-    // 收款场景: 顾客从哪个收款入口付（收银台）
-    const sceneCards: WorkbenchTile[] = [];
+    // 收银台配置: 与通道路由、网关支付路由同属收款路由组(仅归组调整, 卡片内容不变)
     if (hasPermission(PermCodes.Merchant.GatewayCashier.VIEW)) {
-      sceneCards.push({
+      routeCards.push({
         key: 'cashier',
         title: $t('payment.merchant.app.app.cashierConfig'),
         icon: 'ant-design:desktop-outlined',
         description: $t('payment.merchant.app.app.cashierConfigDesc'),
       });
     }
-    if (sceneCards.length > 0) {
+    if (routeCards.length > 0) {
       groups.push({
-        group: $t('payment.merchant.app.app.groupScene'),
-        color: 'orange',
-        cards: sceneCards,
+        group: $t('payment.merchant.app.app.groupRoute'),
+        color: 'green',
+        cards: routeCards,
       });
     }
 
@@ -408,7 +401,7 @@
 
 <template>
   <RouteQueryMissingState
-    v-if="!routeContext.isValid"
+    v-if="!routeValid"
     :description="$t('payment.common.route.missingAppContext')"
     :back-text="$t('payment.merchant.app.app.backToAppList')"
     @back="routeContext.goFallback"

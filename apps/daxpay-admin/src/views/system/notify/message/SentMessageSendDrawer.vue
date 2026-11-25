@@ -6,10 +6,11 @@
   import { $t } from '@vben/locales';
 
   import { MerchantSelect } from '@daxpay/ui-biz/components/merchant-select';
+  import { UserSelect } from '@daxpay/ui-biz/components/user-select';
 
+  import { userOptionLoader } from '#/api/iam/user.api';
   import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import { NotifyMessageApi } from '#/api/system/notify/message.api';
-  import UserMultiSelect from '#/components/notify/UserMultiSelect.vue';
   import { useMessage } from '#/hooks/useMessage';
 
   const emit = defineEmits(['success']);
@@ -154,7 +155,7 @@
         />
       </a-form-item>
       <a-form-item v-else :label="$t('system.notify.message.usersField')" required>
-        <UserMultiSelect v-model="formData.targetUserIds" />
+        <UserSelect v-model="formData.targetUserIds" :loader="userOptionLoader" multiple />
       </a-form-item>
       <!-- 标题 -->
       <a-form-item :label="$t('system.notify.titleField')" required>

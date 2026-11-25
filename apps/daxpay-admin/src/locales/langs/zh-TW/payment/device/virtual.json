@@ -52,9 +52,9 @@
     "submit": "生成並入庫",
     "ownerBind": "綁定到目前商戶",
     "ownerStock": "入平台庫存",
-    "ownerBindHint": "目前商戶: {mchName}。生成即歸屬該商戶, 應用/門店可空(空=全部應用/商戶通用)。",
+    "ownerBindHint": "當前商戶: {mchName}。生成即歸屬該商戶, 應用/門店可空(空=未分配, 該裝置不參與播報)。",
     "ownerStockHint": "生成後為未分配設備, 目前商戶檢視看不到, 列表將自動切換為本批次全部設備。",
-    "confirmContentBind": "即將生成 {count} 台虛擬設備(批次 {batchNo})。生成後直接綁定到商戶「{mchName}」, 應用/門店為空時分別為全部應用/商戶通用。",
+    "confirmContentBind": "即將生成 {count} 台虛擬裝置(批次 {batchNo})。生成後直接綁定到商戶「{mchName}」, 應用/門店為空時均為未分配(該裝置不參與播報)。",
     "successBind": "已生成 {count} 台虛擬設備(批次 {batchNo}), 已綁定商戶「{mchName}」",
     "rule3Bind": "生成後直接歸屬目前商戶, 應用/門店可後續在列表「調整應用/門店」"
   },
@@ -86,9 +86,6 @@
     "broadcastHint": "收款到帳後, 店內音箱播送到帳金額",
     "print": "小票列印",
     "printHint": "收款到帳後, 印表機自動列印小票",
-    "storeStrict": "門店訂單嚴格匹配",
-    "storeStrictHint": "僅推送已綁定該門店的設備",
-    "storeStrictHintFull": "開啟後, 門店訂單僅推送給綁定了該門店的設備, 未綁定門店的設備不再參與; 關閉則未綁門店的設備視為商戶通用, 所有門店訂單都會推送。",
     "template": "小票版式",
     "templateStandard": "標準小票"
   },
@@ -105,12 +102,9 @@
     "title": "綁定商戶",
     "validationMchNo": "請選擇商戶",
     "defaultApp": "預設應用",
-    "appPlaceholder": "請選擇應用(可空則使用預設應用)",
-    "storePlaceholder": "請選擇門店(可空則為商戶通用設備)",
+    "appPlaceholder": "請選擇應用(可空則為未分配)",
+    "storePlaceholder": "請選擇門店(可空則為未分配)",
     "mchLockedHint": "更換商戶需先解綁後再綁定",
     "batchBoundIntercept": "所選 {total} 台中有 {bound} 台已綁定商戶, 請先「解綁商戶」後再批量綁定; 調整已綁定設備的應用/門店請單台操作"
-  },
-  "contextNotice": "目前僅顯示已綁定商戶「{mchName}」名下的虛擬設備。在本頁生成的設備預設綁定到該商戶, 可切換為入平台庫存。",
-  "stockCreatedInfo": "新設備歸屬平台庫存(未分配), 已清除商戶/門店篩選並按本批次查看",
-  "viewAllDevices": "查看全部設備"
+  }
 }

@@ -52,9 +52,9 @@
     "submit": "Generate",
     "ownerBind": "Bind to current merchant",
     "ownerStock": "Store as platform stock",
-    "ownerBindHint": "Current merchant: {mchName}. Devices belong to this merchant once generated; app/store can be left empty (empty = all apps / merchant-wide device).",
+    "ownerBindHint": "Current merchant: {mchName}. Devices belong to this merchant once generated; app/store can be left empty (empty = unassigned, the device will not broadcast).",
     "ownerStockHint": "Generated devices are unassigned and invisible in the current merchant view; the list will automatically switch to all devices of this batch.",
-    "confirmContentBind": "About to generate {count} virtual devices (batch {batchNo}), bound to merchant \"{mchName}\" immediately. Empty app/store means all apps / merchant-wide device.",
+    "confirmContentBind": "About to generate {count} virtual devices (batch {batchNo}), bound to merchant \"{mchName}\" immediately. Empty app/store means unassigned (the device will not broadcast).",
     "successBind": "Generated {count} virtual devices (batch {batchNo}) and bound them to merchant \"{mchName}\"",
     "rule3Bind": "Devices belong to the current merchant right after generation; adjust app/store later from the list"
   },
@@ -86,9 +86,6 @@
     "broadcastHint": "Broadcast the received amount on the store speaker after payment",
     "print": "Receipt Printing",
     "printHint": "Print a receipt automatically after payment",
-    "storeStrict": "Strict store order matching",
-    "storeStrictHint": "Push only to devices bound to the store",
-    "storeStrictHintFull": "When enabled, store orders are pushed only to devices bound to that store; devices without a bound store no longer participate. When disabled, devices without a bound store are treated as merchant-wide and receive all store orders.",
     "template": "Receipt Template",
     "templateStandard": "Standard Receipt"
   },
@@ -105,12 +102,9 @@
     "title": "Bind Merchant",
     "validationMchNo": "Please select a merchant",
     "defaultApp": "Default App",
-    "appPlaceholder": "Select an app (optional, defaults to the default app)",
-    "storePlaceholder": "Select a store (optional, general-purpose device of the merchant)",
+    "appPlaceholder": "Select an app (optional; empty means unassigned)",
+    "storePlaceholder": "Select a store (optional; empty means unassigned)",
     "mchLockedHint": "To change the merchant, unbind first",
     "batchBoundIntercept": "{bound} of the {total} selected devices are already bound to a merchant. Unbind them before batch binding; to adjust the app/store of bound devices, operate one device at a time."
-  },
-  "contextNotice": "Showing only virtual devices bound to merchant \"{mchName}\". Devices generated on this page are bound to this merchant by default; you can switch to platform stock.",
-  "stockCreatedInfo": "New devices are stored as platform stock (unassigned). Merchant/store filters were cleared and the list shows this batch.",
-  "viewAllDevices": "View all devices"
+  }
 }

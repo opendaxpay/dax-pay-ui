@@ -52,9 +52,9 @@
     "submit": "Buat & Simpan",
     "ownerBind": "Ikat ke pedagang saat ini",
     "ownerStock": "Masuk stok platform",
-    "ownerBindHint": "Pedagang saat ini: {mchName}. Perangkat langsung menjadi milik pedagang ini saat dibuat; aplikasi/toko boleh kosong (kosong = semua aplikasi / perangkat umum pedagang).",
+    "ownerBindHint": "Merchant saat ini: {mchName}. Perangkat langsung menjadi milik merchant ini setelah dibuat; aplikasi/cabang boleh kosong (kosong = belum ditetapkan, perangkat tidak akan menyiarkan).",
     "ownerStockHint": "Setelah dibuat perangkat belum memiliki pemilik dan tidak terlihat di tampilan pedagang saat ini; daftar akan otomatis beralih menampilkan semua perangkat pada batch ini.",
-    "confirmContentBind": "Akan membuat {count} perangkat virtual (batch {batchNo}) dan langsung diikat ke pedagang \"{mchName}\". Aplikasi/toko kosong berarti semua aplikasi / perangkat umum pedagang.",
+    "confirmContentBind": "Akan membuat {count} perangkat virtual (batch {batchNo}), langsung terikat ke merchant \"{mchName}\". Aplikasi/cabang kosong berarti belum ditetapkan (perangkat tidak akan menyiarkan).",
     "successBind": "Berhasil membuat {count} perangkat virtual (batch {batchNo}) dan mengikatnya ke pedagang \"{mchName}\"",
     "rule3Bind": "Setelah dibuat langsung menjadi milik pedagang saat ini; aplikasi/toko dapat disesuaikan kemudian dari halaman daftar"
   },
@@ -86,9 +86,6 @@
     "broadcastHint": "Siarkan jumlah yang diterima melalui speaker toko setelah pembayaran",
     "print": "Pencetakan Struk",
     "printHint": "Cetak struk secara otomatis setelah pembayaran",
-    "storeStrict": "Pencocokan ketat pesanan toko",
-    "storeStrictHint": "Hanya kirim ke perangkat yang terhubung ke toko",
-    "storeStrictHintFull": "Saat diaktifkan, pesanan toko hanya dikirim ke perangkat yang terikat ke toko tersebut; perangkat tanpa toko terikat tidak lagi ikut serta. Saat dinonaktifkan, perangkat tanpa toko terikat dianggap umum untuk merchant dan menerima semua pesanan toko.",
     "template": "Templat Struk",
     "templateStandard": "Struk Standar"
   },
@@ -105,12 +102,9 @@
     "title": "Ikat Merchant",
     "validationMchNo": "Pilih merchant",
     "defaultApp": "Aplikasi Default",
-    "appPlaceholder": "Pilih aplikasi (opsional, gunakan aplikasi default)",
-    "storePlaceholder": "Pilih toko (opsional, perangkat umum merchant)",
+    "appPlaceholder": "Pilih aplikasi (kosong berarti belum ditetapkan)",
+    "storePlaceholder": "Pilih cabang (kosong berarti belum ditetapkan)",
     "mchLockedHint": "Untuk mengganti merchant, lepaskan ikatan terlebih dahulu",
     "batchBoundIntercept": "Dari {total} perangkat yang dipilih, {bound} sudah terikat ke merchant. Lepaskan ikatan sebelum mengikat massal; penyesuaian aplikasi/toko perangkat yang sudah terikat dilakukan satu per satu."
-  },
-  "contextNotice": "Saat ini hanya menampilkan perangkat virtual milik pedagang \"{mchName}\". Perangkat yang dibuat di halaman ini otomatis diikat ke pedagang tersebut; dapat diganti ke stok platform.",
-  "stockCreatedInfo": "Perangkat baru masuk stok platform (tanpa pemilik). Filter pedagang/toko dihapus dan daftar menampilkan batch ini.",
-  "viewAllDevices": "Lihat semua perangkat"
+  }
 }
