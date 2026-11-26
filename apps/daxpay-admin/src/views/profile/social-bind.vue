@@ -84,6 +84,10 @@
    * 监听弹窗回传的绑定结果
    */
   function handlePostMessage(event: MessageEvent) {
+    // 只接受同源窗口的回传(绑定结果由本站弹窗发出), 防止任意第三方页面伪造绑定成功消息
+    if (event.origin !== location.origin) {
+      return;
+    }
     if (event.data?.type === 'social_bind_success') {
       message.success($t('profile.socialBindSuccess'));
       fetchData();
