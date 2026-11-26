@@ -4,6 +4,7 @@
   import { $t, useI18n } from '@vben/locales';
   import { formatDate } from '@vben/utils';
 
+  import { sanitizeHtml } from '@daxpay/ui-biz/utils/sanitize-html';
   import { MdPreview } from 'md-editor-v3';
 
   import { UserProtocolApi, type UserProtocolContent } from '#/api/system/basic/protocol/user-protocol.api';
@@ -98,7 +99,12 @@
         <!-- 空态: 协议未配置 -->
         <a-empty v-else-if="isEmpty" :description="$t('authentication.agreementEmpty')" />
         <!-- 协议正文(Markdown 渲染) -->
-        <MdPreview v-else id="agreement-content-preview" :model-value="content.content || ''" />
+        <MdPreview
+          v-else
+          id="agreement-content-preview"
+          :model-value="content.content || ''"
+          :sanitize="sanitizeHtml"
+        />
       </a-card>
     </div>
   </div>

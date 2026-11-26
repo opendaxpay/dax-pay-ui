@@ -3,6 +3,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { sanitizeHtml } from '@daxpay/ui-biz/utils/sanitize-html';
   import { MdEditor, MdPreview } from 'md-editor-v3';
 
   import {
@@ -316,6 +317,7 @@
             v-model="form.content"
             :style="{ height: 'calc(100vh - 340px)' }"
             :toolbars-exclude="['github', 'save', 'pageFullscreen', 'catalog', 'htmlPreview']"
+            :sanitize="sanitizeHtml"
             @on-html-changed="onHtmlChanged"
           />
           <MdPreview
@@ -323,6 +325,7 @@
             id="protocol-version-preview"
             :model-value="form.content"
             :style="{ minHeight: 'calc(100vh - 340px)' }"
+            :sanitize="sanitizeHtml"
           />
         </a-form-item>
       </a-form>

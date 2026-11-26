@@ -19,6 +19,7 @@
   import { $t } from '@vben/locales';
 
   import { Actions, BubbleList, Conversations, Prompts, Sender, Think, ThoughtChain, Welcome } from '@antdv-next/x';
+  import { sanitizeHtml } from '@daxpay/ui-biz/utils/sanitize-html';
   import { MdPreview } from 'md-editor-v3';
 
   import { AiApi } from '#/api/ai/ai-api';
@@ -788,7 +789,7 @@
                 </Think>
                 <!-- 动作链接点击由容器事件委托拦截(handleContentClick) -->
                 <div v-if="content" class="ai-md" @click="handleContentClick">
-                  <MdPreview :model-value="renderAssistantContent(String(content))" />
+                  <MdPreview :model-value="renderAssistantContent(String(content))" :sanitize="sanitizeHtml" />
                 </div>
               </template>
               <template v-else>{{ content }}</template>

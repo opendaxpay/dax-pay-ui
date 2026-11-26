@@ -71,6 +71,8 @@ export interface NotifyNoticeBrief {
   title?: string;
   /** 内容摘要 */
   message?: string;
+  /** 已净化的正文 HTML(公告/消息详情) */
+  htmlContent?: string;
   /** 重要程度(公告专用) */
   severity?: string;
   /** 是否置顶(公告专用) */

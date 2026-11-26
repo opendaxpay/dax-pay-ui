@@ -177,6 +177,10 @@
       "types": "./src/utils/password-validator.ts",
       "default": "./src/utils/password-validator.ts"
     },
+    "./utils/sanitize-html": {
+      "types": "./src/utils/sanitize-html.ts",
+      "default": "./src/utils/sanitize-html.ts"
+    },
     "./types/web": {
       "types": "./src/types/web.ts",
       "default": "./src/types/web.ts"

@@ -7,6 +7,7 @@
   import { formatDateTime } from '@vben/utils';
 
   import { NoticeDetailContent } from '@daxpay/ui-biz/components/notice';
+  import { sanitizeHtml } from '@daxpay/ui-biz/utils/sanitize-html';
   import { MdPreview } from 'md-editor-v3';
 
   import { NotifyNoticeApi } from '#/api/system/notify/notice.api';
@@ -163,7 +164,7 @@
           :min-height="220"
           :scrollable="false"
         >
-          <MdPreview :model-value="detail.content ?? ''" />
+          <MdPreview :model-value="detail.content ?? ''" :sanitize="sanitizeHtml" />
         </NoticeDetailContent>
 
         <!-- 管理字段: 与阅读正文分区, 不混排 -->

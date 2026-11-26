@@ -5,6 +5,7 @@
   import { useRouter } from 'vue-router';
 
   import { NoticeDetailContent } from '@daxpay/ui-biz/components/notice';
+  import { sanitizeHtml } from '@daxpay/ui-biz/utils/sanitize-html';
   import { MdPreview } from 'md-editor-v3';
 
   import { NotifyUserApi } from '#/api/system/notify/user.api';
@@ -105,8 +106,10 @@
         :show-action="!!detail.link"
         @action="handleGoLink"
       >
-        <!-- 公告/消息正文: 与编辑器一致的前端 Markdown 渲染 -->
-        <MdPreview :model-value="detail.message ?? ''" />
+        <!-- 公告/消息正文: 后端已转义渲染为 htmlContent, 直接渲染; 历史空值回退前端 Markdown 渲染 -->
+        <!-- eslint-disable-next-line vue/no-v-html -->
+        <div v-if="detail.htmlContent" class="md-editor-preview" v-html="detail.htmlContent" />
+        <MdPreview v-else :model-value="detail.message ?? ''" :sanitize="sanitizeHtml" />
       </NoticeDetailContent>
       <!-- 加载占位: 与内容保底高度一致, 避免加载完成时弹窗高度跳变 -->
       <div v-else class="notify-placeholder"></div>

@@ -3,6 +3,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { sanitizeHtml } from '@daxpay/ui-biz/utils/sanitize-html';
   import dayjs from 'dayjs';
   import { MdEditor, MdPreview } from 'md-editor-v3';
 
@@ -254,9 +255,15 @@
               v-model="form.content"
               :toolbars-exclude="['github', 'save', 'pageFullscreen', 'catalog', 'htmlPreview']"
               :style="{ height: 'calc(100vh - 300px)' }"
+              :sanitize="sanitizeHtml"
             />
             <!-- 查看模式 -->
-            <MdPreview v-else :model-value="form.content" :style="{ minHeight: 'calc(100vh - 300px)' }" />
+            <MdPreview
+              v-else
+              :model-value="form.content"
+              :style="{ minHeight: 'calc(100vh - 300px)' }"
+              :sanitize="sanitizeHtml"
+            />
           </a-form-item>
         </a-form>
       </div>
