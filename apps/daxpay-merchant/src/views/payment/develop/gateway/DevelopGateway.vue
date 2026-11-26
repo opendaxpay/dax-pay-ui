@@ -40,6 +40,10 @@
   // 私钥在加密存储中的键名(与交易调试独立, 避免互相覆盖; 密文落 localStorage, 防明文泄露)
   const PRIVATE_KEY_STORAGE_KEY = 'daxpay_dev_gateway_private_key';
 
+  // 私钥仅在开发构建下持久化: 生产构建不落任何浏览器存储, 只保留本页内存态(ref), 刷新后需重新输入
+  // import.meta.env.DEV 由 Vite 构建期静态替换为布尔字面量, 生产产物中的持久化分支可被 tree-shake
+  const persistPrivateKey = import.meta.env.DEV;
+
   // 私钥独立存储(卡头状态+弹窗交互, 提交前手工校验)
   const privateKey = ref('');
   const privateKeyVisible = ref(false);
@@ -168,17 +172,26 @@
     privateKeyVisible.value = true;
   }
 
-  /** 保存私钥(同步到加密存储) */
+  /** 保存私钥(开发构建同步到加密存储, 生产构建仅留内存态) */
   function savePrivateKey() {
     privateKey.value = privateKeyInput.value;
-    if (privateKey.value) {
-      secureStorage.setItem(PRIVATE_KEY_STORAGE_KEY, privateKey.value);
-    } else {
-      secureStorage.removeItem(PRIVATE_KEY_STORAGE_KEY);
+    // 生产构建不写任何持久化存储, 私钥仅存活于当前页面内存
+    if (persistPrivateKey) {
+      if (privateKey.value) {
+        secureStorage.setItem(PRIVATE_KEY_STORAGE_KEY, privateKey.value);
+      } else {
+        secureStorage.removeItem(PRIVATE_KEY_STORAGE_KEY);
+      }
     }
     privateKeyVisible.value = false;
-    // 私钥保存成功
-    message.success($t('payment.develop.gateway.privateKey.savedTip'));
+    // 私钥保存成功(生产构建提示仅本次页面有效)
+    message.success(
+      $t(
+        persistPrivateKey
+          ? 'payment.develop.gateway.privateKey.savedTip'
+          : 'payment.develop.gateway.privateKey.savedTipMemory',
+      ),
+    );
   }
 
   /** 清除私钥 */
@@ -188,7 +201,10 @@
       content: $t('payment.develop.gateway.privateKey.clearConfirmContent'),
       onOk() {
         privateKey.value = '';
-        secureStorage.removeItem(PRIVATE_KEY_STORAGE_KEY);
+        // 开发构建下同步清理加密存储; 生产构建本就没有落盘, 只清内存态
+        if (persistPrivateKey) {
+          secureStorage.removeItem(PRIVATE_KEY_STORAGE_KEY);
+        }
         // 私钥已清除
         message.success($t('payment.develop.gateway.privateKey.clearedTip'));
       },
@@ -449,9 +465,12 @@
   }
 
   onMounted(() => {
-    const saved = secureStorage.getItem(PRIVATE_KEY_STORAGE_KEY);
-    if (saved) {
-      privateKey.value = saved;
+    // 仅开发构建回填持久化私钥; 生产构建不读存储, 恒为未设置
+    if (persistPrivateKey) {
+      const saved = secureStorage.getItem(PRIVATE_KEY_STORAGE_KEY);
+      if (saved) {
+        privateKey.value = saved;
+      }
     }
     initData();
   });
@@ -498,6 +517,11 @@
                   </a-button>
                 </div>
               </template>
+
+              <!-- 生产构建提示: 私钥不落浏览器存储, 只在本次页面内存中 -->
+              <div v-if="!persistPrivateKey" class="mb-3">
+                <a-alert show-icon type="warning" :message="$t('payment.develop.gateway.privateKey.prodMemoryTip')" />
+              </div>
 
               <!-- 网关支付类型 -->
               <a-form-item :label="$t('payment.develop.gateway.gatewayType.label')" name="gatewayPayType">
