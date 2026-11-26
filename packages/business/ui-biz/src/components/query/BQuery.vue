@@ -17,6 +17,7 @@
     defineProps<{
       /** 应用选择器数据加载器(type=app 的字段使用) */
       appLoader?: AppOptionLoader;
+      /** 默认展开的查询字段数: 栅格一行 4 格(md=6), 3 个字段 + 查询/重置按钮列正好占满一行; 取 4 会把按钮挤到第二行 */
       defaultItemCount?: number;
       defaultItemMd?: number;
       disabledQuery?: boolean;
@@ -32,7 +33,7 @@
     }>(),
     {
       appLoader: undefined,
-      defaultItemCount: 2,
+      defaultItemCount: 3,
       defaultItemMd: 6,
       disabledQuery: false,
       gutter: 10,

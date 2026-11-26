@@ -779,7 +779,7 @@
     <a-card>
       <BQuery
         :app-loader="appOptionLoader"
-        :default-item-count="4"
+        :default-item-count="3"
         :fields="queryFields"
         :query-params="queryForm"
         :store-loader="storeOptionLoader"
