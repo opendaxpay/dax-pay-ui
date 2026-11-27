@@ -236,7 +236,7 @@
     // 交易形态归一到普通/网关两类容器(预授权等扩展形态按普通支付容器解析)
     const type = row.tradeType === 'gateway' ? 'gateway' : 'normal';
     router.push({
-      path: '/trade/order/detail',
+      path: '/trade/pay-trade/detail',
       query: { type, id: row.containerId, ...(tab ? { tab } : {}) },
     });
   }

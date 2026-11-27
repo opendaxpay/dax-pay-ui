@@ -29,8 +29,10 @@
 
   /** 详情缺失时的兜底列表 */
   const FALLBACK_PATH = '/trade/refund-order';
-  /** 支付详情路由(原支付回跳) */
+  /** 支付详情路由(原支付回跳; 按订单类型分入口路径) */
   const PAY_DETAIL_PATH = '/trade/order/detail';
+  /** 支付详情·网关订单入口 */
+  const GATEWAY_PAY_DETAIL_PATH = '/trade/pay-order/gateway/detail';
 
   const router = useRouter();
   const { confirm, message } = useMessage();
@@ -83,7 +85,10 @@
       message.warning($t('payment.order.detail.msg.missingRelatedOrder'));
       return;
     }
-    router.push({ path: PAY_DETAIL_PATH, query: { id: orderId, type: orderType.value } });
+    router.push({
+      path: orderType.value === 'gateway' ? GATEWAY_PAY_DETAIL_PATH : PAY_DETAIL_PATH,
+      query: { id: orderId, type: orderType.value },
+    });
   }
 
   /**

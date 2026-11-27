@@ -5,8 +5,10 @@ import { traverseTreeValues } from '@vben/utils';
 import {
   coreRoutes,
   fallbackNotFoundRoute,
+  gatewayPayOrderDetailRoute,
   notifyCenterRoute,
   payOrderDetailRoute,
+  payTradeDetailRoute,
   profileRoute,
   refundOrderDetailRoute,
   storeWorkbenchRoute,
@@ -27,6 +29,8 @@ if (rootRoute) {
     notifyCenterRoute,
     storeWorkbenchRoute,
     payOrderDetailRoute,
+    gatewayPayOrderDetailRoute,
+    payTradeDetailRoute,
     refundOrderDetailRoute,
   ];
 }

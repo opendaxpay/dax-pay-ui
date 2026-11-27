@@ -227,7 +227,7 @@
       return;
     }
     const type = row.tradeType === 'gateway' ? 'gateway' : 'normal';
-    router.push({ path: '/trade/order/detail', query: { id: row.containerId, type } });
+    router.push({ path: '/trade/pay-trade/detail', query: { id: row.containerId, type } });
   }
 
   /**
@@ -238,7 +238,7 @@
       return;
     }
     const type = row.tradeType === 'gateway' ? 'gateway' : 'normal';
-    router.push({ path: '/trade/order/detail', query: { id: row.containerId, type, tab: 'fund' } });
+    router.push({ path: '/trade/pay-trade/detail', query: { id: row.containerId, type, tab: 'fund' } });
   }
 
   /**

@@ -217,7 +217,7 @@ const storeWorkbenchRoute: RouteRecordRaw = {
 };
 
 /**
- * 支付详情路由（需要登录，从普通/网关订单列表与资金交易列表「详情」进入，无菜单种子，前端静态注册）
+ * 支付详情路由（需要登录，按入口分三条：普通订单/网关订单/支付交易各一条，共用同一组件，无菜单种子，前端静态注册）
  *
  * fullPathKey: false 让页签按 path 记账: 切 ?tab= 不新开页签、不整页重挂。
  */
@@ -226,12 +226,42 @@ const payOrderDetailRoute: RouteRecordRaw = {
   path: 'trade/order/detail',
   component: () => import('#/views/payment/order/detail/PayOrderDetail.vue'),
   meta: {
-    // 支付详情(隐藏子页, 侧栏高亮回落到普通订单)
+    // 支付详情(普通订单入口, 隐藏子页, 侧栏高亮回落到普通订单)
     title: 'menu.trade.payDetail',
     hideInMenu: true,
     hideInBreadcrumb: true,
     fullPathKey: false,
     activePath: '/trade/pay-order/normal',
+  },
+};
+
+/** 支付详情·网关订单入口（同一组件, 侧栏高亮回落到网关订单） */
+const gatewayPayOrderDetailRoute: RouteRecordRaw = {
+  name: 'MchGatewayPayOrderDetail',
+  path: 'trade/pay-order/gateway/detail',
+  component: () => import('#/views/payment/order/detail/PayOrderDetail.vue'),
+  meta: {
+    // 支付详情(网关订单入口, 隐藏子页, 侧栏高亮回落到网关订单)
+    title: 'menu.trade.payDetail',
+    hideInMenu: true,
+    hideInBreadcrumb: true,
+    fullPathKey: false,
+    activePath: '/trade/pay-order/gateway',
+  },
+};
+
+/** 支付详情·支付交易入口（同一组件, 侧栏高亮回落到支付交易） */
+const payTradeDetailRoute: RouteRecordRaw = {
+  name: 'MchPayTradeDetail',
+  path: 'trade/pay-trade/detail',
+  component: () => import('#/views/payment/order/detail/PayOrderDetail.vue'),
+  meta: {
+    // 支付详情(支付交易入口, 隐藏子页, 侧栏高亮回落到支付交易)
+    title: 'menu.trade.payDetail',
+    hideInMenu: true,
+    hideInBreadcrumb: true,
+    fullPathKey: false,
+    activePath: '/trade/pay-trade',
   },
 };
 
@@ -253,8 +283,10 @@ const refundOrderDetailRoute: RouteRecordRaw = {
 export {
   coreRoutes,
   fallbackNotFoundRoute,
+  gatewayPayOrderDetailRoute,
   notifyCenterRoute,
   payOrderDetailRoute,
+  payTradeDetailRoute,
   profileRoute,
   refundOrderDetailRoute,
   socialBindCallbackRoute,

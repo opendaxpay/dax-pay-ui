@@ -190,7 +190,10 @@
       return;
     }
     const type = view.value.payTradeType === 'gateway' ? 'gateway' : 'normal';
-    router.push({ path: '/trade/order/detail', query: { id: orderId, type } });
+    router.push({
+      path: type === 'gateway' ? '/trade/pay-order/gateway/detail' : '/trade/order/detail',
+      query: { id: orderId, type },
+    });
   }
 
   /** 切换 Tab 并写回路由 query */

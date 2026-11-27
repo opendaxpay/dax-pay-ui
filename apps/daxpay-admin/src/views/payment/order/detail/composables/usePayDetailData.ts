@@ -26,9 +26,9 @@ import {
 } from './payDetailView';
 import { useOwnRouteQuery } from './useOwnRouteQuery';
 
-/** 本页路由 path(静态隐藏路由, 见 router/routes/core.ts) */
-const OWN_PATH = '/trade/order/detail';
-/** 详情缺失时的兜底列表(普通支付订单) */
+/** 本页路由 path(静态隐藏路由按入口分三条, 共用本组件, 见 router/routes/core.ts) */
+const OWN_PATHS = ['/trade/order/detail', '/trade/pay-order/gateway/detail', '/trade/pay-trade/detail'];
+/** 详情缺失/直接打开时的兜底列表(按入口 route.meta.activePath, 缺省普通支付订单) */
 const FALLBACK_PATH = '/trade/pay-order/normal';
 
 /** Tab 标识(与原型 ?tab= 取值一致) */
@@ -58,11 +58,13 @@ export function usePayDetailData() {
   const { setTabObjectTitle } = useDynamicTabTitle($t('menu.trade.payDetail'));
   const { channelLabel, methodLabel, productLabel } = useOrderLabels();
 
-  // 必填 query 校验(type + id), 缺失时兜底回普通订单列表
+  // 入口列表(route.meta.activePath 指向来源列表, 直接打开链接时兜底回对应列表)
+  const entryFallbackPath = (route.meta.activePath as string | undefined) || FALLBACK_PATH;
+  // 必填 query 校验(type + id), 缺失时兜底回入口列表
   const routeContext = useRequiredRouteQuery({
     keys: ['type', 'id'],
     messageKey: 'payment.order.detail.msg.missingContext',
-    fallbackPath: FALLBACK_PATH,
+    fallbackPath: entryFallbackPath,
   });
 
   // 详情聚合数据
@@ -233,8 +235,6 @@ export function usePayDetailData() {
   const statusTags = computed(() => buildStatusTags(viewContext.value));
   /** 头部要素行 */
   const metaItems = computed(() => buildMetaItems(viewContext.value));
-  /** 支付错误信息(失败态置顶展示) */
-  const errorMessage = computed(() => trade.value?.errorMsg || order.value?.errorMsg);
   /** 概览关键信息 */
   const overviewKeyInfo = computed(() => buildOverviewKeyInfo(viewContext.value));
   /** 生命周期步骤条 */
@@ -301,7 +301,7 @@ export function usePayDetailData() {
     }
     activeTab.value = next;
     if (route.query.tab !== next) {
-      router.replace({ path: OWN_PATH, query: { ...route.query, tab: next } });
+      router.replace({ path: route.path, query: { ...route.query, tab: next } });
     }
   }
 
@@ -330,7 +330,7 @@ export function usePayDetailData() {
       .then(({ data }) => {
         detail.value = data || {};
         // 页签标题动态化(仅本页激活时; 缓存态下不覆盖当前激活页签)
-        if (route.path === OWN_PATH && orderNo.value) {
+        if (OWN_PATHS.includes(route.path) && orderNo.value) {
           setTabObjectTitle(orderNo.value);
         }
         reconcileTab();
@@ -342,7 +342,7 @@ export function usePayDetailData() {
 
   // 仅响应本页路由: query 变化(type/id)重载详情, tab 变化同步激活页
   watch(
-    useOwnRouteQuery(OWN_PATH),
+    useOwnRouteQuery(OWN_PATHS),
     (query) => {
       if (!query) {
         return;
@@ -373,7 +373,6 @@ export function usePayDetailData() {
     canAlloc,
     canRefund,
     canResendNotice,
-    errorMessage,
     fundFlows,
     gatewayOrder,
     handleTabChange,

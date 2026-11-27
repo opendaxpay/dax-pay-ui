@@ -207,7 +207,7 @@
    * 查看详情(独立详情页, 网关支付)
    */
   function handleView(row: GatewayOrderResult) {
-    router.push({ path: '/trade/order/detail', query: { id: row.id!, type: 'gateway' } });
+    router.push({ path: '/trade/pay-order/gateway/detail', query: { id: row.id!, type: 'gateway' } });
   }
 
   // 交易操作(关闭)

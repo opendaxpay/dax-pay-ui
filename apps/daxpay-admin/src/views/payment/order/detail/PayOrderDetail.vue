@@ -32,8 +32,6 @@
 
   defineOptions({ name: 'PayOrderDetail' });
 
-  /** 详情缺失时的兜底列表(普通支付订单) */
-  const FALLBACK_PATH = '/trade/pay-order/normal';
   /** 退款详情路由 */
   const REFUND_DETAIL_PATH = '/trade/refund-order/detail';
 
@@ -48,7 +46,6 @@
     allocs,
     callbacks,
     canResendNotice,
-    errorMessage,
     fundFlows,
     gatewayOrder,
     handleTabChange,
@@ -61,7 +58,6 @@
     notices,
     order,
     orderAmount,
-    orderStatus,
     orderType,
     overviewKeyInfo,
     primaryActions,
@@ -258,7 +254,8 @@
       router.back();
       return;
     }
-    router.push(FALLBACK_PATH);
+    // 直接打开链接(无历史)时回入口列表(路由 meta.activePath, 普通/网关/支付交易各回各的)
+    routeContext.goFallback();
   }
 </script>
 
@@ -288,11 +285,6 @@
         <DetailSteps :steps="steps" @select-note="handleNoteSelect" />
       </template>
     </PayDetailHeader>
-
-    <!-- 支付失败: 错误信息置顶(状态矩阵) -->
-    <div v-if="orderStatus === 'failed' && errorMessage" class="mt-4">
-      <a-alert type="error" show-icon :message="$t('payment.order.detail.msg.payFailed', { message: errorMessage })" />
-    </div>
 
     <!-- 主体: 右卡随行高拉伸(内容短时与左栏底边对齐, 内容长时由它撑开行高); 左栏保持自然高度并吸顶 -->
     <div class="mt-4 flex flex-col gap-4 xl:flex-row">

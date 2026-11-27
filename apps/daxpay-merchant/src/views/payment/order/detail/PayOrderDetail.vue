@@ -42,7 +42,7 @@
    * 支付详情(商户端独立路由页)
    *
    * 以订单为锚、资金交易内联: 头部卡(金额行/要素行/步骤条) + 左栏摘要 + 业务 Tab。
-   * 深链约定 `/trade/order/detail?type=normal|gateway&id={订单主键}&tab=...`;
+   * 深链按入口分三条(普通 `/trade/order/detail` / 网关 `/trade/pay-order/gateway/detail` / 支付交易 `/trade/pay-trade/detail`), query 同为 type+id+tab;
    * 商户端为当前商户上下文, 不展示商户维度; 关联分节按后端 permittedSections 裁剪。
    */
   const route = useRoute();
@@ -50,10 +50,9 @@
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
 
-  const DETAIL_PATH = '/trade/order/detail';
   const ALL_SECTIONS = ['trade', 'refund', 'alloc', 'fundFlow', 'callback', 'notice', 'abnormal'];
 
-  // 必填 query 校验(详情页非缓存页, matchPath 固定本页避免误校验)
+  // 必填 query 校验(详情页非缓存页, 自身 path 即 setup 时的 route.path; 兜底列表按入口 meta.activePath)
   const {
     query: routeQuery,
     isValid,
@@ -61,9 +60,8 @@
     goFallback,
   } = useRequiredRouteQuery({
     keys: ['type', 'id'],
-    matchPath: DETAIL_PATH,
     messageKey: 'payment.order.detail.missingPayContext',
-    fallbackPath: '/trade/pay-order/normal',
+    fallbackPath: (route.meta.activePath as string | undefined) ?? '/trade/pay-order/normal',
   });
 
   // 本页激活态 query 门控(缓存页安全: 仅当前路由为本页时产出, 离开缓存态为 undefined)
@@ -287,7 +285,7 @@
   function handleTabChange(key: number | string) {
     const next = String(key);
     activeTab.value = next;
-    router.replace({ path: DETAIL_PATH, query: { ...route.query, tab: next } });
+    router.replace({ path: route.path, query: { ...route.query, tab: next } });
   }
 
   /**
@@ -327,9 +325,10 @@
     }
   });
 
-  /** 返回对应订单列表 */
+  /** 返回入口列表(按路由 meta.activePath; 缺省按订单类型兜底) */
   function goBack() {
-    router.push(orderType.value === 'gateway' ? '/trade/pay-order/gateway' : '/trade/pay-order/normal');
+    const entryPath = route.meta.activePath as string | undefined;
+    router.push(entryPath || (orderType.value === 'gateway' ? '/trade/pay-order/gateway' : '/trade/pay-order/normal'));
   }
 
   /** 打开退款弹窗(详情页已有资金数据, fetchDetail 直接回填) */
@@ -436,11 +435,6 @@
         <PayLifecycleSteps :detail="view" @select-note="handleNoteSelect" />
       </template>
     </PayOrderHeaderCard>
-
-    <!-- 支付失败: 错误原因置顶提示 -->
-    <div v-if="view.status === 'failed' && view.errorMsg" class="mt-4">
-      <a-alert type="error" show-icon :message="view.errorMsg" />
-    </div>
 
     <!-- 左栏摘要(吸顶) + 右侧 Tab -->
     <div class="mt-4 flex flex-col gap-4 xl:flex-row">

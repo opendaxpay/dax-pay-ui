@@ -217,7 +217,7 @@
    * 查看详情(跳转支付详情页, 网关支付订单)
    */
   function handleView(row: GatewayOrderResult) {
-    router.push({ path: '/trade/order/detail', query: { id: row.id, type: 'gateway' } });
+    router.push({ path: '/trade/pay-order/gateway/detail', query: { id: row.id, type: 'gateway' } });
   }
 
   // 交易操作(关闭)
