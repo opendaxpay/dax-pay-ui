@@ -37,7 +37,7 @@
   },
   "tag": {
     "fullRefund": "Full Refund",
-    "fundAbnormal": "Fund {status}",
+    "fundAbnormal": "Fund Abnormal",
     "partialRefund": "Partial Refund"
   },
   "section": {

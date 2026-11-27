@@ -37,7 +37,7 @@
   },
   "tag": {
     "fullRefund": "全额退款",
-    "fundAbnormal": "资金{status}",
+    "fundAbnormal": "资金异常",
     "partialRefund": "部分退款"
   },
   "section": {

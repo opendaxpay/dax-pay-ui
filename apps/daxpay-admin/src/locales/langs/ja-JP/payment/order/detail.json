@@ -37,7 +37,7 @@
   },
   "tag": {
     "fullRefund": "全額返金",
-    "fundAbnormal": "資金{status}",
+    "fundAbnormal": "資金異常",
     "partialRefund": "一部返金"
   },
   "section": {

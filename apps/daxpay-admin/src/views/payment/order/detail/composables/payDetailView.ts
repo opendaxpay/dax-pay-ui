@@ -19,7 +19,6 @@ import {
   capabilityText,
   formatMoney,
   formatTime,
-  fundStatusText,
   noticeEventText,
   refundStatusText,
   sourceText,
@@ -119,10 +118,14 @@ export function buildStatusTags(ctx: PayDetailViewContext): StatusTag[] {
       text: bizStatusText(ctx.orderStatus),
     });
   }
-  if (ctx.tradeStatus && ctx.tradeStatus !== 'success') {
+  // 资金异常: 订单侧未终止但资金交易落入失败/关闭/撤销(与商户端详情头部同口径)
+  // 订单与资金交易同终态(如 支付失败 + 资金失败)属正常收尾, 不提示
+  const fundEnded = ['cancel', 'close', 'fail'].includes(ctx.tradeStatus ?? '');
+  const orderEnded = ['closed', 'expired', 'failed'].includes(ctx.orderStatus ?? '');
+  if (fundEnded && !orderEnded) {
     tags.push({
       color: 'red',
-      text: $t('payment.order.detail.tag.fundAbnormal', { status: fundStatusText(ctx.tradeStatus) }),
+      text: $t('payment.order.detail.tag.fundAbnormal'),
     });
   }
   if (ctx.refundedAmount > 0) {

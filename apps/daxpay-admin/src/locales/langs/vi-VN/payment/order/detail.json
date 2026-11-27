@@ -37,7 +37,7 @@
   },
   "tag": {
     "fullRefund": "Hoàn tiền toàn bộ",
-    "fundAbnormal": "Quỹ {status}",
+    "fundAbnormal": "Tiền bất thường",
     "partialRefund": "Hoàn tiền một phần"
   },
   "section": {

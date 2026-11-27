@@ -37,7 +37,7 @@
   },
   "tag": {
     "fullRefund": "전액 환불",
-    "fundAbnormal": "자금 {status}",
+    "fundAbnormal": "자금 이상",
     "partialRefund": "부분 환불"
   },
   "section": {
