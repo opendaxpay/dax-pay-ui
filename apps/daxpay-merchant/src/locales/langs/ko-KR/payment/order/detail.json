@@ -66,7 +66,15 @@
     "idleNotNotified": "미통지",
     "idleNotConfigured": "미설정",
     "idleNotRefunded": "환불 없음",
-    "idleProcessing": "처리 중"
+    "idleProcessing": "처리 중",
+    "callbackAsync": "콜백으로 확인",
+    "callbackConfirm": "콜백 확인",
+    "callbackException": "콜백 오류",
+    "callbackIgnored": "무시됨(동기 확인됨)",
+    "callbackSyncOnly": "동기 확인 · 콜백 없음",
+    "callbackWaiting": "콜백 대기 중",
+    "refundedFull": "전액 환불됨",
+    "refundedPartial": "{amount} 환불됨(부분)"
   },
   "rail": {
     "amountTitle": "금액 구성",

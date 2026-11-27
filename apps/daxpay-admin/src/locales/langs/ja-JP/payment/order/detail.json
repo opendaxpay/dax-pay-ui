@@ -99,6 +99,12 @@
   },
   "step": {
     "callback": "チャネルコールバック",
+    "callbackAsync": "コールバックで確認",
+    "callbackConfirm": "コールバック確認",
+    "callbackException": "コールバック異常",
+    "callbackIgnored": "無視済み（同期確認済み）",
+    "callbackSyncOnly": "同期確認 · コールバックなし",
+    "callbackWaiting": "コールバック待ち",
     "create": "注文作成",
     "notice": "加盟店通知",
     "paySuccess": "支払い成功",
@@ -113,6 +119,8 @@
     "pendingUnpaid": "未払い",
     "raiseRefund": "返金開始",
     "refund": "返金",
+    "refundedFull": "全額返金済み",
+    "refundedPartial": "{amount} 返金済み（一部）",
     "refundFull": "全額返金",
     "refundPartial": "一部返金",
     "refundResult": "返金結果"

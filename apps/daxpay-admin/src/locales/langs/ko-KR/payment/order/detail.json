@@ -99,6 +99,12 @@
   },
   "step": {
     "callback": "채널 콜백",
+    "callbackAsync": "콜백으로 확인",
+    "callbackConfirm": "콜백 확인",
+    "callbackException": "콜백 오류",
+    "callbackIgnored": "무시됨(동기 확인됨)",
+    "callbackSyncOnly": "동기 확인 · 콜백 없음",
+    "callbackWaiting": "콜백 대기 중",
     "create": "주문 생성",
     "notice": "가맹점 알림",
     "paySuccess": "결제 성공",
@@ -113,6 +119,8 @@
     "pendingUnpaid": "미결제",
     "raiseRefund": "환불 시작",
     "refund": "환불",
+    "refundedFull": "전액 환불됨",
+    "refundedPartial": "{amount} 환불됨(부분)",
     "refundFull": "전액 환불",
     "refundPartial": "부분 환불",
     "refundResult": "환불 결과"

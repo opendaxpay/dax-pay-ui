@@ -144,9 +144,23 @@ export interface LifecycleStep {
   done: boolean;
   /** 失败(红底白叉, 仅未完成节点有效) */
   error?: boolean;
+  /** 不适用(如未配通知地址的通知、无回调的同步确认): 虚线圆 + 弱化展示, 与「待发生」区分 */
+  na?: boolean;
   /** 未发生/未完成时的事实说明(如「未配置」「退款中」) */
   idle?: string;
   name: string;
   /** 已发生时间 */
   time?: string;
+  /** 副行补充项(如支付成功节点上的退款状态), 渲染在时间之后 */
+  notes?: LifecycleNote[];
+}
+
+/** 生命周期步骤副行的补充项(时间之后, 语义色文字, 可点击下钻) */
+export interface LifecycleNote {
+  /** 文案 */
+  text: string;
+  /** 语义色: danger-异常/失败, info-进行中, warning-部分完成, muted-中性说明 */
+  tone?: 'danger' | 'info' | 'muted' | 'warning';
+  /** 点击跳转的 Tab 标识 */
+  tab?: string;
 }

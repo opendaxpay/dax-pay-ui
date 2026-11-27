@@ -66,7 +66,15 @@
     "idleNotNotified": "Not notified",
     "idleNotConfigured": "Not configured",
     "idleNotRefunded": "No refund",
-    "idleProcessing": "Processing"
+    "idleProcessing": "Processing",
+    "callbackAsync": "Confirmed by Callback",
+    "callbackConfirm": "Callback Confirmed",
+    "callbackException": "Callback Exception",
+    "callbackIgnored": "Ignored (Sync Confirmed)",
+    "callbackSyncOnly": "Sync Confirmed · No Callback",
+    "callbackWaiting": "Awaiting Callback",
+    "refundedFull": "Fully Refunded",
+    "refundedPartial": "Refunded {amount} (Partial)"
   },
   "rail": {
     "amountTitle": "Amount Breakdown",

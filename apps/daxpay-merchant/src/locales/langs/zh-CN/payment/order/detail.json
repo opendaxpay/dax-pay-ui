@@ -66,7 +66,15 @@
     "idleNotNotified": "未通知",
     "idleNotConfigured": "未配置",
     "idleNotRefunded": "未退款",
-    "idleProcessing": "处理中"
+    "idleProcessing": "处理中",
+    "callbackAsync": "异步确认",
+    "callbackConfirm": "回调确认",
+    "callbackException": "回调异常",
+    "callbackIgnored": "已忽略（同步已确认）",
+    "callbackSyncOnly": "同步确认 · 无回调",
+    "callbackWaiting": "等待回调",
+    "refundedFull": "已全额退款",
+    "refundedPartial": "已退 {amount}（部分）"
   },
   "rail": {
     "amountTitle": "金额构成",

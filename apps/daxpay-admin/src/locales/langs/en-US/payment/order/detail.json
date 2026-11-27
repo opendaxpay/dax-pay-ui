@@ -99,6 +99,12 @@
   },
   "step": {
     "callback": "Channel Callback",
+    "callbackAsync": "Confirmed by Callback",
+    "callbackConfirm": "Callback Confirmed",
+    "callbackException": "Callback Exception",
+    "callbackIgnored": "Ignored (Sync Confirmed)",
+    "callbackSyncOnly": "Sync Confirmed · No Callback",
+    "callbackWaiting": "Awaiting Callback",
     "create": "Order Created",
     "notice": "Merchant Notice",
     "paySuccess": "Payment Success",
@@ -113,6 +119,8 @@
     "pendingUnpaid": "Unpaid",
     "raiseRefund": "Refund Initiated",
     "refund": "Refund",
+    "refundedFull": "Fully Refunded",
+    "refundedPartial": "Refunded {amount} (Partial)",
     "refundFull": "Full Refund",
     "refundPartial": "Partial Refund",
     "refundResult": "Refund Result"

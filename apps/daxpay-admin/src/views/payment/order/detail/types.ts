@@ -51,6 +51,16 @@ export interface HeaderAction {
   disabled?: boolean;
 }
 
+/** 生命周期步骤副行的补充项(时间之后, 语义色文字, 可点击下钻) */
+export interface DetailStepNote {
+  /** 文案 */
+  text: string;
+  /** 语义色: danger-异常/失败, info-进行中, warning-部分完成, muted-中性说明 */
+  tone?: 'danger' | 'info' | 'muted' | 'warning';
+  /** 点击跳转的 Tab 标识 */
+  tab?: string;
+}
+
 /** 生命周期步骤 */
 export interface DetailStep {
   /** 步骤标识 */
@@ -63,12 +73,12 @@ export interface DetailStep {
   done?: boolean;
   /** 是否失败节点(如支付失败: 节点红色叉号, 不按普通已完成/未发生展示) */
   error?: boolean;
-  /** 未发生时第二行的事实说明(如「未配置」「未退款」; 为空则不渲染第二行) */
+  /** 是否不适用(如未配通知地址的通知、无回调的同步确认: 虚线圆 + 弱化展示, 与「待发生」区分) */
+  na?: boolean;
+  /** 未发生时第二行的事实说明(如「未配置」「等待回调」; 为空则不渲染第二行) */
   pendingText?: string;
-  /** 点击跳转的 Tab 标识 */
-  tab?: string;
-  /** 退款节点携带的退款单ID(点击跳转退款详情) */
-  refundId?: string;
+  /** 副行补充项(如支付成功节点上的退款状态), 渲染在时间之后 */
+  notes?: DetailStepNote[];
 }
 
 /** 左栏键值行 */

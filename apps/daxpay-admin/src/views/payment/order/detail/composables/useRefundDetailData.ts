@@ -214,7 +214,6 @@ export function useRefundDetailData() {
       done: !!refund.value?.createTime,
       key: 'create',
       name: $t('payment.order.detail.step.raiseRefund'),
-      tab: 'info',
       time: refund.value?.createTime ?? undefined,
     },
     {
@@ -222,7 +221,6 @@ export function useRefundDetailData() {
       key: 'callback',
       name: $t('payment.order.detail.step.callback'),
       pendingText: latestCallbackTime.value ? undefined : $t('payment.order.detail.step.pendingReceived'),
-      tab: 'msg',
       time: latestCallbackTime.value,
     },
     {
@@ -234,19 +232,18 @@ export function useRefundDetailData() {
         !refund.value?.finishTime && refundStatus.value === 'progress'
           ? $t('payment.order.detail.step.pendingRefunding')
           : undefined,
-      tab: 'overview',
       time: refund.value?.finishTime ?? undefined,
     },
     {
       done: !!latestNoticeTime.value,
       key: 'notice',
+      na: !latestNoticeTime.value && !refund.value?.notifyUrl,
       name: $t('payment.order.detail.step.notice'),
       pendingText: latestNoticeTime.value
         ? undefined
         : refund.value?.notifyUrl
           ? $t('payment.order.detail.step.pendingNotNotified')
           : $t('payment.order.detail.step.pendingNotConfigured'),
-      tab: 'msg',
       time: latestNoticeTime.value,
     },
   ]);

@@ -1,13 +1,11 @@
 <script lang="ts" setup>
-  import type { LifecycleStep, PayOrderView } from '../types';
-
-  import type { RefundOrderResult } from '#/api/payment/order/refund-order.api';
+  import type { LifecycleNote, LifecycleStep, PayOrderView } from '../types';
 
   import { computed } from 'vue';
 
   import { $t } from '@vben/locales';
 
-  import { latestByTime, statusLabel, statusText, sumAmount } from '../detailDictionaries';
+  import { latestByTime, moneyText, sumAmount } from '../detailDictionaries';
   import LifecycleSteps from './LifecycleSteps.vue';
 
   defineOptions({ name: 'PayLifecycleSteps' });
@@ -15,68 +13,132 @@
   /**
    * 支付详情生命周期步骤条
    *
-   * 聚合订单、交易、回调、通知、退款五个来源, 渲染在头部卡第三段;
-   * 未发生的节点给出事实说明(未支付 / 未收到 / 未配置 / 未退款), 不写占位符。
+   * 聚合订单、交易、回调确认、通知四个环节, 渲染在头部卡第三段;
+   * 回调节点表达「支付结果的确认方式」(异步确认/已忽略/回调异常/同步确认/等待回调), 不再只表达有没有收到回调;
+   * 退款是支付成功后的可选分支(0~N 笔), 以支付成功节点副行文字表达, 不作为主流程节点。
    */
   const props = defineProps<{ detail: PayOrderView }>();
 
-  /** 退款单时间(完成时间优先, 缺省用创建时间) */
-  function pickRefundTime(row: RefundOrderResult): null | string | undefined {
-    return row.finishTime ?? row.createTime;
+  const emit = defineEmits<{
+    /** 点击副行补充项(退款状态) */
+    selectNote: [note: LifecycleNote];
+  }>();
+
+  /** 退款副行: 成功退款结果 + 失败/进行中退款可并存, 点击统一进资金与退款 Tab */
+  function buildRefundNotes(d: PayOrderView): LifecycleNote[] | undefined {
+    const notes: LifecycleNote[] = [];
+    const refunds = d.refunds ?? [];
+    const successRefunds = refunds.filter((row) => row.status === 'success');
+    const refunded = sumAmount(successRefunds, (row) => row.amount);
+    const amount = d.amount ?? 0;
+    if (successRefunds.length > 0) {
+      const full = amount > 0 && refunded >= amount;
+      notes.push({
+        tab: 'fund',
+        text: full
+          ? $t('payment.order.detail.steps.refundedFull')
+          : $t('payment.order.detail.steps.refundedPartial', { amount: moneyText(refunded) ?? '' }),
+        tone: full ? 'muted' : 'warning',
+      });
+    }
+    if (refunds.some((row) => row.status === 'fail')) {
+      notes.push({ tab: 'fund', text: $t('payment.order.refund.status.fail'), tone: 'danger' });
+    }
+    if (refunds.some((row) => row.status === 'progress')) {
+      notes.push({ tab: 'fund', text: $t('payment.order.refund.status.progress'), tone: 'info' });
+    }
+    return notes.length > 0 ? notes : undefined;
+  }
+
+  /**
+   * 回调节点: 表达「支付结果的确认方式」而不是「有没有收到回调」
+   *
+   * 成功回调 → 异步确认; 仅忽略记录 → 已忽略(同步已确认);
+   * 异常/失败/未找到/关闭 → 回调异常(红叉); 无回调但已成功 → 同步确认(不适用态); 其余 → 等待回调。
+   */
+  function buildCallbackStep(d: PayOrderView): LifecycleStep {
+    const payCallbacks = (d.callbacks ?? []).filter((row) => row.callbackType === 'pay');
+    const name = $t('payment.order.detail.steps.callbackConfirm');
+    const success = latestByTime(
+      payCallbacks.filter((row) => row.status === 'success'),
+      (row) => row.createTime,
+    );
+    if (success) {
+      return {
+        done: true,
+        name,
+        notes: [{ text: $t('payment.order.detail.steps.callbackAsync'), tone: 'muted' }],
+        time: success.createTime ?? undefined,
+      };
+    }
+    const abnormal = latestByTime(
+      payCallbacks.filter((row) => ['close', 'exception', 'fail', 'not_found'].includes(row.status ?? '')),
+      (row) => row.createTime,
+    );
+    if (abnormal) {
+      return {
+        done: false,
+        error: true,
+        name,
+        notes: [{ text: $t('payment.order.detail.steps.callbackException'), tone: 'danger' }],
+        time: abnormal.createTime ?? undefined,
+      };
+    }
+    const ignored = latestByTime(
+      payCallbacks.filter((row) => row.status === 'ignore'),
+      (row) => row.createTime,
+    );
+    if (ignored) {
+      return {
+        done: true,
+        name,
+        notes: [{ text: $t('payment.order.detail.steps.callbackIgnored'), tone: 'muted' }],
+        time: ignored.createTime ?? undefined,
+      };
+    }
+    const payDone = !!d.payTime || d.fundStatus === 'success';
+    if (payDone) {
+      // 无任何回调但支付已成功: 结果由同步返回或主动查单确认, 回调链路不适用
+      return { done: false, na: true, name, idle: $t('payment.order.detail.steps.callbackSyncOnly') };
+    }
+    const closed = ['cancel', 'closed', 'expired', 'failed'].includes(d.status ?? '');
+    return {
+      done: false,
+      name,
+      idle: $t(closed ? 'payment.order.detail.steps.idleNotReceived' : 'payment.order.detail.steps.callbackWaiting'),
+    };
   }
 
   const steps = computed<LifecycleStep[]>(() => {
     const d = props.detail;
-    // 支付回调(优先取成功记录, 都未成功则取最近一条)
-    const payCallbacks = (d.callbacks ?? []).filter((row) => row.callbackType === 'pay');
-    const callback =
-      payCallbacks.find((row) => row.status === 'success') ?? latestByTime(payCallbacks, (row) => row.createTime);
-    // 商户通知(取最近一次)
     const notice = latestByTime(d.notices, (row) => row.latestTime ?? row.createTime);
-    // 退款: 成功退款决定节点是否完成与名称; 尚无成功退款时取最近一笔说明进度
-    const successRefunds = (d.refunds ?? []).filter((row) => row.status === 'success');
-    const latestSuccessRefund = latestByTime(successRefunds, pickRefundTime);
-    const latestRefund = latestByTime(d.refunds, pickRefundTime);
-    const hasSuccessRefund = successRefunds.length > 0;
-    const refunded = sumAmount(successRefunds, (row) => row.amount);
-    const amount = d.amount ?? 0;
+    const noticeDone = notice?.success === true;
     const payFailed = d.status === 'failed';
     const payDone = !!d.payTime || d.fundStatus === 'success';
-    const callbackDone = callback?.status === 'success';
-    const noticeDone = notice?.success === true;
     return [
       {
-        name: $t('payment.order.detail.steps.created'),
         done: !!d.createTime,
+        name: $t('payment.order.detail.steps.created'),
         time: d.createTime ?? undefined,
       },
       {
-        name: $t('payment.order.detail.steps.paid'),
         done: payDone,
         error: payFailed,
-        time: d.payTime ?? undefined,
-        idle: payDone
-          ? undefined
+        name: payDone
+          ? $t('payment.order.detail.steps.paid')
           : payFailed
             ? $t('payment.order.bizStatus.failed')
             : d.status === 'paying'
               ? $t('payment.order.bizStatus.paying')
               : $t('payment.order.detail.steps.idleUnpaid'),
+        notes: buildRefundNotes(d),
+        time: d.payTime ?? undefined,
       },
+      buildCallbackStep(d),
       {
-        name: $t('payment.order.detail.steps.callback'),
-        done: callbackDone,
-        time: callback?.createTime ?? undefined,
-        idle: callbackDone
-          ? undefined
-          : callback
-            ? statusLabel('dict.callback_status.', callback.status)
-            : $t('payment.order.detail.steps.idleNotReceived'),
-      },
-      {
-        name: $t('payment.order.detail.steps.notice'),
         done: noticeDone,
-        time: notice?.latestTime ?? notice?.createTime ?? undefined,
+        name: $t('payment.order.detail.steps.notice'),
+        na: !notice && !d.notifyUrl,
         idle: noticeDone
           ? undefined
           : notice
@@ -84,30 +146,12 @@
             : d.notifyUrl
               ? $t('payment.order.detail.steps.idleNotNotified')
               : $t('payment.order.detail.steps.idleNotConfigured'),
-      },
-      {
-        name: hasSuccessRefund
-          ? amount > 0 && refunded >= amount
-            ? $t('payment.order.detail.tag.refundFull')
-            : $t('payment.order.detail.tag.refundPartial')
-          : $t('payment.order.detail.steps.refund'),
-        done: hasSuccessRefund,
-        error: !hasSuccessRefund && latestRefund?.status === 'fail',
-        time: hasSuccessRefund
-          ? latestSuccessRefund
-            ? (pickRefundTime(latestSuccessRefund) ?? undefined)
-            : undefined
-          : undefined,
-        idle: hasSuccessRefund
-          ? undefined
-          : latestRefund
-            ? statusText('payment.order.refund.status.', latestRefund.status)
-            : $t('payment.order.detail.steps.idleNotRefunded'),
+        time: notice?.latestTime ?? notice?.createTime ?? undefined,
       },
     ];
   });
 </script>
 
 <template>
-  <LifecycleSteps :steps="steps" />
+  <LifecycleSteps :steps="steps" @select-note="emit('selectNote', $event)" />
 </template>

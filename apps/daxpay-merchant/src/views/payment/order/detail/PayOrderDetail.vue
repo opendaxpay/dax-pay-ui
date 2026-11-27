@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-  import type { PayOrderView } from './types';
+  import type { LifecycleNote, PayOrderView } from './types';
 
   import type { GatewayOrderResult } from '#/api/payment/order/gateway-order.api';
   import type { NormalOrderResult } from '#/api/payment/order/normal-order.api';
@@ -290,6 +290,15 @@
     router.replace({ path: DETAIL_PATH, query: { ...route.query, tab: next } });
   }
 
+  /**
+   * 步骤副行补充项点击(如退款状态, 统一切对应 Tab)
+   */
+  function handleNoteSelect(note: LifecycleNote) {
+    if (note.tab) {
+      handleTabChange(note.tab);
+    }
+  }
+
   // 数据加载门控: 仅本页激活时按 query 加载, 离开缓存态(query 为 undefined)跳过
   watch(
     ownedQuery,
@@ -424,7 +433,7 @@
       @close="closeOrder"
     >
       <template #steps>
-        <PayLifecycleSteps :detail="view" />
+        <PayLifecycleSteps :detail="view" @select-note="handleNoteSelect" />
       </template>
     </PayOrderHeaderCard>
 

@@ -99,6 +99,12 @@
   },
   "step": {
     "callback": "การเรียกกลับจากช่องทาง",
+    "callbackAsync": "ยืนยันผ่าน Callback",
+    "callbackConfirm": "ยืนยัน Callback",
+    "callbackException": "Callback ผิดปกติ",
+    "callbackIgnored": "ละเว้นแล้ว (ยืนยันแบบซิงค์)",
+    "callbackSyncOnly": "ยืนยันแบบซิงค์ · ไม่มี Callback",
+    "callbackWaiting": "รอ Callback",
     "create": "สร้างคำสั่งซื้อ",
     "notice": "การแจ้งเตือนร้านค้า",
     "paySuccess": "ชำระเงินสำเร็จ",
@@ -113,6 +119,8 @@
     "pendingUnpaid": "ยังไม่ชำระ",
     "raiseRefund": "เริ่มคืนเงิน",
     "refund": "คืนเงิน",
+    "refundedFull": "คืนเงินเต็มจำนวนแล้ว",
+    "refundedPartial": "คืนเงิน {amount} (บางส่วน)",
     "refundFull": "คืนเงินเต็มจำนวน",
     "refundPartial": "คืนเงินบางส่วน",
     "refundResult": "ผลการคืนเงิน"

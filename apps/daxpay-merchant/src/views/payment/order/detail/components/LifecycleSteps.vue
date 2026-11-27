@@ -1,9 +1,9 @@
 <script lang="ts" setup>
-  import type { LifecycleStep } from '../types';
+  import type { LifecycleNote, LifecycleStep } from '../types';
 
   import { computed } from 'vue';
 
-  import { formatDateTime } from '@vben/utils';
+  import { formatDate, formatDateTime } from '@vben/utils';
 
   import { IconifyIcon } from '@vben-core/icons';
 
@@ -12,59 +12,143 @@
   /**
    * 生命周期步骤条(支付/退款详情共用)
    *
-   * 已发生 = 绿底白勾 + 时间; 未发生 = 灰色空心圆 + 事实说明; 失败 = 红底白叉。
-   * 连接线仅在下一条节点已完成时为绿色。
+   * 节点只读(纯状态图); 退款等副行补充项(notes)为语义色文字链接, 点击交回父页切 Tab(不用 tag, 避免破坏水平基线)。
+   * 已发生 = 绿底白勾 + 时间; 未发生 = 灰色空心圆 + 事实说明; 不适用 = 虚线圆 + 弱化; 失败 = 红底白叉。
    */
   const props = defineProps<{ steps: LifecycleStep[] }>();
 
-  // 第二行只放一项: 已完成节点显示时间(缺失回落事实说明), 未完成节点显示事实说明(缺失回落时间)
-  const stepTexts = computed(() =>
-    props.steps.map((step) =>
-      step.done ? formatDateTime(step.time) || step.idle || '' : step.idle || formatDateTime(step.time) || '',
-    ),
-  );
+  const emit = defineEmits<{
+    /** 点击副行补充项 */
+    selectNote: [note: LifecycleNote];
+  }>();
 
-  /** 节点样式: 已完成=绿底白勾, 失败=红底白叉, 未发生=灰色空心圆 */
-  function nodeClass(step: LifecycleStep): string {
-    if (step.done) {
-      return 'bg-green-500';
-    }
-    if (step.error) {
-      return 'bg-red-500';
-    }
-    return 'border border-zinc-300 bg-white dark:border-gray-600 dark:bg-gray-700';
+  /** 基准日(首个有时间节点的日期; 同日只显示时分秒, 跨日补月日) */
+  const baseDate = computed(() => {
+    const firstTime = props.steps.find((step) => !!step.time)?.time;
+    return firstTime ? formatDate(firstTime, 'YYYY-MM-DD') : '';
+  });
+
+  /** 节点是否未发生(既未完成也非失败, 且非不适用) */
+  function isIdle(step: LifecycleStep): boolean {
+    return !step.done && !step.error && !step.na;
   }
 
-  /** 步骤名样式: 已完成/失败用正常文字色, 未发生置灰 */
+  /** 连接线是否成功贯通(当前节点与下一节点都已完成且都不是失败节点) */
+  function isLinked(index: number): boolean {
+    const current = props.steps[index];
+    const next = props.steps[index + 1];
+    return !!current?.done && !current.error && !!next?.done && !next.error;
+  }
+
+  /** 节点圆点样式(静态字面量, 保证 Tailwind 可扫描生成) */
+  function nodeClass(step: LifecycleStep): string {
+    if (step.error) {
+      return 'bg-red-500 text-white';
+    }
+    if (step.done) {
+      return 'bg-green-500 text-white';
+    }
+    if (step.na) {
+      return 'border border-dashed border-gray-300 bg-white text-gray-400 dark:border-gray-600 dark:bg-transparent';
+    }
+    return 'border border-gray-300 bg-white dark:border-gray-600 dark:bg-transparent';
+  }
+
+  /** 节点名称样式(未发生/不适用弱化; 静态字面量, 保证 Tailwind 可扫描生成) */
   function nameClass(step: LifecycleStep): string {
-    return step.done || step.error ? 'font-medium text-foreground' : 'text-muted-foreground';
+    if (step.na) {
+      return 'text-muted-foreground/70';
+    }
+    return isIdle(step) ? 'font-normal text-muted-foreground' : 'font-medium text-foreground';
+  }
+
+  /** 紧凑时间文案(同日 HH:mm:ss, 跨日 MM-DD HH:mm:ss; 完整日期放 title) */
+  function timeText(value?: null | string): string {
+    if (!value) {
+      return '';
+    }
+    const day = formatDate(value, 'YYYY-MM-DD');
+    return formatDate(value, day === baseDate.value ? 'HH:mm:ss' : 'MM-DD HH:mm:ss');
+  }
+
+  /** 时间完整文案(悬浮提示) */
+  function timeTitle(value?: null | string): string {
+    return value ? formatDateTime(value) : '';
+  }
+
+  /** 副行补充项颜色 */
+  function noteClass(note: LifecycleNote): string {
+    switch (note.tone) {
+      case 'danger': {
+        return 'text-red-500';
+      }
+      case 'info': {
+        return 'text-blue-500';
+      }
+      case 'warning': {
+        return 'text-orange-500';
+      }
+      default: {
+        return 'text-muted-foreground';
+      }
+    }
+  }
+
+  /** 点击副行补充项(带 tab 时交回父页切 Tab) */
+  function handleNoteSelect(note: LifecycleNote) {
+    if (!note.tab) {
+      return;
+    }
+    emit('selectNote', note);
   }
 </script>
 
 <template>
-  <div class="flex max-w-[1000px]">
-    <div v-for="(step, index) in steps" :key="step.name" class="min-w-0 flex-1 flex-col">
-      <div class="flex items-center">
-        <span
-          class="flex h-5 w-5 flex-none items-center justify-center rounded-full text-xs text-white"
-          :class="nodeClass(step)"
-        >
-          <IconifyIcon v-if="step.done" icon="ant-design:check-outlined" />
-          <IconifyIcon v-else-if="step.error" icon="ant-design:close-outlined" />
-        </span>
-        <span class="ml-2 whitespace-nowrap text-[13px]" :class="nameClass(step)">{{ step.name }}</span>
+  <div class="w-full overflow-x-auto">
+    <div class="flex w-full min-w-[560px] items-start">
+      <div v-for="(step, index) in steps" :key="step.name" class="relative min-w-0 flex-1 px-0.5 pb-1">
+        <!-- 轨道线: 从当前圆点中心连到下一圆点中心, 绝对定位不参与宽度分配 -->
         <span
           v-if="index < steps.length - 1"
-          class="mx-2 h-px min-w-4 flex-1"
-          :class="steps[index + 1]?.done ? 'bg-green-400' : 'bg-gray-200 dark:bg-gray-600'"
+          class="absolute top-[9px] left-3 -right-3 h-px"
+          :class="isLinked(index) ? 'bg-green-400' : 'bg-gray-200 dark:bg-gray-600'"
         ></span>
-      </div>
-      <div
-        v-if="stepTexts[index]"
-        class="mt-1.5 truncate pl-7 font-mono text-xs text-muted-foreground"
-        :title="stepTexts[index]"
-      >
-        {{ stepTexts[index] }}
+        <div class="relative flex items-center">
+          <span
+            class="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px]"
+            :class="nodeClass(step)"
+          >
+            <IconifyIcon v-if="step.error" icon="ant-design:close-outlined" />
+            <IconifyIcon v-else-if="step.na" icon="ant-design:minus-outlined" />
+            <IconifyIcon v-else-if="step.done" icon="ant-design:check-outlined" />
+          </span>
+          <span class="ml-2 min-w-0 truncate text-xs" :class="nameClass(step)">
+            {{ step.name }}
+          </span>
+        </div>
+        <div
+          v-if="step.time || step.idle || step.notes?.length"
+          class="mt-1.5 flex min-w-0 items-center gap-1 pl-7 text-xs"
+        >
+          <span v-if="step.time" class="truncate font-mono text-muted-foreground" :title="timeTitle(step.time)">
+            {{ timeText(step.time) }}
+          </span>
+          <span v-else-if="step.idle" class="truncate text-muted-foreground" :class="step.na ? 'opacity-70' : ''">
+            {{ step.idle }}
+          </span>
+          <template v-for="note in step.notes" :key="note.text">
+            <span class="shrink-0 text-muted-foreground/50">·</span>
+            <!-- 副行补充项(如退款状态): 语义色文字, 点击下钻; 不用 tag, 避免破坏步骤条水平基线 -->
+            <button
+              class="shrink-0 border-0 bg-transparent p-0 text-xs whitespace-nowrap"
+              :class="[noteClass(note), note.tab ? 'cursor-pointer hover:underline' : 'cursor-default']"
+              type="button"
+              @click="handleNoteSelect(note)"
+            >
+              {{ note.text }}
+            </button>
+          </template>
+        </div>
       </div>
     </div>
   </div>

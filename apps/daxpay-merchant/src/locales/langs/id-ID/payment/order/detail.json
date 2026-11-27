@@ -66,7 +66,15 @@
     "idleNotNotified": "Belum dinotifikasi",
     "idleNotConfigured": "Belum dikonfigurasi",
     "idleNotRefunded": "Tanpa pengembalian",
-    "idleProcessing": "Diproses"
+    "idleProcessing": "Diproses",
+    "callbackAsync": "Dikonfirmasi via Callback",
+    "callbackConfirm": "Konfirmasi Callback",
+    "callbackException": "Callback Bermasalah",
+    "callbackIgnored": "Diabaikan (Konfirmasi Sinkron)",
+    "callbackSyncOnly": "Konfirmasi Sinkron · Tanpa Callback",
+    "callbackWaiting": "Menunggu Callback",
+    "refundedFull": "Dana Dikembalikan Penuh",
+    "refundedPartial": "Dikembalikan {amount} (Sebagian)"
   },
   "rail": {
     "amountTitle": "Rincian Jumlah",

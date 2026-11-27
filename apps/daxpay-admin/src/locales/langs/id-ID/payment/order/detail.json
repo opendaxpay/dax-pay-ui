@@ -99,6 +99,12 @@
   },
   "step": {
     "callback": "Panggilan Balik Saluran",
+    "callbackAsync": "Dikonfirmasi via Callback",
+    "callbackConfirm": "Konfirmasi Callback",
+    "callbackException": "Callback Bermasalah",
+    "callbackIgnored": "Diabaikan (Konfirmasi Sinkron)",
+    "callbackSyncOnly": "Konfirmasi Sinkron · Tanpa Callback",
+    "callbackWaiting": "Menunggu Callback",
     "create": "Pesanan Dibuat",
     "notice": "Pemberitahuan Pedagang",
     "paySuccess": "Pembayaran Berhasil",
@@ -113,6 +119,8 @@
     "pendingUnpaid": "Belum Dibayar",
     "raiseRefund": "Pengembalian Dana Dimulai",
     "refund": "Pengembalian Dana",
+    "refundedFull": "Dana Dikembalikan Penuh",
+    "refundedPartial": "Dikembalikan {amount} (Sebagian)",
     "refundFull": "Pengembalian Penuh",
     "refundPartial": "Pengembalian Sebagian",
     "refundResult": "Hasil Pengembalian Dana"

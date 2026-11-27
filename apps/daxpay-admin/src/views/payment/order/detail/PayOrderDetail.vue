@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-  import type { DetailStep, TimelineEvent } from './types';
+  import type { DetailStepNote, TimelineEvent } from './types';
 
   import type { MchNoticeTaskResult } from '#/api/payment/notice/mch-notice.api';
 
@@ -93,15 +93,11 @@
   }
 
   /**
-   * 步骤条节点点击(退款节点优先跳退款详情)
+   * 步骤副行补充项点击(如退款状态, 统一切对应 Tab)
    */
-  function handleStepSelect(step: DetailStep) {
-    if (step.refundId) {
-      openRefundDetail(step.refundId);
-      return;
-    }
-    if (step.tab) {
-      selectTab(step.tab);
+  function handleNoteSelect(note: DetailStepNote) {
+    if (note.tab) {
+      selectTab(note.tab);
     }
   }
 
@@ -289,7 +285,7 @@
     >
       <!-- 生命周期步骤条(并入头部卡) -->
       <template #steps>
-        <DetailSteps :steps="steps" @select="handleStepSelect" />
+        <DetailSteps :steps="steps" @select-note="handleNoteSelect" />
       </template>
     </PayDetailHeader>
 
@@ -313,7 +309,13 @@
               <template #tab>
                 <span class="inline-flex items-center gap-1">
                   {{ tab.label }}
-                  <a-badge v-if="tab.count" :count="tab.count" :number-style="{ fontSize: '10px' }" />
+                  <!-- 纯条数统计用中性灰, 红色留给异常语义; 不用 a-badge: 无子元素时容器零宽, 角标绝对定位会压住标题文字 -->
+                  <span
+                    v-if="tab.count"
+                    class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#8c8c8c] px-1 text-[10px] font-normal leading-none text-white"
+                  >
+                    {{ tab.count }}
+                  </span>
                 </span>
               </template>
             </a-tab-pane>

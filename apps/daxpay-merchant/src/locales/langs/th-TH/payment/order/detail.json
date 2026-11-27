@@ -66,7 +66,15 @@
     "idleNotNotified": "ยังไม่แจ้งเตือน",
     "idleNotConfigured": "ยังไม่ตั้งค่า",
     "idleNotRefunded": "ไม่มีการคืนเงิน",
-    "idleProcessing": "กำลังดำเนินการ"
+    "idleProcessing": "กำลังดำเนินการ",
+    "callbackAsync": "ยืนยันผ่าน Callback",
+    "callbackConfirm": "ยืนยัน Callback",
+    "callbackException": "Callback ผิดปกติ",
+    "callbackIgnored": "ละเว้นแล้ว (ยืนยันแบบซิงค์)",
+    "callbackSyncOnly": "ยืนยันแบบซิงค์ · ไม่มี Callback",
+    "callbackWaiting": "รอ Callback",
+    "refundedFull": "คืนเงินเต็มจำนวนแล้ว",
+    "refundedPartial": "คืนเงิน {amount} (บางส่วน)"
   },
   "rail": {
     "amountTitle": "องค์ประกอบจำนวนเงิน",

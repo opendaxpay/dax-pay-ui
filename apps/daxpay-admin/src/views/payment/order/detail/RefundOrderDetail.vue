@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-  import type { DetailStep, TimelineEvent } from './types';
+  import type { TimelineEvent } from './types';
 
   import type { MchNoticeTaskResult } from '#/api/payment/notice/mch-notice.api';
 
@@ -64,15 +64,6 @@
     trade,
     visibleTabs,
   } = useRefundDetailData();
-
-  /**
-   * 步骤条节点点击
-   */
-  function handleStepSelect(step: DetailStep) {
-    if (step.tab) {
-      selectTab(step.tab);
-    }
-  }
 
   /**
    * 时间线事件点击
@@ -232,7 +223,7 @@
       </template>
       <!-- 退款进度步骤条(并入头部卡) -->
       <template #steps>
-        <DetailSteps :steps="steps" @select="handleStepSelect" />
+        <DetailSteps :steps="steps" />
       </template>
     </PayDetailHeader>
 
@@ -256,7 +247,13 @@
               <template #tab>
                 <span class="inline-flex items-center gap-1">
                   {{ tab.label }}
-                  <a-badge v-if="tab.count" :count="tab.count" :number-style="{ fontSize: '10px' }" />
+                  <!-- 纯条数统计用中性灰, 红色留给异常语义; 不用 a-badge: 无子元素时容器零宽, 角标绝对定位会压住标题文字 -->
+                  <span
+                    v-if="tab.count"
+                    class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#8c8c8c] px-1 text-[10px] font-normal leading-none text-white"
+                  >
+                    {{ tab.count }}
+                  </span>
                 </span>
               </template>
             </a-tab-pane>

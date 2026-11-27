@@ -58,6 +58,7 @@
       {
         name: $t('payment.order.detail.steps.notice'),
         done: noticeDone,
+        na: !notice && !d.notifyUrl,
         time: notice?.latestTime ?? notice?.createTime ?? undefined,
         idle: noticeDone
           ? undefined

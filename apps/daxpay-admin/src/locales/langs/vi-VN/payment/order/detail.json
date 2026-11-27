@@ -99,6 +99,12 @@
   },
   "step": {
     "callback": "Gọi lại kênh",
+    "callbackAsync": "Xác nhận qua Callback",
+    "callbackConfirm": "Xác nhận Callback",
+    "callbackException": "Callback bất thường",
+    "callbackIgnored": "Đã bỏ qua (xác nhận đồng bộ)",
+    "callbackSyncOnly": "Xác nhận đồng bộ · Không có Callback",
+    "callbackWaiting": "Đang chờ Callback",
     "create": "Đã tạo đơn hàng",
     "notice": "Thông báo người bán",
     "paySuccess": "Thanh toán thành công",
@@ -113,6 +119,8 @@
     "pendingUnpaid": "Chưa thanh toán",
     "raiseRefund": "Bắt đầu hoàn tiền",
     "refund": "Hoàn tiền",
+    "refundedFull": "Đã hoàn tiền toàn bộ",
+    "refundedPartial": "Đã hoàn {amount} (một phần)",
     "refundFull": "Hoàn tiền toàn bộ",
     "refundPartial": "Hoàn tiền một phần",
     "refundResult": "Kết quả hoàn tiền"

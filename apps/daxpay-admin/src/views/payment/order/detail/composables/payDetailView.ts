@@ -1,4 +1,4 @@
-import type { DescItem, DetailStep, MetaItem, StatusTag, TimelineEvent } from '../types';
+import type { DescItem, DetailStep, DetailStepNote, MetaItem, StatusTag, TimelineEvent } from '../types';
 
 import type { MchNoticeTaskResult } from '#/api/payment/notice/mch-notice.api';
 import type { AllocOrderResult } from '#/api/payment/order/alloc-order.api';
@@ -176,80 +176,123 @@ export function buildOverviewKeyInfo(ctx: PayDetailViewContext): DescItem[] {
 }
 
 /**
- * 生命周期步骤条(创建/支付/回调/通知/退款五源聚合)
+ * 生命周期步骤条(创建/支付/回调确认/通知四源聚合的主流程)
  *
- * 已发生节点带时间; 未发生节点用 pendingText 写事实(如未配置 / 未通知 / 未退款),
- * 支付失败节点带 error 标记(红色叉号)。
+ * 已发生节点带时间; 未发生节点用 pendingText 写事实(未配置 / 等待回调 / 未收到),
+ * 支付失败节点带 error 标记(红色叉号); 应用未配通知地址时通知节点标记 na(不适用)。
+ * 退款是支付成功后的可选分支(0~N 笔, 与通知互不依赖), 以支付成功节点副行文字表达, 不作为主流程节点。
  */
 export function buildSteps(ctx: PayDetailViewContext): DetailStep[] {
-  const latestCallbackTime = latestTime(ctx.callbacks.map((item) => item.createTime));
+  const payCallbacks = ctx.callbacks.filter((item) => item.callbackType === 'pay');
   const latestNoticeTime = latestTime(ctx.notices.map((item) => item.latestTime || item.createTime));
-  const latestSuccessRefund = ctx.refunds
-    .filter((item) => item.status === 'success')
-    .toSorted((a, b) => (b.finishTime ?? b.createTime ?? '').localeCompare(a.finishTime ?? a.createTime ?? ''))[0];
-  // 最近一笔退款(含退款中/失败), 用于未完成节点写事实说明
-  const latestRefund = ctx.refunds.toSorted((a, b) => (b.createTime ?? '').localeCompare(a.createTime ?? ''))[0];
-  const refundName =
-    ctx.refundedAmount > 0
-      ? isFullyRefunded(ctx)
-        ? $t('payment.order.detail.step.refundFull')
-        : $t('payment.order.detail.step.refundPartial')
-      : $t('payment.order.detail.step.refund');
-  const refundPendingText = latestRefund
-    ? latestRefund.status === 'progress'
-      ? $t('payment.order.detail.step.pendingRefunding')
-      : latestRefund.status === 'fail'
-        ? $t('payment.order.detail.step.pendingRefundFailed')
-        : $t('payment.order.detail.step.pendingNoRefund')
-    : $t('payment.order.detail.step.pendingNoRefund');
+  const payDone = !!ctx.payTime;
+  const payFailed = !payDone && ctx.orderStatus === 'failed';
   return [
     {
       done: !!ctx.order?.createTime,
       key: 'create',
       name: $t('payment.order.detail.step.create'),
-      tab: 'order',
       time: ctx.order?.createTime ?? undefined,
     },
     {
-      done: !!ctx.payTime,
-      error: !ctx.payTime && ctx.orderStatus === 'failed',
+      done: payDone,
+      error: payFailed,
       key: 'pay',
-      name: $t('payment.order.detail.step.paySuccess'),
-      pendingText: ctx.payTime ? undefined : payPendingText(ctx.orderStatus),
-      tab: 'fund',
+      name: payDone
+        ? $t('payment.order.detail.step.paySuccess')
+        : payFailed
+          ? $t('payment.order.detail.step.pendingFailed')
+          : payPendingText(ctx.orderStatus),
+      notes: buildRefundNotes(ctx),
       time: ctx.payTime,
     },
-    {
-      done: !!latestCallbackTime,
-      key: 'callback',
-      name: $t('payment.order.detail.step.callback'),
-      pendingText: latestCallbackTime ? undefined : $t('payment.order.detail.step.pendingReceived'),
-      tab: 'msg',
-      time: latestCallbackTime,
-    },
+    buildCallbackStep(ctx, payCallbacks),
     {
       done: !!latestNoticeTime,
       key: 'notice',
+      na: !latestNoticeTime && !ctx.notifyUrl,
       name: $t('payment.order.detail.step.notice'),
       pendingText: latestNoticeTime
         ? undefined
         : ctx.notifyUrl
           ? $t('payment.order.detail.step.pendingNotNotified')
           : $t('payment.order.detail.step.pendingNotConfigured'),
-      tab: 'msg',
       time: latestNoticeTime,
     },
-    {
-      done: !!latestSuccessRefund,
-      error: !latestSuccessRefund && latestRefund?.status === 'fail',
-      key: 'refund',
-      name: refundName,
-      pendingText: latestSuccessRefund ? undefined : refundPendingText,
-      refundId: latestSuccessRefund?.id ?? undefined,
-      tab: latestSuccessRefund ? undefined : 'fund',
-      time: latestSuccessRefund?.finishTime ?? latestSuccessRefund?.createTime,
-    },
   ];
+}
+
+/**
+ * 支付成功节点副行: 退款状态(成功退款结果 + 失败/进行中退款可并存), 点击统一进资金与退款 Tab
+ */
+function buildRefundNotes(ctx: PayDetailViewContext): DetailStepNote[] | undefined {
+  const notes: DetailStepNote[] = [];
+  if (ctx.refundedAmount > 0) {
+    const fullyRefunded = isFullyRefunded(ctx);
+    notes.push({
+      tab: 'fund',
+      text: fullyRefunded
+        ? $t('payment.order.detail.step.refundedFull')
+        : $t('payment.order.detail.step.refundedPartial', { amount: formatMoney(ctx.refundedAmount) }),
+      tone: fullyRefunded ? 'muted' : 'warning',
+    });
+  }
+  if (ctx.refunds.some((item) => item.status === 'fail')) {
+    notes.push({ tab: 'fund', text: $t('payment.order.detail.step.pendingRefundFailed'), tone: 'danger' });
+  }
+  if (ctx.refunds.some((item) => item.status === 'progress')) {
+    notes.push({ tab: 'fund', text: $t('payment.order.detail.step.pendingRefunding'), tone: 'info' });
+  }
+  return notes.length > 0 ? notes : undefined;
+}
+
+/**
+ * 回调节点: 表达「支付结果的确认方式」而不是「有没有收到回调」
+ *
+ * 成功回调 → 异步确认; 仅忽略记录 → 已忽略(同步已确认);
+ * 异常/失败/未找到/关闭 → 回调异常(红叉); 无回调但已成功 → 同步确认(不适用态); 其余 → 等待回调。
+ */
+function buildCallbackStep(ctx: PayDetailViewContext, payCallbacks: PayCallbackRecordResult[]): DetailStep {
+  const step: DetailStep = { key: 'callback', name: $t('payment.order.detail.step.callbackConfirm') };
+  const successCallback = payCallbacks.findLast((item) => item.status === 'success');
+  if (successCallback) {
+    return {
+      ...step,
+      done: true,
+      time: successCallback.createTime,
+      notes: [{ text: $t('payment.order.detail.step.callbackAsync'), tone: 'muted' }],
+    };
+  }
+  const abnormalCallback = payCallbacks.findLast((item) =>
+    ['close', 'exception', 'fail', 'not_found'].includes(item.status ?? ''),
+  );
+  if (abnormalCallback) {
+    return {
+      ...step,
+      error: true,
+      time: abnormalCallback.createTime,
+      notes: [{ text: $t('payment.order.detail.step.callbackException'), tone: 'danger' }],
+    };
+  }
+  const ignoredCallback = payCallbacks.findLast((item) => item.status === 'ignore');
+  if (ignoredCallback) {
+    return {
+      ...step,
+      done: true,
+      time: ignoredCallback.createTime,
+      notes: [{ text: $t('payment.order.detail.step.callbackIgnored'), tone: 'muted' }],
+    };
+  }
+  if (ctx.payTime) {
+    // 无任何回调但支付已成功: 结果由同步返回或主动查单确认, 回调链路不适用
+    return { ...step, na: true, pendingText: $t('payment.order.detail.step.callbackSyncOnly') };
+  }
+  return {
+    ...step,
+    pendingText: ['cancel', 'closed', 'failed'].includes(ctx.orderStatus ?? '')
+      ? $t('payment.order.detail.step.pendingReceived')
+      : $t('payment.order.detail.step.callbackWaiting'),
+  };
 }
 
 /**

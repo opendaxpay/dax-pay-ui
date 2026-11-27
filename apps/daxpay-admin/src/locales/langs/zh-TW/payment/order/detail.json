@@ -99,6 +99,12 @@
   },
   "step": {
     "callback": "通道回調",
+    "callbackAsync": "異步確認",
+    "callbackConfirm": "回調確認",
+    "callbackException": "回調異常",
+    "callbackIgnored": "已忽略（同步已確認）",
+    "callbackSyncOnly": "同步確認 · 無回調",
+    "callbackWaiting": "等待回調",
     "create": "建立訂單",
     "notice": "商戶通知",
     "paySuccess": "支付成功",
@@ -113,6 +119,8 @@
     "pendingUnpaid": "未支付",
     "raiseRefund": "發起退款",
     "refund": "退款",
+    "refundedFull": "已全額退款",
+    "refundedPartial": "已退 {amount}（部分）",
     "refundFull": "全額退款",
     "refundPartial": "部分退款",
     "refundResult": "退款結果"

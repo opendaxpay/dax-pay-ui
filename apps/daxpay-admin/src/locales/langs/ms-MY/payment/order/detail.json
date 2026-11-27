@@ -99,6 +99,12 @@
   },
   "step": {
     "callback": "Panggil Balik Saluran",
+    "callbackAsync": "Disahkan melalui Callback",
+    "callbackConfirm": "Pengesahan Callback",
+    "callbackException": "Ralat Callback",
+    "callbackIgnored": "Diabaikan (Pengesahan Segerak)",
+    "callbackSyncOnly": "Pengesahan Segerak · Tiada Callback",
+    "callbackWaiting": "Menunggu Callback",
     "create": "Pesanan Dicipta",
     "notice": "Pemberitahuan Peniaga",
     "paySuccess": "Pembayaran Berjaya",
@@ -113,6 +119,8 @@
     "pendingUnpaid": "Belum Dibayar",
     "raiseRefund": "Bayaran Balik Dimulakan",
     "refund": "Bayaran Balik",
+    "refundedFull": "Bayaran Balik Penuh",
+    "refundedPartial": "Bayaran balik {amount} (sebahagian)",
     "refundFull": "Bayaran Balik Penuh",
     "refundPartial": "Bayaran Balik Separa",
     "refundResult": "Keputusan Bayaran Balik"

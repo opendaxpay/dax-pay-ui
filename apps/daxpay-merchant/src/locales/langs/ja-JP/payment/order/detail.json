@@ -66,7 +66,15 @@
     "idleNotNotified": "未通知",
     "idleNotConfigured": "未設定",
     "idleNotRefunded": "返金なし",
-    "idleProcessing": "処理中"
+    "idleProcessing": "処理中",
+    "callbackAsync": "コールバックで確認",
+    "callbackConfirm": "コールバック確認",
+    "callbackException": "コールバック異常",
+    "callbackIgnored": "無視済み（同期確認済み）",
+    "callbackSyncOnly": "同期確認 · コールバックなし",
+    "callbackWaiting": "コールバック待ち",
+    "refundedFull": "全額返金済み",
+    "refundedPartial": "{amount} 返金済み（一部）"
   },
   "rail": {
     "amountTitle": "金額内訳",
