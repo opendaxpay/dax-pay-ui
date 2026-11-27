@@ -5,7 +5,7 @@ import { defHttp } from '#/api/request';
 /**
  * 网关支付开发调试 API
  *
- * 仅组参辅助与签名, 真实预下单见 unipay-trade.api (POST /unipay/gateway/pre-pay)
+ * 仅组参辅助与签名, 真实预下单见 unipay-trade.api (POST /unipay/pay/pre)
  */
 export const DevelopGatewayApi = {
   /**

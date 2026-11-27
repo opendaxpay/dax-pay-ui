@@ -25,9 +25,9 @@ export function uniPay(data: PayParam): Promise<DaxResult<PayResult>> {
 /**
  * 网关预下单
  *
- * POST /unipay/gateway/pre-pay
+ * POST /unipay/pay/pre
  * 请求体须含完整商户签名字段(reqId/reqTime/nonceStr/sign 等)
  */
 export function uniGatewayPrePay(data: GatewayPrePayParam): Promise<DaxResult<GatewayPrePayResult>> {
-  return unipayPost<GatewayPrePayResult>('/unipay/gateway/pre-pay', data);
+  return unipayPost<GatewayPrePayResult>('/unipay/pay/pre', data);
 }

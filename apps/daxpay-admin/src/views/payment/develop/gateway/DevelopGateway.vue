@@ -313,7 +313,7 @@
   // ===== 提交 =====
   /**
    * 模拟商户调用 unipay 发起网关预下单
-   * 1. admin 仅签名  2. 浏览器 POST /unipay/gateway/pre-pay
+   * 1. admin 仅签名  2. 浏览器 POST /unipay/pay/pre
    * 结果落右侧常驻面板(不弹窗), 可改参重发反复对照
    */
   async function handlePrePay() {
