@@ -20,6 +20,7 @@
     "partnerId": "Partner ID",
     "storeId": "Store No.",
     "appId": "App ID",
+    "miniAppId": "Mini program App ID",
     "appSecret": "App Secret",
     "authToken": "Auth Token",
     "noAppBound": "Payment App Not Bound",

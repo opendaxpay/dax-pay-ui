@@ -71,6 +71,8 @@ export interface AlipayMchApp extends MchEntity {
   aliAppId?: string;
   /** 应用类型: mini_program-小程序 mobile_app-移动应用 web_app-网站应用 */
   appType?: string;
+  /** 小程序应用 ID(JSAPI 支付使用, 留空回落支付宝应用 ID) */
+  miniAppId?: string;
 }
 
 /** 支付宝通道商户应用密钥配置 */

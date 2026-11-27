@@ -20,6 +20,7 @@
     "partnerId": "ID đối tác",
     "storeId": "Mã cửa hàng",
     "appId": "ID ứng dụng",
+    "miniAppId": "App ID tiểu trình",
     "appSecret": "Khóa bí mật ứng dụng",
     "authToken": "Token ủy quyền",
     "noAppBound": "Chưa liên kết ứng dụng thanh toán",

@@ -13,6 +13,8 @@
   "aliAppIdPlaceholder": "알리페이 앱 ID를 입력하세요",
   "aliAppIdRequired": "앱 ID가 필요합니다",
   "aliAppIdDuplicate": "이 채널 판매자에 이미 앱 ID가 있습니다.",
+  "miniAppId": "미니프로그램 App ID",
+  "miniAppIdPlaceholder": "비워두면 위 앱 ID를 사용합니다. 결제창을 띄우는 미니프로그램이어야 합니다.",
   "aliAppIdPrefix": "앱 ID: {appId}",
   "appType": "앱 유형",
   "appTypeRequired": "앱 유형을 선택하세요.",

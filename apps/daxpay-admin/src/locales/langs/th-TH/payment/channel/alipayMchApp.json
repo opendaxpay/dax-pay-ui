@@ -13,6 +13,8 @@
   "aliAppIdPlaceholder": "กรอกรหัสแอป Alipay",
   "aliAppIdRequired": "ต้องระบุรหัสแอป",
   "aliAppIdDuplicate": "App ID มีอยู่แล้วภายใต้ผู้ขายช่องทางนี้",
+  "miniAppId": "App ID มินิโปรแกรม",
+  "miniAppIdPlaceholder": "เว้นว่างเพื่อใช้ App ID ด้านบน ต้องเป็นมินิโปรแกรมที่เปิดหน้าชำระเงิน",
   "aliAppIdPrefix": "รหัสแอป: {appId}",
   "appType": "ประเภทแอป",
   "appTypeRequired": "โปรดเลือกประเภทแอป",

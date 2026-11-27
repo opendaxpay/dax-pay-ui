@@ -13,6 +13,8 @@
   "aliAppIdPlaceholder": "AlipayアプリIDを入力してください",
   "aliAppIdRequired": "アプリIDは必須です",
   "aliAppIdDuplicate": "アプリ ID はこのチャネル販売者の下にすでに存在します",
+  "miniAppId": "ミニプログラム App ID",
+  "miniAppIdPlaceholder": "空欄の場合は上記のアプリIDを使用します。レジを起動するミニプログラムを指定してください。",
   "aliAppIdPrefix": "アプリID: {appId}",
   "appType": "アプリの種類",
   "appTypeRequired": "アプリの種類を選択してください",

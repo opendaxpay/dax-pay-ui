@@ -20,6 +20,7 @@
     "partnerId": "ID Rakan",
     "storeId": "No. Kedai",
     "appId": "ID Aplikasi",
+    "miniAppId": "App ID mini program",
     "appSecret": "Rahsia Aplikasi",
     "authToken": "Token Autorisasi",
     "noAppBound": "Aplikasi Pembayaran Belum Ditaut",

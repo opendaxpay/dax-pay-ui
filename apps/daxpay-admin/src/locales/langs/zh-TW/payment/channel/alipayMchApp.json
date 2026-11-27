@@ -13,6 +13,8 @@
   "aliAppIdPlaceholder": "請輸入支付寶應用 AppId",
   "aliAppIdRequired": "請輸入應用 AppId",
   "aliAppIdDuplicate": "該通道商戶下應用 AppId 已存在",
+  "miniAppId": "小程式 AppId",
+  "miniAppIdPlaceholder": "留空預設使用應用 AppId；須為喚起收銀台的小程式",
   "aliAppIdPrefix": "AppId：{appId}",
   "appType": "應用型別",
   "appTypeRequired": "請選擇應用型別",
@@ -21,6 +23,6 @@
   "appTypeMobileApp": "移動應用",
   "appTypeWebApp": "網站應用",
   "detailTitle": "{name} - 應用管理",
-  "tabBasicInfo": "基礎資訊",
+  "tabBasicInfo": "基本資訊",
   "tabKeyConfig": "金鑰配置"
 }

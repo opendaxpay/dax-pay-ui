@@ -77,6 +77,8 @@ export interface AlipayIsvApp extends BaseEntity {
   appName?: string;
   /** 支付宝应用ID */
   aliAppId?: string;
+  /** 小程序应用ID(JSAPI 支付使用, 作为子商户默认值) */
+  miniAppId?: string;
 }
 
 /** 支付宝服务商应用密钥配置 */

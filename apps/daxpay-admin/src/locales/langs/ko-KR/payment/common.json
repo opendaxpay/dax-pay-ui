@@ -20,6 +20,7 @@
     "partnerId": "파트너 ID",
     "storeId": "매장 번호",
     "appId": "앱 ID",
+    "miniAppId": "미니프로그램 앱 ID",
     "appSecret": "앱 시크릿",
     "authToken": "인증 토큰",
     "noAppBound": "결제 앱 미연결",

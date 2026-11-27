@@ -17,8 +17,14 @@
   "aliAppIdPlaceholder": "請輸入支付寶應用 ID",
   "aliAppIdRequired": "請輸入應用 ID",
   "aliAppIdDuplicate": "該服務商下應用 ID 已存在",
+  "miniAppId": "小程式應用 ID",
+  "miniAppIdPlaceholder": "子商戶喚起收銀台的小程式應用 ID，留空回落服務商預設；不可填服務商應用 ID",
+  "miniAppIdEdit": "編輯",
+  "miniAppIdUpdateTitle": "小程式應用 ID",
+  "miniAppIdUpdatePlaceholder": "留空表示回落至服務商應用預設值；須為喚起收銀台的小程式",
+  "miniAppIdUpdateSuccess": "儲存成功",
   "aliAppIdPrefix": "應用號：{appId}",
   "detailTitle": "{name} - 應用管理",
-  "tabBasicInfo": "基礎資訊",
+  "tabBasicInfo": "基本資訊",
   "tabKeyConfig": "金鑰配置"
 }

@@ -32,6 +32,7 @@
     appName: '',
     aliAppId: '',
     appType: 'mini_program',
+    miniAppId: '',
   });
   // 编辑时记录原始应用类型, 用于切换后提示能力绑定已被清除
   const originalAppType = ref('mini_program');
@@ -65,6 +66,7 @@
       appName: '',
       aliAppId: '',
       appType: 'mini_program',
+      miniAppId: '',
     };
     formRef.value?.resetFields();
     // 清空防抖校验缓存，避免上次（新增/编辑）判重结果污染本次会话
@@ -92,6 +94,7 @@
             appName: data.appName,
             aliAppId: data.aliAppId,
             appType: data.appType || 'mini_program',
+            miniAppId: data.miniAppId,
           };
           originalAppType.value = data.appType || 'mini_program';
         }
@@ -172,6 +175,17 @@
           <a-input
             v-model:value="formState.aliAppId"
             :placeholder="$t('payment.channel.alipayMchApp.aliAppIdPlaceholder')"
+          />
+        </a-form-item>
+        <!-- 小程序应用ID: 仅小程序类型应用需要, 作为 JSAPI 支付的 op_app_id, 留空回落上方应用 AppId -->
+        <a-form-item
+          v-if="formState.appType === 'mini_program'"
+          :label="$t('payment.channel.alipayMchApp.miniAppId')"
+          name="miniAppId"
+        >
+          <a-input
+            v-model:value="formState.miniAppId"
+            :placeholder="$t('payment.channel.alipayMchApp.miniAppIdPlaceholder')"
           />
         </a-form-item>
       </a-form>

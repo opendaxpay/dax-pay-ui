@@ -13,6 +13,8 @@
   "aliAppIdPlaceholder": "Enter Alipay app ID",
   "aliAppIdRequired": "App ID is required",
   "aliAppIdDuplicate": "App ID already exists under this channel merchant",
+  "miniAppId": "Mini program App ID",
+  "miniAppIdPlaceholder": "Leave blank to use the app ID above. Must be the mini program that opens the cashier.",
   "aliAppIdPrefix": "App ID: {appId}",
   "appType": "App Type",
   "appTypeRequired": "Please select app type",

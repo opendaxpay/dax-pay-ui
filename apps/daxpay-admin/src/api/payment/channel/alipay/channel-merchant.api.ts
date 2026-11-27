@@ -19,6 +19,12 @@ export const AlipayIsvChannelMerchantApi = {
     return defHttp.post({ url: '/admin/alipay/isv-channel-merchant/update-app-auth-token', data });
   },
   /**
+   * 更新子商户小程序应用 ID(JSAPI 支付的 op_app_id, 留空回落服务商应用默认值)
+   */
+  updateMiniAppId(data: AlipayIsvMiniAppIdUpdateParam): Promise<Result<void>> {
+    return defHttp.post({ url: '/admin/alipay/isv-channel-merchant/update-mini-app-id', data });
+  },
+  /**
    * 生成代运营授权链接(支付宝深链, 可出二维码)
    */
   genAuthUrl(data: AlipayIsvAuthParam): Promise<Result<AlipayIsvAuthUrlResult>> {
@@ -76,6 +82,8 @@ export interface AlipayIsvChannelMerchantConfig extends MchEntity {
   alipayUserId?: string;
   /** 应用授权令牌(会过期/刷新) */
   appAuthToken?: string;
+  /** 小程序应用ID(JSAPI 支付使用, 为空表示回落服务商应用默认值) */
+  miniAppId?: string;
 }
 
 /**
@@ -106,6 +114,18 @@ export interface AlipayIsvChannelMerchantCreateParam {
   alipayUserId: string;
   /** 应用授权令牌 */
   appAuthToken?: string;
+  /** 小程序应用ID(JSAPI 支付使用, 留空回落服务商应用默认值) */
+  miniAppId?: string;
+}
+
+/**
+ * 子商户小程序应用ID更新参数
+ */
+export interface AlipayIsvMiniAppIdUpdateParam {
+  /** 通道商户号 */
+  channelMchNo: string;
+  /** 小程序应用ID(留空回落服务商应用默认值) */
+  miniAppId?: string;
 }
 
 /**

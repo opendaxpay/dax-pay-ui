@@ -13,6 +13,8 @@
   "aliAppIdPlaceholder": "Masukkan ID apl Alipay",
   "aliAppIdRequired": "ID apl diperlukan",
   "aliAppIdDuplicate": "ID Apl sudah wujud di bawah pedagang saluran ini",
+  "miniAppId": "App ID mini program",
+  "miniAppIdPlaceholder": "Biarkan kosong untuk guna App ID di atas. Mesti mini program yang membuka juruwang.",
   "aliAppIdPrefix": "ID Apl: {appId}",
   "appType": "Jenis Apl",
   "appTypeRequired": "Sila pilih jenis apl",

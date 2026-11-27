@@ -13,6 +13,8 @@
   "aliAppIdPlaceholder": "Nhập ID ứng dụng Alipay",
   "aliAppIdRequired": "ID ứng dụng là bắt buộc",
   "aliAppIdDuplicate": "ID ứng dụng đã tồn tại trong người bán kênh này",
+  "miniAppId": "App ID tiểu trình",
+  "miniAppIdPlaceholder": "Để trống sẽ dùng App ID phía trên. Phải là tiểu trình mở quầy thu ngân.",
   "aliAppIdPrefix": "ID ứng dụng: {appId}",
   "appType": "Loại ứng dụng",
   "appTypeRequired": "Vui lòng chọn loại ứng dụng",

@@ -20,6 +20,7 @@
     "partnerId": "ID พาร์ทเนอร์",
     "storeId": "เลขร้านค้า",
     "appId": "ID แอป",
+    "miniAppId": "App ID มินิโปรแกรม",
     "appSecret": "รหัสลับแอป",
     "authToken": "โทเคนการอนุมัติ",
     "noAppBound": "ยังไม่ผูกแอปชำระเงิน",

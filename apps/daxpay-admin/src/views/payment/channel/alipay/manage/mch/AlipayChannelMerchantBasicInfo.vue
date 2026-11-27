@@ -13,6 +13,8 @@ import {
 import { type ChannelMerchantResult } from '#/api/payment/global/channel-merchant/channel-merchant.api';
 import { ProductEnum } from '#/enums/payment/productEnum';
 
+import AlipayMiniAppIdUpdate from './AlipayMiniAppIdUpdate.vue';
+
 defineOptions({ name: 'AlipayChannelMerchantBasicInfo' });
 
 const props = defineProps<{
@@ -28,6 +30,8 @@ const isvConfig = ref<AlipayIsvChannelMerchantConfig>({});
 const directConfig = ref<AlipayDirectChannelMerchantConfig>({});
 // 关联的服务商应用详情(用于展示 aliAppId, 让用户能识别对应的应用)
 const isvAppInfo = ref<AlipayIsvApp>({});
+// 子商户小程序应用ID编辑弹窗
+const miniAppIdUpdateRef = ref<InstanceType<typeof AlipayMiniAppIdUpdate>>();
 
 /** 是否为直连产品 */
 const isDirectProduct = computed(() => props.channelMerchant.product === ProductEnum.ALIPAY);
@@ -152,8 +156,22 @@ defineExpose({ open, close });
           <a-descriptions-item :label="$t('payment.merchant.channelMerchant.appAuthToken')">
             {{ isvConfig.appAuthToken ? maskSecret(isvConfig.appAuthToken) : '-' }}
           </a-descriptions-item>
+          <!-- 子商户小程序应用ID: JSAPI 支付的 op_app_id, 为空表示回落服务商应用默认值 -->
+          <a-descriptions-item :label="$t('payment.channel.alipayManage.miniAppId')">
+            <span>{{ isvConfig.miniAppId || '-' }}</span>
+            <a-button
+              type="link"
+              size="small"
+              class="ml-2"
+              @click="miniAppIdUpdateRef?.open(channelMchNo, isvConfig.miniAppId)"
+            >
+              {{ $t('payment.channel.alipayManage.miniAppIdEdit') }}
+            </a-button>
+          </a-descriptions-item>
         </template>
       </a-descriptions>
     </a-spin>
   </a-drawer>
+
+  <AlipayMiniAppIdUpdate ref="miniAppIdUpdateRef" @success="loadConfig" />
 </template>

@@ -75,6 +75,7 @@
           checkFields: [
             'mchNo',
             'appId',
+            'miniAppId',
             'noCapabilityBound',
             'privateKey',
             'publicKey',

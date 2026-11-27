@@ -20,6 +20,7 @@
     "partnerId": "合作方编号",
     "storeId": "门店号",
     "appId": "应用编号",
+    "miniAppId": "小程序应用ID",
     "appSecret": "应用密钥",
     "authToken": "授权凭据",
     "noAppBound": "未绑定支付应用",

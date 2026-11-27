@@ -22,6 +22,7 @@
   const formState = ref<AlipayIsvApp>({
     appName: '',
     aliAppId: '',
+    miniAppId: '',
   });
 
   /**
@@ -58,6 +59,7 @@
     formState.value = {
       appName: '',
       aliAppId: '',
+      miniAppId: '',
     };
     formRef.value?.resetFields();
     // 清空防抖校验缓存，避免上次（新增/编辑）判重结果污染本次会话
@@ -86,6 +88,7 @@
             id: data.id,
             appName: data.appName,
             aliAppId: data.aliAppId,
+            miniAppId: data.miniAppId,
           };
         }
       })
@@ -158,6 +161,13 @@
           <a-input
             v-model:value="formState.aliAppId"
             :placeholder="$t('payment.channel.alipayManage.aliAppIdPlaceholder')"
+          />
+        </a-form-item>
+        <!-- 小程序应用 ID: 子商户默认值, 作为 JSAPI 支付的 op_app_id, 不可填服务商应用自身 ID -->
+        <a-form-item :label="$t('payment.channel.alipayManage.miniAppId')" name="miniAppId">
+          <a-input
+            v-model:value="formState.miniAppId"
+            :placeholder="$t('payment.channel.alipayManage.miniAppIdPlaceholder')"
           />
         </a-form-item>
       </a-form>
