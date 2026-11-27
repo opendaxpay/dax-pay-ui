@@ -123,7 +123,10 @@
     "refundedPartial": "Dikembalikan {amount} (Sebagian)",
     "refundFull": "Pengembalian Penuh",
     "refundPartial": "Pengembalian Sebagian",
-    "refundResult": "Hasil Pengembalian Dana"
+    "refundResult": "Hasil Pengembalian Dana",
+    "payClosed": "Pembayaran Ditutup",
+    "payExpired": "Pembayaran Kedaluwarsa",
+    "callbackNotNeeded": "Callback Tidak Diperlukan"
   },
   "column": {
     "allocAmount": "Jumlah Alokasi",

@@ -101,11 +101,18 @@
       // 无任何回调但支付已成功: 结果由同步返回或主动查单确认, 回调链路不适用
       return { done: false, na: true, name, idle: $t('payment.order.detail.steps.callbackSyncOnly') };
     }
-    const closed = ['cancel', 'closed', 'expired', 'failed'].includes(d.status ?? '');
+    if (['cancel', 'closed', 'expired'].includes(d.status ?? '')) {
+      // 订单已关闭/超时: 不会再有支付回调, 回调链路同样不适用
+      return { done: false, na: true, name, idle: $t('payment.order.detail.steps.callbackNotNeeded') };
+    }
     return {
       done: false,
       name,
-      idle: $t(closed ? 'payment.order.detail.steps.idleNotReceived' : 'payment.order.detail.steps.callbackWaiting'),
+      idle: $t(
+        d.status === 'failed'
+          ? 'payment.order.detail.steps.idleNotReceived'
+          : 'payment.order.detail.steps.callbackWaiting',
+      ),
     };
   }
 
@@ -115,6 +122,8 @@
     const noticeDone = notice?.success === true;
     const payFailed = d.status === 'failed';
     const payDone = !!d.payTime || d.fundStatus === 'success';
+    // 支付关闭/超时: 流程终止(灰实心圆 + 横线), 时间取订单关闭时间, 后续节点转不适用
+    const payClosed = !payDone && ['closed', 'expired'].includes(d.status ?? '');
     return [
       {
         done: !!d.createTime,
@@ -122,23 +131,30 @@
         time: d.createTime ?? undefined,
       },
       {
+        closed: payClosed,
         done: payDone,
         error: payFailed,
         name: payDone
           ? $t('payment.order.detail.steps.paid')
           : payFailed
             ? $t('payment.order.bizStatus.failed')
-            : d.status === 'paying'
-              ? $t('payment.order.bizStatus.paying')
-              : $t('payment.order.detail.steps.idleUnpaid'),
+            : payClosed
+              ? $t(
+                  d.status === 'expired'
+                    ? 'payment.order.detail.steps.payExpired'
+                    : 'payment.order.detail.steps.payClosed',
+                )
+              : d.status === 'paying'
+                ? $t('payment.order.bizStatus.paying')
+                : $t('payment.order.detail.steps.idleUnpaid'),
         notes: buildRefundNotes(d),
-        time: d.payTime ?? undefined,
+        time: d.payTime ?? (payClosed ? d.closeTime : undefined),
       },
       buildCallbackStep(d),
       {
         done: noticeDone,
         name: $t('payment.order.detail.steps.notice'),
-        na: !notice && !d.notifyUrl,
+        na: !notice && (!d.notifyUrl || payClosed),
         idle: noticeDone
           ? undefined
           : notice

@@ -74,7 +74,10 @@
     "callbackSyncOnly": "同期確認 · コールバックなし",
     "callbackWaiting": "コールバック待ち",
     "refundedFull": "全額返金済み",
-    "refundedPartial": "{amount} 返金済み（一部）"
+    "refundedPartial": "{amount} 返金済み（一部）",
+    "payClosed": "支払いクローズ",
+    "payExpired": "支払いタイムアウト",
+    "callbackNotNeeded": "コールバック不要"
   },
   "rail": {
     "amountTitle": "金額内訳",

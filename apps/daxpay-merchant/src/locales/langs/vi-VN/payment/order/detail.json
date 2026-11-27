@@ -74,7 +74,10 @@
     "callbackSyncOnly": "Xác nhận đồng bộ · Không có Callback",
     "callbackWaiting": "Đang chờ Callback",
     "refundedFull": "Đã hoàn tiền toàn bộ",
-    "refundedPartial": "Đã hoàn {amount} (một phần)"
+    "refundedPartial": "Đã hoàn {amount} (một phần)",
+    "payClosed": "Thanh toán đã đóng",
+    "payExpired": "Thanh toán quá hạn",
+    "callbackNotNeeded": "Không cần Callback"
   },
   "rail": {
     "amountTitle": "Cấu thành số tiền",

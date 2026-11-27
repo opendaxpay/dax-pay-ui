@@ -123,7 +123,10 @@
     "refundedPartial": "คืนเงิน {amount} (บางส่วน)",
     "refundFull": "คืนเงินเต็มจำนวน",
     "refundPartial": "คืนเงินบางส่วน",
-    "refundResult": "ผลการคืนเงิน"
+    "refundResult": "ผลการคืนเงิน",
+    "payClosed": "การชำระเงินปิดแล้ว",
+    "payExpired": "การชำระเงินหมดเวลา",
+    "callbackNotNeeded": "ไม่ต้อง Callback"
   },
   "column": {
     "allocAmount": "จำนวนแบ่งเงิน",

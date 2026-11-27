@@ -74,7 +74,10 @@
     "callbackSyncOnly": "同步确认 · 无回调",
     "callbackWaiting": "等待回调",
     "refundedFull": "已全额退款",
-    "refundedPartial": "已退 {amount}（部分）"
+    "refundedPartial": "已退 {amount}（部分）",
+    "payClosed": "支付关闭",
+    "payExpired": "支付超时",
+    "callbackNotNeeded": "无需回调"
   },
   "rail": {
     "amountTitle": "金额构成",

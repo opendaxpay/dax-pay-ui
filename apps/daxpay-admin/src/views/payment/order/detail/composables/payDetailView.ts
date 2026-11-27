@@ -187,6 +187,19 @@ export function buildSteps(ctx: PayDetailViewContext): DetailStep[] {
   const latestNoticeTime = latestTime(ctx.notices.map((item) => item.latestTime || item.createTime));
   const payDone = !!ctx.payTime;
   const payFailed = !payDone && ctx.orderStatus === 'failed';
+  // 支付关闭/超时: 流程终止(灰实心圆 + 横线), 时间取订单关闭时间, 后续节点转不适用
+  const payClosed = !payDone && ['closed', 'expired'].includes(ctx.orderStatus ?? '');
+  const payName = payDone
+    ? $t('payment.order.detail.step.paySuccess')
+    : payFailed
+      ? $t('payment.order.detail.step.pendingFailed')
+      : payClosed
+        ? $t(
+            ctx.orderStatus === 'expired'
+              ? 'payment.order.detail.step.payExpired'
+              : 'payment.order.detail.step.payClosed',
+          )
+        : payPendingText(ctx.orderStatus);
   return [
     {
       done: !!ctx.order?.createTime,
@@ -195,22 +208,19 @@ export function buildSteps(ctx: PayDetailViewContext): DetailStep[] {
       time: ctx.order?.createTime ?? undefined,
     },
     {
+      closed: payClosed,
       done: payDone,
       error: payFailed,
       key: 'pay',
-      name: payDone
-        ? $t('payment.order.detail.step.paySuccess')
-        : payFailed
-          ? $t('payment.order.detail.step.pendingFailed')
-          : payPendingText(ctx.orderStatus),
+      name: payName,
       notes: buildRefundNotes(ctx),
-      time: ctx.payTime,
+      time: ctx.payTime ?? (payClosed ? (ctx.order?.closeTime ?? ctx.trade?.closeTime) : undefined),
     },
     buildCallbackStep(ctx, payCallbacks),
     {
       done: !!latestNoticeTime,
       key: 'notice',
-      na: !latestNoticeTime && !ctx.notifyUrl,
+      na: !latestNoticeTime && (!ctx.notifyUrl || payClosed),
       name: $t('payment.order.detail.step.notice'),
       pendingText: latestNoticeTime
         ? undefined
@@ -287,11 +297,16 @@ function buildCallbackStep(ctx: PayDetailViewContext, payCallbacks: PayCallbackR
     // 无任何回调但支付已成功: 结果由同步返回或主动查单确认, 回调链路不适用
     return { ...step, na: true, pendingText: $t('payment.order.detail.step.callbackSyncOnly') };
   }
+  if (['cancel', 'closed', 'expired'].includes(ctx.orderStatus ?? '')) {
+    // 订单已关闭/超时: 不会再有支付回调, 回调链路同样不适用
+    return { ...step, na: true, pendingText: $t('payment.order.detail.step.callbackNotNeeded') };
+  }
   return {
     ...step,
-    pendingText: ['cancel', 'closed', 'failed'].includes(ctx.orderStatus ?? '')
-      ? $t('payment.order.detail.step.pendingReceived')
-      : $t('payment.order.detail.step.callbackWaiting'),
+    pendingText:
+      ctx.orderStatus === 'failed'
+        ? $t('payment.order.detail.step.pendingReceived')
+        : $t('payment.order.detail.step.callbackWaiting'),
   };
 }
 

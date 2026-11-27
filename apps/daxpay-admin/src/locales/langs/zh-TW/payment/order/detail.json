@@ -123,7 +123,10 @@
     "refundedPartial": "已退 {amount}（部分）",
     "refundFull": "全額退款",
     "refundPartial": "部分退款",
-    "refundResult": "退款結果"
+    "refundResult": "退款結果",
+    "payClosed": "支付關閉",
+    "payExpired": "支付逾時",
+    "callbackNotNeeded": "無需回調"
   },
   "column": {
     "allocAmount": "分帳金額",

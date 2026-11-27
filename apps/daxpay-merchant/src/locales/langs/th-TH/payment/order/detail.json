@@ -74,7 +74,10 @@
     "callbackSyncOnly": "ยืนยันแบบซิงค์ · ไม่มี Callback",
     "callbackWaiting": "รอ Callback",
     "refundedFull": "คืนเงินเต็มจำนวนแล้ว",
-    "refundedPartial": "คืนเงิน {amount} (บางส่วน)"
+    "refundedPartial": "คืนเงิน {amount} (บางส่วน)",
+    "payClosed": "การชำระเงินปิดแล้ว",
+    "payExpired": "การชำระเงินหมดเวลา",
+    "callbackNotNeeded": "ไม่ต้อง Callback"
   },
   "rail": {
     "amountTitle": "องค์ประกอบจำนวนเงิน",

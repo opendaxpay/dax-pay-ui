@@ -74,7 +74,10 @@
     "callbackSyncOnly": "Pengesahan Segerak · Tiada Callback",
     "callbackWaiting": "Menunggu Callback",
     "refundedFull": "Bayaran Balik Penuh",
-    "refundedPartial": "Bayaran balik {amount} (sebahagian)"
+    "refundedPartial": "Bayaran balik {amount} (sebahagian)",
+    "payClosed": "Pembayaran Ditutup",
+    "payExpired": "Pembayaran Tamat Tempoh",
+    "callbackNotNeeded": "Callback Tidak Diperlukan"
   },
   "rail": {
     "amountTitle": "Pecahan Jumlah",

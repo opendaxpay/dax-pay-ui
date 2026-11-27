@@ -123,7 +123,10 @@
     "refundedPartial": "{amount} 返金済み（一部）",
     "refundFull": "全額返金",
     "refundPartial": "一部返金",
-    "refundResult": "返金結果"
+    "refundResult": "返金結果",
+    "payClosed": "支払いクローズ",
+    "payExpired": "支払いタイムアウト",
+    "callbackNotNeeded": "コールバック不要"
   },
   "column": {
     "allocAmount": "精算金額",

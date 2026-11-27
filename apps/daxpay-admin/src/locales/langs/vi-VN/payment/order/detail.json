@@ -123,7 +123,10 @@
     "refundedPartial": "Đã hoàn {amount} (một phần)",
     "refundFull": "Hoàn tiền toàn bộ",
     "refundPartial": "Hoàn tiền một phần",
-    "refundResult": "Kết quả hoàn tiền"
+    "refundResult": "Kết quả hoàn tiền",
+    "payClosed": "Thanh toán đã đóng",
+    "payExpired": "Thanh toán quá hạn",
+    "callbackNotNeeded": "Không cần Callback"
   },
   "column": {
     "allocAmount": "Số tiền phân bổ",

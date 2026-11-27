@@ -123,7 +123,10 @@
     "refundedPartial": "Bayaran balik {amount} (sebahagian)",
     "refundFull": "Bayaran Balik Penuh",
     "refundPartial": "Bayaran Balik Separa",
-    "refundResult": "Keputusan Bayaran Balik"
+    "refundResult": "Keputusan Bayaran Balik",
+    "payClosed": "Pembayaran Ditutup",
+    "payExpired": "Pembayaran Tamat Tempoh",
+    "callbackNotNeeded": "Callback Tidak Diperlukan"
   },
   "column": {
     "allocAmount": "Amaun Peruntukan",

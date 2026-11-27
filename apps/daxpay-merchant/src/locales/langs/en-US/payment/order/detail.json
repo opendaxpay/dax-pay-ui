@@ -74,7 +74,10 @@
     "callbackSyncOnly": "Sync Confirmed · No Callback",
     "callbackWaiting": "Awaiting Callback",
     "refundedFull": "Fully Refunded",
-    "refundedPartial": "Refunded {amount} (Partial)"
+    "refundedPartial": "Refunded {amount} (Partial)",
+    "payClosed": "Payment Closed",
+    "payExpired": "Payment Expired",
+    "callbackNotNeeded": "No Callback Needed"
   },
   "rail": {
     "amountTitle": "Amount Breakdown",

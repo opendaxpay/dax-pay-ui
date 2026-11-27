@@ -34,10 +34,10 @@
   });
 
   /**
-   * 节点是否未发生(既未完成也非失败, 且非不适用)
+   * 节点是否未发生(既未完成也非失败/终止/不适用)
    */
   function isIdle(step: DetailStep): boolean {
-    return !step.done && !step.error && !step.na;
+    return !step.done && !step.error && !step.na && !step.closed;
   }
 
   /**
@@ -58,6 +58,9 @@
     }
     if (step.done) {
       return 'bg-green-500 text-white';
+    }
+    if (step.closed) {
+      return 'bg-gray-400 text-white';
     }
     if (step.na) {
       return 'border border-dashed border-gray-300 bg-white text-gray-400 dark:border-gray-600 dark:bg-transparent';
@@ -140,6 +143,7 @@
             :class="nodeClass(step)"
           >
             <IconifyIcon v-if="step.error" icon="ant-design:close-outlined" />
+            <IconifyIcon v-else-if="step.closed" icon="ant-design:minus-outlined" />
             <IconifyIcon v-else-if="step.na" icon="ant-design:minus-outlined" />
             <IconifyIcon v-else-if="step.done" icon="ant-design:check-outlined" />
           </span>
