@@ -1,5 +1,4 @@
 <script lang="ts" setup>
-  import type { MenuProps } from 'antdv-next';
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
   import { computed, onMounted, ref } from 'vue';
@@ -7,31 +6,25 @@
 
   import { $t } from '@vben/locales';
 
-  import { IconifyIcon } from '@vben-core/icons';
-
   import { ALLOC_PROGRESS_TAG_COLOR, FUND_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { buildExportFileName, confirmExport } from '@daxpay/ui-biz/utils/export-download';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
   import { appOptionLoader } from '#/api/payment/merchant/mch-app-info.api';
-  import { OrderCloseApi } from '#/api/payment/order/close.api';
   import { PayTradeApi, type PayTradeQuery, type PayTradeResult } from '#/api/payment/order/pay-trade.api';
   import { APP, BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { usePermission } from '#/hooks/usePermission';
 
-  import AllocDrawer from './components/AllocDrawer.vue';
-  import RefundModal from './components/RefundModal.vue';
   import { useOrderLabels } from './composables/useOrderLabels';
-  import { useTradeActions } from './composables/useTradeActions';
 
   defineOptions({ name: 'PayTradeList' });
 
   const { hasPermission } = usePermission();
 
-  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
-  const actionColumnWidth = useActionColumnWidth(140);
+  // 操作列只剩"查看", 基准宽度收窄(仍按界面语言补偿, 避免外语文案被裁)
+  const actionColumnWidth = useActionColumnWidth(100);
   const router = useRouter();
 
   // 列表编码字段展示名(支付通道/支付渠道)
@@ -45,11 +38,6 @@
   const queryForm = ref<PayTradeQuery>({});
   // 导出中标记(服务端为内存生成, 期间禁用按钮防重复提交)
   const exporting = ref(false);
-
-  // 退款弹窗/分账抽屉共用的订单详情获取(须在脚本侧声明: vue-tsc 3.3.12 对模板 v-bind 内联箭头里访问导入对象会误插 .value)
-  function fetchTradeDetail(id: string) {
-    return PayTradeApi.getById(id).then((res) => res.data);
-  }
 
   // 导出当前查询条件下的数据(时间列由后端按当前用户时区格式化)
   async function handleExport() {
@@ -77,11 +65,6 @@
   });
 
   const tableData = ref<PayTradeResult[]>([]);
-
-  // 退款弹窗
-  const refundModalRef = ref();
-  // 发起分账抽屉
-  const allocDrawerRef = ref();
 
   // 资金状态下拉（含 cancel）
   const statusOptions = computed(() =>
@@ -212,17 +195,12 @@
     return resolveTagColor(ALLOC_PROGRESS_TAG_COLOR, status);
   }
 
-  // 交易操作(同步/关闭)
-  const { handleSync, handleClose } = useTradeActions({
-    syncFn: (id) => PayTradeApi.sync(id),
-    closeFn: (row) => OrderCloseApi.close(row.containerId!, row.tradeType!),
-    onSuccess: queryPage,
-  });
-
   /**
-   * 跳转支付详情(默认落到概览页签)
+   * 查看详情(默认落到概览页签)
+   *
+   * 退款/分账/关闭/同步等操作统一在详情页头部处理, 列表不设二次入口
    */
-  function handleOrderDetail(row: PayTradeResult) {
+  function handleView(row: PayTradeResult) {
     if (!row.containerId) {
       return;
     }
@@ -239,64 +217,6 @@
     }
     const type = row.tradeType === 'gateway' ? 'gateway' : 'normal';
     router.push({ path: '/trade/pay-trade/detail', query: { id: row.containerId, type, tab: 'fund' } });
-  }
-
-  /**
-   * 更多操作菜单(订单明细/退款/分账/关闭/同步, 按资金状态与权限动态生成)
-   */
-  function getActionMenu(row: PayTradeResult): MenuProps {
-    // 订单明细(分表视角, 恒可用)恒为首项
-    const items: { danger?: boolean; key: string; label: string }[] = [
-      { key: 'order-detail', label: $t('payment.order.action.orderDetail') },
-    ];
-    // 关闭/同步走订单管理权限(后端 close/sync 接口挂 trade:order:manage)
-    const canManage = hasPermission(PermCodes.Trade.Order.MANAGE);
-    const canRefund = hasPermission(PermCodes.Trade.Refund.MANAGE);
-    const canAlloc = hasPermission(PermCodes.Trade.Alloc.MANAGE);
-    const isTerminal = ['cancel', 'close', 'fail'].includes(row.status ?? '');
-    // 退款(资金成功 + 有可退余额 + 退款权限)
-    if (canRefund && row.status === 'success' && (row.refundableBalance ?? 0) > 0) {
-      items.push({ key: 'refund', label: $t('payment.order.action.refund'), danger: true });
-    }
-    // 发起分账(资金成功 + 未分账, 普通支付与网关支付均可)
-    if (canAlloc && row.status === 'success' && row.allocStatus === 'none') {
-      items.push({ key: 'alloc', label: $t('payment.order.action.alloc') });
-    }
-    // 关闭(待支付: init/processing)
-    if (canManage && ['init', 'processing'].includes(row.status ?? '')) {
-      items.push({ key: 'close', label: $t('payment.order.action.close'), danger: true });
-    }
-    // 同步(非终态)
-    if (canManage && !isTerminal) {
-      items.push({ key: 'sync', label: $t('payment.order.action.sync') });
-    }
-    return {
-      items,
-      onClick: ({ key }: { key: string }) => {
-        switch (key) {
-          case 'alloc': {
-            allocDrawerRef.value?.open(row);
-            break;
-          }
-          case 'close': {
-            handleClose(row);
-            break;
-          }
-          case 'order-detail': {
-            handleOrderDetail(row);
-            break;
-          }
-          case 'refund': {
-            refundModalRef.value?.open(row);
-            break;
-          }
-          case 'sync': {
-            handleSync(row.id!);
-            break;
-          }
-        }
-      },
-    };
   }
 
   onMounted(() => {
@@ -411,21 +331,10 @@
           />
           <vxe-column :title="$t('common.operation')" :width="actionColumnWidth" fixed="right" :show-overflow="false">
             <template #default="{ row }">
-              <a-space :size="2">
-                <template #separator>
-                  <a-divider type="vertical" />
-                </template>
-                <a-button type="link" size="small" @click="handleOrderDetail(row)">
-                  {{ $t('common.view') }}
-                </a-button>
-                <!-- 更多操作(同步/关闭, 按资金状态与权限动态生成) -->
-                <a-dropdown v-if="getActionMenu(row).items?.length" :menu="getActionMenu(row)">
-                  <a-button type="link" size="small">
-                    {{ $t('common.more') }}
-                    <IconifyIcon icon="ant-design:down-outlined" class="inline" />
-                  </a-button>
-                </a-dropdown>
-              </a-space>
+              <!-- 唯一外部入口: 退款/分账/关闭/同步均在详情页头部操作 -->
+              <a-button type="link" size="small" @click="handleView(row)">
+                {{ $t('common.view') }}
+              </a-button>
             </template>
           </vxe-column>
         </vxe-table>
@@ -439,10 +348,5 @@
         />
       </a-card>
     </div>
-
-    <!-- 退款弹窗 -->
-    <RefundModal ref="refundModalRef" :fetch-detail="fetchTradeDetail" @success="queryPage" />
-    <!-- 发起分账抽屉 -->
-    <AllocDrawer ref="allocDrawerRef" :fetch-detail="fetchTradeDetail" @success="queryPage" />
   </div>
 </template>
