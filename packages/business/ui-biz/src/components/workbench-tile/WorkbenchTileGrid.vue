@@ -4,10 +4,13 @@
    * 分组彩色竖条 + 220px 卡片网格 + hover 动效, danger 卡(删除等)红色系,
    * active 卡(当前生效态, 如已设为默认)主色系 + 常显底条, 与危险态区分;
    * 数量以标题旁的灰色小标签呈现(存量语义, 不用红点角标, 与「待办/告警」区分);
-   * 右上角提供 badge 作用域插槽(如接入配置状态 tag), 调用方按 card.key 自行渲染, 不传不渲染
+   * 右上角角标两种用法: 卡片数据挂 badge 字段(仅待配置渲染橙标, 组件内置), 或页面用 #badge
+   * 作用域插槽按 card.key 自行渲染(名单类/自定义文案场景); 两者都传时插槽优先, 都不传不渲染
    */
   import { IconifyIcon } from '@vben/icons';
   import { $t } from '@vben/locales';
+
+  import { CredentialStatusTag } from '../credential-status-tag';
 
   defineOptions({ name: 'WorkbenchTileGrid' });
 
@@ -28,6 +31,16 @@
 
   export type TileColor = 'blue' | 'gray' | 'green' | 'orange' | 'purple' | 'red';
 
+  /** 卡片右上角待配置角标(仅待配置渲染, 已配置不显示; 与 CredentialStatusTag 入参同源) */
+  export type TileCredentialBadge = {
+    /** 配置状态: true=已配置 false=待配置(仅 false 渲染角标) */
+    configured: boolean;
+    /** 待配置缺失字段码(组件内经 channelConfigField 词条翻译) */
+    missing?: null | string[];
+    /** 待配置态文案覆盖(如「2 待配置」), 不传默认「待配置」 */
+    pendingText?: string;
+  };
+
   export type WorkbenchTile = {
     /** 组内操作磁贴(如「还有 N 个」展开/收起): 虚线边框 + 弱化配色, 点击由调用方按 key 处理, 不跳转 */
     action?: boolean;
@@ -38,6 +51,8 @@
      * 指向性配置卡(本应用使用哪个通道/终端)配的是引用对象, 不是主体默认态, 不要用本属性。
      */
     active?: boolean;
+    /** 右上角待配置角标(仅待配置渲染, 已配置不显示; undefined 不渲染) */
+    badge?: TileCredentialBadge;
     /** 数量(可选, 如商户名下设备台数; undefined 不渲染) */
     count?: number;
     /** 数量单位(可选, 如「台」「个」; 不传只显示数字) */
@@ -113,14 +128,22 @@
           @click="handleCardClick(card)"
         >
           <!--
-            右上角徽章(如配置状态 tag): 调用方按 card.key 渲染, 无内容时空容器不占位;
-            宽度封顶 50% - 40px(220px 磁贴约 70px), 保证长文案语种也不压住中央 56px 图标(含 hover 放大)
+            右上角角标: 卡片数据挂 badge 字段(内置橙标, 仅待配置渲染)或页面用 #badge 插槽自定义渲染;
+            无内容时空容器不占位; 宽度封顶 50% - 40px(220px 磁贴约 70px),
+            保证长文案语种也不压住中央 56px 图标(含 hover 放大)
           -->
           <div
-            v-if="$slots.badge"
+            v-if="$slots.badge || card.badge"
             class="absolute right-2 top-2 z-10 flex max-w-[calc(50%_-_40px)] items-center gap-1.5"
           >
-            <slot name="badge" :card="card" />
+            <slot v-if="$slots.badge" name="badge" :card="card" />
+            <CredentialStatusTag
+              v-else-if="card.badge?.configured === false"
+              compact
+              :configured="card.badge.configured"
+              :missing-fields="card.badge.missing ?? []"
+              :pending-text="card.badge.pendingText"
+            />
           </div>
           <div class="flex flex-col items-center text-center">
             <div

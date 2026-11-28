@@ -1,7 +1,7 @@
 <script lang="ts" setup>
   import type { WorkbenchTile, WorkbenchTileGroup } from '@daxpay/ui-biz/components/workbench-tile';
 
-  import type { AppPayConfigCheckResult } from '#/api/payment/check/app-pay-config-check.api';
+  import type { AppPayConfigCheckBlock, AppPayConfigCheckResult } from '#/api/payment/check/app-pay-config-check.api';
 
   import { computed, onMounted, ref } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
@@ -21,7 +21,6 @@
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
   import { normalizeRouteQueryValue, useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
-  import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
 
   import MchAppDeviceConfigModal from './MchAppDeviceConfigModal.vue';
   import MchAppInfoEdit from './MchAppInfoEdit.vue';
@@ -79,6 +78,8 @@
         title: $t('payment.merchant.app.app.payRoute'),
         icon: 'ant-design:node-index-outlined',
         description: $t('payment.merchant.app.app.payRouteDesc'),
+        // 右上角配置完整性角标(三卡共用一次检查调用, 仅待配置渲染)
+        badge: blockBadge(payConfigCheck.value?.payRoute),
       });
     }
     if (hasPermission(PermCodes.Merchant.GatewayPayConfig.VIEW)) {
@@ -87,6 +88,7 @@
         title: $t('payment.merchant.app.app.gatewayPayConfig'),
         icon: 'ant-design:qrcode-outlined',
         description: $t('payment.merchant.app.app.gatewayPayConfigDesc'),
+        badge: blockBadge(payConfigCheck.value?.gatewayPayConfig),
       });
     }
     // 收银台配置: 与通道路由、网关支付路由同属收款路由组(仅归组调整, 卡片内容不变)
@@ -96,6 +98,7 @@
         title: $t('payment.merchant.app.app.cashierConfig'),
         icon: 'ant-design:desktop-outlined',
         description: $t('payment.merchant.app.app.cashierConfigDesc'),
+        badge: blockBadge(payConfigCheck.value?.cashier),
       });
     }
     if (routeCards.length > 0) {
@@ -200,6 +203,16 @@
 
     return groups;
   });
+
+  /**
+   * 组装卡片右上角配置状态角标(检查结果未加载/失败时返回 undefined, 角标不渲染)
+   */
+  function blockBadge(block?: AppPayConfigCheckBlock) {
+    if (!block) {
+      return undefined;
+    }
+    return { configured: block.configured, missing: block.missingFields };
+  }
 
   /**
    * 加载当前应用信息(按 appId 单查, 校验返回商户与 URL 商户一致, 防跨商户串号)
@@ -425,27 +438,8 @@
           </PageTitleBar>
         </template>
 
-        <!-- 功能分组磁贴 -->
-        <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect">
-          <template #badge="{ card }">
-            <!-- 支付配置三卡右上角: 配置完整性角标(共用一次检查调用, 任一加载失败/缺失时该卡不渲染) -->
-            <ConfigStatusBadge
-              v-if="card.key === 'payRoute' && payConfigCheck?.payRoute"
-              :configured="payConfigCheck.payRoute.configured"
-              :missing-fields="payConfigCheck.payRoute.missingFields"
-            />
-            <ConfigStatusBadge
-              v-else-if="card.key === 'gatewayPayConfig' && payConfigCheck?.gatewayPayConfig"
-              :configured="payConfigCheck.gatewayPayConfig.configured"
-              :missing-fields="payConfigCheck.gatewayPayConfig.missingFields"
-            />
-            <ConfigStatusBadge
-              v-else-if="card.key === 'cashier' && payConfigCheck?.cashier"
-              :configured="payConfigCheck.cashier.configured"
-              :missing-fields="payConfigCheck.cashier.missingFields"
-            />
-          </template>
-        </WorkbenchTileGrid>
+        <!-- 功能分组磁贴(支付配置三卡角标走卡片 badge 字段, 仅待配置渲染) -->
+        <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect" />
       </a-card>
     </a-spin>
 

@@ -5,6 +5,7 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { CredentialStatusTag } from '@daxpay/ui-biz/components/credential-status-tag';
   import { PageShell } from '@daxpay/ui-biz/components/page-shell';
   import { useClipboard } from '@vueuse/core';
 
@@ -19,7 +20,6 @@
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
   import { useMerchantContextStore } from '#/store/merchant-context';
-  import CredentialStatusTag from '#/views/payment/shared/CredentialStatusTag.vue';
 
   defineOptions({ name: 'MerchantCredentialConfig' });
 

@@ -8,6 +8,7 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { CredentialStatusTag } from '@daxpay/ui-biz/components/credential-status-tag';
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
 
@@ -20,7 +21,6 @@
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
   import { useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
-  import CredentialStatusTag from '#/views/payment/shared/CredentialStatusTag.vue';
 
   defineOptions({ name: 'MerchantManage' });
 

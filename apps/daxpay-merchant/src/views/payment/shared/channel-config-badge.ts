@@ -1,6 +1,6 @@
 import type { ChannelMerchantResult } from '#/api/payment/global/channel-merchant/channel-merchant.api';
 
-/** 卡片配置完整性角标数据(对齐 ConfigStatusBadge 的 configured/missingFields 入参) */
+/** 卡片配置完整性角标数据(对齐 CredentialStatusTag 的 configured/missingFields 入参) */
 export type ChannelConfigBadge = {
   /** 是否已配置(true 时角标组件自身不渲染) */
   configured: boolean;

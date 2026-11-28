@@ -23,7 +23,6 @@
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
   import { useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
-  import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
 
   import MchAppDeviceConfigModal from './MchAppDeviceConfigModal.vue';
   import MchAppInfoEdit from './MchAppInfoEdit.vue';
@@ -76,6 +75,8 @@
         title: $t('payment.merchant.app.app.payRoute'),
         icon: 'ant-design:node-index-outlined',
         description: $t('payment.merchant.app.app.payRouteDesc'),
+        // 右上角配置完整性角标(三卡共用一次检查调用, 仅待配置渲染)
+        badge: blockBadge(configCheckBlockMap.value.payRoute),
       });
     }
     if (hasPermission(PermCodes.Merchant.GatewayPayConfig.VIEW)) {
@@ -84,6 +85,7 @@
         title: $t('payment.merchant.app.app.gatewayPayConfig'),
         icon: 'ant-design:qrcode-outlined',
         description: $t('payment.merchant.app.app.gatewayPayConfigDesc'),
+        badge: blockBadge(configCheckBlockMap.value.gatewayPayConfig),
       });
     }
     // 收银台配置: 与通道路由、网关支付路由同属收款路由组(仅归组调整, 卡片内容不变)
@@ -93,6 +95,7 @@
         title: $t('payment.merchant.app.app.cashierConfig'),
         icon: 'ant-design:desktop-outlined',
         description: $t('payment.merchant.app.app.cashierConfigDesc'),
+        badge: blockBadge(configCheckBlockMap.value.cashier),
       });
     }
     if (routeCards.length > 0) {
@@ -251,12 +254,22 @@
       });
   }
 
-  /** 支付配置三卡 → 检查块映射(角标插槽按 card.key 取用) */
+  /** 支付配置三卡 → 检查块映射(卡片 badge 字段按 key 取用) */
   const configCheckBlockMap = computed<Record<string, AppConfigCheckBlock | undefined>>(() => ({
     cashier: appConfigCheck.value?.cashier,
     gatewayPayConfig: appConfigCheck.value?.gatewayPayConfig,
     payRoute: appConfigCheck.value?.payRoute,
   }));
+
+  /**
+   * 组装卡片右上角配置状态角标(检查结果未加载/失败时返回 undefined, 角标不渲染)
+   */
+  function blockBadge(block?: AppConfigCheckBlock) {
+    if (!block) {
+      return undefined;
+    }
+    return { configured: block.configured, missing: block.missingFields };
+  }
 
   /**
    * 返回应用列表
@@ -421,16 +434,8 @@
         </template>
 
         <!-- 功能分组磁贴 -->
-        <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect">
-          <!-- 支付配置三卡的对接配置角标(检查未返回/失败时不渲染) -->
-          <template #badge="{ card }">
-            <ConfigStatusBadge
-              v-if="configCheckBlockMap[card.key]"
-              :configured="configCheckBlockMap[card.key]!.configured"
-              :missing-fields="configCheckBlockMap[card.key]!.missingFields"
-            />
-          </template>
-        </WorkbenchTileGrid>
+        <!-- 功能分组磁贴(支付配置三卡角标走卡片 badge 字段, 仅待配置渲染) -->
+        <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect" />
       </a-card>
     </a-spin>
 

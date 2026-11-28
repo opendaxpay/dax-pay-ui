@@ -8,6 +8,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { CredentialStatusTag } from '@daxpay/ui-biz/components/credential-status-tag';
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
   import { MockCredentialApi } from '#/api/payment/channel/mock/credential.api';
@@ -16,7 +17,6 @@
   import { ProductEnum } from '#/enums/payment';
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
-  import CredentialStatusTag from '#/views/payment/shared/CredentialStatusTag.vue';
 
   import MockCredentialConfig from './config/MockCredentialConfig.vue';
 

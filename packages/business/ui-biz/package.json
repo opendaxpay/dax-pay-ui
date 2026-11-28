@@ -321,6 +321,10 @@
       "types": "./src/components/workbench-tile/index.ts",
       "default": "./src/components/workbench-tile/index.ts"
     },
+    "./components/credential-status-tag": {
+      "types": "./src/components/credential-status-tag/index.ts",
+      "default": "./src/components/credential-status-tag/index.ts"
+    },
     "./components/resource-card": {
       "types": "./src/components/resource-card/index.ts",
       "default": "./src/components/resource-card/index.ts"

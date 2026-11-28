@@ -9,6 +9,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { CredentialStatusTag } from '@daxpay/ui-biz/components/credential-status-tag';
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
   import { MockDirectCredentialApi } from '#/api/payment/channel/mock/direct-credential.api';
@@ -18,7 +19,6 @@
   import { usePermission } from '#/hooks/usePermission';
   import ChannelTerminalPanel from '#/views/payment/device/terminal/channel/ChannelTerminalPanel.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/global/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
-  import CredentialStatusTag from '#/views/payment/shared/CredentialStatusTag.vue';
 
   import MockMchAccessConfig from '../config/MockMchAccessConfig.vue';
   import MockMchBasicInfo from './MockMchBasicInfo.vue';

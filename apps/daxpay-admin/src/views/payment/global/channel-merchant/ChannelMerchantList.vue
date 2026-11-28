@@ -13,6 +13,7 @@
 
   import { IconifyIcon } from '@vben-core/icons';
 
+  import { CredentialStatusTag } from '@daxpay/ui-biz/components/credential-status-tag';
   import { PageTitleBar } from '@daxpay/ui-biz/components/page-title-bar';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
@@ -28,7 +29,6 @@
   import { usePermission } from '#/hooks/usePermission';
   import { useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
   import { translateFields } from '#/views/payment/shared/channelConfigField';
-  import CredentialStatusTag from '#/views/payment/shared/CredentialStatusTag.vue';
 
   import ChannelMerchantReferenceDrawer from './ChannelMerchantReferenceDrawer.vue';
 

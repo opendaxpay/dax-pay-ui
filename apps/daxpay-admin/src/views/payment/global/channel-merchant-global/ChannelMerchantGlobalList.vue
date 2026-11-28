@@ -11,6 +11,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { CredentialStatusTag } from '@daxpay/ui-biz/components/credential-status-tag';
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { Modal } from 'antdv-next';
@@ -25,7 +26,6 @@
   import { usePermission } from '#/hooks/usePermission';
   import { useSandboxEnabled } from '#/hooks/useSandboxEnabled';
   import { translateFields } from '#/views/payment/shared/channelConfigField';
-  import CredentialStatusTag from '#/views/payment/shared/CredentialStatusTag.vue';
 
   import ChannelMerchantReferenceDrawer from './ChannelMerchantReferenceDrawer.vue';
 
