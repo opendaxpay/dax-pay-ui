@@ -6,6 +6,8 @@
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
+  import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
+
   import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import {
     MchNoticeApi,
@@ -17,7 +19,6 @@
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
-import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
 
   defineOptions({ name: 'MchNoticeTaskList' });
 
@@ -319,14 +320,23 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
           <a-descriptions-item :label="$t('payment.notice.mchNotice.url')" :span="2">
             {{ taskDetail.url || '-' }}
           </a-descriptions-item>
-          <a-descriptions-item v-if="taskDetail.errorMsg" :label="$t('payment.notice.mchNotice.errorMsg')" :span="2">
-            {{ taskDetail.errorMsg }}
-          </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.notice.mchNotice.content')" :span="2">
-            <pre v-if="taskDetail.content" class="notice-json-pre">{{ formatContent(taskDetail.content) }}</pre>
-            <span v-else>-</span>
-          </a-descriptions-item>
         </a-descriptions>
+        <!-- 错误信息为不定长文本, 脱离描述表格展示, 否则长串会把表格列宽撑乱 -->
+        <div v-if="taskDetail.errorMsg" class="mt-4">
+          <a-alert
+            class="notice-error-alert"
+            type="error"
+            show-icon
+            :message="$t('payment.notice.mchNotice.errorMsg')"
+            :description="taskDetail.errorMsg"
+          />
+        </div>
+        <!-- 通知内容: 报文可能很长, 单独占满宽度并提供滚动 -->
+        <div class="mt-4">
+          <div class="mb-2 text-sm font-medium">{{ $t('payment.notice.mchNotice.content') }}</div>
+          <pre v-if="taskDetail.content" class="notice-json-pre">{{ formatContent(taskDetail.content) }}</pre>
+          <span v-else>-</span>
+        </div>
       </a-spin>
     </a-drawer>
 
@@ -396,21 +406,35 @@ import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
         <a-descriptions-item :label="$t('payment.notice.mchNotice.httpStatus')">
           {{ currentRecord.httpStatus ?? '-' }}
         </a-descriptions-item>
-        <a-descriptions-item v-if="currentRecord.errorMsg" :label="$t('payment.notice.mchNotice.errorMsg')" :span="2">
-          {{ currentRecord.errorMsg }}
-        </a-descriptions-item>
-        <a-descriptions-item :label="$t('payment.notice.mchNotice.requestDigest')" :span="2">
-          <pre v-if="currentRecord.requestDigest" class="notice-json-pre">{{
-            formatContent(currentRecord.requestDigest)
-          }}</pre>
-          <span v-else>-</span>
-        </a-descriptions-item>
       </a-descriptions>
+      <!-- 错误信息为不定长文本, 脱离描述表格展示, 否则长串会把表格列宽撑乱 -->
+      <div v-if="currentRecord.errorMsg" class="mt-4">
+        <a-alert
+          class="notice-error-alert"
+          type="error"
+          show-icon
+          :message="$t('payment.notice.mchNotice.errorMsg')"
+          :description="currentRecord.errorMsg"
+        />
+      </div>
+      <!-- 请求摘要: 落库时截断为 500 字, 通常是半截 JSON, 单独占满宽度并提供滚动 -->
+      <div class="mt-4">
+        <div class="mb-2 text-sm font-medium">{{ $t('payment.notice.mchNotice.requestDigest') }}</div>
+        <pre v-if="currentRecord.requestDigest" class="notice-json-pre">{{
+          formatContent(currentRecord.requestDigest)
+        }}</pre>
+        <span v-else>-</span>
+      </div>
     </a-modal>
   </div>
 </template>
 
 <style scoped>
+  /* 错误信息可能是响应原文/长 key, 允许任意位置折行 */
+  :deep(.notice-error-alert .ant-alert-description) {
+    overflow-wrap: anywhere;
+  }
+
   .notice-json-pre {
     max-height: 360px;
     margin: 0;
