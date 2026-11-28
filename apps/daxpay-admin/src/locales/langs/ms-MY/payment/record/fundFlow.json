@@ -5,6 +5,12 @@
   "typeRefund": "Bayaran Balik",
   "finishTime": "Masa Selesai",
   "title": "Aliran Dana",
+  "appId": "ID Aplikasi",
+  "section": {
+    "trade": "Info Transaksi",
+    "channel": "Info Saluran",
+    "owner": "Pemilikan"
+  },
   "action": {
     "export": "Eksport",
     "exportFailed": "Eksport gagal. Silakan cuba lagi kemudian.",

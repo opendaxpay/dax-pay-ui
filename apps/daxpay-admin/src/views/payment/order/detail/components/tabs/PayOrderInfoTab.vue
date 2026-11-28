@@ -8,10 +8,11 @@
 
   import { $t } from '@vben/locales';
 
+  import DescGrid from '#/components/detail/DescGrid.vue';
+  import DetailSection from '#/components/detail/DetailSection.vue';
+
   import { useOrderLabels } from '../../../composables/useOrderLabels';
   import { capabilityText, formatTime, gatewayTypeText, hasVisibleItem, sourceText } from '../../constants';
-  import DescGrid from '../DescGrid.vue';
-  import DetailSection from '../DetailSection.vue';
 
   defineOptions({ name: 'PayOrderInfoTab' });
 

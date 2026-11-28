@@ -5,6 +5,12 @@
   "typeRefund": "Refund",
   "finishTime": "Finish Time",
   "title": "Fund Flow",
+  "appId": "App ID",
+  "section": {
+    "trade": "Trade Info",
+    "channel": "Channel Info",
+    "owner": "Ownership"
+  },
   "action": {
     "export": "Export",
     "exportFailed": "Export failed. Please try again later.",

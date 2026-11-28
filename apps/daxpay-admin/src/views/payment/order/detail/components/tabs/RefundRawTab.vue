@@ -1,8 +1,9 @@
 <script lang="ts" setup>
   import { $t } from '@vben/locales';
 
+  import DetailSection from '#/components/detail/DetailSection.vue';
+
   import DetailEmpty from '../DetailEmpty.vue';
-  import DetailSection from '../DetailSection.vue';
 
   defineOptions({ name: 'RefundRawTab' });
 

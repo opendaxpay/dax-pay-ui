@@ -1,9 +1,17 @@
 <script lang="ts" setup>
-  import type { DescItem } from '../types';
+  import type { DescItem } from './types';
 
   import { computed } from 'vue';
 
-  import { isBlankValue } from '../constants';
+  import { $t } from '@vben/locales';
+
+  import { IconifyIcon } from '@vben-core/icons';
+
+  import { useClipboard } from '@vueuse/core';
+
+  import { useMessage } from '#/hooks/useMessage';
+
+  import { isBlankValue } from './utils';
 
   defineOptions({ name: 'DescGrid' });
 
@@ -13,6 +21,7 @@
    * 替代 a-descriptions 的「字段墙」: 按 1/2/3 列自适应, 标签弱化、单号等宽,
    * 字段多时也保持可扫读; 值与标签分离便于长单号换行。
    * 空值项不渲染, 过滤后没有有值项则整体不渲染。
+   * 单号/编码类字段标 copyable 后, 值右侧渲染复制入口, 避免手工选中长串。
    */
   const props = withDefaults(
     defineProps<{
@@ -25,6 +34,9 @@
       columns: 3,
     },
   );
+
+  const { message } = useMessage();
+  const { copy } = useClipboard();
 
   /** 列数对应的网格类(静态字面量, 保证 Tailwind 可扫描生成) */
   const gridClassMap: Record<number, string> = {
@@ -42,6 +54,17 @@
 
   /** 有值的字段项(空值项不渲染) */
   const visibleItems = computed(() => props.items.filter((item) => !isBlankValue(item.value)));
+
+  /**
+   * 复制字段值并轻提示
+   */
+  async function handleCopy(value?: string) {
+    if (!value) {
+      return;
+    }
+    await copy(value);
+    message.success($t('common.copySuccess'));
+  }
 </script>
 
 <template>
@@ -56,6 +79,17 @@
       <span class="min-w-0 break-all" :class="item.mono ? 'font-mono text-xs' : 'text-sm'">
         {{ item.value }}
       </span>
+      <a-tooltip v-if="item.copyable" :title="$t('common.copy')">
+        <a-button
+          type="text"
+          size="small"
+          class="h-auto flex-none px-1!"
+          :aria-label="$t('common.copy')"
+          @click="handleCopy(item.value)"
+        >
+          <IconifyIcon icon="ant-design:copy-outlined" class="text-xs text-muted-foreground" />
+        </a-button>
+      </a-tooltip>
     </div>
   </div>
 </template>

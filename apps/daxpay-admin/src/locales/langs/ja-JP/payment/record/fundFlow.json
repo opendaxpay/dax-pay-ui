@@ -5,6 +5,12 @@
   "typeRefund": "返金",
   "finishTime": "資金完了時間",
   "title": "資金フロー",
+  "appId": "アプリID",
+  "section": {
+    "trade": "取引情報",
+    "channel": "チャネル情報",
+    "owner": "帰属情報"
+  },
   "action": {
     "export": "エクスポート",
     "exportFailed": "エクスポートに失敗しました。しばらくしてから再試行してください",

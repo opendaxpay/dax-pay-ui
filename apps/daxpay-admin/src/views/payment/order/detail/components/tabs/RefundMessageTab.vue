@@ -6,6 +6,8 @@
 
   import { $t } from '@vben/locales';
 
+  import DetailSection from '#/components/detail/DetailSection.vue';
+
   import {
     callbackStatusColorMap,
     callbackStatusText,
@@ -15,7 +17,6 @@
     noticeEventText,
   } from '../../constants';
   import DetailEmpty from '../DetailEmpty.vue';
-  import DetailSection from '../DetailSection.vue';
 
   defineOptions({ name: 'RefundMessageTab' });
 

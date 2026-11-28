@@ -5,6 +5,12 @@
   "typeRefund": "Hoàn tiền",
   "finishTime": "Thời gian hoàn tất",
   "title": "Dòng tiền",
+  "appId": "ID ứng dụng",
+  "section": {
+    "trade": "Thông tin giao dịch",
+    "channel": "Thông tin kênh",
+    "owner": "Thông tin sở hữu"
+  },
   "action": {
     "export": "Xuất",
     "exportFailed": "Xuất thất bại. Vui lòng thử lại sau.",

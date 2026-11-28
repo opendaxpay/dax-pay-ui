@@ -1,5 +1,3 @@
-import type { DescItem } from './types';
-
 import { $t } from '@vben/locales';
 import { formatDateTime } from '@vben/utils';
 
@@ -213,13 +211,4 @@ export function lookupLabel(map: Record<string, string>, code?: null | string): 
 /**
  * 展示值是否为空(null / undefined / 空白串, 以及格式化与字典函数缺失时返回的「-」占位)
  */
-export function isBlankValue(value?: null | string): boolean {
-  return value === null || value === undefined || value.trim() === '' || value === '-';
-}
-
-/**
- * 字段项里是否有有值项(空值项不渲染, 全为空时调用方据此隐藏整个分组)
- */
-export function hasVisibleItem(items: DescItem[]): boolean {
-  return items.some((item) => !isBlankValue(item.value));
-}
+export { hasVisibleItem, isBlankValue } from '#/components/detail/utils';

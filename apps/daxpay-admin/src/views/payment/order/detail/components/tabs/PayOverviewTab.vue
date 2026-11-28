@@ -3,9 +3,10 @@
 
   import { $t } from '@vben/locales';
 
+  import DescGrid from '#/components/detail/DescGrid.vue';
+  import DetailSection from '#/components/detail/DetailSection.vue';
+
   import { hasVisibleItem } from '../../constants';
-  import DescGrid from '../DescGrid.vue';
-  import DetailSection from '../DetailSection.vue';
   import DetailTimeline from '../DetailTimeline.vue';
 
   defineOptions({ name: 'PayOverviewTab' });

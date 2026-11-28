@@ -5,6 +5,12 @@
   "typeRefund": "退款",
   "finishTime": "資金完成時間",
   "title": "資金流水",
+  "appId": "應用編號",
+  "section": {
+    "trade": "交易資訊",
+    "channel": "通道資訊",
+    "owner": "歸屬資訊"
+  },
   "action": {
     "export": "匯出",
     "exportFailed": "匯出失敗, 請稍後重試",
