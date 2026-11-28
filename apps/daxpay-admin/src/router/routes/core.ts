@@ -225,9 +225,15 @@ const payOrderDetailRoute: RouteRecordRaw = {
     // 支付详情(普通订单入口, 隐藏子页, 侧栏高亮回落普通订单列表; 切 ?tab= 复用同一页签不重挂)
     title: 'menu.trade.payDetail',
     hideInMenu: true,
-    hideInBreadcrumb: true,
     fullPathKey: false,
     activePath: '/trade/pay-order/normal',
+    // 面包屑链: 静态隐藏子页挂在 Root 下, matched 缺失菜单层级, 按菜单树手工补全(交易订单>支付订单>普通订单>支付详情)
+    customBreadcrumb: [
+      { path: '/trade', title: 'menu.trade' },
+      { path: '/trade/pay-order', title: 'menu.trade.payOrder' },
+      { path: '/trade/pay-order/normal', title: 'menu.trade.normalPay' },
+      { path: '/trade/order/detail', title: 'menu.trade.payDetail' },
+    ],
   },
 };
 
@@ -240,9 +246,15 @@ const gatewayPayOrderDetailRoute: RouteRecordRaw = {
     // 支付详情(网关订单入口, 隐藏子页, 侧栏高亮回落网关订单列表)
     title: 'menu.trade.payDetail',
     hideInMenu: true,
-    hideInBreadcrumb: true,
     fullPathKey: false,
     activePath: '/trade/pay-order/gateway',
+    // 面包屑链: 同上, 按菜单树补全(交易订单>支付订单>网关订单>支付详情)
+    customBreadcrumb: [
+      { path: '/trade', title: 'menu.trade' },
+      { path: '/trade/pay-order', title: 'menu.trade.payOrder' },
+      { path: '/trade/pay-order/gateway', title: 'menu.trade.gatewayOrder' },
+      { path: '/trade/pay-order/gateway/detail', title: 'menu.trade.payDetail' },
+    ],
   },
 };
 
@@ -255,9 +267,14 @@ const payTradeDetailRoute: RouteRecordRaw = {
     // 支付详情(支付交易入口, 隐藏子页, 侧栏高亮回落支付交易列表)
     title: 'menu.trade.payDetail',
     hideInMenu: true,
-    hideInBreadcrumb: true,
     fullPathKey: false,
     activePath: '/trade/pay-trade',
+    // 面包屑链: 同上, 按菜单树补全(交易订单>支付交易>支付详情)
+    customBreadcrumb: [
+      { path: '/trade', title: 'menu.trade' },
+      { path: '/trade/pay-trade', title: 'menu.trade.payTrade' },
+      { path: '/trade/pay-trade/detail', title: 'menu.trade.payDetail' },
+    ],
   },
 };
 
@@ -270,9 +287,14 @@ const refundOrderDetailRoute: RouteRecordRaw = {
     // 退款详情(隐藏子页, 侧栏高亮回落到退款订单列表; 切 ?tab= 复用同一页签不重挂)
     title: 'menu.trade.refundDetail',
     hideInMenu: true,
-    hideInBreadcrumb: true,
     fullPathKey: false,
     activePath: '/trade/refund-order',
+    // 面包屑链: 同上, 按菜单树补全(交易订单>退款订单>退款详情)
+    customBreadcrumb: [
+      { path: '/trade', title: 'menu.trade' },
+      { path: '/trade/refund-order', title: 'menu.trade.refundOrder' },
+      { path: '/trade/refund-order/detail', title: 'menu.trade.refundDetail' },
+    ],
   },
 };
 
