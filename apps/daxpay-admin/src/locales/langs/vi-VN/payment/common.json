@@ -8,7 +8,7 @@
   },
   "credentialStatus": {
     "configured": "Đã cấu hình",
-    "pending": "Chưa cấu hình",
+    "pending": "Chưa đặt",
     "missingTip": "Chưa cấu hình: {fields}",
     "separator": ", "
   },

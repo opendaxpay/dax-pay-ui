@@ -8,12 +8,12 @@
 
   import { $t } from '@vben/locales';
 
+  import { CredentialStatusTag } from '@daxpay/ui-biz/components/credential-status-tag';
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
   import ChannelMerchantNameEditModal from '#/views/payment/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import DyChannelAppCapability from '#/views/payment/douyin/channel/DyChannelAppCapability.vue';
   import { channelConfigBadgeMap } from '#/views/payment/shared/channel-config-badge';
-  import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
 
   import DouyinDirectChannelMerchantBasicInfo from './DouyinDirectChannelMerchantBasicInfo.vue';
   import DouyinDirectKeyConfigEdit from './DouyinDirectKeyConfigEdit.vue';
@@ -171,7 +171,9 @@
       <WorkbenchTileGrid :groups="functionCards" @select="handleCardSelect">
         <!-- 卡片配置完整性角标: 行级 missingFields 与卡片字段集求交集(该卡未配 checkFields 则不渲染) -->
         <template #badge="{ card }">
-          <ConfigStatusBadge
+          <CredentialStatusTag
+            v-if="badgeByKey[card.key]?.configured === false"
+            compact
             :configured="badgeByKey[card.key]?.configured"
             :missing-fields="badgeByKey[card.key]?.missing ?? []"
           />

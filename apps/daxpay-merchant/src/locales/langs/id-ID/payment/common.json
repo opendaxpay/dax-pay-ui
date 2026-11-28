@@ -7,7 +7,7 @@
   },
   "credentialStatus": {
     "configured": "Terkonfigurasi",
-    "pending": "Belum diatur",
+    "pending": "Belum",
     "missingTip": "Belum dikonfigurasi: {fields}",
     "separator": ", "
   },

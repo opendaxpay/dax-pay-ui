@@ -8,7 +8,7 @@
   },
   "credentialStatus": {
     "configured": "กำหนดค่าแล้ว",
-    "pending": "ยังไม่ตั้งค่า",
+    "pending": "ยังไม่ตั้ง",
     "missingTip": "ยังไม่ได้กำหนดค่า: {fields}",
     "separator": ", "
   },
