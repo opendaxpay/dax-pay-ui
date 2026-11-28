@@ -13,6 +13,7 @@
     callbackStatusText,
     callbackTypeText,
     formatMoney,
+    formatPayloadText,
     formatTime,
     fundStatusText,
     noticeEventText,
@@ -25,7 +26,7 @@
   /**
    * 支付详情 · 消息与回调 Tab
    *
-   * 通道回调(可查看报文) / 商户通知(可重发) / 异常订单;
+   * 通道回调(可查看报文) / 商户通知(可查看通知报文) / 异常订单;
    * 开源版无投诉工单域, 不设投诉分节(对照 plus 的裁剪口径)。
    */
   defineProps<{
@@ -33,19 +34,13 @@
     abnormalOrders: AbnormalOrderResult[];
     /** 通道回调记录 */
     callbacks: PayCallbackRecordResult[];
-    /** 是否可重发商户通知(通知管理权限) */
-    canResend: boolean;
     /** 商户通知任务 */
     notices: MchNoticeTaskResult[];
   }>();
 
-  const emit = defineEmits<{
-    /** 重发商户通知 */
-    resend: [notice: MchNoticeTaskResult];
-  }>();
-
-  // 回调报文弹窗
+  // 报文弹窗(回调与商户通知共用, 标题随来源切换)
   const payloadVisible = ref(false);
+  const payloadTitle = ref('');
   const payloadText = ref('');
 
   /** 回调表格列(语言切换时随 $t 重算) */
@@ -63,7 +58,7 @@
     { align: 'center' as const, key: 'sendCount', title: $t('payment.notice.mchNotice.sendCount'), width: 100 },
     { dataIndex: 'success', key: 'success', title: $t('payment.order.detail.column.status'), width: 90 },
     { key: 'latestTime', title: $t('payment.notice.mchNotice.latestTime'), width: 170 },
-    { key: 'operation', title: $t('common.operation'), width: 80 },
+    { key: 'operation', title: $t('common.operation'), width: 100 },
   ]);
 
   /** 异常单表格列(语言切换时随 $t 重算) */
@@ -97,7 +92,18 @@
    * 查看回调报文
    */
   function openPayload(record: PayCallbackRecordResult) {
-    payloadText.value = record.notifyInfo || record.errorMsg || $t('payment.order.detail.empty.noPayload');
+    payloadTitle.value = $t('payment.order.detail.section.callbackPayload');
+    payloadText.value =
+      formatPayloadText(record.notifyInfo) || record.errorMsg || $t('payment.order.detail.empty.noPayload');
+    payloadVisible.value = true;
+  }
+
+  /**
+   * 查看商户通知报文(任务内容为注册时冻结的 JSON 快照, 直接展示)
+   */
+  function openNoticePayload(record: MchNoticeTaskResult) {
+    payloadTitle.value = $t('payment.notice.mchNotice.content');
+    payloadText.value = formatPayloadText(record.content) || $t('payment.order.detail.empty.noPayload');
     payloadVisible.value = true;
   }
 </script>
@@ -168,10 +174,9 @@
             </span>
           </template>
           <template v-else-if="column.key === 'operation'">
-            <a-button v-if="canResend" type="link" size="small" @click="emit('resend', record as MchNoticeTaskResult)">
-              {{ $t('payment.notice.mchNotice.resend') }}
+            <a-button type="link" size="small" @click="openNoticePayload(record as MchNoticeTaskResult)">
+              {{ $t('payment.order.detail.action.viewPayload') }}
             </a-button>
-            <span v-else>-</span>
           </template>
         </template>
       </a-table>
@@ -210,13 +215,8 @@
       <DetailEmpty v-else :text="$t('payment.order.detail.empty.noAbnormal')" />
     </DetailSection>
 
-    <!-- 回调报文查看 -->
-    <a-modal
-      v-model:open="payloadVisible"
-      :title="$t('payment.order.detail.section.callbackPayload')"
-      :width="720"
-      :footer="null"
-    >
+    <!-- 报文查看(通道回调 / 商户通知共用) -->
+    <a-modal v-model:open="payloadVisible" :title="payloadTitle" :width="720" :footer="null">
       <pre class="max-h-[60vh] overflow-auto whitespace-pre-wrap break-all rounded-md bg-muted p-3 text-xs">{{
         payloadText
       }}</pre>

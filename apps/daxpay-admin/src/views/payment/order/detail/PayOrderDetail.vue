@@ -1,8 +1,6 @@
 <script lang="ts" setup>
   import type { DetailStepNote, TimelineEvent } from './types';
 
-  import type { MchNoticeTaskResult } from '#/api/payment/notice/mch-notice.api';
-
   import { ref } from 'vue';
   import { useRouter } from 'vue-router';
 
@@ -10,7 +8,6 @@
 
   import { useClipboard } from '@vueuse/core';
 
-  import { MchNoticeApi } from '#/api/payment/notice/mch-notice.api';
   import { AllocOrderApi, genFinishBizAllocNo } from '#/api/payment/order/alloc-order.api';
   import { OrderCloseApi } from '#/api/payment/order/close.api';
   import { PayTradeApi } from '#/api/payment/order/pay-trade.api';
@@ -47,7 +44,6 @@
     activeTab,
     allocs,
     callbacks,
-    canResendNotice,
     fundFlows,
     gatewayOrder,
     handleTabChange,
@@ -261,25 +257,6 @@
   }
 
   /**
-   * 重发商户通知(成功后刷新聚合详情看投递次数)
-   */
-  function handleResendNotice(notice: MchNoticeTaskResult) {
-    if (!notice.id) {
-      return;
-    }
-    confirm({
-      content: $t('payment.order.detail.msg.resendConfirmContent'),
-      onOk() {
-        return MchNoticeApi.resend(notice.id!).then(() => {
-          message.success($t('payment.order.detail.msg.resendSuccess'));
-          loadDetail();
-        });
-      },
-      title: $t('payment.order.detail.msg.resendConfirmTitle'),
-    });
-  }
-
-  /**
    * 返回列表(有历史记录时后退以保留筛选条件与页码, 直接进入时回列表; 由头部卡的返回区触发)
    */
   function goBack() {
@@ -377,9 +354,7 @@
               v-else-if="activeTab === 'msg'"
               :abnormal-orders="abnormalOrders"
               :callbacks="callbacks"
-              :can-resend="canResendNotice"
               :notices="notices"
-              @resend="handleResendNotice"
             />
             <PayRawTab
               v-else-if="activeTab === 'raw'"

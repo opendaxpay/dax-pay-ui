@@ -189,6 +189,20 @@ export function formatTime(value?: null | string): string {
 }
 
 /**
+ * 报文展示(JSON 美化缩进; 非 JSON 文本原样返回; 空值返回空串, 空态文案由调用方给)
+ */
+export function formatPayloadText(content?: null | string): string {
+  if (!content) {
+    return '';
+  }
+  try {
+    return JSON.stringify(JSON.parse(content), null, 2);
+  } catch {
+    return content;
+  }
+}
+
+/**
  * 渠道/产品/方式等编码字段的展示名(缺失回退「-」)
  */
 export function lookupLabel(map: Record<string, string>, code?: null | string): string {

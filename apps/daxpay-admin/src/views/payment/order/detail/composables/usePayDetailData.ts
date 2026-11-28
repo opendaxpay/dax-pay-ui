@@ -172,8 +172,6 @@ export function usePayDetailData() {
       !!trade.value &&
       !['cancel', 'close', 'fail'].includes(tradeStatus.value ?? ''),
   );
-  /** 商户通知重发权限 */
-  const canResendNotice = computed(() => hasPermission(PermCodes.Trade.Notice.MANAGE));
 
   /** 头部主操作(按状态矩阵收敛: 待支付→关闭/同步, 已支付→退款/分账) */
   const primaryActions = computed<HeaderAction[]>(() => {
@@ -390,7 +388,6 @@ export function usePayDetailData() {
     canAlloc,
     canFinishAlloc,
     canRefund,
-    canResendNotice,
     fundFlows,
     gatewayOrder,
     handleTabChange,

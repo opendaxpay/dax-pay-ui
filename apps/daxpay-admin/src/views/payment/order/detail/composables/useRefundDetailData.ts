@@ -101,8 +101,6 @@ export function useRefundDetailData() {
 
   /** 退款同步权限(与列表页同步/手动关闭同码) */
   const canManageRefund = computed(() => hasPermission(PermCodes.Trade.Refund.MANAGE));
-  /** 商户通知重发权限 */
-  const canResendNotice = computed(() => hasPermission(PermCodes.Trade.Notice.MANAGE));
 
   /** 退款状态 */
   const refundStatus = computed(() => refund.value?.status);
@@ -514,7 +512,6 @@ export function useRefundDetailData() {
   return {
     activeTab,
     callbacks,
-    canResendNotice,
     handleTabChange,
     isValid,
     loadDetail,

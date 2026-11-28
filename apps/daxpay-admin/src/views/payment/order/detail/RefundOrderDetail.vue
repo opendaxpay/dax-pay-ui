@@ -1,15 +1,12 @@
 <script lang="ts" setup>
   import type { TimelineEvent } from './types';
 
-  import type { MchNoticeTaskResult } from '#/api/payment/notice/mch-notice.api';
-
   import { useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
   import { useClipboard } from '@vueuse/core';
 
-  import { MchNoticeApi } from '#/api/payment/notice/mch-notice.api';
   import { RefundOrderApi } from '#/api/payment/order/refund-order.api';
   import RouteQueryMissingState from '#/components/route/RouteQueryMissingState.vue';
   import { useMessage } from '#/hooks/useMessage';
@@ -42,7 +39,6 @@
   const {
     activeTab,
     callbacks,
-    canResendNotice,
     handleTabChange,
     isValid,
     loadDetail,
@@ -131,25 +127,6 @@
         });
       },
       title: $t('payment.order.action.manualCloseConfirmTitle'),
-    });
-  }
-
-  /**
-   * 重发商户通知(成功后刷新聚合详情看投递次数)
-   */
-  function handleResendNotice(notice: MchNoticeTaskResult) {
-    if (!notice.id) {
-      return;
-    }
-    confirm({
-      content: $t('payment.order.detail.msg.resendConfirmContent'),
-      onOk() {
-        return MchNoticeApi.resend(notice.id!).then(() => {
-          message.success($t('payment.order.detail.msg.resendSuccess'));
-          loadDetail();
-        });
-      },
-      title: $t('payment.order.detail.msg.resendConfirmTitle'),
     });
   }
 
@@ -272,13 +249,7 @@
               @select="handleEventSelect"
             />
             <RefundInfoTab v-else-if="activeTab === 'info'" :refund="refund" :related-order="relatedOrder" />
-            <RefundMessageTab
-              v-else-if="activeTab === 'msg'"
-              :callbacks="callbacks"
-              :can-resend="canResendNotice"
-              :notices="notices"
-              @resend="handleResendNotice"
-            />
+            <RefundMessageTab v-else-if="activeTab === 'msg'" :callbacks="callbacks" :notices="notices" />
             <RefundRawTab
               v-else-if="activeTab === 'raw'"
               :error-msg="refund?.errorMsg"
