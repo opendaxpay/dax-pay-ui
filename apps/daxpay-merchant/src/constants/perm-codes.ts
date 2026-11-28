@@ -229,6 +229,11 @@ export const PermCodes = {
     AbnormalOrder: {
       VIEW: 'trade:abnormal-order:view',
     },
+    // 投诉工单(通道客诉处理)
+    Complaint: {
+      VIEW: 'trade:complaint:view',
+      MANAGE: 'trade:complaint:manage',
+    },
     /** 资金流水(成功资金进出, 商户端只读) */
     FundFlow: {
       VIEW: 'trade:fund-flow:view',

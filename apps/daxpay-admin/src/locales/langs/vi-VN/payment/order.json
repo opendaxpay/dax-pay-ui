@@ -305,6 +305,80 @@
   "receiverType": {
     "MERCHANT_ID": "ID merchant",
     "PERSONAL_OPENID": "OpenID cá nhân",
+  },
+  "complaint": {
+    "title": "Phiếu khiếu nại",
+    "detail": "Chi tiết phiếu khiếu nại",
+    "section": {
+      "basic": "Thông tin cơ bản",
+      "images": "Hình ảnh khiếu nại",
+      "negotiation": "Lịch sử thương lượng",
+      "reply": "Trả lời"
+    },
+    "field": {
+      "complaintNo": "Mã khiếu nại nền tảng",
+      "channelComplaintId": "ID khiếu nại kênh",
+      "platform": "Nền tảng khiếu nại",
+      "complaintType": "Loại vấn đề",
+      "complaintReason": "Lý do khiếu nại",
+      "complaintContent": "Nội dung khiếu nại",
+      "payerName": "Người khiếu nại",
+      "payerContact": "Liên hệ",
+      "status": "Trạng thái",
+      "channelStatus": "Trạng thái gốc kênh",
+      "deadline": "Hạn xử lý",
+      "overdue": "Quá hạn",
+      "replyCount": "Số lần trả lời",
+      "syncTime": "Thời gian đồng bộ",
+      "finishTime": "Thời gian hoàn tất"
+    },
+    "placeholder": {
+      "complaintNo": "Nhập mã khiếu nại nền tảng",
+      "channelComplaintId": "Nhập ID khiếu nại kênh"
+    },
+    "platform": {
+      "alipay": "Alipay",
+      "wechat": "WeChat"
+    },
+    "status": {
+      "pending": "Chờ xử lý",
+      "processing": "Đang xử lý",
+      "finished": "Đã hoàn tất"
+    },
+    "overdueValue": {
+      "yes": "Quá hạn",
+      "no": "Chưa quá hạn"
+    },
+    "action": {
+      "syncNow": "Đồng bộ ngay",
+      "finish": "Báo hoàn tất",
+      "reply": "Trả lời",
+      "upload": "Tải ảnh chứng từ"
+    },
+    "confirm": {
+      "syncTitle": "Xác nhận đồng bộ",
+      "syncContent": "Kích hoạt đồng bộ toàn bộ khiếu nại ngay? Dữ liệu sẽ được kéo từ tất cả kênh; làm mới danh sách sau khi hoàn tất.",
+      "syncOk": "Bắt đầu đồng bộ",
+      "syncSuccess": "Đã kích hoạt đồng bộ. Vui lòng làm mới danh sách sau.",
+      "finishTitle": "Xác nhận hoàn tất",
+      "finishContent": "Xác nhận khiếu nại đã được xử lý và báo hoàn tất cho kênh?",
+      "finishOk": "Báo hoàn tất",
+      "finishSuccess": "Đã báo hoàn tất"
+    },
+    "imageExpired": "Ảnh đã hết hạn. Vui lòng đồng bộ lại rồi thử lại.",
+    "imageEmpty": "Chưa có ảnh khiếu nại",
+    "imageCount": "{count} ảnh",
+    "nego": {
+      "user": "Tin nhắn người dùng",
+      "merchant": "Trả lời của merchant",
+      "platform": "Trả lời của nền tảng",
+      "empty": "Chưa có lịch sử thương lượng"
+    },
+    "replyPlaceholder": "Nhập nội dung trả lời (phản hồi khiếu nại trong 72 giờ)",
+    "replyRequired": "Nội dung trả lời không được để trống",
+    "replySuccess": "Đã gửi trả lời",
+    "uploadSuccess": "Đã tải ảnh lên",
+    "overdueTag": "Quá hạn"
     "USER_ID": "ID người dùng Alipay",
     "LOGIN_NAME": "Tài khoản đăng nhập Alipay"
   }

@@ -305,6 +305,80 @@
   "receiverType": {
     "MERCHANT_ID": "ID Peniaga",
     "PERSONAL_OPENID": "OpenID Peribadi",
+  },
+  "complaint": {
+    "title": "Tiket Aduan",
+    "detail": "Butiran Tiket Aduan",
+    "section": {
+      "basic": "Maklumat Asas",
+      "images": "Imej Pengadu",
+      "negotiation": "Sejarah Rundingan",
+      "reply": "Balasan"
+    },
+    "field": {
+      "complaintNo": "No. Aduan Platform",
+      "channelComplaintId": "ID Aduan Saluran",
+      "platform": "Platform Aduan",
+      "complaintType": "Jenis Isu",
+      "complaintReason": "Sebab Aduan",
+      "complaintContent": "Kandungan Aduan",
+      "payerName": "Pengadu",
+      "payerContact": "Hubungan",
+      "status": "Status",
+      "channelStatus": "Status Asal Saluran",
+      "deadline": "Had Masa",
+      "overdue": "Melebihi Had",
+      "replyCount": "Bilangan Balasan",
+      "syncTime": "Masa Segerak",
+      "finishTime": "Masa Selesai"
+    },
+    "placeholder": {
+      "complaintNo": "Masukkan No. aduan platform",
+      "channelComplaintId": "Masukkan ID aduan saluran"
+    },
+    "platform": {
+      "alipay": "Alipay",
+      "wechat": "WeChat"
+    },
+    "status": {
+      "pending": "Menunggu",
+      "processing": "Sedang Diproses",
+      "finished": "Selesai"
+    },
+    "overdueValue": {
+      "yes": "Melebihi had",
+      "no": "Dalam had"
+    },
+    "action": {
+      "syncNow": "Segerak Sekarang",
+      "finish": "Tanda Selesai",
+      "reply": "Balas",
+      "upload": "Muat Naik Imej Bukti"
+    },
+    "confirm": {
+      "syncTitle": "Pengesahan Segerak",
+      "syncContent": "Mulakan segerak penuh aduan sekarang? Data aduan akan diambil dari semua saluran; muat semula senarai selepas selesai.",
+      "syncOk": "Mula Segerak",
+      "syncSuccess": "Segerak dimulakan. Muat semula senarai sebentar lagi.",
+      "finishTitle": "Pengesahan Selesai",
+      "finishContent": "Sahkan aduan ini telah diselesaikan dan laporkan selesai kepada saluran?",
+      "finishOk": "Tanda Selesai",
+      "finishSuccess": "Dilaporkan selesai"
+    },
+    "imageExpired": "Imej telah tamat tempoh. Sila segerak semula dan cuba lagi.",
+    "imageEmpty": "Tiada imej aduan",
+    "imageCount": "{count} imej",
+    "nego": {
+      "user": "Mesej Pengguna",
+      "merchant": "Balasan Peniaga",
+      "platform": "Balasan Platform",
+      "empty": "Tiada sejarah rundingan"
+    },
+    "replyPlaceholder": "Masukkan kandungan balasan (balas aduan dalam 72 jam)",
+    "replyRequired": "Kandungan balasan tidak boleh kosong",
+    "replySuccess": "Balasan dihantar",
+    "uploadSuccess": "Imej berjaya dimuat naik",
+    "overdueTag": "Melebihi had"
     "USER_ID": "ID Pengguna Alipay",
     "LOGIN_NAME": "Akaun Log Masuk Alipay"
   }

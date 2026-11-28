@@ -305,6 +305,80 @@
     "unsupported": "warning",
     "processing": "processing",
     "done": "green",
+  },
+  "complaint": {
+    "title": "민원 티켓",
+    "detail": "민원 티켓 상세",
+    "section": {
+      "basic": "기본 정보",
+      "images": "신고자 이미지",
+      "negotiation": "협상 기록",
+      "reply": "답변"
+    },
+    "field": {
+      "complaintNo": "플랫폼 민원 번호",
+      "channelComplaintId": "채널 민원 ID",
+      "platform": "민원 플랫폼",
+      "complaintType": "문제 유형",
+      "complaintReason": "민원 사유",
+      "complaintContent": "민원 내용",
+      "payerName": "신고자",
+      "payerContact": "연락처",
+      "status": "상태",
+      "channelStatus": "채널 원본 상태",
+      "deadline": "처리 기한",
+      "overdue": "기한 초과",
+      "replyCount": "답변 횟수",
+      "syncTime": "동기화 시간",
+      "finishTime": "완료 시간"
+    },
+    "placeholder": {
+      "complaintNo": "플랫폼 민원 번호를 입력하세요",
+      "channelComplaintId": "채널 민원 ID를 입력하세요"
+    },
+    "platform": {
+      "alipay": "Alipay",
+      "wechat": "WeChat"
+    },
+    "status": {
+      "pending": "대기 중",
+      "processing": "처리 중",
+      "finished": "완료"
+    },
+    "overdueValue": {
+      "yes": "기한 초과",
+      "no": "기한 내"
+    },
+    "action": {
+      "syncNow": "즉시 동기화",
+      "finish": "완료 보고",
+      "reply": "답변",
+      "upload": "증빙 이미지 업로드"
+    },
+    "confirm": {
+      "syncTitle": "동기화 확인",
+      "syncContent": "전체 민원 동기화를 즉시 실행하시겠습니까? 각 채널에서 민원 데이터를 가져오며, 완료 후 목록을 새로고침하여 확인하세요.",
+      "syncOk": "동기화 시작",
+      "syncSuccess": "동기화 작업이 시작되었습니다. 잠시 후 목록을 새로고침하세요.",
+      "finishTitle": "완료 보고 확인",
+      "finishContent": "해당 민원이 처리 완료되어 채널에 완료 보고하시겠습니까?",
+      "finishOk": "완료 보고",
+      "finishSuccess": "완료 보고되었습니다"
+    },
+    "imageExpired": "이미지가 만료되었습니다. 다시 동기화한 후 재시도하세요",
+    "imageEmpty": "민원 이미지가 없습니다",
+    "imageCount": "이미지 {count}장",
+    "nego": {
+      "user": "사용자 메시지",
+      "merchant": "가맹점 답변",
+      "platform": "플랫폼 답변",
+      "empty": "협상 기록이 없습니다"
+    },
+    "replyPlaceholder": "답변 내용을 입력하세요(72시간 내 민원 대응 필요)",
+    "replyRequired": "답변 내용을 입력하세요",
+    "replySuccess": "답변이 제출되었습니다",
+    "uploadSuccess": "이미지가 업로드되었습니다",
+    "overdueTag": "기한 초과"
     "allocated": "orange",
     "finished": "green"
   }

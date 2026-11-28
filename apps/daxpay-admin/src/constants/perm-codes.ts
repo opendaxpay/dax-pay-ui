@@ -241,6 +241,11 @@ export const PermCodes = {
       VIEW: 'trade:abnormal-order:view',
       MANAGE: 'trade:abnormal-order:manage',
     },
+    // 投诉工单(通道客诉处理)
+    Complaint: {
+      VIEW: 'trade:complaint:view',
+      MANAGE: 'trade:complaint:manage',
+    },
     FundFlow: {
       VIEW: 'trade:fund-flow:view',
       EXPORT: 'trade:fund-flow:export',

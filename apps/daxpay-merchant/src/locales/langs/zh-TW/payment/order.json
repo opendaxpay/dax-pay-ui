@@ -265,3 +265,77 @@
     "done": "green"
   }
 }
+  },
+  "complaint": {
+    "title": "投訴工單",
+    "detail": "投訴單詳情",
+    "section": {
+      "basic": "基礎資訊",
+      "images": "用戶投訴圖片",
+      "negotiation": "協商記錄",
+      "reply": "回覆留言"
+    },
+    "field": {
+      "complaintNo": "平台投訴單號",
+      "channelComplaintId": "渠道投訴ID",
+      "platform": "投訴平台",
+      "complaintType": "問題類型",
+      "complaintReason": "投訴原因",
+      "complaintContent": "投訴內容",
+      "payerName": "投訴人",
+      "payerContact": "聯絡方式",
+      "status": "狀態",
+      "channelStatus": "通道原始狀態",
+      "deadline": "處理時限",
+      "overdue": "是否逾時",
+      "replyCount": "回覆次數",
+      "syncTime": "同步時間",
+      "finishTime": "完結時間"
+    },
+    "placeholder": {
+      "complaintNo": "請輸入平台投訴單號",
+      "channelComplaintId": "請輸入渠道投訴ID"
+    },
+    "platform": {
+      "alipay": "支付寶",
+      "wechat": "微信"
+    },
+    "status": {
+      "pending": "待處理",
+      "processing": "處理中",
+      "finished": "已完結"
+    },
+    "overdueValue": {
+      "yes": "已逾時",
+      "no": "未逾時"
+    },
+    "action": {
+      "syncNow": "立即同步",
+      "finish": "回饋完結",
+      "reply": "回覆",
+      "upload": "上傳憑證圖片"
+    },
+    "confirm": {
+      "syncTitle": "同步確認",
+      "syncContent": "確定立即觸發全量投訴同步嗎？將向各通道拉取投訴資料，執行完成後重新整理列表查看結果。",
+      "syncOk": "開始同步",
+      "syncSuccess": "同步任務已觸發，請稍後重新整理列表查看結果",
+      "finishTitle": "回饋完結確認",
+      "finishContent": "確認該投訴已處理完成並回饋通道完結？",
+      "finishOk": "回饋完結",
+      "finishSuccess": "已回饋完結"
+    },
+    "imageExpired": "圖片已過期，請重新同步後重試",
+    "imageEmpty": "暫無投訴圖片",
+    "imageCount": "圖片 {count} 張",
+    "nego": {
+      "user": "用戶留言",
+      "merchant": "商戶回覆",
+      "platform": "平台回覆",
+      "empty": "暫無協商記錄"
+    },
+    "replyPlaceholder": "請輸入回覆內容（72 小時內須回應投訴）",
+    "replyRequired": "回覆內容不能為空",
+    "replySuccess": "回覆已提交",
+    "uploadSuccess": "圖片上傳成功",
+    "overdueTag": "已逾時"

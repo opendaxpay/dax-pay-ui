@@ -305,6 +305,80 @@
   "receiverType": {
     "MERCHANT_ID": "ID Merchant",
     "PERSONAL_OPENID": "OpenID Pribadi",
+  },
+  "complaint": {
+    "title": "Tiket Keluhan",
+    "detail": "Detail Tiket Keluhan",
+    "section": {
+      "basic": "Informasi Dasar",
+      "images": "Gambar Pengadu",
+      "negotiation": "Riwayat Negosiasi",
+      "reply": "Balasan"
+    },
+    "field": {
+      "complaintNo": "No. Keluhan Platform",
+      "channelComplaintId": "ID Keluhan Channel",
+      "platform": "Platform Keluhan",
+      "complaintType": "Jenis Masalah",
+      "complaintReason": "Alasan Keluhan",
+      "complaintContent": "Isi Keluhan",
+      "payerName": "Pengadu",
+      "payerContact": "Kontak",
+      "status": "Status",
+      "channelStatus": "Status Asli Channel",
+      "deadline": "Batas Waktu",
+      "overdue": "Melewati Batas",
+      "replyCount": "Jumlah Balasan",
+      "syncTime": "Waktu Sinkronisasi",
+      "finishTime": "Waktu Selesai"
+    },
+    "placeholder": {
+      "complaintNo": "Masukkan No. keluhan platform",
+      "channelComplaintId": "Masukkan ID keluhan channel"
+    },
+    "platform": {
+      "alipay": "Alipay",
+      "wechat": "WeChat"
+    },
+    "status": {
+      "pending": "Menunggu",
+      "processing": "Diproses",
+      "finished": "Selesai"
+    },
+    "overdueValue": {
+      "yes": "Melewati batas",
+      "no": "Dalam batas"
+    },
+    "action": {
+      "syncNow": "Sinkronkan Sekarang",
+      "finish": "Tandai Selesai",
+      "reply": "Balas",
+      "upload": "Unggah Gambar Bukti"
+    },
+    "confirm": {
+      "syncTitle": "Konfirmasi Sinkronisasi",
+      "syncContent": "Jalankan sinkronisasi keluhan penuh sekarang? Data keluhan akan diambil dari semua channel; segarkan daftar setelah selesai.",
+      "syncOk": "Mulai Sinkronisasi",
+      "syncSuccess": "Sinkronisasi dimulai. Segarkan daftar nanti untuk melihat hasilnya.",
+      "finishTitle": "Konfirmasi Selesai",
+      "finishContent": "Konfirmasi keluhan ini sudah ditangani dan laporkan selesai ke channel?",
+      "finishOk": "Tandai Selesai",
+      "finishSuccess": "Dilaporkan selesai"
+    },
+    "imageExpired": "Gambar sudah kedaluwarsa. Sinkronkan ulang lalu coba lagi.",
+    "imageEmpty": "Belum ada gambar keluhan",
+    "imageCount": "{count} gambar",
+    "nego": {
+      "user": "Pesan Pengguna",
+      "merchant": "Balasan Merchant",
+      "platform": "Balasan Platform",
+      "empty": "Belum ada riwayat negosiasi"
+    },
+    "replyPlaceholder": "Masukkan isi balasan (tanggapi keluhan dalam 72 jam)",
+    "replyRequired": "Isi balasan tidak boleh kosong",
+    "replySuccess": "Balasan terkirim",
+    "uploadSuccess": "Gambar berhasil diunggah",
+    "overdueTag": "Melewati batas"
     "USER_ID": "ID Pengguna Alipay",
     "LOGIN_NAME": "Akun Login Alipay"
   }

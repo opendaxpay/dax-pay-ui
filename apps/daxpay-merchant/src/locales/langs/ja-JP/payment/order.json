@@ -265,3 +265,77 @@
     "done": "green"
   }
 }
+  },
+  "complaint": {
+    "title": "クレームチケット",
+    "detail": "クレームチケット詳細",
+    "section": {
+      "basic": "基本情報",
+      "images": "申立人の画像",
+      "negotiation": "交渉履歴",
+      "reply": "返信"
+    },
+    "field": {
+      "complaintNo": "プラットフォームクレーム番号",
+      "channelComplaintId": "チャネルクレームID",
+      "platform": "クレームプラットフォーム",
+      "complaintType": "問題タイプ",
+      "complaintReason": "クレーム理由",
+      "complaintContent": "クレーム内容",
+      "payerName": "申立人",
+      "payerContact": "連絡先",
+      "status": "ステータス",
+      "channelStatus": "チャネル元ステータス",
+      "deadline": "対応期限",
+      "overdue": "期限超過",
+      "replyCount": "返信回数",
+      "syncTime": "同期日時",
+      "finishTime": "完了日時"
+    },
+    "placeholder": {
+      "complaintNo": "プラットフォームクレーム番号を入力",
+      "channelComplaintId": "チャネルクレームIDを入力"
+    },
+    "platform": {
+      "alipay": "Alipay",
+      "wechat": "WeChat"
+    },
+    "status": {
+      "pending": "未対応",
+      "processing": "対応中",
+      "finished": "完了"
+    },
+    "overdueValue": {
+      "yes": "期限超過",
+      "no": "期限内"
+    },
+    "action": {
+      "syncNow": "今すぐ同期",
+      "finish": "完了報告",
+      "reply": "返信",
+      "upload": "証憑画像をアップロード"
+    },
+    "confirm": {
+      "syncTitle": "同期の確認",
+      "syncContent": "全件クレーム同期を今すぐ実行しますか？各チャネルからクレームデータを取得します。完了後に一覧を更新して確認してください。",
+      "syncOk": "同期開始",
+      "syncSuccess": "同期タスクを開始しました。しばらくしてから一覧を更新してください。",
+      "finishTitle": "完了報告の確認",
+      "finishContent": "このクレームが解決済みであり、チャネルへ完了報告してよいですか？",
+      "finishOk": "完了報告",
+      "finishSuccess": "完了報告しました"
+    },
+    "imageExpired": "画像の有効期限が切れました。再同期してから再試行してください",
+    "imageEmpty": "クレーム画像はありません",
+    "imageCount": "画像 {count} 枚",
+    "nego": {
+      "user": "ユーザーのメッセージ",
+      "merchant": "加盟店の返信",
+      "platform": "プラットフォームの返信",
+      "empty": "交渉履歴はありません"
+    },
+    "replyPlaceholder": "返信内容を入力（72 時間以内にクレームへ対応してください）",
+    "replyRequired": "返信内容を入力してください",
+    "replySuccess": "返信を送信しました",
+    "uploadSuccess": "画像をアップロードしました",
+    "overdueTag": "期限超過"

@@ -291,6 +291,80 @@
     "unsupported": "warning",
     "processing": "processing",
     "allocated": "processing",
+  },
+  "complaint": {
+    "title": "Complaint Tickets",
+    "detail": "Complaint Ticket Details",
+    "section": {
+      "basic": "Basic Info",
+      "images": "Payer Images",
+      "negotiation": "Negotiation History",
+      "reply": "Reply"
+    },
+    "field": {
+      "complaintNo": "Complaint No.",
+      "channelComplaintId": "Channel Complaint ID",
+      "platform": "Complaint Platform",
+      "complaintType": "Issue Type",
+      "complaintReason": "Complaint Reason",
+      "complaintContent": "Complaint Content",
+      "payerName": "Complainant",
+      "payerContact": "Contact",
+      "status": "Status",
+      "channelStatus": "Channel Status",
+      "deadline": "Response Deadline",
+      "overdue": "Overdue",
+      "replyCount": "Replies",
+      "syncTime": "Synced At",
+      "finishTime": "Finished At"
+    },
+    "placeholder": {
+      "complaintNo": "Enter complaint No.",
+      "channelComplaintId": "Enter channel complaint ID"
+    },
+    "platform": {
+      "alipay": "Alipay",
+      "wechat": "WeChat"
+    },
+    "status": {
+      "pending": "Pending",
+      "processing": "Processing",
+      "finished": "Finished"
+    },
+    "overdueValue": {
+      "yes": "Overdue",
+      "no": "Not overdue"
+    },
+    "action": {
+      "syncNow": "Sync Now",
+      "finish": "Mark Finished",
+      "reply": "Reply",
+      "upload": "Upload Image"
+    },
+    "confirm": {
+      "syncTitle": "Confirm Sync",
+      "syncContent": "Trigger a full complaint sync now? Complaint data will be pulled from all channels; refresh the list after it completes.",
+      "syncOk": "Start Sync",
+      "syncSuccess": "Sync triggered. Refresh the list shortly to see results.",
+      "finishTitle": "Confirm Finish",
+      "finishContent": "Confirm this complaint has been resolved and report it as finished to the channel?",
+      "finishOk": "Mark Finished",
+      "finishSuccess": "Reported as finished"
+    },
+    "imageExpired": "Image expired. Please sync again and retry.",
+    "imageEmpty": "No complaint images",
+    "imageCount": "{count} image(s)",
+    "nego": {
+      "user": "User Message",
+      "merchant": "Merchant Reply",
+      "platform": "Platform Reply",
+      "empty": "No negotiation records"
+    },
+    "replyPlaceholder": "Enter your reply (respond to the complaint within 72 hours)",
+    "replyRequired": "Reply content cannot be empty",
+    "replySuccess": "Reply submitted",
+    "uploadSuccess": "Image uploaded",
+    "overdueTag": "Overdue"
     "finished": "green",
     "done": "green"
   }
