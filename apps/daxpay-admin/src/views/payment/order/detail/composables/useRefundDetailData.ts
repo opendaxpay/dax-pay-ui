@@ -8,6 +8,8 @@ import type {
   TimelineEvent,
 } from '../types';
 
+import type { MchNoticeTaskResult } from '#/api/payment/notice/mch-notice.api';
+
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 
@@ -50,6 +52,25 @@ export interface RefundTabItem {
 }
 
 const TAB_KEYS = new Set<RefundTab>(['info', 'msg', 'overview', 'raw']);
+
+/** 通知重试上限(与后端 NoticeRetryPolicy.MAX_DELAY_COUNT 对齐) */
+const MAX_NOTICE_RETRY = 16;
+
+/**
+ * 取最新的一条通知任务(按 latestTime / createTime 的最大值; 无时间记录跳过)
+ */
+function latestNoticeOf(list: MchNoticeTaskResult[]): MchNoticeTaskResult | undefined {
+  let latest: MchNoticeTaskResult | undefined;
+  let latestTimeValue = '';
+  for (const item of list) {
+    const time = item.latestTime || item.createTime;
+    if (time && time > latestTimeValue) {
+      latestTimeValue = time;
+      latest = item;
+    }
+  }
+  return latest;
+}
 
 /**
  * 退款详情页数据模型
@@ -185,22 +206,6 @@ export function useRefundDetailData() {
   });
 
   /**
-   * 取一组时间串中的最大值(空值忽略; yyyy-MM-dd HH:mm:ss 字典序即时间序)
-   */
-  function latestTime(times: Array<null | string | undefined>): string {
-    let latest = '';
-    for (const time of times) {
-      if (time && time > latest) {
-        latest = time;
-      }
-    }
-    return latest;
-  }
-
-  /** 生命周期各节点时间 */
-  const latestNoticeTime = computed(() => latestTime(notices.value.map((item) => item.latestTime || item.createTime)));
-
-  /**
    * 回调节点: 表达「退款结果的确认方式」而不是「有没有收到回调」
    *
    * 成功回调 → 异步确认; 仅忽略记录 → 已忽略(同步已确认); 异常/失败/未找到/关闭 → 回调异常(红叉);
@@ -208,6 +213,9 @@ export function useRefundDetailData() {
    */
   function buildCallbackStep(resultDetermined: boolean): DetailStep {
     const step: DetailStep = { key: 'callback', name: $t('payment.order.detail.step.callback') };
+    if (!sections.value.includes('callback')) {
+      return { ...step, na: true, pendingText: $t('payment.order.detail.step.noPermission') };
+    }
     const successCallback = callbacks.value.findLast((item) => item.status === 'success');
     if (successCallback) {
       return {
@@ -251,6 +259,42 @@ export function useRefundDetailData() {
   }
 
   /**
+   * 商户通知节点: 表达最近一条退款通知任务的投递结果
+   *
+   * 成功 → 已完成; 重试耗尽 → 失败(红叉); 重试中 → 状态文案 + 最近时间;
+   * 未产生任务时按通知地址与退款终态区分「未配置」「无需通知」「未通知」。
+   */
+  function buildNoticeStep(refundClosed: boolean): DetailStep {
+    const step: DetailStep = { key: 'notice', name: $t('payment.order.detail.step.notice') };
+    if (!sections.value.includes('notice')) {
+      return { ...step, na: true, pendingText: $t('payment.order.detail.step.noPermission') };
+    }
+    const refundNotices = notices.value.filter((item) => (item.event ?? '').startsWith('refund.'));
+    const refundNotice = latestNoticeOf(refundNotices);
+    const noticeSuccess = refundNotice?.success === true;
+    const noticeExhausted = !!refundNotice && !noticeSuccess && (refundNotice.delayCount ?? 0) >= MAX_NOTICE_RETRY;
+    const noticeRetrying = !!refundNotice && !noticeSuccess && !noticeExhausted && (refundNotice.sendCount ?? 0) > 0;
+    return {
+      ...step,
+      done: noticeSuccess,
+      error: noticeExhausted,
+      na: !refundNotice && (!refund.value?.notifyUrl || refundClosed),
+      pendingText: noticeSuccess
+        ? undefined
+        : noticeExhausted
+          ? $t('payment.order.detail.step.noticeFailed')
+          : noticeRetrying
+            ? $t('payment.order.detail.step.noticeRetrying', { count: Math.max(refundNotice?.delayCount ?? 0, 1) })
+            : !refundNotice && !refund.value?.notifyUrl
+              ? $t('payment.order.detail.step.pendingNotConfigured')
+              : !refundNotice && refundClosed
+                ? $t('payment.order.detail.step.noticeNotNeeded')
+                : $t('payment.order.detail.step.pendingNotNotified'),
+      time: refundNotice ? (refundNotice.latestTime ?? refundNotice.createTime) : undefined,
+    };
+  }
+
+  /**
    * 退款进度步骤条
    *
    * 已发生节点带时间; 未发生节点用 pendingText 写事实(未通知 / 未配置 / 退款中),
@@ -280,18 +324,7 @@ export function useRefundDetailData() {
           !finishTime && status === 'progress' ? $t('payment.order.detail.step.pendingRefunding') : undefined,
         time: finishTime,
       },
-      {
-        done: !!latestNoticeTime.value,
-        key: 'notice',
-        na: !latestNoticeTime.value && !refund.value?.notifyUrl,
-        name: $t('payment.order.detail.step.notice'),
-        pendingText: latestNoticeTime.value
-          ? undefined
-          : refund.value?.notifyUrl
-            ? $t('payment.order.detail.step.pendingNotNotified')
-            : $t('payment.order.detail.step.pendingNotConfigured'),
-        time: latestNoticeTime.value,
-      },
+      buildNoticeStep(status === 'close'),
     ];
   });
 

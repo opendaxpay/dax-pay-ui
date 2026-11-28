@@ -129,7 +129,11 @@
     "refundResult": "退款結果",
     "payClosed": "支付關閉",
     "payExpired": "支付逾時",
-    "callbackNotNeeded": "無需回調"
+    "callbackNotNeeded": "無需回調",
+    "noticeFailed": "通知失敗",
+    "noticeRetrying": "通知重試中（第 {count} 次）",
+    "noticeNotNeeded": "無需通知",
+    "noPermission": "無查看權限"
   },
   "column": {
     "allocAmount": "分帳金額",

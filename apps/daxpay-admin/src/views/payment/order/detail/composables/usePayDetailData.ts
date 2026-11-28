@@ -235,6 +235,7 @@ export function usePayDetailData() {
     refundedAmount: refundedAmount.value,
     refundableAmount: refundableAmount.value,
     refunds: refunds.value,
+    sections: sections.value,
     trade: trade.value,
     tradeNo: tradeNo.value,
     tradeStatus: tradeStatus.value,

@@ -129,7 +129,11 @@
     "refundResult": "Hasil Pengembalian Dana",
     "payClosed": "Pembayaran Ditutup",
     "payExpired": "Pembayaran Kedaluwarsa",
-    "callbackNotNeeded": "Callback Tidak Diperlukan"
+    "callbackNotNeeded": "Callback Tidak Diperlukan",
+    "noticeFailed": "Notifikasi gagal",
+    "noticeRetrying": "Mencoba ulang notifikasi (ke-{count})",
+    "noticeNotNeeded": "Tidak perlu notifikasi",
+    "noPermission": "Tidak ada izin melihat"
   },
   "column": {
     "allocAmount": "Jumlah Alokasi",

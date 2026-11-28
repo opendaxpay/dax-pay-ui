@@ -129,7 +129,11 @@
     "refundResult": "Kết quả hoàn tiền",
     "payClosed": "Thanh toán đã đóng",
     "payExpired": "Thanh toán quá hạn",
-    "callbackNotNeeded": "Không cần Callback"
+    "callbackNotNeeded": "Không cần Callback",
+    "noticeFailed": "Thông báo thất bại",
+    "noticeRetrying": "Đang thử lại thông báo (lần {count})",
+    "noticeNotNeeded": "Không cần thông báo",
+    "noPermission": "Không có quyền xem"
   },
   "column": {
     "allocAmount": "Số tiền phân bổ",

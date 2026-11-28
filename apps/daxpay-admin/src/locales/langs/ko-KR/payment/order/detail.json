@@ -129,7 +129,11 @@
     "refundResult": "환불 결과",
     "payClosed": "결제 종료",
     "payExpired": "결제 시간 초과",
-    "callbackNotNeeded": "콜백 불필요"
+    "callbackNotNeeded": "콜백 불필요",
+    "noticeFailed": "알림 실패",
+    "noticeRetrying": "알림 재시도 중({count}회)",
+    "noticeNotNeeded": "알림 불필요",
+    "noPermission": "조회 권한 없음"
   },
   "column": {
     "allocAmount": "분할 금액",

@@ -55,6 +55,8 @@ export interface PayDetailViewContext {
   refundableAmount?: number;
   /** 退款记录 */
   refunds: RefundOrderResult[];
+  /** 当前用户可见分节 */
+  sections: string[];
   /** 资金交易 */
   trade?: PayTradeResult;
   /** 资金交易号 */
@@ -69,14 +71,20 @@ export interface PayDetailViewContext {
   };
 }
 
+/** 通知重试上限(与后端 NoticeRetryPolicy.MAX_DELAY_COUNT 对齐) */
+const MAX_NOTICE_RETRY = 16;
+
 /**
- * 取一组时间串中的最大值(空值忽略; yyyy-MM-dd HH:mm:ss 字典序即时间序)
+ * 取最新的一条通知任务(按 latestTime / createTime 的最大值; 无时间记录跳过)
  */
-function latestTime(times: Array<null | string | undefined>): string {
-  let latest = '';
-  for (const time of times) {
-    if (time && time > latest) {
-      latest = time;
+function latestNoticeOf(list: MchNoticeTaskResult[]): MchNoticeTaskResult | undefined {
+  let latest: MchNoticeTaskResult | undefined;
+  let latestTimeValue = '';
+  for (const item of list) {
+    const time = item.latestTime || item.createTime;
+    if (time && time > latestTimeValue) {
+      latestTimeValue = time;
+      latest = item;
     }
   }
   return latest;
@@ -188,8 +196,7 @@ export function buildOverviewKeyInfo(ctx: PayDetailViewContext): DescItem[] {
  */
 export function buildSteps(ctx: PayDetailViewContext): DetailStep[] {
   const payCallbacks = ctx.callbacks.filter((item) => item.callbackType === 'pay');
-  const latestNoticeTime = latestTime(ctx.notices.map((item) => item.latestTime || item.createTime));
-  const payDone = !!ctx.payTime;
+  const payDone = !!ctx.payTime || ctx.trade?.status === 'success';
   const payFailed = !payDone && ctx.orderStatus === 'failed';
   // 支付关闭/超时: 流程终止(灰实心圆 + 横线), 时间取订单关闭时间, 后续节点转不适用
   const payClosed = !payDone && ['closed', 'expired'].includes(ctx.orderStatus ?? '');
@@ -222,19 +229,44 @@ export function buildSteps(ctx: PayDetailViewContext): DetailStep[] {
       time: ctx.payTime ?? (payClosed || payFailed ? (ctx.order?.closeTime ?? ctx.trade?.closeTime) : undefined),
     },
     buildCallbackStep(ctx, payCallbacks),
-    {
-      done: !!latestNoticeTime,
-      key: 'notice',
-      na: !latestNoticeTime && (!ctx.notifyUrl || payClosed),
-      name: $t('payment.order.detail.step.notice'),
-      pendingText: latestNoticeTime
-        ? undefined
-        : ctx.notifyUrl
-          ? $t('payment.order.detail.step.pendingNotNotified')
-          : $t('payment.order.detail.step.pendingNotConfigured'),
-      time: latestNoticeTime,
-    },
+    buildNoticeStep(ctx, payClosed),
   ];
+}
+
+/**
+ * 商户通知节点: 表达最近一条支付通知任务的投递结果
+ *
+ * 成功 → 已完成; 重试耗尽 → 失败(红叉); 重试中 → 状态文案 + 最近时间;
+ * 未产生任务时按通知地址与订单终态区分「未配置」「无需通知」「未通知」。
+ */
+function buildNoticeStep(ctx: PayDetailViewContext, payClosed: boolean): DetailStep {
+  const step: DetailStep = { key: 'notice', name: $t('payment.order.detail.step.notice') };
+  if (!ctx.sections.includes('notice')) {
+    return { ...step, na: true, pendingText: $t('payment.order.detail.step.noPermission') };
+  }
+  const payNotices = ctx.notices.filter((item) => (item.event ?? '').startsWith('pay.'));
+  const payNotice = latestNoticeOf(payNotices);
+  const noticeSuccess = payNotice?.success === true;
+  const noticeExhausted = !!payNotice && !noticeSuccess && (payNotice.delayCount ?? 0) >= MAX_NOTICE_RETRY;
+  const noticeRetrying = !!payNotice && !noticeSuccess && !noticeExhausted && (payNotice.sendCount ?? 0) > 0;
+  return {
+    ...step,
+    done: noticeSuccess,
+    error: noticeExhausted,
+    na: !payNotice && (!ctx.notifyUrl || payClosed),
+    pendingText: noticeSuccess
+      ? undefined
+      : noticeExhausted
+        ? $t('payment.order.detail.step.noticeFailed')
+        : noticeRetrying
+          ? $t('payment.order.detail.step.noticeRetrying', { count: Math.max(payNotice?.delayCount ?? 0, 1) })
+          : !payNotice && !ctx.notifyUrl
+            ? $t('payment.order.detail.step.pendingNotConfigured')
+            : !payNotice && payClosed
+              ? $t('payment.order.detail.step.noticeNotNeeded')
+              : $t('payment.order.detail.step.pendingNotNotified'),
+    time: payNotice ? (payNotice.latestTime ?? payNotice.createTime) : undefined,
+  };
 }
 
 /**
@@ -269,6 +301,9 @@ function buildRefundNotes(ctx: PayDetailViewContext): DetailStepNote[] | undefin
  */
 function buildCallbackStep(ctx: PayDetailViewContext, payCallbacks: PayCallbackRecordResult[]): DetailStep {
   const step: DetailStep = { key: 'callback', name: $t('payment.order.detail.step.callbackConfirm') };
+  if (!ctx.sections.includes('callback')) {
+    return { ...step, na: true, pendingText: $t('payment.order.detail.step.noPermission') };
+  }
   const successCallback = payCallbacks.findLast((item) => item.status === 'success');
   if (successCallback) {
     return {
@@ -302,7 +337,7 @@ function buildCallbackStep(ctx: PayDetailViewContext, payCallbacks: PayCallbackR
     // 无任何回调但支付已成功: 结果由同步返回或主动查单确认, 回调链路不适用
     return { ...step, na: true, pendingText: $t('payment.order.detail.step.callbackSyncOnly') };
   }
-  if (['cancel', 'closed', 'expired'].includes(ctx.orderStatus ?? '')) {
+  if (['closed', 'expired'].includes(ctx.orderStatus ?? '')) {
     // 订单已关闭/超时: 不会再有支付回调, 回调链路同样不适用
     return { ...step, na: true, pendingText: $t('payment.order.detail.step.callbackNotNeeded') };
   }

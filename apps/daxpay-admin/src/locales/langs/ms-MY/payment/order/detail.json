@@ -129,7 +129,11 @@
     "refundResult": "Keputusan Bayaran Balik",
     "payClosed": "Pembayaran Ditutup",
     "payExpired": "Pembayaran Tamat Tempoh",
-    "callbackNotNeeded": "Callback Tidak Diperlukan"
+    "callbackNotNeeded": "Callback Tidak Diperlukan",
+    "noticeFailed": "Pemberitahuan gagal",
+    "noticeRetrying": "Mencuba semula pemberitahuan (kali ke-{count})",
+    "noticeNotNeeded": "Tiada pemberitahuan diperlukan",
+    "noPermission": "Tiada kebenaran untuk lihat"
   },
   "column": {
     "allocAmount": "Amaun Peruntukan",

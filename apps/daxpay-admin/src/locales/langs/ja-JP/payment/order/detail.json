@@ -129,7 +129,11 @@
     "refundResult": "返金結果",
     "payClosed": "支払いクローズ",
     "payExpired": "支払いタイムアウト",
-    "callbackNotNeeded": "コールバック不要"
+    "callbackNotNeeded": "コールバック不要",
+    "noticeFailed": "通知に失敗",
+    "noticeRetrying": "通知を再試行中（{count} 回目）",
+    "noticeNotNeeded": "通知不要",
+    "noPermission": "閲覧権限なし"
   },
   "column": {
     "allocAmount": "精算金額",

@@ -129,7 +129,11 @@
     "refundResult": "ผลการคืนเงิน",
     "payClosed": "การชำระเงินปิดแล้ว",
     "payExpired": "การชำระเงินหมดเวลา",
-    "callbackNotNeeded": "ไม่ต้อง Callback"
+    "callbackNotNeeded": "ไม่ต้อง Callback",
+    "noticeFailed": "การแจ้งเตือนล้มเหลว",
+    "noticeRetrying": "กำลังลองแจ้งเตือนใหม่ (ครั้งที่ {count})",
+    "noticeNotNeeded": "ไม่จำเป็นต้องแจ้งเตือน",
+    "noPermission": "ไม่มีสิทธิ์ดู"
   },
   "column": {
     "allocAmount": "จำนวนแบ่งเงิน",

@@ -129,7 +129,11 @@
     "refundResult": "Refund Result",
     "payClosed": "Payment Closed",
     "payExpired": "Payment Expired",
-    "callbackNotNeeded": "No Callback Needed"
+    "callbackNotNeeded": "No Callback Needed",
+    "noticeFailed": "Notification failed",
+    "noticeRetrying": "Retrying notification (#{count})",
+    "noticeNotNeeded": "No notification needed",
+    "noPermission": "No permission to view"
   },
   "column": {
     "allocAmount": "Alloc Amount",
