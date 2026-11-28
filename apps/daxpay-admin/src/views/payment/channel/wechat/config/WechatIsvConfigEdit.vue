@@ -26,21 +26,30 @@
 
   const formRef = ref();
   const form = ref<WechatIsvKeyConfig>({} as WechatIsvKeyConfig);
-  let rawForm: Record<string, any> = {};
+  // 后端返回的原始数据(API V3 密钥为脱敏串), 用于 diffForm 比对与密钥是否已配置的判定
+  const rawForm = ref<Record<string, any>>({});
 
   const canEdit = computed(() => hasPermission(PermCodes.Payment.Isv.MANAGE));
 
   const drawerTitle = $t('payment.channel.wechatManage.mchKeyTitle');
 
-  const rules = {
+  // 校验规则: API V3 密钥未配置(原始回显值为空)时必填, 已配置(回显脱敏串非空)时可留空=保留原值
+  const rules = computed(() => ({
     wxMchId: [{ required: true, message: $t('payment.channel.wechatIsv.validation.wxMchId') }],
-    apiKeyV3: [{ required: true, message: $t('payment.channel.wechatIsv.validation.apiKeyV3') }],
+    apiKeyV3: [{ required: !rawForm.value.apiKeyV3, message: $t('payment.channel.wechatIsv.validation.apiKeyV3') }],
     publicKey: [{ required: true, message: $t('payment.channel.wechatIsv.validation.publicKey') }],
     publicKeyId: [{ required: true, message: $t('payment.channel.wechatIsv.validation.publicKeyId') }],
     privateKey: [{ required: true, message: $t('payment.channel.wechatIsv.validation.privateKey') }],
     privateCert: [{ required: true, message: $t('payment.channel.wechatIsv.validation.privateCert') }],
     certSerialNo: [{ required: true, message: $t('payment.channel.wechatIsv.validation.certSerialNo') }],
-  };
+  }));
+
+  // API V3 密钥占位提示两态: 未配置用常规提示(apiKeyV3Placeholder), 已配置提示留空则保留原值(apiKeyV3KeepPlaceholder)
+  const apiKeyV3Placeholder = computed(() =>
+    rawForm.value.apiKeyV3
+      ? $t('payment.channel.wechatIsv.apiKeyV3KeepPlaceholder')
+      : $t('payment.channel.wechatIsv.apiKeyV3Placeholder'),
+  );
 
   /** 打开抽屉并加载商户支付密钥配置（平台为唯一服务商，无需服务商号） */
   function init() {
@@ -53,7 +62,7 @@
     confirmLoading.value = true;
     WechatPayConfigApi.findConfig(ProductEnum.WECHAT_ISV)
       .then(({ data }) => {
-        rawForm = { ...data };
+        rawForm.value = { ...data };
         form.value = {
           product: ProductEnum.WECHAT_ISV,
           ...data,
@@ -72,7 +81,7 @@
         WechatPayConfigApi.saveConfig({
           ...form.value,
           ...diffForm(
-            rawForm,
+            rawForm.value,
             form.value,
             'apiKeyV3',
             'privateKey',
@@ -150,11 +159,7 @@
           name="apiKeyV3"
           :tooltip="$t('payment.channel.wechatIsv.apiKeyV3Tooltip')"
         >
-          <a-input
-            v-model:value="form.apiKeyV3"
-            :disabled="!canEdit"
-            :placeholder="$t('payment.channel.wechatIsv.apiKeyV3Placeholder')"
-          />
+          <a-input v-model:value="form.apiKeyV3" :disabled="!canEdit" :placeholder="apiKeyV3Placeholder" />
         </a-form-item>
 
         <a-divider orientation="left">{{ $t('payment.channel.wechatIsv.certConfig') }}</a-divider>

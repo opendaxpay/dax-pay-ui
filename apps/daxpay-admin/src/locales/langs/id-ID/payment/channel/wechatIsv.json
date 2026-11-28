@@ -7,6 +7,7 @@
   "apiKeyV3": "Kunci API V3",
   "apiKeyV3Tooltip": "Kunci API V3 diatur dalam keamanan API platform pedagang",
   "apiKeyV3Placeholder": "Silakan masukkan kunci API V3",
+  "apiKeyV3KeepPlaceholder": "Sudah dikonfigurasi. Biarkan kosong untuk mempertahankan nilai yang ada",
   "privateCert": "Sertifikat API",
   "uploadCert": "Unggah Sertifikat API",
   "privateKey": "Kunci Pribadi Sertifikat API",

@@ -7,6 +7,7 @@
   "apiKeyV3": "API V3 Key",
   "apiKeyV3Tooltip": "API V3 key set in merchant platform API security",
   "apiKeyV3Placeholder": "Please enter API V3 key",
+  "apiKeyV3KeepPlaceholder": "Configured. Leave blank to keep the existing key",
   "privateCert": "API Certificate",
   "uploadCert": "Upload API Certificate",
   "privateKey": "API Certificate Private Key",

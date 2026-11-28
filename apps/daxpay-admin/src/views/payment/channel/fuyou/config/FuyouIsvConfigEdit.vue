@@ -29,6 +29,8 @@
   let rawForm: Record<string, any> = {};
   // 当前环境(由管理页传入)
   const sandbox = ref(false);
+  // 当前产品编码(富友支付/合作方共用本表单, 由管理页传入, 缺省为富友支付)
+  const currentProduct = ref<string>(ProductEnum.FUYOU_PAY);
 
   // 富友权限码
   const canEdit = computed(() => hasPermission(PermCodes.Payment.Isv.MANAGE));
@@ -40,8 +42,9 @@
   };
 
   /** 打开抽屉并加载富友服务商密钥配置（平台为唯一服务商，密钥全局唯一，按环境区分） */
-  function init(isSandbox: boolean) {
+  function init(isSandbox: boolean, product?: string) {
     sandbox.value = isSandbox;
+    currentProduct.value = product || ProductEnum.FUYOU_PAY;
     visible.value = true;
     resetForm();
     loadConfig();
@@ -49,11 +52,11 @@
 
   function loadConfig() {
     confirmLoading.value = true;
-    FuyouPayConfigApi.findConfig(ProductEnum.FUYOU_PAY, sandbox.value)
+    FuyouPayConfigApi.findConfig(currentProduct.value, sandbox.value)
       .then(({ data }) => {
         rawForm = { ...data };
         form.value = {
-          product: ProductEnum.FUYOU_PAY,
+          product: currentProduct.value,
           ...data,
         } as FuyouIsvKeyConfig;
       })
@@ -73,7 +76,7 @@
           'privateKey',
           'publicKey',
         ),
-        product: ProductEnum.FUYOU_PAY,
+        product: currentProduct.value,
         sandbox: sandbox.value,
       })
         .then(() => {

@@ -27,6 +27,8 @@
   const formRef = ref();
   const form = ref<DougongIsvKeyConfig>({} as DougongIsvKeyConfig);
   let rawForm: Record<string, any> = {};
+  // 当前产品编码(斗拱/汇付数字人民币共用本表单, 由管理页传入, 缺省为斗拱)
+  const currentProduct = ref<string>(ProductEnum.DOUGONG_PAY);
 
   const canEdit = computed(() => hasPermission(PermCodes.Payment.Isv.MANAGE));
 
@@ -41,7 +43,8 @@
   };
 
   /** 打开抽屉并加载斗拱服务商密钥配置（平台为唯一服务商，密钥全局唯一） */
-  function init() {
+  function init(product?: string) {
+    currentProduct.value = product || ProductEnum.DOUGONG_PAY;
     visible.value = true;
     resetForm();
     loadConfig();
@@ -49,11 +52,11 @@
 
   function loadConfig() {
     confirmLoading.value = true;
-    DougongPayConfigApi.findConfig(ProductEnum.DOUGONG_PAY)
+    DougongPayConfigApi.findConfig(currentProduct.value)
       .then(({ data }) => {
         rawForm = { ...data };
         form.value = {
-          product: ProductEnum.DOUGONG_PAY,
+          product: currentProduct.value,
           ...data,
         } as DougongIsvKeyConfig;
       })
@@ -69,7 +72,7 @@
         ...form.value,
         // 脱敏密钥字段未修改时不提交(保持后端原值)
         ...diffForm(rawForm, form.value, 'privateKey', 'dgPublicKey'),
-        product: ProductEnum.DOUGONG_PAY,
+        product: currentProduct.value,
       })
         .then(() => {
           message.success($t('common.saveSuccess'));

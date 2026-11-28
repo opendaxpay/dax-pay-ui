@@ -7,6 +7,7 @@
   "apiKeyV3": "คีย์ API V3",
   "apiKeyV3Tooltip": "ชุดคีย์ API V3 ในการรักษาความปลอดภัย API ของแพลตฟอร์มผู้ค้า",
   "apiKeyV3Placeholder": "โปรดป้อนคีย์ API V3",
+  "apiKeyV3KeepPlaceholder": "ตั้งค่าแล้ว เว้นว่างไว้เพื่อคงค่าเดิม",
   "privateCert": "ใบรับรองเอพีไอ",
   "uploadCert": "อัปโหลดใบรับรอง API",
   "privateKey": "คีย์ส่วนตัวของใบรับรอง API",

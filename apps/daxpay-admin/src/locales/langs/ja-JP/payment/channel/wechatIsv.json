@@ -7,6 +7,7 @@
   "apiKeyV3": "API V3 キー",
   "apiKeyV3Tooltip": "マーチャントプラットフォーム API セキュリティに設定された API V3 キー",
   "apiKeyV3Placeholder": "API V3 キーを入力してください",
+  "apiKeyV3KeepPlaceholder": "設定済み。空欄のまま保存すると既存の値を保持します",
   "privateCert": "API証明書",
   "uploadCert": "API証明書のアップロード",
   "privateKey": "API証明書の秘密キー",

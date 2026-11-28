@@ -7,6 +7,7 @@
   "apiKeyV3": "API V3密钥",
   "apiKeyV3Tooltip": "商户平台API安全中设置的密钥",
   "apiKeyV3Placeholder": "请输入API V3密钥",
+  "apiKeyV3KeepPlaceholder": "已配置, 留空则保留原值",
   "privateCert": "API证书",
   "uploadCert": "上传API证书",
   "privateKey": "API证书私钥",

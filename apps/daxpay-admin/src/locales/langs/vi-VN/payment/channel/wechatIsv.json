@@ -7,6 +7,7 @@
   "apiKeyV3": "Khóa API V3",
   "apiKeyV3Tooltip": "Bộ khóa API V3 trong bảo mật API nền tảng thương mại",
   "apiKeyV3Placeholder": "Vui lòng nhập khóa API V3",
+  "apiKeyV3KeepPlaceholder": "Đã cấu hình. Để trống sẽ giữ nguyên giá trị hiện có",
   "privateCert": "Chứng chỉ API",
   "uploadCert": "Tải chứng chỉ API lên",
   "privateKey": "Khóa riêng của chứng chỉ API",
