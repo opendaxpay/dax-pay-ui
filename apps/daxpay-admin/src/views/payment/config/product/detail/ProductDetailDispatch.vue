@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-  import { type Component, computed, markRaw, nextTick, onMounted, ref, watch } from 'vue';
+  import { computed, onMounted, ref, watch } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
@@ -8,40 +8,43 @@
 
   import { PayProductConfigApi } from '#/api/payment/config/pay-product-config.api';
   import { PayProductApi, type PayProductResult } from '#/api/payment/masterdata/product.api';
+  import { productI18nMap, productNameMap } from '#/enums/payment';
   import { useMessage } from '#/hooks/useMessage';
-  import AdapayManage from '#/views/payment/channel/adapay/manage/AdapayManage.vue';
-  import AlipayIsvManage from '#/views/payment/channel/alipay/manage/AlipayIsvManage.vue';
-  import DougongManage from '#/views/payment/channel/dougong/manage/DougongManage.vue';
-  import FuyouManage from '#/views/payment/channel/fuyou/manage/FuyouManage.vue';
-  import HkrtManage from '#/views/payment/channel/hkrt/manage/HkrtManage.vue';
-  import HmpayManage from '#/views/payment/channel/hmpay/manage/HmpayManage.vue';
-  import LakalaManage from '#/views/payment/channel/lakala/manage/LakalaManage.vue';
-  import LeshuaManage from '#/views/payment/channel/leshua/manage/LeshuaManage.vue';
-  import MockManage from '#/views/payment/channel/mock/MockManage.vue';
-  import ShengIsvManage from '#/views/payment/channel/sheng/manage/ShengIsvManage.vue';
-  import VbillManage from '#/views/payment/channel/vbill/manage/VbillManage.vue';
-  import WechatIsvManage from '#/views/payment/channel/wechat/manage/WechatIsvManage.vue';
+  import { getProductConsole } from '#/views/payment/shared/productConsoleRegistry';
+
+  import MerchantOnlyConsole from './MerchantOnlyConsole.vue';
+  import ProductWxCapabilityConsole from './ProductWxCapabilityConsole.vue';
 
   defineOptions({ name: 'ProductDetailDispatch' });
 
   const route = useRoute();
   const router = useRouter();
 
-  const product = ref('');
-  const channel = ref('');
-  const sandbox = ref(false);
-  const currentComponent = ref<Component | null>(null);
+  const product = ref(String(route.query.product || ''));
+  const channel = ref(String(route.query.channel || ''));
+  const sandbox = ref(String(route.query.sandbox || 'false') === 'true');
   const childRef = ref<null | { init: (sandbox: boolean) => void }>(null);
 
   const { confirm, message } = useMessage();
 
-  // 产品详情(启停状态, 头部启停开关使用)
+  // 产品详情(启停状态/能力/在线状态, 头部启停开关与通用落地页共用)
   const productDetail = ref<PayProductResult>({});
+  // 详情是否已加载完成(仅用于区分"未加载"与"规划中", 不阻塞工作台渲染)
+  const detailLoaded = ref(false);
   // 启停开关强制刷新 key(取消确认/失败时回滚开关状态)
   const enabledRefreshKey = ref(0);
 
+  /// 产品前端能力登记项: 决定渲染专属工作台还是通用落地页
+  const consoleEntry = computed(() => getProductConsole(product.value));
+
+  /// 专属产品工作台组件(未实现的产品为空, 回退通用落地页)
+  const currentConsole = computed(() => consoleEntry.value.console);
+
+  /// 是否为规划中产品(通道未实连, 与"配置页未实现"语义区分)
+  const isPlanned = computed(() => detailLoaded.value && productDetail.value.online === false);
+
   /**
-   * 加载产品详情(启停状态)
+   * 加载产品详情(启停状态/能力/在线状态)
    */
   async function loadDetail() {
     if (!product.value) return;
@@ -50,11 +53,13 @@
       productDetail.value = data || {};
     } catch {
       productDetail.value = {};
+    } finally {
+      detailLoaded.value = true;
     }
   }
 
   /**
-   * 切换产品启停(2026-09-13 启停入口迁入详情页, 二次确认)
+   * 切换产品启停(启停入口在详情页头部, 二次确认)
    */
   function handleEnabledSwitch(enabled: boolean) {
     const title = enabled ? $t('common.enableConfirm') : $t('common.disableConfirm');
@@ -87,140 +92,39 @@
   }
 
   /**
-   * 初始化分发组件
+   * 路由上下文在产品工作台渲染前即已确定(直接取 query), 避免首屏先渲染通用落地页再切换造成闪烁
    */
-  function initDispatch() {
-    product.value = (route.query.product as string) || '';
-    channel.value = (route.query.channel as string) || '';
-    sandbox.value = String(route.query.sandbox || 'false') === 'true';
-
-    switch (product.value) {
-      case 'ada_pay': {
-        currentComponent.value = markRaw(AdapayManage);
-        break;
-      }
-      case 'alipay_isv': {
-        currentComponent.value = markRaw(AlipayIsvManage);
-        break;
-      }
-      case 'dougong_pay': {
-        currentComponent.value = markRaw(DougongManage);
-        break;
-      }
-      case 'fuyou_pay': {
-        currentComponent.value = markRaw(FuyouManage);
-        break;
-      }
-      case 'hkrt_pay': {
-        currentComponent.value = markRaw(HkrtManage);
-        break;
-      }
-      case 'hm_pay': {
-        currentComponent.value = markRaw(HmpayManage);
-        break;
-      }
-      case 'lakala_pay': {
-        currentComponent.value = markRaw(LakalaManage);
-        break;
-      }
-      case 'leshua_pay': {
-        currentComponent.value = markRaw(LeshuaManage);
-        break;
-      }
-      // 模拟通道: 直连(mock_pay)与服务商(mock_isv)共用单工作台
-      case 'mock_isv': {
-        currentComponent.value = markRaw(MockManage);
-        break;
-      }
-      case 'mock_pay': {
-        currentComponent.value = markRaw(MockManage);
-        break;
-      }
-      case 'sheng_isv': {
-        currentComponent.value = markRaw(ShengIsvManage);
-        break;
-      }
-      case 'vbill_pay': {
-        currentComponent.value = markRaw(VbillManage);
-        break;
-      }
-      case 'wechat_isv': {
-        currentComponent.value = markRaw(WechatIsvManage);
-        break;
-      }
-      default: {
-        currentComponent.value = null;
-        break;
-      }
-    }
-  }
 
   /**
-   * 获取当前产品展示名称
-   * 优先走 i18n 映射，未知产品展示友好提示
+   * 产品展示名称: 优先走 i18n 映射, 未知产品展示友好提示
    */
   const productName = computed(() => {
-    if (product.value === 'alipay_isv') {
-      return $t('payment.constant.product.productName.alipayIsv');
-    }
-    if (product.value === 'ada_pay') {
-      return $t('payment.product.enum.adaPay');
-    }
-    if (product.value === 'wechat_isv') {
-      return $t('payment.constant.product.productName.wechatIsv');
-    }
-    if (product.value === 'lakala_pay') {
-      return $t('payment.product.enum.lakalaPay');
-    }
-    if (product.value === 'leshua_pay') {
-      return $t('payment.product.enum.leshuaPay');
-    }
-    if (product.value === 'sheng_isv') {
-      return $t('payment.product.enum.shengIsv');
-    }
-    if (product.value === 'hkrt_pay') {
-      return $t('payment.product.enum.hkrtPay');
-    }
-    if (product.value === 'dougong_pay') {
-      return $t('payment.product.enum.dougongPay');
-    }
-    if (product.value === 'vbill_pay') {
-      return $t('payment.product.enum.vbillPay');
-    }
-    if (product.value === 'fuyou_pay') {
-      return $t('payment.product.enum.fuyouPay');
-    }
-    if (product.value === 'hm_pay') {
-      return $t('payment.product.enum.hmPay');
-    }
-    if (product.value === 'easy_pay') {
-      return $t('payment.product.enum.easyPay');
-    }
-    if (product.value === 'mock_pay') {
-      return $t('payment.product.enum.mockPay');
-    }
-    if (product.value === 'mock_isv') {
-      return $t('payment.product.enum.mockIsv');
+    const i18nKey = productI18nMap[product.value];
+    if (i18nKey) {
+      return $t(i18nKey);
     }
     if (product.value) {
-      return $t('payment.constant.product.productName.unknown', { product: product.value });
+      return productNameMap[product.value] || product.value;
     }
     return '-';
   });
 
   onMounted(() => {
-    initDispatch();
     loadDetail();
   });
 
-  // 修复断链: 组件挂载后传递 sandbox 参数给子组件
-  watch(currentComponent, (comp) => {
-    if (comp) {
-      nextTick(() => {
-        childRef.value?.init(sandbox.value);
-      });
-    }
-  });
+  // 专属工作台挂载后传递 sandbox 参数
+  // 监听模板 ref 而非组件引用: 异步组件(defineAsyncComponent)解析完成后 ref 才会赋值,
+  // 此处能同时覆盖首屏挂载与切换产品后的重新挂载
+  watch(
+    childRef,
+    (inst) => {
+      if (inst) {
+        inst.init(sandbox.value);
+      }
+    },
+    { flush: 'post' },
+  );
 </script>
 
 <template>
@@ -241,8 +145,8 @@
             <span class="text-lg font-bold text-foreground">{{ productName }}</span>
           </div>
           <div class="flex items-center gap-2 text-sm text-muted-foreground">
-            <!-- 产品启停开关(2026-09-13 启停入口由产品列表迁入此处) -->
-            <a-tooltip :title="$t('payment.constant.product.productConfig.enabledTip')">
+            <!-- 产品启停开关(规划中产品无启停语义, 不渲染) -->
+            <a-tooltip v-if="!isPlanned" :title="$t('payment.constant.product.productConfig.enabledTip')">
               <span class="flex items-center gap-2">
                 <span class="text-xs">{{ $t('payment.constant.product.productConfig.statusLabel') }}</span>
                 <a-switch
@@ -267,21 +171,31 @@
         </div>
       </template>
 
-      <!-- 无对应组件：占位提示 -->
-      <div v-if="!currentComponent" class="flex flex-col items-center justify-center py-16">
-        <IconifyIcon icon="ant-design:info-circle-outlined" class="text-4xl text-info mb-4" />
+      <!-- 规划中产品(通道未实连): 与"配置页未实现"区分, 不提供任何配置入口 -->
+      <div v-if="isPlanned" class="flex flex-col items-center justify-center py-16">
+        <IconifyIcon icon="ant-design:clock-circle-outlined" class="text-4xl text-muted-foreground mb-4" />
         <p class="text-base text-muted-foreground mb-2">
-          {{ $t('payment.common.route.productDetail.notSupported') }}
-        </p>
-        <p class="text-sm text-muted-foreground/70">
-          {{ $t('payment.common.route.productDetail.notSupportedDesc', { product: productName }) }}
+          {{ $t('payment.constant.product.productConsole.planned') }}
         </p>
       </div>
 
-      <!-- 分发渲染 -->
-      <div v-else>
-        <component :is="currentComponent" ref="childRef" />
+      <!-- 专属产品工作台 -->
+      <div v-else-if="currentConsole">
+        <component :is="currentConsole" ref="childRef" />
       </div>
+
+      <!-- wxApp 形态兜底: 已登记专属工作台的产品不会走到此分支, 仅新产品漏登记时保底 -->
+      <ProductWxCapabilityConsole v-else-if="consoleEntry.platformConfig === 'wxApp'" :product="product" />
+
+      <!-- 无平台级配置: 通用落地页(产品概览 + 通道商户入口 + 参数指引), 不再落到空态 -->
+      <MerchantOnlyConsole
+        v-else
+        :product="product"
+        :channel="channel"
+        :sandbox="sandbox"
+        :entry="consoleEntry"
+        :detail="productDetail"
+      />
     </a-card>
   </div>
 </template>
