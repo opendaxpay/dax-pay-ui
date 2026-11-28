@@ -101,6 +101,11 @@
     channelMchNo: string;
     channelMerchant: ChannelMerchantResult;
   }>(null);
+  /**
+   * 面板是否已就绪（异步组件挂载完成, 或确认产品无管理组件）
+   * 底部终端台账/空态与面板共用此门控: 避免面板还在加载时先冒出终端卡片或「暂不支持」
+   */
+  const panelSettled = ref(false);
 
   /** 按当前产品解析页头标题 */
   const pageTitle = computed(() => $t(pageTitleI18nKeyMap[resolvedProduct.value] ?? DEFAULT_TITLE_KEY));
@@ -129,6 +134,11 @@
       })
       .finally(() => {
         loading.value = false;
+        // 详情未返回通道商户号（数据缺失/请求失败）→ 按不支持处理, 空态一起出现, 避免一直转圈
+        if (!channelMerchant.value.channelMchNo) {
+          activeComponent.value = undefined;
+          panelSettled.value = true;
+        }
       });
   }
 
@@ -158,6 +168,8 @@
     if (!comp) {
       // 不支持的产品 → 清空激活组件, 模板走 a-empty 兜底
       activeComponent.value = undefined;
+      // 空态与底部区块一起出现, 不再加载中的首帧就闪「暂不支持」
+      panelSettled.value = true;
       return;
     }
     pendingInit.value = {
@@ -169,6 +181,8 @@
       nextTick(runPendingInit);
     } else {
       // 切换组件 → 触发渲染; 异步组件挂载后由 watch(activeRef) 调 init
+      // 异步分包加载期间隐藏底部区块, 待新面板挂载后一起出现
+      panelSettled.value = false;
       activeComponent.value = comp;
     }
   }
@@ -192,7 +206,17 @@
   });
 
   // 异步组件加载完毕挂载后, 触发其 init（flush:post 确保模板 ref 已就绪）
-  watch(activeRef, runPendingInit, { flush: 'post' });
+  watch(
+    activeRef,
+    () => {
+      // 面板真正挂载（异步分包已下载完成）后才放开底部区块, 避免先出现再被顶开
+      if (activeRef.value) {
+        panelSettled.value = true;
+      }
+      runPendingInit();
+    },
+    { flush: 'post' },
+  );
 
   onMounted(() => {
     syncRouteState();
@@ -234,16 +258,20 @@
         </div>
       </template>
 
-      <a-spin :spinning="loading">
-        <component v-if="activeComponent" :is="activeComponent" ref="activeRef" @success="loadChannelMerchant" />
-        <div v-else class="flex items-center justify-center" style="min-height: 400px">
-          <a-empty :description="$t('payment.merchant.channelMerchant.detailNotSupportYet')" />
+      <a-spin :spinning="loading || !panelSettled">
+        <!-- 面板未就绪时保持与空态一致的高度, 加载指示器落在正文区域中央, 布局不塌缩 -->
+        <div :style="panelSettled ? undefined : { minHeight: '400px' }">
+          <component v-if="activeComponent" :is="activeComponent" ref="activeRef" @success="loadChannelMerchant" />
+          <div v-else-if="panelSettled" class="flex items-center justify-center" style="min-height: 400px">
+            <a-empty :description="$t('payment.merchant.channelMerchant.detailNotSupportYet')" />
+          </div>
         </div>
       </a-spin>
     </a-card>
 
-    <!-- 终端台账: 全产品通用的通用维护区(不随产品页分组变化, 避免重复入口); 模拟通道已由工作台磁贴承载 -->
-    <div v-if="channelMerchant.channelMchNo && !isMockProduct" class="mt-3">
+    <!-- 终端台账: 全产品通用的通用维护区(不随产品页分组变化, 避免重复入口); 模拟通道已由工作台磁贴承载
+         与面板共用 panelSettled 门控: 面板未就绪(接口/异步分包加载中)不渲染, 避免先出现再被顶开 -->
+    <div v-if="panelSettled && channelMerchant.channelMchNo && !isMockProduct" class="mt-3">
       <a-card variant="borderless" class="rounded-xl shadow-sm">
         <template #title>
           <div class="flex items-center gap-3">
