@@ -10,9 +10,9 @@
   "tab": {
     "overview": "Tổng quan",
     "order": "Thông tin đơn hàng",
-    "goods": "Hàng hóa",
+    "goods": "Chi tiết hàng hóa",
     "fund": "Tiền và hoàn tiền",
-    "alloc": "Phân bổ",
+    "alloc": "Bản ghi phân bổ",
     "msg": "Tin nhắn và gọi lại",
     "raw": "Dữ liệu thô",
     "info": "Thông tin hoàn tiền"
@@ -165,6 +165,8 @@
     "detailEmpty": "Không có chi tiết phân bổ"
   },
   "msg": {
+    "viewPayload": "Xem payload",
+    "payloadEmpty": "Không có payload",
     "callbackTitle": "Gọi lại kênh",
     "count": "{count} bản ghi",
     "callbackSuffix": " gọi lại",

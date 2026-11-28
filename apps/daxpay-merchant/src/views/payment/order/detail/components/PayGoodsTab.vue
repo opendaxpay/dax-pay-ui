@@ -5,9 +5,10 @@
 
   import { $t } from '@vben/locales';
 
+  import { DetailSection } from '@daxpay/ui-biz/components/order-detail';
+
   import { moneyText, toAmount } from '../detailDictionaries';
   import DetailEmpty from './DetailEmpty.vue';
-  import DetailSection from './DetailSection.vue';
 
   defineOptions({ name: 'PayGoodsTab' });
 
@@ -104,11 +105,10 @@
 </script>
 
 <template>
-  <div class="flex flex-col gap-6">
+  <div>
     <DetailSection
       v-if="goodsRows.length > 0"
       :hint="$t('payment.order.detail.goods.total', { amount: moneyText(goodsAmount) ?? '-', count: goodsCount })"
-      :title="$t('payment.order.detail.goods.title')"
     >
       <a-table
         :columns="goodsColumns"
@@ -141,7 +141,7 @@
         </template>
       </a-table>
     </DetailSection>
-    <DetailSection v-else :title="$t('payment.order.detail.goods.title')">
+    <DetailSection v-else>
       <DetailEmpty :text="$t('payment.order.detail.goods.empty')" />
     </DetailSection>
   </div>

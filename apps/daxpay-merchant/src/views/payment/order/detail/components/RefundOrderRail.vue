@@ -1,12 +1,15 @@
 <script lang="ts" setup>
+  import type { RailRow } from '@daxpay/ui-biz/components/order-detail';
+
   import type { RefundOrderView } from '../types';
 
   import { computed } from 'vue';
 
   import { $t } from '@vben/locales';
 
+  import { DetailRailGroup } from '@daxpay/ui-biz/components/order-detail';
+
   import { channelText, dateTimeText, methodText, moneyText, productText } from '../detailDictionaries';
-  import DetailRailRow from './DetailRailRow.vue';
 
   defineOptions({ name: 'RefundOrderRail' });
 
@@ -36,66 +39,100 @@
     const text = moneyText(props.detail.amount);
     return text === undefined ? undefined : `-${text}`;
   });
+
+  // 金额构成行
+  const amountRows = computed<RailRow[]>(() => [
+    {
+      danger: true,
+      key: 'refund',
+      label: $t('payment.order.detail.rail.refundAmount'),
+      mono: true,
+      value: refundAmountText.value,
+    },
+    {
+      key: 'order',
+      label: $t('payment.order.detail.rail.orderAmountOrigin'),
+      mono: true,
+      value: moneyText(props.detail.orderAmount),
+    },
+    {
+      key: 'refundable',
+      label: $t('payment.order.detail.rail.remainingRefundable'),
+      mono: true,
+      strong: true,
+      value: moneyText(remainRefundable.value),
+    },
+  ]);
+
+  // 原支付行(交易号可点击回跳支付详情)
+  const payRows = computed<RailRow[]>(() => [
+    {
+      key: 'tradeNo',
+      label: $t('payment.order.detail.rail.tradeNo'),
+      link: true,
+      mono: true,
+      value: props.detail.tradeNo || undefined,
+    },
+    {
+      key: 'orderNo',
+      label: $t('payment.order.detail.rail.orderNo'),
+      mono: true,
+      value: props.detail.payOrderNo || undefined,
+    },
+    {
+      key: 'bizOrderNo',
+      label: $t('payment.order.detail.rail.bizOrderNo'),
+      mono: true,
+      value: props.detail.bizOrderNo || undefined,
+    },
+    {
+      key: 'outOrderNo',
+      label: $t('payment.order.detail.rail.outOrderNo'),
+      mono: true,
+      value: props.detail.outOrderNo || undefined,
+    },
+    { key: 'method', label: $t('payment.order.detail.rail.method'), value: methodText(props.detail.payMethod) },
+    { key: 'payTime', label: $t('payment.order.detail.rail.payTime'), value: dateTimeText(props.detail.payTime) },
+  ]);
+
+  // 通道信息行
+  const channelRows = computed<RailRow[]>(() => [
+    { key: 'channel', label: $t('payment.order.detail.rail.channel'), value: channelText(props.detail.channel) },
+    { key: 'product', label: $t('payment.order.detail.rail.product'), value: productValue.value },
+    {
+      key: 'channelMchNo',
+      label: $t('payment.order.detail.rail.channelMchNo'),
+      mono: true,
+      value: props.detail.channelMchNo || undefined,
+    },
+    {
+      key: 'channelAppId',
+      label: $t('payment.order.detail.rail.channelAppId'),
+      mono: true,
+      value: props.detail.channelAppId || undefined,
+    },
+    {
+      key: 'outRefundNo',
+      label: $t('payment.order.detail.rail.outRefundNo'),
+      mono: true,
+      value: props.detail.outRefundNo || undefined,
+    },
+  ]);
+
+  /**
+   * 点击可点击行(当前仅原支付交易号)
+   */
+  function handleSelect(row: RailRow) {
+    if (row.key === 'tradeNo') {
+      emit('viewPay');
+    }
+  }
 </script>
 
 <template>
   <a-card variant="borderless" class="rounded-xl shadow-sm">
-    <div class="pb-3.5">
-      <div class="mb-2 text-sm font-semibold leading-5">{{ $t('payment.order.detail.rail.amountTitle') }}</div>
-      <DetailRailRow
-        :label="$t('payment.order.detail.rail.refundAmount')"
-        :value="refundAmountText"
-        value-class="text-red-600 dark:text-red-400"
-        mono
-      />
-      <DetailRailRow
-        :label="$t('payment.order.detail.rail.orderAmountOrigin')"
-        :value="moneyText(detail.orderAmount)"
-        mono
-      />
-      <DetailRailRow
-        :label="$t('payment.order.detail.rail.remainingRefundable')"
-        :value="moneyText(remainRefundable)"
-        mono
-        strong
-      />
-    </div>
-
-    <div class="border-t border-gray-100 py-3.5 dark:border-gray-500/30">
-      <div class="mb-2 text-sm font-semibold leading-5">{{ $t('payment.order.detail.rail.originPayTitle') }}</div>
-      <DetailRailRow
-        :label="$t('payment.order.detail.rail.tradeNo')"
-        :value="detail.tradeNo || undefined"
-        link
-        mono
-        @click="emit('viewPay')"
-      />
-      <DetailRailRow :label="$t('payment.order.detail.rail.orderNo')" :value="detail.payOrderNo || undefined" mono />
-      <DetailRailRow :label="$t('payment.order.detail.rail.bizOrderNo')" :value="detail.bizOrderNo || undefined" mono />
-      <DetailRailRow :label="$t('payment.order.detail.rail.outOrderNo')" :value="detail.outOrderNo || undefined" mono />
-      <DetailRailRow :label="$t('payment.order.detail.rail.method')" :value="methodText(detail.payMethod)" />
-      <DetailRailRow :label="$t('payment.order.detail.rail.payTime')" :value="dateTimeText(detail.payTime)" />
-    </div>
-
-    <div class="border-t border-gray-100 pt-3.5 dark:border-gray-500/30">
-      <div class="mb-2 text-sm font-semibold leading-5">{{ $t('payment.order.detail.rail.channelTitle') }}</div>
-      <DetailRailRow :label="$t('payment.order.detail.rail.channel')" :value="channelText(detail.channel)" />
-      <DetailRailRow :label="$t('payment.order.detail.rail.product')" :value="productValue" />
-      <DetailRailRow
-        :label="$t('payment.order.detail.rail.channelMchNo')"
-        :value="detail.channelMchNo || undefined"
-        mono
-      />
-      <DetailRailRow
-        :label="$t('payment.order.detail.rail.channelAppId')"
-        :value="detail.channelAppId || undefined"
-        mono
-      />
-      <DetailRailRow
-        :label="$t('payment.order.detail.rail.outRefundNo')"
-        :value="detail.outRefundNo || undefined"
-        mono
-      />
-    </div>
+    <DetailRailGroup :title="$t('payment.order.detail.rail.amountTitle')" :rows="amountRows" />
+    <DetailRailGroup :title="$t('payment.order.detail.rail.originPayTitle')" :rows="payRows" @select="handleSelect" />
+    <DetailRailGroup :title="$t('payment.order.detail.rail.channelTitle')" :rows="channelRows" />
   </a-card>
 </template>

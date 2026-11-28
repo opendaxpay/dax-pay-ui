@@ -13,19 +13,6 @@ import { toNumber } from '@daxpay/ui-biz/utils/pay-amount';
  * 支付方式复用 dict.pay_method 字典; 未知码值原样展示, 不在前端硬编码中文。
  */
 
-/** 状态圆点颜色 → Tailwind 背景类(静态字面量, 供 Tailwind 扫描生成) */
-const STATUS_DOT_CLASS_MAP: Record<string, string> = {
-  blue: 'bg-blue-500',
-  cyan: 'bg-blue-500',
-  green: 'bg-green-500',
-  orange: 'bg-orange-500',
-  processing: 'bg-blue-500',
-  red: 'bg-red-500',
-};
-
-/** 头部状态圆点默认颜色(未知/默认标签色) */
-const DEFAULT_STATUS_DOT_CLASS = 'bg-gray-400';
-
 /**
  * 取 i18n 词条文本, 缺词条时回退原码值
  *
@@ -103,11 +90,6 @@ export function capabilityText(code?: null | string): string | undefined {
 /** 状态标签颜色(未知码值用中性 default, 不把原始码值当颜色传给 a-tag) */
 export function statusTagColor(colorMap: Record<string, string>, code?: null | string): string {
   return (code ? colorMap[code] : undefined) ?? 'default';
-}
-
-/** 状态圆点颜色类(按状态标签颜色取, 未映射的用灰色) */
-export function statusDotClassOf(color: string): string {
-  return STATUS_DOT_CLASS_MAP[color] ?? DEFAULT_STATUS_DOT_CLASS;
 }
 
 /**

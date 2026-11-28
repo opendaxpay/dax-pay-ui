@@ -10,9 +10,9 @@
   "tab": {
     "overview": "Ringkasan",
     "order": "Info Pesanan",
-    "goods": "Barang",
+    "goods": "Rincian Barang",
     "fund": "Dana & Pengembalian",
-    "alloc": "Alokasi",
+    "alloc": "Catatan Alokasi",
     "msg": "Pesan & Callback",
     "raw": "Data Mentah",
     "info": "Info Pengembalian"
@@ -165,6 +165,8 @@
     "detailEmpty": "Tidak ada detail alokasi"
   },
   "msg": {
+    "viewPayload": "Lihat Payload",
+    "payloadEmpty": "Tidak ada payload",
     "callbackTitle": "Callback Saluran",
     "count": "{count} catatan",
     "callbackSuffix": " callback",

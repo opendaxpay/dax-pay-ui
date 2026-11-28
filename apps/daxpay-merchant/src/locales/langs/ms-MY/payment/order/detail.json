@@ -10,9 +10,9 @@
   "tab": {
     "overview": "Gambaran Keseluruhan",
     "order": "Maklumat Pesanan",
-    "goods": "Barangan",
+    "goods": "Butiran Barangan",
     "fund": "Dana & Bayaran Balik",
-    "alloc": "Peruntukan",
+    "alloc": "Rekod Peruntukan",
     "msg": "Mesej & Panggilan Balik",
     "raw": "Data Mentah",
     "info": "Maklumat Bayaran Balik"
@@ -165,6 +165,8 @@
     "detailEmpty": "Tiada butiran peruntukan"
   },
   "msg": {
+    "viewPayload": "Lihat Muatan",
+    "payloadEmpty": "Tiada muatan",
     "callbackTitle": "Panggilan Balik Saluran",
     "count": "{count} rekod",
     "callbackSuffix": " panggilan balik",

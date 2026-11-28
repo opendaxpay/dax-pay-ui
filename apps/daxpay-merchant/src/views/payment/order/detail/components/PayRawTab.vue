@@ -5,9 +5,10 @@
 
   import { $t } from '@vben/locales';
 
+  import { DetailSection } from '@daxpay/ui-biz/components/order-detail';
+
   import { formatJsonBody } from '../detailDictionaries';
   import DetailEmpty from './DetailEmpty.vue';
-  import DetailSection from './DetailSection.vue';
 
   defineOptions({ name: 'PayRawTab' });
 
@@ -30,7 +31,7 @@
 </script>
 
 <template>
-  <div class="flex flex-col gap-6">
+  <div>
     <DetailSection :title="$t('payment.order.detail.raw.payBodyTitle')">
       <template v-if="payBody">
         <div v-if="payBodyType" class="mb-2 text-xs text-muted-foreground">{{ payBodyType }}</div>

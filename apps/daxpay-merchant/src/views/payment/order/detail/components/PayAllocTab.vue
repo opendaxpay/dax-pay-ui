@@ -8,6 +8,7 @@
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
+  import { DetailSection } from '@daxpay/ui-biz/components/order-detail';
   import { ALLOC_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
   import { formatRatioPercent } from '@daxpay/ui-biz/utils/alloc-ratio';
 
@@ -16,7 +17,6 @@
 
   import { amountText, statusLabel } from '../detailDictionaries';
   import DetailEmpty from './DetailEmpty.vue';
-  import DetailSection from './DetailSection.vue';
 
   defineOptions({ name: 'PayAllocTab' });
 
@@ -138,9 +138,9 @@
 </script>
 
 <template>
-  <div class="flex flex-col gap-6">
+  <div>
     <DetailEmpty v-if="!hasAlloc" :text="$t('payment.order.detail.alloc.noPermission')" />
-    <DetailSection v-else :title="$t('payment.order.detail.alloc.title')" :hint="hint">
+    <DetailSection v-else :hint="hint">
       <div v-if="allocs.length > 0" class="overflow-x-auto">
         <table class="w-full text-sm">
           <thead>

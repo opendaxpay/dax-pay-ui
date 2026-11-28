@@ -332,6 +332,10 @@
     "./components/context-scope-alert": {
       "types": "./src/components/context-scope-alert/index.ts",
       "default": "./src/components/context-scope-alert/index.ts"
+    },
+    "./components/order-detail": {
+      "types": "./src/components/order-detail/index.ts",
+      "default": "./src/components/order-detail/index.ts"
     }
   },
   "dependencies": {

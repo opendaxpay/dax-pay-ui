@@ -1,3 +1,5 @@
+import type { DescItem } from '@daxpay/ui-biz/components/order-detail';
+
 import type { MchNoticeTaskResult } from '#/api/payment/notice/mch-notice.api';
 import type { AbnormalOrderResult } from '#/api/payment/order/abnormal-order.api';
 import type { AllocOrderResult } from '#/api/payment/order/alloc-order.api';
@@ -125,47 +127,5 @@ export interface RefundOrderView extends RefundOrderResult {
   permittedSections: string[];
 }
 
-/** 页签字段网格项(值为空的项不渲染, 分组内全部为空则整组不渲染) */
-export interface DetailField {
-  label: string;
-  /** 编号/时间/金额等使用等宽字体 */
-  mono?: boolean;
-  /** 展示值 */
-  value?: string;
-  /** 是否独占整行(描述/通知地址等长文本) */
-  wide?: boolean;
-}
-
-/**
- * 生命周期步骤节点(支付/退款详情步骤条共用)
- *
- * 第二行只放一项: 已完成显示 time, 未完成显示 idle(事实说明), 都没有则不渲染;
- * 不把时间与说明并排, 避免步骤条每步宽度有限时被截断。
- */
-export interface LifecycleStep {
-  /** 已完成(绿底白勾) */
-  done: boolean;
-  /** 失败(红底白叉, 仅未完成节点有效) */
-  error?: boolean;
-  /** 终止(如支付关闭/超时: 灰色实心圆 + 横线, 表示流程在此终止, 与「失败」和「待发生」区分) */
-  closed?: boolean;
-  /** 不适用(如未配通知地址的通知、无回调的同步确认): 虚线圆 + 弱化展示, 与「待发生」区分 */
-  na?: boolean;
-  /** 未发生/未完成时的事实说明(如「未配置」「退款中」) */
-  idle?: string;
-  name: string;
-  /** 已发生时间 */
-  time?: string;
-  /** 副行补充项(如支付成功节点上的退款状态), 渲染在时间之后 */
-  notes?: LifecycleNote[];
-}
-
-/** 生命周期步骤副行的补充项(时间之后, 语义色文字, 可点击下钻) */
-export interface LifecycleNote {
-  /** 文案 */
-  text: string;
-  /** 语义色: danger-异常/失败, info-进行中, warning-部分完成, muted-中性说明 */
-  tone?: 'danger' | 'info' | 'muted' | 'warning';
-  /** 点击跳转的 Tab 标识 */
-  tab?: string;
-}
+/** 页签字段网格项(与共享详情组件契约一致; 值为空的项不渲染, 分组内全部为空则整组不渲染) */
+export type DetailField = DescItem;

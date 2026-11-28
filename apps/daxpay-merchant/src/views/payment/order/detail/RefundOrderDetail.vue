@@ -8,6 +8,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { DetailSteps, PayDetailHeader } from '@daxpay/ui-biz/components/order-detail';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
 
   import { MchNoticeApi } from '#/api/payment/notice/mch-notice.api';
@@ -20,13 +21,12 @@
   import { useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
 
   import RefundInfoTab from './components/RefundInfoTab.vue';
-  import RefundLifecycleSteps from './components/RefundLifecycleSteps.vue';
   import RefundMessageTab from './components/RefundMessageTab.vue';
-  import RefundOrderHeaderCard from './components/RefundOrderHeaderCard.vue';
   import RefundOrderRail from './components/RefundOrderRail.vue';
   import RefundOverviewTab from './components/RefundOverviewTab.vue';
   import RefundRawTab from './components/RefundRawTab.vue';
-  import { toAmount } from './detailDictionaries';
+  import { moneyText, toAmount } from './detailDictionaries';
+  import { buildRefundActions, buildRefundMetaItems, buildRefundStatusTags, buildRefundSteps } from './display';
 
   defineOptions({ name: 'RefundOrderDetail' });
 
@@ -102,15 +102,28 @@
   // 消息条数(Tab 角标)
   const messageCount = computed(() => (view.value.callbacks?.length ?? 0) + (view.value.notices?.length ?? 0));
 
-  // 可见 Tab 键集合
-  const tabKeys = computed(() => ['overview', 'info', 'msg', 'raw']);
+  /** Tab 项(数量为 0 时不渲染角标) */
+  interface RefundTabItem {
+    count?: number;
+    key: string;
+    label: string;
+  }
 
-  // Tab 文案(存在消息时追加数量)
-  const msgTabText = computed(() =>
-    messageCount.value > 0
-      ? $t('payment.order.detail.tabWithCount', { count: messageCount.value, name: $t('payment.order.detail.tab.msg') })
-      : $t('payment.order.detail.tab.msg'),
-  );
+  // 可见 Tab(消息与回调按聚合区块裁剪; 概览/退款信息/原始数据恒显示)
+  const visibleTabs = computed<RefundTabItem[]>(() => {
+    const tabs: RefundTabItem[] = [
+      { key: 'overview', label: $t('payment.order.detail.tab.overview') },
+      { key: 'info', label: $t('payment.order.detail.tab.info') },
+    ];
+    if (sections.value.some((section) => ['callback', 'notice'].includes(section))) {
+      tabs.push({ count: messageCount.value, key: 'msg', label: $t('payment.order.detail.tab.msg') });
+    }
+    tabs.push({ key: 'raw', label: $t('payment.order.detail.tab.raw') });
+    return tabs;
+  });
+
+  // 可见 Tab 键集合
+  const tabKeys = computed(() => visibleTabs.value.map((tab) => tab.key));
 
   // 同步/手动关闭权限(与列表页同码)
   const canManageRefund = computed(() => hasPermission(PermCodes.Trade.Refund.MANAGE));
@@ -125,6 +138,34 @@
     const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
     return new Date(view.value.createTime).getTime() < sevenDaysAgo;
   });
+
+  // 头部卡展示数据(状态标签/要素行/步骤条/操作, 与运营端共用展示组件契约)
+  const statusTags = computed(() => buildRefundStatusTags(view.value));
+  const metaItems = computed(() => buildRefundMetaItems(view.value));
+  const refundSteps = computed(() => buildRefundSteps(view.value));
+  const amountText = computed(() => {
+    const text = moneyText(view.value.amount);
+    return text === undefined ? '-' : `-${text}`;
+  });
+  const headerActions = computed(() =>
+    buildRefundActions({ canManualClose: canManualClose.value, canSync: canSync.value }),
+  );
+  const primaryActions = computed(() => headerActions.value.primaryActions);
+  const moreActions = computed(() => headerActions.value.moreActions);
+
+  /** 头部操作分发(主操作与「更多」菜单共用) */
+  function handleAction(key: string) {
+    switch (key) {
+      case 'manual-close': {
+        manualClose();
+        break;
+      }
+      case 'sync': {
+        syncStatus();
+        break;
+      }
+    }
+  }
 
   /**
    * 加载退款详情聚合
@@ -176,6 +217,13 @@
     },
     { immediate: true },
   );
+
+  // 分节权限变化导致当前 Tab 不可见时回落概览
+  watch(tabKeys, (keys) => {
+    if (!keys.includes(activeTab.value)) {
+      activeTab.value = 'overview';
+    }
+  });
 
   /** 返回退款列表 */
   function goBack() {
@@ -275,22 +323,34 @@
     @back="goFallback"
   />
   <div v-else class="m-3">
-    <!-- 头部卡: 返回区 / 退款金额 + 状态 + 主操作 / 要素行(含原支付回链) / 生命周期步骤条 -->
-    <RefundOrderHeaderCard
-      :detail="view"
-      :can-sync="canSync"
-      :can-manual-close="canManualClose"
-      :loading="loading || actionLoading"
+    <PayDetailHeader
+      :amount-text="amountText"
+      amount-tone="danger"
       :back-text="$t('payment.order.detail.back')"
+      :loading="loading || actionLoading"
+      :meta-items="metaItems"
+      :more-actions="moreActions"
+      :page-title="$t('payment.order.detail.refundPageTitle')"
+      :primary-actions="primaryActions"
+      :subject="view.title"
+      :tags="statusTags"
+      @action="handleAction"
       @back="goBack"
-      @sync="syncStatus"
-      @manual-close="manualClose"
-      @view-pay="viewPayOrder"
     >
-      <template #steps>
-        <RefundLifecycleSteps :detail="view" />
+      <!-- 原支付回链(要素行末尾) -->
+      <template #meta-extra>
+        <span v-if="view.payOrderNo || view.tradeNo" class="text-xs text-muted-foreground">
+          {{ $t('payment.order.detail.meta.payOrder') }}
+          <a-button type="link" size="small" class="h-auto px-0! py-0! font-mono text-xs" @click="viewPayOrder">
+            {{ view.payOrderNo || view.tradeNo }} →
+          </a-button>
+        </span>
       </template>
-    </RefundOrderHeaderCard>
+      <!-- 退款进度步骤条(并入头部卡) -->
+      <template #steps>
+        <DetailSteps :steps="refundSteps" />
+      </template>
+    </PayDetailHeader>
 
     <!-- 左栏摘要(吸顶) + 右侧 Tab -->
     <div class="mt-4 flex flex-col gap-4 xl:flex-row">
@@ -299,20 +359,34 @@
       </div>
       <div class="min-w-0 flex-1">
         <a-card variant="borderless" class="h-full rounded-xl shadow-sm">
-          <a-tabs :active-key="activeTab" @change="handleTabChange">
-            <a-tab-pane key="overview" :tab="$t('payment.order.detail.tab.overview')">
-              <RefundOverviewTab :detail="view" @view-tab="handleTabChange" />
-            </a-tab-pane>
-            <a-tab-pane key="info" :tab="$t('payment.order.detail.tab.info')">
-              <RefundInfoTab :detail="view" />
-            </a-tab-pane>
-            <a-tab-pane key="msg" :tab="msgTabText">
-              <RefundMessageTab :detail="view" :can-resend-notice="canResendNotice" @resend-notice="resendNotice" />
-            </a-tab-pane>
-            <a-tab-pane key="raw" :tab="$t('payment.order.detail.tab.raw')">
-              <RefundRawTab :detail="view" />
+          <a-tabs :active-key="activeTab" :animated="{ inkBar: true, tabPane: false }" @change="handleTabChange">
+            <a-tab-pane v-for="tab in visibleTabs" :key="tab.key">
+              <template #tab>
+                <span class="inline-flex items-center gap-1">
+                  {{ tab.label }}
+                  <!-- 纯条数统计用中性灰, 红色留给异常语义; 不用 a-badge: 无子元素时容器零宽, 角标绝对定位会压住标题文字 -->
+                  <span
+                    v-if="tab.count"
+                    class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#8c8c8c] px-1 text-[10px] font-normal leading-none text-white"
+                  >
+                    {{ tab.count }}
+                  </span>
+                </span>
+              </template>
             </a-tab-pane>
           </a-tabs>
+
+          <div class="pt-2">
+            <RefundOverviewTab v-if="activeTab === 'overview'" :detail="view" @view-tab="handleTabChange" />
+            <RefundInfoTab v-else-if="activeTab === 'info'" :detail="view" />
+            <RefundMessageTab
+              v-else-if="activeTab === 'msg'"
+              :detail="view"
+              :can-resend-notice="canResendNotice"
+              @resend-notice="resendNotice"
+            />
+            <RefundRawTab v-else-if="activeTab === 'raw'" :detail="view" />
+          </div>
         </a-card>
       </div>
     </div>

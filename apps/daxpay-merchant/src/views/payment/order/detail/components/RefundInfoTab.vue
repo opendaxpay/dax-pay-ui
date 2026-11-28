@@ -5,8 +5,9 @@
 
   import { $t } from '@vben/locales';
 
+  import { DetailSection } from '@daxpay/ui-biz/components/order-detail';
+
   import { statusText } from '../detailDictionaries';
-  import DetailSection from './DetailSection.vue';
 
   defineOptions({ name: 'RefundInfoTab' });
 
@@ -44,7 +45,7 @@
 </script>
 
 <template>
-  <div class="flex flex-col gap-6">
+  <div>
     <DetailSection :title="$t('payment.order.detail.tab.info')" :fields="refundFields" />
     <DetailSection :title="$t('payment.order.detail.info.auditTitle')" :fields="auditFields" />
   </div>

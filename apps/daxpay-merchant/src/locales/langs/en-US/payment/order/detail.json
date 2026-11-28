@@ -10,9 +10,9 @@
   "tab": {
     "overview": "Overview",
     "order": "Order Info",
-    "goods": "Goods",
+    "goods": "Goods Details",
     "fund": "Funds & Refunds",
-    "alloc": "Split",
+    "alloc": "Allocation Records",
     "msg": "Messages & Callbacks",
     "raw": "Raw Data",
     "info": "Refund Info"
@@ -165,6 +165,8 @@
     "detailEmpty": "No allocation details"
   },
   "msg": {
+    "viewPayload": "View Payload",
+    "payloadEmpty": "No payload",
     "callbackTitle": "Channel Callbacks",
     "count": "{count} record(s)",
     "callbackSuffix": " callback",

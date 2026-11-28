@@ -10,9 +10,9 @@
   "tab": {
     "overview": "概览",
     "order": "订单信息",
-    "goods": "商品",
+    "goods": "商品明细",
     "fund": "资金与退款",
-    "alloc": "分账",
+    "alloc": "分账记录",
     "msg": "消息与回调",
     "raw": "原始数据",
     "info": "退款信息"
@@ -165,6 +165,8 @@
     "detailEmpty": "无分账明细"
   },
   "msg": {
+    "viewPayload": "查看报文",
+    "payloadEmpty": "暂无报文",
     "callbackTitle": "通道回调",
     "count": "{count} 条",
     "callbackSuffix": "回调",

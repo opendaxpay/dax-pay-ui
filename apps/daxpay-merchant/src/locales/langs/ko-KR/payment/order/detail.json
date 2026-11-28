@@ -10,9 +10,9 @@
   "tab": {
     "overview": "개요",
     "order": "주문 정보",
-    "goods": "상품",
+    "goods": "상품 내역",
     "fund": "자금 및 환불",
-    "alloc": "분할 정산",
+    "alloc": "분할 정산 기록",
     "msg": "메시지 및 콜백",
     "raw": "원본 데이터",
     "info": "환불 정보"
@@ -165,6 +165,8 @@
     "detailEmpty": "분할 정산 상세 내역이 없습니다"
   },
   "msg": {
+    "viewPayload": "페이로드 보기",
+    "payloadEmpty": "페이로드 없음",
     "callbackTitle": "채널 콜백",
     "count": "{count}건",
     "callbackSuffix": " 콜백",

@@ -8,9 +8,10 @@
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
+  import { DetailSection } from '@daxpay/ui-biz/components/order-detail';
+
   import { amountText, statusLabel } from '../detailDictionaries';
   import DetailEmpty from './DetailEmpty.vue';
-  import DetailSection from './DetailSection.vue';
 
   defineOptions({ name: 'PayFundTab' });
 
@@ -131,7 +132,7 @@
 
 <template>
   <DetailEmpty v-if="tradeMissing" :text="$t('payment.order.detail.fund.empty')" />
-  <DetailSection v-else :title="$t('payment.order.detail.fund.title')" :hint="hint">
+  <DetailSection v-else :hint="hint">
     <a-table :columns="columns" :data-source="ledgerRows" :pagination="false" size="small" table-layout="fixed">
       <template #emptyText>
         <DetailEmpty :text="$t('payment.order.detail.fund.emptyList')" />

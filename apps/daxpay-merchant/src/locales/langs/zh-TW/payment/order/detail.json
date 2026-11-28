@@ -10,9 +10,9 @@
   "tab": {
     "overview": "概覽",
     "order": "訂單資訊",
-    "goods": "商品",
+    "goods": "商品明細",
     "fund": "資金與退款",
-    "alloc": "分帳",
+    "alloc": "分帳記錄",
     "msg": "訊息與回呼",
     "raw": "原始資料",
     "info": "退款資訊"
@@ -165,6 +165,8 @@
     "detailEmpty": "無分帳明細"
   },
   "msg": {
+    "viewPayload": "檢視報文",
+    "payloadEmpty": "尚無報文",
     "callbackTitle": "通道回呼",
     "count": "{count} 條",
     "callbackSuffix": "回呼",

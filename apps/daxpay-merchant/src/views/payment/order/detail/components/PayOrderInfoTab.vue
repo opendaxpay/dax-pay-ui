@@ -5,8 +5,9 @@
 
   import { $t } from '@vben/locales';
 
+  import { DetailSection } from '@daxpay/ui-biz/components/order-detail';
+
   import { capabilityText, dateTimeText, providerText, statusText } from '../detailDictionaries';
-  import DetailSection from './DetailSection.vue';
 
   defineOptions({ name: 'PayOrderInfoTab' });
 
@@ -98,7 +99,7 @@
 </script>
 
 <template>
-  <div class="flex flex-col gap-6">
+  <div>
     <DetailSection :title="$t('payment.order.detail.order.business')" :fields="businessFields" />
     <DetailSection :title="$t('payment.order.detail.order.payParam')" :fields="payParamFields" />
     <DetailSection :title="$t('payment.order.detail.order.notify')" :fields="notifyFields" />

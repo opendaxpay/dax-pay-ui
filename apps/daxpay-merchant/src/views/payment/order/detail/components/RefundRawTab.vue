@@ -5,9 +5,10 @@
 
   import { $t } from '@vben/locales';
 
+  import { DetailSection } from '@daxpay/ui-biz/components/order-detail';
+
   import { formatJsonBody } from '../detailDictionaries';
   import DetailEmpty from './DetailEmpty.vue';
-  import DetailSection from './DetailSection.vue';
 
   defineOptions({ name: 'RefundRawTab' });
 
@@ -28,7 +29,7 @@
 </script>
 
 <template>
-  <div class="flex flex-col gap-6">
+  <div>
     <DetailSection :title="$t('payment.order.detail.raw.refundErrorTitle')">
       <a-alert v-if="detail.errorMsg" type="error" show-icon :message="detail.errorMsg" />
       <DetailEmpty v-else :text="$t('payment.order.detail.raw.noRefundError')" />

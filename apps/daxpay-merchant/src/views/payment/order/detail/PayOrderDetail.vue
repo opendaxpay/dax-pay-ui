@@ -1,5 +1,7 @@
 <script lang="ts" setup>
-  import type { LifecycleNote, PayOrderView } from './types';
+  import type { DetailStepNote } from '@daxpay/ui-biz/components/order-detail';
+
+  import type { PayOrderView } from './types';
 
   import type { GatewayOrderResult } from '#/api/payment/order/gateway-order.api';
   import type { NormalOrderResult } from '#/api/payment/order/normal-order.api';
@@ -10,6 +12,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { DetailSteps, PayDetailHeader } from '@daxpay/ui-biz/components/order-detail';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
 
   import { MchNoticeApi } from '#/api/payment/notice/mch-notice.api';
@@ -29,14 +32,13 @@
   import PayAllocTab from './components/PayAllocTab.vue';
   import PayFundTab from './components/PayFundTab.vue';
   import PayGoodsTab from './components/PayGoodsTab.vue';
-  import PayLifecycleSteps from './components/PayLifecycleSteps.vue';
   import PayMessageTab from './components/PayMessageTab.vue';
-  import PayOrderHeaderCard from './components/PayOrderHeaderCard.vue';
   import PayOrderInfoTab from './components/PayOrderInfoTab.vue';
   import PayOrderRail from './components/PayOrderRail.vue';
   import PayOverviewTab from './components/PayOverviewTab.vue';
   import PayRawTab from './components/PayRawTab.vue';
-  import { toAmount } from './detailDictionaries';
+  import { moneyText, toAmount } from './detailDictionaries';
+  import { buildPayActions, buildPayMetaItems, buildPayStatusTags, buildPaySteps } from './display';
 
   defineOptions({ name: 'PayOrderDetail' });
 
@@ -183,38 +185,41 @@
       .reduce((sum, row) => sum + (toAmount(row.amount) ?? 0), 0),
   );
 
-  // 退款笔数/分账笔数/消息条数(用于 Tab 角标文案)
+  // 退款笔数/分账笔数/消息条数(用于 Tab 角标)
   const refundCount = computed(() => view.value.refunds?.length ?? 0);
   const allocCount = computed(() => view.value.allocs?.length ?? 0);
   const messageCount = computed(() => (view.value.callbacks?.length ?? 0) + (view.value.notices?.length ?? 0));
 
-  // 可见 Tab 键集合(无权限分节时不额外隐藏, 分节自身按 permittedSections 展示)
-  const tabKeys = computed(() => ['overview', 'order', 'goods', 'fund', 'alloc', 'msg', 'raw']);
+  /** Tab 项(数量为 0 时不渲染角标) */
+  interface PayTabItem {
+    count?: number;
+    key: string;
+    label: string;
+  }
 
-  // 商品页签文案(有商品时追加件数)
-  const goodsTabText = computed(() => {
-    const count = view.value.goodsDetail?.length ?? 0;
-    return count > 0
-      ? $t('payment.order.detail.tabWithCount', { count, name: $t('payment.order.detail.tab.goods') })
-      : $t('payment.order.detail.tab.goods');
+  // 可见 Tab(按 permittedSections 裁剪: 资金/分账/消息无权限分节时不显示页签; 概览/订单信息/商品/原始数据恒显示)
+  const visibleTabs = computed<PayTabItem[]>(() => {
+    const tabs: PayTabItem[] = [
+      { key: 'overview', label: $t('payment.order.detail.tab.overview') },
+      { key: 'order', label: $t('payment.order.detail.tab.order') },
+      // 商品明细: 恒显示, 无商品时页签内给空态(说明该单未提交商品快照)
+      { count: view.value.goodsDetail?.length ?? 0, key: 'goods', label: $t('payment.order.detail.tab.goods') },
+    ];
+    if (sections.value.some((section) => ['fundFlow', 'refund', 'trade'].includes(section))) {
+      tabs.push({ count: refundCount.value, key: 'fund', label: $t('payment.order.detail.tab.fund') });
+    }
+    if (sections.value.includes('alloc')) {
+      tabs.push({ count: allocCount.value, key: 'alloc', label: $t('payment.order.detail.tab.alloc') });
+    }
+    if (sections.value.some((section) => ['abnormal', 'callback', 'notice'].includes(section))) {
+      tabs.push({ count: messageCount.value, key: 'msg', label: $t('payment.order.detail.tab.msg') });
+    }
+    tabs.push({ key: 'raw', label: $t('payment.order.detail.tab.raw') });
+    return tabs;
   });
 
-  // Tab 文案(存在关联数据时追加数量)
-  const fundTabText = computed(() =>
-    refundCount.value > 0
-      ? $t('payment.order.detail.tabWithCount', { count: refundCount.value, name: $t('payment.order.detail.tab.fund') })
-      : $t('payment.order.detail.tab.fund'),
-  );
-  const allocTabText = computed(() =>
-    allocCount.value > 0
-      ? $t('payment.order.detail.tabWithCount', { count: allocCount.value, name: $t('payment.order.detail.tab.alloc') })
-      : $t('payment.order.detail.tab.alloc'),
-  );
-  const msgTabText = computed(() =>
-    messageCount.value > 0
-      ? $t('payment.order.detail.tabWithCount', { count: messageCount.value, name: $t('payment.order.detail.tab.msg') })
-      : $t('payment.order.detail.tab.msg'),
-  );
+  // 可见 Tab 键集合
+  const tabKeys = computed(() => visibleTabs.value.map((tab) => tab.key));
 
   // 头部主操作可用性
   const isPaid = computed(() => view.value.fundStatus === 'success');
@@ -247,6 +252,25 @@
       !['cancel', 'close', 'fail', 'success'].includes(view.value.fundStatus ?? ''),
   );
   const canResendNotice = computed(() => hasPermission(PermCodes.Trade.Notice.MANAGE));
+
+  // 头部卡展示数据(状态标签/要素行/步骤条/操作矩阵, 与运营端共用展示组件契约)
+  const statusTags = computed(() => buildPayStatusTags(view.value, refundedAmount.value));
+  const metaItems = computed(() => buildPayMetaItems(view.value));
+  const paySteps = computed(() => buildPaySteps(view.value));
+  const amountText = computed(() => moneyText(view.value.amount) ?? '-');
+  const headerActions = computed(() =>
+    buildPayActions({
+      canAlloc: canAlloc.value,
+      canClose: canClose.value,
+      canFinishAlloc: canFinishAlloc.value,
+      canRefund: canRefund.value,
+      canSync: canSync.value,
+      isPaid: isPaid.value,
+      orderStatus: view.value.status,
+    }),
+  );
+  const primaryActions = computed(() => headerActions.value.primaryActions);
+  const moreActions = computed(() => headerActions.value.moreActions);
 
   // 交易操作(同步/关闭)
   const { handleSync, handleClose } = useTradeActions({
@@ -314,7 +338,7 @@
   /**
    * 步骤副行补充项点击(如退款状态, 统一切对应 Tab)
    */
-  function handleNoteSelect(note: LifecycleNote) {
+  function handleNoteSelect(note: DetailStepNote) {
     if (note.tab) {
       handleTabChange(note.tab);
     }
@@ -429,6 +453,32 @@
     handleClose({ id: view.value.id, tradeType: view.value.tradeType || orderType.value });
   }
 
+  /** 头部操作分发(主操作与「更多」菜单共用) */
+  function handleAction(key: string) {
+    switch (key) {
+      case 'alloc': {
+        openAlloc();
+        break;
+      }
+      case 'close': {
+        closeOrder();
+        break;
+      }
+      case 'finish-alloc': {
+        finishAlloc();
+        break;
+      }
+      case 'refund': {
+        openRefund();
+        break;
+      }
+      case 'sync': {
+        syncStatus();
+        break;
+      }
+    }
+  }
+
   /** 重发商户通知 */
   function resendNotice(taskId?: string) {
     if (!taskId) {
@@ -468,28 +518,24 @@
     @back="goFallback"
   />
   <div v-else class="m-3">
-    <!-- 头部卡: 返回区 / 金额 + 状态 + 主操作 / 要素行 / 生命周期步骤条 -->
-    <PayOrderHeaderCard
-      :detail="view"
-      :refunded-amount="refundedAmount"
-      :can-refund="canRefund"
-      :can-alloc="canAlloc"
-      :can-finish-alloc="canFinishAlloc"
-      :can-sync="canSync"
-      :can-close="canClose"
-      :loading="loading"
+    <PayDetailHeader
+      :amount-text="amountText"
       :back-text="$t('payment.order.detail.back')"
+      :loading="loading"
+      :meta-items="metaItems"
+      :more-actions="moreActions"
+      :page-title="$t('payment.order.detail.payPageTitle')"
+      :primary-actions="primaryActions"
+      :subject="view.title"
+      :tags="statusTags"
+      @action="handleAction"
       @back="goBack"
-      @refund="openRefund"
-      @alloc="openAlloc"
-      @finish-alloc="finishAlloc"
-      @sync="syncStatus"
-      @close="closeOrder"
     >
+      <!-- 生命周期步骤条(并入头部卡) -->
       <template #steps>
-        <PayLifecycleSteps :detail="view" @select-note="handleNoteSelect" />
+        <DetailSteps :steps="paySteps" @select-note="handleNoteSelect" />
       </template>
-    </PayOrderHeaderCard>
+    </PayDetailHeader>
 
     <!-- 左栏摘要(吸顶) + 右侧 Tab -->
     <div class="mt-4 flex flex-col gap-4 xl:flex-row">
@@ -498,29 +544,42 @@
       </div>
       <div class="min-w-0 flex-1">
         <a-card variant="borderless" class="h-full rounded-xl shadow-sm">
-          <a-tabs :active-key="activeTab" @change="handleTabChange">
-            <a-tab-pane key="overview" :tab="$t('payment.order.detail.tab.overview')">
-              <PayOverviewTab :detail="view" @view-tab="handleTabChange" @view-refund="viewRefund" />
-            </a-tab-pane>
-            <a-tab-pane key="order" :tab="$t('payment.order.detail.tab.order')">
-              <PayOrderInfoTab :detail="view" />
-            </a-tab-pane>
-            <a-tab-pane key="goods" :tab="goodsTabText">
-              <PayGoodsTab :detail="view" />
-            </a-tab-pane>
-            <a-tab-pane key="fund" :tab="fundTabText">
-              <PayFundTab :detail="view" @view-refund="viewRefund" />
-            </a-tab-pane>
-            <a-tab-pane key="alloc" :tab="allocTabText">
-              <PayAllocTab :detail="view" />
-            </a-tab-pane>
-            <a-tab-pane key="msg" :tab="msgTabText">
-              <PayMessageTab :detail="view" :can-resend-notice="canResendNotice" @resend-notice="resendNotice" />
-            </a-tab-pane>
-            <a-tab-pane key="raw" :tab="$t('payment.order.detail.tab.raw')">
-              <PayRawTab :detail="view" />
+          <a-tabs :active-key="activeTab" :animated="{ inkBar: true, tabPane: false }" @change="handleTabChange">
+            <a-tab-pane v-for="tab in visibleTabs" :key="tab.key">
+              <template #tab>
+                <span class="inline-flex items-center gap-1">
+                  {{ tab.label }}
+                  <!-- 纯条数统计用中性灰, 红色留给异常语义; 不用 a-badge: 无子元素时容器零宽, 角标绝对定位会压住标题文字 -->
+                  <span
+                    v-if="tab.count"
+                    class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#8c8c8c] px-1 text-[10px] font-normal leading-none text-white"
+                  >
+                    {{ tab.count }}
+                  </span>
+                </span>
+              </template>
             </a-tab-pane>
           </a-tabs>
+
+          <div class="pt-2">
+            <PayOverviewTab
+              v-if="activeTab === 'overview'"
+              :detail="view"
+              @view-tab="handleTabChange"
+              @view-refund="viewRefund"
+            />
+            <PayOrderInfoTab v-else-if="activeTab === 'order'" :detail="view" />
+            <PayGoodsTab v-else-if="activeTab === 'goods'" :detail="view" />
+            <PayFundTab v-else-if="activeTab === 'fund'" :detail="view" @view-refund="viewRefund" />
+            <PayAllocTab v-else-if="activeTab === 'alloc'" :detail="view" />
+            <PayMessageTab
+              v-else-if="activeTab === 'msg'"
+              :detail="view"
+              :can-resend-notice="canResendNotice"
+              @resend-notice="resendNotice"
+            />
+            <PayRawTab v-else-if="activeTab === 'raw'" :detail="view" />
+          </div>
         </a-card>
       </div>
     </div>

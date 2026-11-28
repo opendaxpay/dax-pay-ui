@@ -1,12 +1,15 @@
 <script lang="ts" setup>
+  import type { RailRow } from '@daxpay/ui-biz/components/order-detail';
+
   import type { PayOrderView } from '../types';
 
   import { computed } from 'vue';
 
   import { $t } from '@vben/locales';
 
+  import { DetailRailGroup } from '@daxpay/ui-biz/components/order-detail';
+
   import { channelText, methodText, moneyText, productText } from '../detailDictionaries';
-  import DetailRailRow from './DetailRailRow.vue';
 
   defineOptions({ name: 'PayOrderRail' });
 
@@ -40,39 +43,60 @@
     const percent = Math.min(100, (props.refundedAmount / amount) * 100).toFixed(1);
     return $t('payment.order.detail.rail.refundNote', { count, percent });
   });
+
+  // 金额构成行
+  const amountRows = computed<RailRow[]>(() => [
+    {
+      key: 'order',
+      label: $t('payment.order.detail.rail.orderAmount'),
+      mono: true,
+      value: moneyText(props.detail.amount),
+    },
+    {
+      key: 'posted',
+      label: $t('payment.order.detail.rail.postedAmount'),
+      mono: true,
+      value: moneyText(postedAmount.value),
+    },
+    {
+      key: 'refunded',
+      label: $t('payment.order.detail.rail.refunded'),
+      mono: true,
+      note: refundNote.value,
+      value: moneyText(props.refundedAmount),
+    },
+    {
+      key: 'refundable',
+      label: $t('payment.order.detail.rail.refundable'),
+      mono: true,
+      strong: true,
+      value: moneyText(props.detail.refundableBalance),
+    },
+  ]);
+
+  // 通道信息行
+  const channelRows = computed<RailRow[]>(() => [
+    { key: 'channel', label: $t('payment.order.detail.rail.channel'), value: channelText(props.detail.channel) },
+    { key: 'product', label: $t('payment.order.detail.rail.product'), value: productText(props.detail.product) },
+    { key: 'method', label: $t('payment.order.detail.rail.method'), value: methodText(props.detail.method) },
+    {
+      key: 'channelMchNo',
+      label: $t('payment.order.detail.rail.channelMchNo'),
+      mono: true,
+      value: props.detail.channelMchNo || undefined,
+    },
+    {
+      key: 'outOrderNo',
+      label: $t('payment.order.detail.rail.outOrderNo'),
+      mono: true,
+      value: props.detail.outOrderNo || undefined,
+    },
+  ]);
 </script>
 
 <template>
   <a-card variant="borderless" class="rounded-xl shadow-sm">
-    <div class="pb-3.5">
-      <div class="mb-2 text-sm font-semibold leading-5">{{ $t('payment.order.detail.rail.amountTitle') }}</div>
-      <DetailRailRow :label="$t('payment.order.detail.rail.orderAmount')" :value="moneyText(detail.amount)" mono />
-      <DetailRailRow :label="$t('payment.order.detail.rail.postedAmount')" :value="moneyText(postedAmount)" mono />
-      <DetailRailRow
-        :label="$t('payment.order.detail.rail.refunded')"
-        :value="moneyText(refundedAmount)"
-        :note="refundNote"
-        mono
-      />
-      <DetailRailRow
-        :label="$t('payment.order.detail.rail.refundable')"
-        :value="moneyText(detail.refundableBalance)"
-        mono
-        strong
-      />
-    </div>
-
-    <div class="border-t border-gray-100 pt-3.5 dark:border-gray-500/30">
-      <div class="mb-2 text-sm font-semibold leading-5">{{ $t('payment.order.detail.rail.channelTitle') }}</div>
-      <DetailRailRow :label="$t('payment.order.detail.rail.channel')" :value="channelText(detail.channel)" />
-      <DetailRailRow :label="$t('payment.order.detail.rail.product')" :value="productText(detail.product)" />
-      <DetailRailRow :label="$t('payment.order.detail.rail.method')" :value="methodText(detail.method)" />
-      <DetailRailRow
-        :label="$t('payment.order.detail.rail.channelMchNo')"
-        :value="detail.channelMchNo || undefined"
-        mono
-      />
-      <DetailRailRow :label="$t('payment.order.detail.rail.outOrderNo')" :value="detail.outOrderNo || undefined" mono />
-    </div>
+    <DetailRailGroup :title="$t('payment.order.detail.rail.amountTitle')" :rows="amountRows" />
+    <DetailRailGroup :title="$t('payment.order.detail.rail.channelTitle')" :rows="channelRows" />
   </a-card>
 </template>

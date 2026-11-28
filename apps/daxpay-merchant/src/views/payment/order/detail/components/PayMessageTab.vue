@@ -1,14 +1,15 @@
 <script lang="ts" setup>
   import type { PayOrderView } from '../types';
 
-  import { computed } from 'vue';
+  import { computed, ref } from 'vue';
 
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
-  import { amountText, statusLabel } from '../detailDictionaries';
+  import { DetailSection } from '@daxpay/ui-biz/components/order-detail';
+
+  import { amountText, formatJsonBody, statusLabel } from '../detailDictionaries';
   import DetailEmpty from './DetailEmpty.vue';
-  import DetailSection from './DetailSection.vue';
 
   defineOptions({ name: 'PayMessageTab' });
 
@@ -35,15 +36,34 @@
   const noticeHint = computed(() => $t('payment.order.detail.msg.count', { count: notices.value.length }));
   const abnormalHint = computed(() => $t('payment.order.detail.msg.count', { count: abnormalOrders.value.length }));
 
+  // 报文查看(通道回调 / 商户通知共用)
+  const payloadVisible = ref(false);
+  const payloadTitle = ref('');
+  const payloadText = ref('');
+
   // 通道回调类型(支付/退款/转账/分账)
   function callbackTypeLabel(type?: string): string {
     const text = statusLabel('payment.order.detail.msg.callbackType.', type);
     return `${text}${$t('payment.order.detail.msg.callbackSuffix')}`;
   }
+
+  /** 查看通道回调报文 */
+  function openCallbackPayload(notifyInfo?: string, errorMsg?: string) {
+    payloadTitle.value = $t('payment.order.detail.msg.callbackTitle');
+    payloadText.value = formatJsonBody(notifyInfo) || errorMsg || $t('payment.order.detail.msg.payloadEmpty');
+    payloadVisible.value = true;
+  }
+
+  /** 查看商户通知报文(任务内容为注册时冻结的 JSON 快照, 直接展示) */
+  function openNoticePayload(content?: string) {
+    payloadTitle.value = $t('payment.order.detail.msg.noticeTitle');
+    payloadText.value = formatJsonBody(content) || $t('payment.order.detail.msg.payloadEmpty');
+    payloadVisible.value = true;
+  }
 </script>
 
 <template>
-  <div class="flex flex-col gap-6">
+  <div>
     <DetailSection
       v-if="hasSection('callback')"
       :title="$t('payment.order.detail.msg.callbackTitle')"
@@ -57,7 +77,8 @@
               <th class="py-2 pr-4 font-medium">{{ $t('payment.order.detail.msg.colHandleStatus') }}</th>
               <th class="py-2 pr-4 font-medium">{{ $t('payment.order.detail.msg.colOutTradeNo') }}</th>
               <th class="py-2 pr-4 font-medium">{{ $t('payment.order.detail.msg.colReceiveTime') }}</th>
-              <th class="py-2 font-medium">{{ $t('payment.order.detail.msg.colErrorMsg') }}</th>
+              <th class="py-2 pr-4 font-medium">{{ $t('payment.order.detail.msg.colErrorMsg') }}</th>
+              <th class="py-2 font-medium">{{ $t('payment.order.detail.msg.noticeColAction') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -74,7 +95,17 @@
               </td>
               <td class="py-2 pr-4 font-mono text-xs">{{ callback.outTradeNo || '-' }}</td>
               <td class="py-2 pr-4 tabular-nums">{{ formatDateTime(callback.createTime) || '-' }}</td>
-              <td class="py-2 break-all">{{ callback.errorMsg || '-' }}</td>
+              <td class="py-2 pr-4 break-all">{{ callback.errorMsg || '-' }}</td>
+              <td class="py-2">
+                <a-button
+                  type="link"
+                  size="small"
+                  class="px-0!"
+                  @click="openCallbackPayload(callback.notifyInfo, callback.errorMsg)"
+                >
+                  {{ $t('payment.order.detail.msg.viewPayload') }}
+                </a-button>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -111,16 +142,23 @@
               </td>
               <td class="py-2 pr-4 tabular-nums">{{ formatDateTime(task.latestTime ?? task.createTime) || '-' }}</td>
               <td class="py-2">
-                <a-button
-                  v-if="canResendNotice && !task.success"
-                  type="link"
-                  size="small"
-                  class="px-0!"
-                  @click="emit('resendNotice', task.id ?? undefined)"
-                >
-                  {{ $t('payment.order.detail.msg.resend') }}
-                </a-button>
-                <span v-else>-</span>
+                <a-space :size="2">
+                  <template #separator>
+                    <a-divider type="vertical" />
+                  </template>
+                  <a-button type="link" size="small" class="px-0!" @click="openNoticePayload(task.content)">
+                    {{ $t('payment.order.detail.msg.viewPayload') }}
+                  </a-button>
+                  <a-button
+                    v-if="canResendNotice && !task.success"
+                    type="link"
+                    size="small"
+                    class="px-0!"
+                    @click="emit('resendNotice', task.id ?? undefined)"
+                  >
+                    {{ $t('payment.order.detail.msg.resend') }}
+                  </a-button>
+                </a-space>
               </td>
             </tr>
           </tbody>
@@ -166,5 +204,12 @@
       </div>
       <DetailEmpty v-else :text="$t('payment.order.detail.msg.abnormalEmpty')" />
     </DetailSection>
+
+    <!-- 报文查看(通道回调 / 商户通知共用) -->
+    <a-modal v-model:open="payloadVisible" :title="payloadTitle" :width="720" :footer="null">
+      <pre class="max-h-[60vh] overflow-auto whitespace-pre-wrap break-all rounded-md bg-muted p-3 text-xs">{{
+        payloadText
+      }}</pre>
+    </a-modal>
   </div>
 </template>

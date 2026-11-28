@@ -10,9 +10,9 @@
   "tab": {
     "overview": "概要",
     "order": "注文情報",
-    "goods": "商品",
+    "goods": "商品明細",
     "fund": "資金と返金",
-    "alloc": "精算",
+    "alloc": "精算記録",
     "msg": "メッセージとコールバック",
     "raw": "生データ",
     "info": "返金情報"
@@ -165,6 +165,8 @@
     "detailEmpty": "精算明細はありません"
   },
   "msg": {
+    "viewPayload": "ペイロードを表示",
+    "payloadEmpty": "ペイロードがありません",
     "callbackTitle": "チャネルコールバック",
     "count": "{count} 件",
     "callbackSuffix": "コールバック",
