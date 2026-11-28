@@ -160,7 +160,8 @@
     "colAmount": "분할 정산 금액(위안)",
     "noPermission": "분할 정산 조회 권한이 없습니다",
     "emptyUnsupported": "현재 결제 상품은 분할 정산을 지원하지 않습니다",
-    "emptyNone": "분할 정산이 시작되지 않았습니다"
+    "emptyNone": "분할 정산이 시작되지 않았습니다",
+    "detailEmpty": "분할 정산 상세 내역이 없습니다"
   },
   "msg": {
     "callbackTitle": "채널 콜백",

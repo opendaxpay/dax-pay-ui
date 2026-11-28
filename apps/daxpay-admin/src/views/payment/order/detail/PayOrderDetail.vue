@@ -11,6 +11,7 @@
   import { useClipboard } from '@vueuse/core';
 
   import { MchNoticeApi } from '#/api/payment/notice/mch-notice.api';
+  import { AllocOrderApi, genFinishBizAllocNo } from '#/api/payment/order/alloc-order.api';
   import { OrderCloseApi } from '#/api/payment/order/close.api';
   import { PayTradeApi } from '#/api/payment/order/pay-trade.api';
   import RouteQueryMissingState from '#/components/route/RouteQueryMissingState.vue';
@@ -188,6 +189,33 @@
   }
 
   /**
+   * 完结分账(多次分账收尾: 解冻剩余冻结资金给商户, 完结后不可再分账)
+   */
+  function handleFinishAlloc() {
+    const currentTrade = trade.value;
+    if (!currentTrade?.tradeNo) {
+      message.warning($t('payment.order.detail.msg.missingTrade'));
+      return;
+    }
+    confirm({
+      title: $t('payment.order.alloc.finish.confirmTitle'),
+      content: $t('payment.order.alloc.finish.confirmContent'),
+      onOk() {
+        return AllocOrderApi.finish({
+          mchNo: currentTrade.mchNo,
+          bizAllocNo: genFinishBizAllocNo(),
+          tradeNo: currentTrade.tradeNo,
+          bizOrderNo: currentTrade.bizOrderNo,
+          description: $t('payment.order.alloc.finish.description'),
+        }).then(() => {
+          message.success($t('payment.order.alloc.finish.success'));
+          loadDetail();
+        });
+      },
+    });
+  }
+
+  /**
    * 复制资金交易号
    */
   function copyTradeNo() {
@@ -214,6 +242,10 @@
       }
       case 'copy-trade-no': {
         copyTradeNo();
+        break;
+      }
+      case 'finish-alloc': {
+        handleFinishAlloc();
         break;
       }
       case 'refund': {

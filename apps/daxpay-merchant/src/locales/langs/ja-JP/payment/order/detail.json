@@ -160,7 +160,8 @@
     "colAmount": "精算金額(元)",
     "noPermission": "精算の閲覧権限がありません",
     "emptyUnsupported": "この支払いプロダクトは精算に対応していません",
-    "emptyNone": "精算は開始されていません"
+    "emptyNone": "精算は開始されていません",
+    "detailEmpty": "精算明細はありません"
   },
   "msg": {
     "callbackTitle": "チャネルコールバック",

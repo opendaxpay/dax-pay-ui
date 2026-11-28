@@ -5,6 +5,8 @@
 
   import { $t } from '@vben/locales';
 
+  import { formatRatioPercent } from '@daxpay/ui-biz/utils/alloc-ratio';
+
   import { allocStatusColorMap, allocStatusText, formatMoney, formatTime, lookupLabel } from '../../constants';
   import DetailEmpty from '../DetailEmpty.vue';
   import DetailSection from '../DetailSection.vue';
@@ -24,6 +26,9 @@
     allocStatus?: string;
   }>();
 
+  /** 是否存在按组分账记录(有 groupId 才展示分账组列) */
+  const hasAllocGroup = computed(() => props.allocs.some((alloc) => !!alloc.groupId));
+
   /** 分账记录表格列 */
   const allocColumns = computed(() => [
     { dataIndex: 'allocNo', key: 'allocNo', title: $t('payment.order.field.allocNo'), width: 210 },
@@ -36,6 +41,10 @@
       width: 130,
     },
     { dataIndex: 'status', key: 'status', title: $t('payment.order.detail.column.status'), width: 130 },
+    // 按组分账时后端记录分账组ID, 手填接收方的分账单无此值
+    ...(hasAllocGroup.value
+      ? [{ dataIndex: 'groupId', key: 'groupId', title: $t('payment.order.alloc.groupIdLabel'), width: 130 }]
+      : []),
     { key: 'finishTime', title: $t('payment.order.detail.column.finishTime'), width: 170 },
   ]);
 
@@ -61,6 +70,8 @@
       title: $t('payment.order.detail.column.amount'),
       width: 120,
     },
+    // 分账比例(万分比转百分比): 按组分账的明细记录成员比例快照, 手填金额的明细为空
+    { dataIndex: 'ratio', key: 'ratio', title: $t('payment.order.alloc.ratioLabel'), width: 100 },
     { dataIndex: 'result', key: 'result', title: $t('payment.order.alloc.detailResultLabel'), width: 100 },
     { key: 'finishTime', title: $t('payment.order.detail.column.finishTime'), width: 170 },
   ]);
@@ -149,6 +160,9 @@
               {{ allocStatusText((record as AllocOrderResult).status) }}
             </a-tag>
           </template>
+          <template v-else-if="column.key === 'groupId'">
+            <span class="font-mono text-xs">{{ (record as AllocOrderResult).groupId || '-' }}</span>
+          </template>
           <template v-else-if="column.key === 'finishTime'">
             <span class="font-mono text-xs">{{ formatTime((record as AllocOrderResult).finishTime) }}</span>
           </template>
@@ -175,6 +189,9 @@
           </template>
           <template v-else-if="column.key === 'amount'">
             <span class="font-mono">{{ formatMoney((record as AllocDetailResult).amount) }}</span>
+          </template>
+          <template v-else-if="column.key === 'ratio'">
+            {{ formatRatioPercent((record as AllocDetailResult).ratio) }}
           </template>
           <template v-else-if="column.key === 'result'">
             {{ detailResultText((record as AllocDetailResult).result) }}

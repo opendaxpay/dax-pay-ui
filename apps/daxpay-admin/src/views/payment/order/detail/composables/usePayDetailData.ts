@@ -154,6 +154,13 @@ export function usePayDetailData() {
   const canAlloc = computed(
     () => hasPermission(PermCodes.Trade.Alloc.MANAGE) && isPaid.value && trade.value?.allocStatus === 'none',
   );
+  /** 完结分账(分账权限 + 资金成功 + 待分账 none 或已分账未完结 allocated) */
+  const canFinishAlloc = computed(
+    () =>
+      hasPermission(PermCodes.Trade.Alloc.MANAGE) &&
+      isPaid.value &&
+      ['allocated', 'none'].includes(trade.value?.allocStatus ?? ''),
+  );
   /** 关闭订单(订单管理权限 + 待支付/支付中) */
   const canClose = computed(
     () => hasPermission(PermCodes.Trade.Order.MANAGE) && ['paying', 'wait_pay'].includes(orderStatus.value ?? ''),
@@ -197,6 +204,10 @@ export function usePayDetailData() {
     const actions: HeaderAction[] = [];
     if (canSync.value && !primaryKeys.has('sync')) {
       actions.push({ key: 'sync', label: $t('payment.order.action.sync') });
+    }
+    // 完结分账: 待分账/已分账未完结时的收尾入口(解冻剩余冻结资金)
+    if (canFinishAlloc.value && !primaryKeys.has('finish-alloc')) {
+      actions.push({ key: 'finish-alloc', label: $t('payment.order.alloc.finish.action') });
     }
     actions.push({
       disabled: !tradeNo.value,
@@ -371,6 +382,7 @@ export function usePayDetailData() {
     bizOrderNo,
     callbacks,
     canAlloc,
+    canFinishAlloc,
     canRefund,
     canResendNotice,
     fundFlows,

@@ -93,6 +93,8 @@
   "cardCapabilityBinding": "Payment App Setup",
   "cardTransferScene": "Transfer Scene Management",
   "cardTransferSceneDesc": "Manage Alipay transfer scenes (required for new merchants from 2026)",
+  "cardAllocGroup": "Allocation Group",
+  "cardAllocGroupDesc": "Maintain allocation groups that split funds by ratio",
   "transferSceneManage": "Transfer Scene Management",
   "transferSceneName": "Transfer Scene Name",
   "transferSceneSetDefaultConfirm": "Set this scene as default? The default scene will be used when no scene is specified",

@@ -1,16 +1,18 @@
 <script lang="ts" setup>
+  import type { AllocGroupMemberResult } from '@daxpay/ui-biz/components/alloc-group-manage';
+  import type { AllocGroupOptionItem } from '@daxpay/ui-biz/components/alloc-group-select';
+  import type { AllocReceiverOptionItem } from '@daxpay/ui-biz/components/alloc-receiver-select';
+
   import { computed, ref } from 'vue';
 
   import { $t } from '@vben/locales';
 
-  import {
-    AlipayDirectAllocReceiverApi,
-    AlipayIsvAllocReceiverApi,
-    type AllocReceiverResult,
-    DouyinDirectAllocReceiverApi,
-    WechatDirectAllocReceiverApi,
-    WechatIsvAllocReceiverApi,
-  } from '#/api/payment/global/alloc-receiver/alloc-receiver.api';
+  import { AllocGroupSelect } from '@daxpay/ui-biz/components/alloc-group-select';
+  import { AllocReceiverSelect } from '@daxpay/ui-biz/components/alloc-receiver-select';
+  import { calcAllocAmount, formatRatioPercent } from '@daxpay/ui-biz/utils/alloc-ratio';
+
+  import { AllocGroupApi, loadAllocGroupOptions } from '#/api/payment/global/alloc-group/alloc-group.api';
+  import { loadAllocReceiverOptions } from '#/api/payment/global/alloc-receiver/alloc-receiver-options.api';
   import { AllocOrderApi, type AllocParam, type AllocReceiverParam } from '#/api/payment/order/alloc-order.api';
   import { useMessage } from '#/hooks/useMessage';
   import { yuanToFen } from '#/utils/pay-amount';
@@ -20,12 +22,14 @@
   /**
    * 发起分账抽屉
    *
-   * 由 PayTradeList 通过 ref.open(row) 调用, 经 fetchDetail 获取 tradeNo/amount/channel,
-   * 内部封装分账接收方动态表单 + 校验 + 二次确认 + AllocOrderApi.create 调用。
-   * 表单金额以元采集, 提交时前端换算为分(后端契约金额单位为分); 商户号由登录上下文强制, 无需前端传递。
+   * 由列表页/详情页通过 ref.open(row) 调用, 经 fetchDetail 获取 tradeNo/amount/channel/product/channelMchNo,
+   * 内部封装分账方式切换 + 校验 + 二次确认 + AllocOrderApi.create 调用。
+   * 三条接收方录入路径: 手填账号 / 选择已报备接收方(选中后锁定类型与账号) / 按分账组(只传组号, 金额由后端按比例拆分);
+   * 单次分账发起即完结(finishMode=auto), 剩余冻结资金解冻。金额以元采集, 提交时换算为分。
+   * 商户号由登录上下文强制, 无需前端传递。
    */
   const props = defineProps<{
-    /** 获取含 tradeNo/amount/channel 的订单详情 */
+    /** 获取含 tradeNo/amount/channel/product/channelMchNo 的订单详情 */
     fetchDetail: (id: string) => Promise<AllocOrderInfo>;
   }>();
 
@@ -33,39 +37,56 @@
 
   const { confirm, message } = useMessage();
 
-  // 通道 → 支持的分账接收方类型(按通道过滤下拉)
-  const CHANNEL_RECEIVER_TYPES: Record<string, string[]> = {
-    wechat: ['MERCHANT_ID', 'PERSONAL_OPENID'],
+  // 单次分账接收方上限(与后端 @Size(max=50) 及通道侧单次分账上限对齐)
+  const MAX_RECEIVERS = 50;
+
+  // 支持分账的支付产品(服务商产品与其余通道不支持, 后端同时拦截)
+  const ALLOC_SUPPORTED_PRODUCTS = new Set(['alipay', 'douyin_pay', 'mock_isv', 'mock_pay', 'wechat_pay']);
+
+  // 支付产品 → 支持的分账接收方类型(按产品过滤下拉, 产品缺失时按通道兜底)
+  const PRODUCT_RECEIVER_TYPES: Record<string, string[]> = {
     alipay: ['USER_ID', 'LOGIN_NAME'],
-    douyin: ['MERCHANT_ID', 'PERSONAL_OPENID'],
+    douyin_pay: ['MERCHANT_ID', 'PERSONAL_OPENID'],
+    mock_isv: ['MERCHANT_ID', 'USER_ID'],
+    mock_pay: ['MERCHANT_ID', 'USER_ID'],
+    wechat_pay: ['MERCHANT_ID', 'PERSONAL_OPENID'],
   };
 
-  // 支付产品 → 分账接收方档案 API(直连/服务商档案分表维护, 按交易产品精确取用)
-  const PRODUCT_RECEIVER_APIS: Record<string, typeof WechatDirectAllocReceiverApi> = {
-    wechat_pay: WechatDirectAllocReceiverApi,
-    wechat_isv: WechatIsvAllocReceiverApi,
-    alipay: AlipayDirectAllocReceiverApi,
-    alipay_isv: AlipayIsvAllocReceiverApi,
-    douyin_pay: DouyinDirectAllocReceiverApi,
+  // 通道 → 支持的分账接收方类型(产品字段缺失时的兜底)
+  const CHANNEL_RECEIVER_TYPES: Record<string, string[]> = {
+    alipay: ['USER_ID', 'LOGIN_NAME'],
+    douyin: ['MERCHANT_ID', 'PERSONAL_OPENID'],
+    wechat: ['MERCHANT_ID', 'PERSONAL_OPENID'],
   };
 
   // 接收方编辑态(金额以元存储, 提交时转分)
   interface AllocReceiverForm {
-    receiverType: string;
-    receiverAccount: string;
-    receiverName: string;
+    /** 分账金额(元) */
     amount?: number;
+    /** 是否来自已报备接收方(类型与账号锁定) */
+    reported: boolean;
+    /** 接收方账号 */
+    receiverAccount: string;
+    /** 已选报备接收方主键(空=手输账号) */
+    receiverId?: string;
+    /** 接收方姓名 */
+    receiverName: string;
+    /** 接收方类型 */
+    receiverType: string;
   }
 
   // 订单信息(只读, open 时回填)
   interface AllocOrderInfo {
-    tradeNo?: string;
+    /** 可分金额(分, 即该笔资金可拆分的基数) */
     amount?: number;
+    /** 支付通道 */
     channel?: string;
-    /** 支付产品(定位接收方档案所属通道: 直连/服务商) */
-    product?: string;
-    /** 通道商户号(接收方档案按通道商户归属) */
+    /** 通道商户号(接收方档案与分账组按通道商户归属) */
     channelMchNo?: string;
+    /** 支付产品(判断是否支持分账并分派接收方端点) */
+    product?: string;
+    /** 原支付资金交易号 */
+    tradeNo?: string;
   }
 
   const visible = ref(false);
@@ -74,6 +95,16 @@
 
   const orderInfo = ref<AllocOrderInfo>({});
 
+  // 分账方式: 按接收方金额(逐个填金额) / 按分账组(组内比例由后端拆分)
+  const allocMode = ref<'group' | 'receivers'>('receivers');
+  // 已选分账组号(下拉绑定值, 按组方式提交, 与 receivers 二选一)
+  const selectedGroupNo = ref<string>();
+  // 已选分账组(取名称用于确认文案)
+  const selectedGroup = ref<AllocGroupOptionItem>();
+  // 已选分账组成员(只读预览; 金额为前端按比例估算, 实际由后端计算)
+  const groupMembers = ref<AllocGroupMemberResult[]>([]);
+  const groupLoading = ref(false);
+
   const formData = ref<{
     bizAllocNo: string;
     description: string;
@@ -81,92 +112,26 @@
     title: string;
   }>({
     bizAllocNo: '',
-    title: '',
     description: '',
     receivers: [],
+    title: '',
   });
 
-  // 当前订单可用的接收方类型(按 channel 过滤)
+  // 当前订单可用的接收方类型(按产品过滤, 产品缺失时按通道兜底)
   const receiverTypeOptions = computed(() => {
-    const types = CHANNEL_RECEIVER_TYPES[orderInfo.value.channel ?? ''] ?? [];
-    return types.map((v) => ({ value: v, label: $t(`payment.order.receiverType.${v}`) }));
+    const types =
+      PRODUCT_RECEIVER_TYPES[orderInfo.value.product ?? ''] ??
+      CHANNEL_RECEIVER_TYPES[orderInfo.value.channel ?? ''] ??
+      [];
+    return types.map((v) => ({ label: $t(`payment.order.receiverType.${v}`), value: v }));
   });
 
-  // 已绑定接收方快捷选项(加载失败/无权限时保持空, 不展示快捷选择)
-  const boundReceiverOptions = ref<{ label: string; receiver: AllocReceiverResult; value: string }[]>([]);
-
-  // 快捷选择当前值(选中填入后立即置空, 仅作动作触发器)
-  const selectedBoundReceiver = ref<string | undefined>();
-
-  /**
-   * 加载该笔交易所属通道商户下已绑定的接收方档案(供快捷填入, 规避手抄账号出错)
-   * 档案接口挂通道商户菜单权限, 无权限时静默降级为手工填写
-   */
-  async function loadBoundReceivers() {
-    boundReceiverOptions.value = [];
-    const api = PRODUCT_RECEIVER_APIS[orderInfo.value.product ?? ''];
-    if (!api || !orderInfo.value.channelMchNo) {
-      return;
-    }
-    try {
-      const { data } = await api.page({
-        current: 1,
-        size: 200,
-        channelMchNo: orderInfo.value.channelMchNo,
-        // 仅通道侧绑定成功的档案可用于分账
-        status: 'bound',
-      });
-      boundReceiverOptions.value = (data?.records ?? [])
-        .filter((receiver) => !!receiver.id)
-        .map((receiver) => ({
-          value: String(receiver.id),
-          label: `${receiver.alias || receiver.receiverName || receiver.receiverAccount} · ${$t(`payment.order.receiverType.${receiver.receiverType}`)}`,
-          receiver,
-        }));
-    } catch {
-      // 无权限或档案接口不可用时保持手工填写
-      boundReceiverOptions.value = [];
-    }
-  }
-
-  /**
-   * 快捷填入选中接收方: 优先填入首个空白行, 无空白行则追加; 同类型同账号已存在时仅提示
-   */
-  function applyBoundReceiver(value: unknown) {
-    selectedBoundReceiver.value = undefined;
-    const option = boundReceiverOptions.value.find((item) => item.value === String(value));
-    if (!option) {
-      return;
-    }
-    const { receiver } = option;
-    const account = (receiver.receiverAccount ?? '').trim();
-    const duplicated = formData.value.receivers.some(
-      (item) => item.receiverType === receiver.receiverType && item.receiverAccount.trim() === account,
-    );
-    if (duplicated) {
-      message.info($t('payment.order.action.allocReceiverDuplicated'));
-      return;
-    }
-    const row: AllocReceiverForm = {
-      receiverType: receiver.receiverType ?? '',
-      receiverAccount: account,
-      receiverName: receiver.receiverName ?? '',
-      amount: undefined,
-    };
-    const emptyIndex = formData.value.receivers.findIndex((item) => !item.receiverType && !item.receiverAccount.trim());
-    if (emptyIndex === -1) {
-      formData.value.receivers.push(row);
-    } else {
-      formData.value.receivers[emptyIndex] = row;
-    }
-  }
-
-  // 接收方账号输入提示 key(按类型动态, 类型本身已含通道语义: MERCHANT_ID/PERSONAL_OPENID=微信抖音, USER_ID/LOGIN_NAME=支付宝)
+  // 接收方账号输入提示 key(按类型动态, 类型本身已含通道语义)
   const ACCOUNT_PLACEHOLDER_KEYS: Record<string, string> = {
+    LOGIN_NAME: 'payment.order.action.allocAccountPlaceholderLoginName',
     MERCHANT_ID: 'payment.order.action.allocAccountPlaceholderMerchantId',
     PERSONAL_OPENID: 'payment.order.action.allocAccountPlaceholderPersonalOpenid',
     USER_ID: 'payment.order.action.allocAccountPlaceholderUserId',
-    LOGIN_NAME: 'payment.order.action.allocAccountPlaceholderLoginName',
   };
 
   /**
@@ -184,14 +149,36 @@
     return type === 'PERSONAL_OPENID';
   }
 
-  // 订单金额(元)
+  /**
+   * 接收方类型展示名(按组预览与接收方明细同口径)
+   */
+  function receiverTypeText(type?: string): string {
+    return type ? $t(`payment.order.receiverType.${type}`) : '-';
+  }
+
+  // 可分金额(元, 单次分账即该笔资金可拆分的基数)
   const orderAmountYuan = computed(() => (orderInfo.value.amount ?? 0) / 100);
 
   // 接收方合计金额(元)
   const totalYuan = computed(() => formData.value.receivers.reduce((sum, r) => sum + (r.amount ?? 0), 0));
 
-  // 合计是否超出订单金额
+  // 合计是否超出可分金额
   const totalExceed = computed(() => totalYuan.value > orderAmountYuan.value);
+
+  // 该支付产品是否支持分账(产品缺失时不拦截, 由后端兜底)
+  const unsupportedProduct = computed(
+    () => !!orderInfo.value.product && !ALLOC_SUPPORTED_PRODUCTS.has(orderInfo.value.product),
+  );
+
+  // 接收方已达上限
+  const receiverLimitReached = computed(() => formData.value.receivers.length >= MAX_RECEIVERS);
+
+  // 按分账组发起时的预计分账合计(元): 各成员 floor(可分金额 × 比例/10000) 之和, 尾差留存商户
+  const groupTotalYuan = computed(
+    () =>
+      groupMembers.value.reduce((sum, member) => sum + calcAllocAmount(orderInfo.value.amount ?? 0, member.ratio), 0) /
+      100,
+  );
 
   /**
    * 生成默认商户分账单号(幂等键, 同一商户不可重复)
@@ -203,7 +190,21 @@
   }
 
   /**
-   * 打开抽屉(先查详情拿 tradeNo/amount/channel)
+   * 新建一行空接收方
+   */
+  function createReceiver(): AllocReceiverForm {
+    return {
+      amount: undefined,
+      receiverAccount: '',
+      receiverId: undefined,
+      receiverName: '',
+      receiverType: '',
+      reported: false,
+    };
+  }
+
+  /**
+   * 打开抽屉(先查详情拿 tradeNo/amount/channel/product/channelMchNo)
    */
   async function open(row: { id?: string }) {
     visible.value = true;
@@ -211,30 +212,55 @@
     try {
       const detail = await props.fetchDetail(row.id!);
       orderInfo.value = detail;
+      // 每次打开回到默认的「按接收方金额」方式, 清掉上次的分账组选择
+      allocMode.value = 'receivers';
+      selectedGroupNo.value = undefined;
+      selectedGroup.value = undefined;
+      groupMembers.value = [];
       formData.value = {
         bizAllocNo: genBizAllocNo(),
-        title: '',
         description: '',
         // 默认预置一行空接收方
-        receivers: [{ receiverType: '', receiverAccount: '', receiverName: '', amount: undefined }],
+        receivers: [createReceiver()],
+        title: '',
       };
-      // 异步加载已绑定接收方档案(不阻塞表单)
-      loadBoundReceivers();
     } finally {
       fetching.value = false;
     }
   }
 
   /**
-   * 添加接收方行
+   * 选择分账组: 读取组成员做比例与预计金额预览(实际金额由后端按比例计算)
+   */
+  function handleGroupChange(item?: AllocGroupOptionItem) {
+    selectedGroup.value = item;
+    selectedGroupNo.value = item?.groupNo;
+    groupMembers.value = [];
+    if (!item?.groupNo) {
+      return;
+    }
+    groupLoading.value = true;
+    AllocGroupApi.memberList(item.groupNo)
+      .then((res) => {
+        groupMembers.value = res.data ?? [];
+      })
+      .catch(() => {
+        groupMembers.value = [];
+      })
+      .finally(() => {
+        groupLoading.value = false;
+      });
+  }
+
+  /**
+   * 添加接收方行(单次上限 50 个)
    */
   function addReceiver() {
-    formData.value.receivers.push({
-      receiverType: '',
-      receiverAccount: '',
-      receiverName: '',
-      amount: undefined,
-    });
+    if (receiverLimitReached.value) {
+      message.warning($t('payment.order.alloc.maxReceivers', { max: MAX_RECEIVERS }));
+      return;
+    }
+    formData.value.receivers.push(createReceiver());
   }
 
   /**
@@ -244,6 +270,25 @@
     if (formData.value.receivers.length > 1) {
       formData.value.receivers.splice(index, 1);
     }
+  }
+
+  /**
+   * 选择已报备接收方: 回填类型/账号/姓名并锁定类型, 清空时恢复手输
+   */
+  function handleReceiverPick(receiver: AllocReceiverForm, item?: AllocReceiverOptionItem) {
+    if (!item) {
+      receiver.receiverId = undefined;
+      receiver.reported = false;
+      receiver.receiverType = '';
+      receiver.receiverAccount = '';
+      receiver.receiverName = '';
+      return;
+    }
+    receiver.receiverId = item.id;
+    receiver.receiverType = item.receiverType ?? '';
+    receiver.receiverAccount = item.receiverAccount ?? '';
+    receiver.receiverName = item.receiverName ?? '';
+    receiver.reported = true;
   }
 
   /**
@@ -257,8 +302,15 @@
     if (!formData.value.title.trim()) {
       return $t('payment.order.action.allocValidateTitle');
     }
+    // 按分账组: 只校验是否选组, 成员条数与金额由后端按组内比例计算
+    if (allocMode.value === 'group') {
+      return selectedGroupNo.value ? null : $t('payment.order.alloc.groupRequired');
+    }
     if (formData.value.receivers.length === 0) {
       return $t('payment.order.action.allocReceiverRequired');
+    }
+    if (formData.value.receivers.length > MAX_RECEIVERS) {
+      return $t('payment.order.alloc.maxReceivers', { max: MAX_RECEIVERS });
     }
     for (const r of formData.value.receivers) {
       if (!r.receiverType) {
@@ -283,28 +335,37 @@
 
   /**
    * 提交发起分账(校验 → 二次确认 → 调用 API)
-   * 表单金额以元采集, 提交时前端换算为分(后端契约金额单位为分)
+   * 表单金额以元采集, 提交时前端换算为分; finishMode 固定 auto(单次分账发起即完结)
    */
   function submit() {
+    if (unsupportedProduct.value) {
+      message.warning($t('payment.order.alloc.unsupportedProduct'));
+      return;
+    }
     const error = validateForm();
     if (error) {
       message.warning(error);
       return;
     }
+    // 按分账组: 只提交组号, 条数与金额由后端按组内比例计算
+    if (allocMode.value === 'group') {
+      submitByGroup(selectedGroupNo.value!);
+      return;
+    }
     const param: AllocParam = {
       bizAllocNo: formData.value.bizAllocNo.trim(),
-      tradeNo: orderInfo.value.tradeNo,
-      title: formData.value.title.trim(),
       description: formData.value.description.trim() || undefined,
+      finishMode: 'auto',
       receivers: formData.value.receivers.map<AllocReceiverParam>((r) => ({
-        receiverType: r.receiverType,
+        amount: yuanToFen(r.amount) ?? 0,
         receiverAccount: r.receiverAccount.trim(),
         receiverName: r.receiverName.trim() || undefined,
-        amount: yuanToFen(r.amount) ?? 0,
+        receiverType: r.receiverType,
       })),
+      title: formData.value.title.trim(),
+      tradeNo: orderInfo.value.tradeNo,
     };
     confirm({
-      title: $t('payment.order.action.allocConfirmTitle'),
       content: $t('payment.order.action.allocConfirmContent', {
         amount: totalYuan.value.toFixed(2),
       }),
@@ -320,15 +381,50 @@
             loading.value = false;
           });
       },
+      title: $t('payment.order.action.allocConfirmTitle'),
+    });
+  }
+
+  /**
+   * 按分账组发起(只传组号与公共字段, 不传 receivers; 预计金额仅供确认框展示)
+   */
+  function submitByGroup(groupNo: string) {
+    const param: AllocParam = {
+      bizAllocNo: formData.value.bizAllocNo.trim(),
+      description: formData.value.description.trim() || undefined,
+      finishMode: 'auto',
+      groupNo,
+      title: formData.value.title.trim(),
+      tradeNo: orderInfo.value.tradeNo,
+    };
+    confirm({
+      content: $t('payment.order.alloc.groupConfirmContent', {
+        amount: groupTotalYuan.value.toFixed(2),
+        name: selectedGroup.value?.name || groupNo,
+      }),
+      onOk() {
+        loading.value = true;
+        return AllocOrderApi.create(param)
+          .then(() => {
+            message.success($t('payment.order.action.allocSuccess'));
+            visible.value = false;
+            emit('success');
+          })
+          .finally(() => {
+            loading.value = false;
+          });
+      },
+      title: $t('payment.order.action.allocConfirmTitle'),
     });
   }
 
   function handleClose() {
     visible.value = false;
     orderInfo.value = {};
-    boundReceiverOptions.value = [];
-    selectedBoundReceiver.value = undefined;
-    formData.value = { bizAllocNo: '', title: '', description: '', receivers: [] };
+    selectedGroupNo.value = undefined;
+    selectedGroup.value = undefined;
+    groupMembers.value = [];
+    formData.value = { bizAllocNo: '', description: '', receivers: [], title: '' };
   }
 
   defineExpose({ open });
@@ -342,6 +438,11 @@
     @close="handleClose"
   >
     <a-spin :spinning="fetching">
+      <!-- 非分账产品: 顶部错误提示并禁用提交(后端同时拦截) -->
+      <div v-if="unsupportedProduct" class="mb-4">
+        <a-alert type="error" show-icon :message="$t('payment.order.alloc.unsupportedProduct')" />
+      </div>
+
       <!-- 分账资金提示 -->
       <div class="mb-4">
         <a-alert type="info" show-icon :message="$t('payment.order.action.allocTip')" />
@@ -353,7 +454,8 @@
           <a-descriptions-item :label="$t('payment.order.field.tradeNo')">
             <span class="break-all font-mono text-sm">{{ orderInfo.tradeNo || '-' }}</span>
           </a-descriptions-item>
-          <a-descriptions-item :label="$t('payment.order.action.allocOrderAmountLabel')">
+          <!-- 可分金额: 单次分账即该笔资金可拆分的基数 -->
+          <a-descriptions-item :label="$t('payment.order.alloc.availableAmount')">
             <span class="font-semibold text-orange-600">¥{{ orderAmountYuan.toFixed(2) }}</span>
           </a-descriptions-item>
         </a-descriptions>
@@ -383,96 +485,171 @@
           />
         </a-form-item>
 
-        <!-- 分账接收方动态表单 -->
-        <a-divider orientation="left" plain>{{ $t('payment.order.action.allocReceiverSection') }}</a-divider>
+        <!-- 分账方式: 按接收方金额(手填/选已报备) / 按分账组(只传组号, 后端按比例拆分) -->
+        <a-divider orientation="left" plain>{{ $t('payment.order.alloc.modeLabel') }}</a-divider>
+        <a-form-item class="!mb-4">
+          <a-radio-group v-model:value="allocMode" button-style="solid">
+            <a-radio-button value="receivers">{{ $t('payment.order.alloc.modeReceivers') }}</a-radio-button>
+            <a-radio-button value="group">{{ $t('payment.order.alloc.modeGroup') }}</a-radio-button>
+          </a-radio-group>
+          <div class="mt-1 text-xs text-muted-foreground">{{ $t('payment.order.alloc.modeHint') }}</div>
+        </a-form-item>
 
-        <!-- 已绑定接收方快捷填入(档案取自通道侧绑定列表, 避免手工抄错账号; 无档案/无权限时不显示) -->
-        <div v-if="boundReceiverOptions.length > 0" class="mb-3">
-          <a-select
-            v-model:value="selectedBoundReceiver"
-            :options="boundReceiverOptions"
-            :placeholder="$t('payment.order.action.allocSelectBoundReceiver')"
-            option-filter-prop="label"
-            allow-clear
-            show-search
-            class="!w-full"
-            @change="applyBoundReceiver"
-          />
-        </div>
+        <template v-if="allocMode === 'group'">
+          <a-form-item :label="$t('payment.order.alloc.groupLabel')" required class="!mb-4">
+            <AllocGroupSelect
+              v-model="selectedGroupNo"
+              :channel-mch-no="orderInfo.channelMchNo"
+              :loader="loadAllocGroupOptions"
+              @change="handleGroupChange"
+            />
+            <div class="mt-1 text-xs text-muted-foreground">{{ $t('payment.order.alloc.groupHint') }}</div>
+          </a-form-item>
 
-        <div v-for="(receiver, index) in formData.receivers" :key="index" class="mb-3 rounded-lg bg-background p-3">
-          <div class="mb-2 flex items-center justify-between">
-            <span class="text-xs text-muted-foreground">#{{ index + 1 }}</span>
-            <a-button
-              v-if="formData.receivers.length > 1"
-              type="link"
-              size="small"
-              danger
-              @click="removeReceiver(index)"
+          <a-spin :spinning="groupLoading">
+            <div v-if="selectedGroup" class="rounded-lg bg-background p-3">
+              <div class="mb-2 text-sm font-medium">{{ $t('payment.order.alloc.groupPreviewTitle') }}</div>
+              <vxe-table :data="groupMembers" size="small" :row-config="{ keyField: 'id' }">
+                <vxe-column type="seq" :title="$t('common.seq')" width="60" align="center" />
+                <vxe-column
+                  field="receiverAccount"
+                  :title="$t('payment.order.field.receiverAccount')"
+                  :min-width="200"
+                  show-overflow
+                >
+                  <template #default="{ row }">
+                    <div>{{ row.receiverName || row.receiverAccount || '-' }}</div>
+                    <div class="text-xs text-muted-foreground">
+                      {{ receiverTypeText(row.receiverType) }}
+                      <span v-if="row.receiverName && row.receiverAccount">| {{ row.receiverAccount }}</span>
+                    </div>
+                  </template>
+                </vxe-column>
+                <vxe-column field="ratio" :title="$t('payment.order.alloc.ratioLabel')" :min-width="100" align="center">
+                  <template #default="{ row }">{{ formatRatioPercent(row.ratio) }}</template>
+                </vxe-column>
+                <vxe-column
+                  field="amount"
+                  :title="$t('payment.order.alloc.groupMemberAmount')"
+                  :min-width="120"
+                  align="right"
+                >
+                  <template #default="{ row }">
+                    {{ (calcAllocAmount(orderInfo.amount ?? 0, row.ratio) / 100).toFixed(2) }}
+                  </template>
+                </vxe-column>
+              </vxe-table>
+              <div v-if="groupMembers.length === 0" class="py-3 text-center text-xs text-muted-foreground">
+                {{ $t('payment.order.alloc.groupPreviewEmpty') }}
+              </div>
+              <div class="mt-3 flex items-center justify-between rounded-lg bg-muted p-3">
+                <span class="text-sm text-muted-foreground">{{ $t('payment.order.alloc.groupTotal') }}</span>
+                <span class="text-lg font-semibold">¥{{ groupTotalYuan.toFixed(2) }}</span>
+              </div>
+            </div>
+          </a-spin>
+        </template>
+
+        <template v-else>
+          <!-- 分账接收方动态表单(手填账号或选择已报备接收方) -->
+          <a-divider orientation="left" plain>{{ $t('payment.order.action.allocReceiverSection') }}</a-divider>
+
+          <div v-for="(receiver, index) in formData.receivers" :key="index" class="mb-3 rounded-lg bg-background p-3">
+            <div class="mb-2 flex items-center justify-between">
+              <span class="text-xs text-muted-foreground">#{{ index + 1 }}</span>
+              <a-button
+                v-if="formData.receivers.length > 1"
+                type="link"
+                size="small"
+                danger
+                @click="removeReceiver(index)"
+              >
+                {{ $t('common.delete') }}
+              </a-button>
+            </div>
+            <!-- 已报备接收方选择(选中后回填并锁定类型与账号, 清空恢复手输) -->
+            <a-form-item :label="$t('payment.order.alloc.selectReportedReceiver')" class="!mb-2">
+              <AllocReceiverSelect
+                v-model="receiver.receiverId"
+                :channel-mch-no="orderInfo.channelMchNo"
+                :loader="loadAllocReceiverOptions"
+                :product="orderInfo.product"
+                @change="handleReceiverPick(receiver, $event)"
+              />
+            </a-form-item>
+            <div v-if="receiver.reported" class="mb-2 text-xs text-muted-foreground">
+              {{ $t('payment.order.alloc.reportedLockHint') }}
+            </div>
+            <a-form-item :label="$t('payment.order.action.allocReceiverTypeLabel')" class="!mb-2">
+              <a-select
+                v-model:value="receiver.receiverType"
+                :disabled="receiver.reported"
+                :options="receiverTypeOptions"
+                :placeholder="$t('payment.order.action.allocReceiverTypePlaceholder')"
+              />
+            </a-form-item>
+            <a-form-item :label="$t('payment.order.action.allocReceiverAccountLabel')" class="!mb-2">
+              <a-input
+                v-model:value="receiver.receiverAccount"
+                :disabled="receiver.reported"
+                :placeholder="accountPlaceholder(receiver.receiverType)"
+                allow-clear
+              />
+              <!-- 手输账号未在平台报备, 仅提示不阻断 -->
+              <div v-if="!receiver.reported && receiver.receiverAccount.trim()" class="mt-1 text-xs text-orange-600">
+                {{ $t('payment.order.alloc.unreportedWarning') }}
+              </div>
+            </a-form-item>
+            <!-- 姓名仅个人 openid 类型需要(微信/抖音要求明文实名; 商户号/支付宝类型通道不使用, 不展示) -->
+            <a-form-item
+              v-if="needName(receiver.receiverType)"
+              :label="$t('payment.order.action.allocReceiverNameLabel')"
+              class="!mb-2"
+              required
             >
-              {{ $t('common.delete') }}
-            </a-button>
+              <a-input
+                v-model:value="receiver.receiverName"
+                :placeholder="$t('payment.order.action.allocReceiverNamePlaceholder')"
+                allow-clear
+              />
+            </a-form-item>
+            <a-form-item :label="$t('payment.order.action.allocAmountLabel')" class="!mb-0">
+              <a-input-number
+                v-model:value="receiver.amount"
+                class="!w-full"
+                :min="0.01"
+                :precision="2"
+                :step="0.01"
+                :placeholder="$t('payment.order.action.allocAmountPlaceholder')"
+              />
+            </a-form-item>
           </div>
-          <a-form-item :label="$t('payment.order.action.allocReceiverTypeLabel')" class="!mb-2">
-            <a-select
-              v-model:value="receiver.receiverType"
-              :options="receiverTypeOptions"
-              :placeholder="$t('payment.order.action.allocReceiverTypePlaceholder')"
-            />
-          </a-form-item>
-          <a-form-item :label="$t('payment.order.action.allocReceiverAccountLabel')" class="!mb-2">
-            <a-input
-              v-model:value="receiver.receiverAccount"
-              :placeholder="accountPlaceholder(receiver.receiverType)"
-              allow-clear
-            />
-          </a-form-item>
-          <!-- 姓名仅个人 openid 类型需要(微信/抖音要求明文实名; 商户号/支付宝类型通道不使用, 不展示) -->
-          <a-form-item
-            v-if="needName(receiver.receiverType)"
-            :label="$t('payment.order.action.allocReceiverNameLabel')"
-            class="!mb-2"
-            required
+
+          <a-button type="dashed" block :disabled="receiverLimitReached" @click="addReceiver">
+            + {{ $t('payment.order.action.allocAddReceiver') }}
+          </a-button>
+          <div v-if="receiverLimitReached" class="mt-2 text-xs text-muted-foreground">
+            {{ $t('payment.order.alloc.maxReceivers', { max: MAX_RECEIVERS }) }}
+          </div>
+
+          <!-- 合计金额(超出可分金额时红色提示) -->
+          <div
+            class="mt-4 flex items-center justify-between rounded-lg p-3"
+            :class="totalExceed ? 'bg-red-50 dark:bg-red-500/10' : 'bg-background'"
           >
-            <a-input
-              v-model:value="receiver.receiverName"
-              :placeholder="$t('payment.order.action.allocReceiverNamePlaceholder')"
-              allow-clear
-            />
-          </a-form-item>
-          <a-form-item :label="$t('payment.order.action.allocAmountLabel')" class="!mb-0">
-            <a-input-number
-              v-model:value="receiver.amount"
-              class="!w-full"
-              :min="0.01"
-              :precision="2"
-              :step="0.01"
-              :placeholder="$t('payment.order.action.allocAmountPlaceholder')"
-            />
-          </a-form-item>
-        </div>
-
-        <a-button type="dashed" block @click="addReceiver">
-          + {{ $t('payment.order.action.allocAddReceiver') }}
-        </a-button>
-
-        <!-- 合计金额(超出订单金额时红色提示) -->
-        <div
-          class="mt-4 flex items-center justify-between rounded-lg p-3"
-          :class="totalExceed ? 'bg-red-50 dark:bg-red-500/10' : 'bg-background'"
-        >
-          <span class="text-sm text-muted-foreground">{{ $t('payment.order.action.allocTotalLabel') }}</span>
-          <span class="text-lg font-semibold" :class="totalExceed ? 'text-red-600' : ''">
-            ¥{{ totalYuan.toFixed(2) }} / ¥{{ orderAmountYuan.toFixed(2) }}
-          </span>
-        </div>
+            <span class="text-sm text-muted-foreground">{{ $t('payment.order.action.allocTotalLabel') }}</span>
+            <span class="text-lg font-semibold" :class="totalExceed ? 'text-red-600' : ''">
+              ¥{{ totalYuan.toFixed(2) }} / ¥{{ orderAmountYuan.toFixed(2) }}
+            </span>
+          </div>
+        </template>
       </a-form>
     </a-spin>
 
     <template #footer>
       <div class="flex justify-end gap-2">
         <a-button @click="handleClose">{{ $t('common.cancel') }}</a-button>
-        <a-button type="primary" :loading="loading" @click="submit">
+        <a-button type="primary" :disabled="unsupportedProduct" :loading="loading" @click="submit">
           {{ $t('payment.order.action.alloc') }}
         </a-button>
       </div>

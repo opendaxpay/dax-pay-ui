@@ -241,7 +241,50 @@
       "pending": "대기중",
       "success": "성공",
       "fail": "실패"
-    }
+    },
+    "allocatableLabel": "분할 가능 금액",
+    "amountExceed": "분할 총액은 분할 가능 금액을 초과할 수 없습니다",
+    "boundRequired": "신고된 수취인을 선택하세요",
+    "boundSelectLabel": "신고된 수취인",
+    "finish": {
+      "action": "분할 완료",
+      "confirmContent": "완료 후 남은 동결 자금이 가맹점으로 해제되며 다시 분할할 수 없습니다. 계속하시겠습니까?",
+      "confirmTitle": "분할 완료 확인",
+      "description": "분할 완료",
+      "success": "분할 완료가 시작되었습니다"
+    },
+    "group": {
+      "emptyMembers": "이 분할 그룹에는 구성원이 없습니다. \"분할 그룹\" 페이지에서 구성원 비율을 설정하세요",
+      "estimatedAmount": "예상 금액(위안)",
+      "estimatedTotal": "예상 분할 합계(차액은 가맹점 유보)",
+      "hint": "해당 주문의 채널 가맹점 그룹만 선택할 수 있으며, 제출 시 그룹 번호만 전송합니다",
+      "label": "분할 그룹",
+      "memberLabel": "수취인",
+      "memberPreview": "그룹 구성원 미리보기",
+      "ratioExceed": "그룹 구성원 비율 합계는 100%를 초과할 수 없습니다",
+      "ratioTotal": "비율 합계",
+      "required": "분할 그룹을 선택하세요",
+      "submitConfirm": "분할 그룹 \"{group}\"(으)로 분할을 시작하고 즉시 완료합니다. 예상 분할 {amount}위안(차액은 가맹점 유보). 계속하시겠습니까?"
+    },
+    "groupIdLabel": "분할 그룹",
+    "groupTileDesc": "채널 가맹점의 분할 그룹과 구성원 비율을 관리합니다",
+    "groupTileTitle": "분할 그룹",
+    "mode": {
+      "bound": "바인딩된 수취인 선택",
+      "boundHint": "이 채널 가맹점에 신고된 수취인 중에서 선택하며 유형과 계정이 자동으로 채워집니다",
+      "group": "분할 그룹 기준",
+      "groupHint": "그룹 선택 후 백엔드가 구성원 비율로 금액을 산정합니다. 차액은 가맹점에 남습니다",
+      "manual": "수취인 직접 입력",
+      "manualHint": "수취인 유형, 계정, 분할 금액을 하나씩 입력합니다"
+    },
+    "modeLabel": "분할 방식",
+    "ratioLabel": "비율",
+    "receiverLimit": "1회 분할 수취인은 {limit}개까지입니다",
+    "type": {
+      "alloc": "분할 주문",
+      "finish": "완료 주문"
+    },
+    "typeLabel": "분할 유형"
   },
   "receiverType": {
     "MERCHANT_ID": "가맹점 번호",
@@ -253,12 +296,16 @@
     "none": "분할 대기",
     "unsupported": "분할 미지원",
     "processing": "분할 중",
-    "done": "분할 완료"
+    "done": "분할 완료",
+    "allocated": "분할됨 미완료",
+    "finished": "분할 완료됨"
   },
   "allocStatusColor": {
     "none": "blue",
     "unsupported": "warning",
     "processing": "processing",
-    "done": "green"
+    "done": "green",
+    "allocated": "orange",
+    "finished": "green"
   }
 }

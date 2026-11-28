@@ -106,7 +106,7 @@
 
   // 分账状态下拉(仅分账订单有值, null 非分账单不参与筛选)
   const allocStatusOptions = computed(() =>
-    ['none', 'unsupported', 'processing', 'done'].map((v) => ({
+    ['none', 'unsupported', 'processing', 'allocated', 'finished', 'done'].map((v) => ({
       label: $t(`payment.order.allocStatus.${v}`),
       value: v,
     })),

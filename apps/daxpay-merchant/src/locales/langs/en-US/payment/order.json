@@ -240,7 +240,37 @@
       "pending": "Pending",
       "success": "Success",
       "fail": "Failed"
-    }
+    },
+    "typeLabel": "Type",
+    "typeAlloc": "Allocation",
+    "typeFinish": "Finish",
+    "finishModeLabel": "Finish Mode",
+    "finishModeAuto": "Finish on Allocation",
+    "finishModeManual": "Finish Manually",
+    "ratioLabel": "Ratio",
+    "groupLabel": "Allocation Group",
+    "detailToggle": "Details",
+    "availableAmount": "Allocatable Amount",
+    "unsupportedProduct": "This payment product does not support allocation",
+    "maxReceivers": "At most {max} receivers per allocation",
+    "modeLabel": "Allocation Mode",
+    "modeReceivers": "By Receiver Amount",
+    "modeGroup": "By Allocation Group",
+    "modeHint": "Receiver amount mode requires entering each receiver and amount; group mode only needs a group, and the backend splits the amount by member ratios, with the remainder kept by the merchant",
+    "groupRequired": "Please select an allocation group",
+    "groupHint": "Only groups of this order's channel merchant are selectable; members and ratios are maintained in the Allocation Groups menu",
+    "groupPreviewTitle": "Member Preview",
+    "groupPreviewEmpty": "This group has no members; configure member ratios in the Allocation Groups menu first",
+    "groupMemberAmount": "Estimated Amount (CNY)",
+    "groupTotal": "Estimated Total (remainder stays with merchant)",
+    "groupConfirmContent": "Allocation will be initiated by group \"{name}\" and finished immediately. Estimated allocation {amount} CNY (remainder stays with the merchant); the remaining frozen funds will be unfrozen. Continue?",
+    "selectReportedReceiver": "Select Reported Receiver",
+    "reportedLockHint": "A reported receiver is selected; type and account are locked. Clear the selection above to enter manually",
+    "unreportedWarning": "Not reported on the platform; the allocation may fail",
+    "finishAction": "Finish Allocation",
+    "finishConfirmTitle": "Confirm Finish Allocation",
+    "finishConfirmContent": "After finishing, the remaining frozen funds will be unfrozen and no further allocation is allowed. Continue?",
+    "finishSuccess": "Allocation finish submitted"
   },
   "receiverType": {
     "MERCHANT_ID": "Merchant ID",
@@ -252,12 +282,16 @@
     "none": "Pending Allocation",
     "unsupported": "Unsupported",
     "processing": "Allocating",
+    "allocated": "Allocated",
+    "finished": "Finished",
     "done": "Allocated"
   },
   "allocStatusColor": {
     "none": "blue",
     "unsupported": "warning",
     "processing": "processing",
+    "allocated": "processing",
+    "finished": "green",
     "done": "green"
   }
 }

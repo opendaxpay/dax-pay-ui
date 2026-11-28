@@ -241,7 +241,50 @@
       "pending": "Pending",
       "success": "Success",
       "fail": "Failed"
-    }
+    },
+    "allocatableLabel": "Allocatable Amount",
+    "amountExceed": "Total allocation amount cannot exceed the allocatable amount",
+    "boundRequired": "Please select a reported receiver",
+    "boundSelectLabel": "Reported Receiver",
+    "finish": {
+      "action": "Finish Allocation",
+      "confirmContent": "After finishing, the remaining frozen funds will be unfrozen back to the merchant and allocation cannot continue. Continue?",
+      "confirmTitle": "Confirm Finish Allocation",
+      "description": "Finish allocation",
+      "success": "Allocation finishing initiated"
+    },
+    "group": {
+      "emptyMembers": "This group has no members; configure member ratios on the \"Allocation Groups\" page first",
+      "estimatedAmount": "Estimated Amount (CNY)",
+      "estimatedTotal": "Estimated Allocation Total (remainder stays with merchant)",
+      "hint": "Only groups under this order's channel merchant can be selected; only the group no. is submitted",
+      "label": "Allocation Group",
+      "memberLabel": "Receiver",
+      "memberPreview": "Group Member Preview",
+      "ratioExceed": "Total ratio of group members cannot exceed 100%",
+      "ratioTotal": "Total Ratio",
+      "required": "Please select an allocation group",
+      "submitConfirm": "Allocation will start with group \"{group}\" and finish immediately; estimated allocation {amount} CNY (remainder stays with merchant). Continue?"
+    },
+    "groupIdLabel": "Allocation Group",
+    "groupTileDesc": "Maintain allocation groups and member ratios under the channel merchant",
+    "groupTileTitle": "Allocation Groups",
+    "mode": {
+      "bound": "Select Bound Receiver",
+      "boundHint": "Choose from receivers reported under this channel merchant; type and account are filled automatically",
+      "group": "By Allocation Group",
+      "groupHint": "After selecting a group, the backend calculates amounts by member ratios; the remainder stays with the merchant",
+      "manual": "Manual Receivers",
+      "manualHint": "Fill in receiver type, account, and allocation amount one by one"
+    },
+    "modeLabel": "Allocation Mode",
+    "ratioLabel": "Ratio",
+    "receiverLimit": "At most {limit} receivers per allocation",
+    "type": {
+      "alloc": "Allocation Order",
+      "finish": "Finish Order"
+    },
+    "typeLabel": "Allocation Type"
   },
   "receiverType": {
     "MERCHANT_ID": "Merchant ID",
@@ -253,12 +296,16 @@
     "none": "Pending Allocation",
     "unsupported": "Unsupported",
     "processing": "Allocating",
-    "done": "Allocated"
+    "done": "Allocated",
+    "allocated": "Allocated, Not Finished",
+    "finished": "Allocated and Finished"
   },
   "allocStatusColor": {
     "none": "blue",
     "unsupported": "warning",
     "processing": "processing",
-    "done": "green"
+    "done": "green",
+    "allocated": "orange",
+    "finished": "green"
   }
 }

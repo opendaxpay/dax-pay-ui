@@ -160,7 +160,8 @@
     "colAmount": "分帳金額(元)",
     "noPermission": "無分帳查看權限",
     "emptyUnsupported": "目前支付產品不支援分帳",
-    "emptyNone": "未發起分帳"
+    "emptyNone": "未發起分帳",
+    "detailEmpty": "無分帳明細"
   },
   "msg": {
     "callbackTitle": "通道回呼",

@@ -160,7 +160,8 @@
     "colAmount": "Jumlah Alokasi (CNY)",
     "noPermission": "Tidak ada izin melihat alokasi",
     "emptyUnsupported": "Produk pembayaran ini tidak mendukung alokasi",
-    "emptyNone": "Alokasi belum diajukan"
+    "emptyNone": "Alokasi belum diajukan",
+    "detailEmpty": "Tidak ada detail alokasi"
   },
   "msg": {
     "callbackTitle": "Callback Saluran",

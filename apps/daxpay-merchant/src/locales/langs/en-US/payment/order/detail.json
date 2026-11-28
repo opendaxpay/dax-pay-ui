@@ -160,7 +160,8 @@
     "colAmount": "Split Amount (CNY)",
     "noPermission": "No permission to view split records",
     "emptyUnsupported": "The payment product does not support split payment",
-    "emptyNone": "No split payment initiated"
+    "emptyNone": "No split payment initiated",
+    "detailEmpty": "No allocation details"
   },
   "msg": {
     "callbackTitle": "Channel Callbacks",

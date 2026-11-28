@@ -160,7 +160,8 @@
     "colAmount": "Jumlah Peruntukan (CNY)",
     "noPermission": "Tiada kebenaran melihat peruntukan",
     "emptyUnsupported": "Produk pembayaran ini tidak menyokong peruntukan",
-    "emptyNone": "Peruntukan belum dimulakan"
+    "emptyNone": "Peruntukan belum dimulakan",
+    "detailEmpty": "Tiada butiran peruntukan"
   },
   "msg": {
     "callbackTitle": "Panggilan Balik Saluran",

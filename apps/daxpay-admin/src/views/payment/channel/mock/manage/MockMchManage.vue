@@ -5,6 +5,7 @@
   import type { ChannelMerchantResult } from '#/api/payment/global/channel-merchant/channel-merchant.api';
 
   import { computed, ref } from 'vue';
+  import { useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
@@ -38,6 +39,8 @@
   }>();
 
   const { hasPermission } = usePermission();
+
+  const router = useRouter();
 
   const mchNo = ref('');
   const channelMchNo = ref('');
@@ -144,6 +147,13 @@
           description: $t('payment.channel.allocReceiver.cardDesc'),
         },
         {
+          // 国际化: 分账组
+          key: 'allocGroup',
+          title: $t('payment.order.alloc.groupTileTitle'),
+          icon: 'ant-design:partition-outlined',
+          description: $t('payment.order.alloc.groupTileDesc'),
+        },
+        {
           key: 'channelTerminal',
           // 国际化: 终端管理
           title: $t('payment.channel.mock.manage.cardTerminal'),
@@ -214,6 +224,11 @@
     }
     if (key === 'allocReceiver') {
       allocReceiverRef.value?.open(mchNo.value, channelMchNo.value, channelMerchant.value.product || '');
+      return;
+    }
+    if (key === 'allocGroup') {
+      // 跳分账组页并按当前通道商户锁定作用域
+      router.push({ path: '/alloc/group', query: { channelMchNo: channelMchNo.value } });
       return;
     }
     if (key === 'channelTerminal') {

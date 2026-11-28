@@ -29,6 +29,8 @@
       canAlloc: boolean;
       /** 是否可关闭订单 */
       canClose: boolean;
+      /** 是否可完结分账(解冻剩余冻结资金, 完结后不可再分账) */
+      canFinishAlloc: boolean;
       /** 是否可发起退款 */
       canRefund: boolean;
       /** 是否可同步状态 */
@@ -49,6 +51,7 @@
     alloc: [];
     back: [];
     close: [];
+    finishAlloc: [];
     refund: [];
     sync: [];
   }>();
@@ -93,9 +96,13 @@
     ].filter((item) => item.value),
   );
 
-  // 更多操作(同步/关闭, 按状态与权限动态生成)
+  // 更多操作(完结分账/同步/关闭, 按状态与权限动态生成)
   const moreMenu = computed<MenuProps>(() => {
     const items: { danger?: boolean; key: string; label: string }[] = [];
+    if (props.canFinishAlloc) {
+      // 完结分账解冻剩余资金后不可再分账, 归入不可逆危险操作
+      items.push({ key: 'finishAlloc', label: $t('payment.order.alloc.finishAction'), danger: true });
+    }
     if (props.canSync) {
       items.push({ key: 'sync', label: $t('payment.order.detail.action.sync') });
     }
@@ -105,10 +112,22 @@
     return {
       items,
       onClick: ({ key }: { key: string }) => {
-        if (key === 'sync') {
-          emit('sync');
-        } else if (key === 'close') {
-          emit('close');
+        switch (key) {
+          case 'close': {
+            emit('close');
+            break;
+          }
+          case 'finishAlloc': {
+            emit('finishAlloc');
+            break;
+          }
+          case 'sync': {
+            emit('sync');
+            break;
+          }
+          default: {
+            break;
+          }
         }
       },
     };

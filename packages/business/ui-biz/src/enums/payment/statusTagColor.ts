@@ -72,6 +72,10 @@ export const ALLOC_PROGRESS_TAG_COLOR: Record<string, string> = {
   unsupported: 'warning',
   /** 分账中 */
   processing: 'processing',
+  /** 已分账未完结 */
+  allocated: 'orange',
+  /** 已分账已完结 */
+  finished: 'green',
   /** 已分账 */
   done: 'green',
 };

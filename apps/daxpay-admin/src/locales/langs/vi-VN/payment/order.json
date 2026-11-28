@@ -241,19 +241,66 @@
       "pending": "Đang chờ",
       "success": "Thành công",
       "fail": "Thất bại"
-    }
+    },
+    "allocatableLabel": "Số tiền có thể phân bổ",
+    "amountExceed": "Tổng số tiền phân bổ không được vượt quá số tiền có thể phân bổ",
+    "boundRequired": "Vui lòng chọn người nhận đã đăng ký",
+    "boundSelectLabel": "Người nhận đã đăng ký",
+    "finish": {
+      "action": "Kết thúc phân bổ",
+      "confirmContent": "Sau khi kết thúc, số tiền đóng băng còn lại sẽ được giải phóng về merchant và không thể phân bổ tiếp. Tiếp tục?",
+      "confirmTitle": "Xác nhận kết thúc phân bổ",
+      "description": "Kết thúc phân bổ",
+      "success": "Đã bắt đầu kết thúc phân bổ"
+    },
+    "group": {
+      "emptyMembers": "Nhóm phân bổ này chưa có thành viên; hãy cấu hình tỷ lệ thành viên tại trang \"Nhóm phân bổ\" trước",
+      "estimatedAmount": "Số tiền dự kiến (CNY)",
+      "estimatedTotal": "Tổng phân bổ dự kiến (chênh lệch thuộc merchant)",
+      "hint": "Chỉ có thể chọn nhóm thuộc merchant kênh của đơn hàng này; khi gửi chỉ gửi số nhóm",
+      "label": "Nhóm phân bổ",
+      "memberLabel": "Người nhận",
+      "memberPreview": "Xem trước thành viên nhóm",
+      "ratioExceed": "Tổng tỷ lệ thành viên nhóm không được vượt quá 100%",
+      "ratioTotal": "Tổng tỷ lệ",
+      "required": "Vui lòng chọn nhóm phân bổ",
+      "submitConfirm": "Phân bổ sẽ bắt đầu với nhóm \"{group}\" và kết thúc ngay; dự kiến phân bổ {amount} CNY (chênh lệch thuộc merchant). Tiếp tục?"
+    },
+    "groupIdLabel": "Nhóm phân bổ",
+    "groupTileDesc": "Quản lý nhóm phân bổ và tỷ lệ thành viên thuộc merchant kênh",
+    "groupTileTitle": "Nhóm phân bổ",
+    "mode": {
+      "bound": "Chọn người nhận đã liên kết",
+      "boundHint": "Chọn từ người nhận đã đăng ký của merchant kênh này; loại và tài khoản được tự động điền",
+      "group": "Theo nhóm phân bổ",
+      "groupHint": "Sau khi chọn nhóm, backend tính số tiền theo tỷ lệ thành viên; chênh lệch thuộc merchant",
+      "manual": "Nhập người nhận thủ công",
+      "manualHint": "Nhập loại người nhận, tài khoản và số tiền phân bổ từng người"
+    },
+    "modeLabel": "Phương thức phân bổ",
+    "ratioLabel": "Tỷ lệ",
+    "receiverLimit": "Người nhận mỗi lần phân bổ không quá {limit}",
+    "type": {
+      "alloc": "Đơn phân bổ",
+      "finish": "Đơn kết thúc"
+    },
+    "typeLabel": "Loại phân bổ"
   },
   "allocStatus": {
     "none": "Chờ phân bổ",
     "unsupported": "Không hỗ trợ",
     "processing": "Đang phân bổ",
-    "done": "Đã phân bổ"
+    "done": "Đã phân bổ",
+    "allocated": "Đã phân bổ, chưa kết thúc",
+    "finished": "Đã phân bổ và kết thúc"
   },
   "allocStatusColor": {
     "none": "blue",
     "unsupported": "warning",
     "processing": "processing",
-    "done": "green"
+    "done": "green",
+    "allocated": "orange",
+    "finished": "green"
   },
   "receiverType": {
     "MERCHANT_ID": "ID merchant",

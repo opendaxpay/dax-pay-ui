@@ -160,7 +160,8 @@
     "colAmount": "分账金额(元)",
     "noPermission": "无分账查看权限",
     "emptyUnsupported": "当前支付产品不支持分账",
-    "emptyNone": "未发起分账"
+    "emptyNone": "未发起分账",
+    "detailEmpty": "无分账明细"
   },
   "msg": {
     "callbackTitle": "通道回调",

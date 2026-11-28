@@ -241,7 +241,50 @@
       "pending": "待機中",
       "success": "成功",
       "fail": "失敗"
-    }
+    },
+    "allocatableLabel": "精算可能金額",
+    "amountExceed": "精算総額は精算可能金額を超えられません",
+    "boundRequired": "届出済みの受取人を選択してください",
+    "boundSelectLabel": "届出済み受取人",
+    "finish": {
+      "action": "精算を完了",
+      "confirmContent": "完了後、残りの凍結資金は加盟店に解放され、再度精算できなくなります。続行しますか？",
+      "confirmTitle": "精算完了の確認",
+      "description": "精算を完了",
+      "success": "精算完了を開始しました"
+    },
+    "group": {
+      "emptyMembers": "この精算グループにはメンバーがいません。「精算グループ」ページでメンバー比率を設定してください",
+      "estimatedAmount": "予定金額(元)",
+      "estimatedTotal": "精算予定合計(端数は加盟店に留存)",
+      "hint": "この注文のチャネル加盟店のグループのみ選択できます。送信時はグループ番号のみ送信します",
+      "label": "精算グループ",
+      "memberLabel": "受取人",
+      "memberPreview": "グループメンバープレビュー",
+      "ratioExceed": "グループメンバーの比率合計は 100% を超えられません",
+      "ratioTotal": "比率合計",
+      "required": "精算グループを選択してください",
+      "submitConfirm": "精算グループ「{group}」で精算を開始し即時完了します。精算予定 {amount} 元(端数は加盟店に留存)。続行しますか？"
+    },
+    "groupIdLabel": "精算グループ",
+    "groupTileDesc": "チャネル加盟店の精算グループとメンバー比率を管理します",
+    "groupTileTitle": "精算グループ",
+    "mode": {
+      "bound": "バインド済み受取人を選択",
+      "boundHint": "このチャネル加盟店で届出済みの受取人から選択します。タイプとアカウントは自動入力されます",
+      "group": "精算グループ別",
+      "groupHint": "グループ選択後、バックエンドがメンバー比率で金額を按分します。端数は加盟店に留まります",
+      "manual": "受取人を手入力",
+      "manualHint": "受取人のタイプ・アカウント・精算金額を個別に入力します"
+    },
+    "modeLabel": "精算方法",
+    "ratioLabel": "比率",
+    "receiverLimit": "1 回の精算の受取人は {limit} 件までです",
+    "type": {
+      "alloc": "精算注文",
+      "finish": "完了注文"
+    },
+    "typeLabel": "精算タイプ"
   },
   "receiverType": {
     "MERCHANT_ID": "マーチャント番号",
@@ -253,12 +296,16 @@
     "none": "精算待ち",
     "unsupported": "精算非対応",
     "processing": "精算中",
-    "done": "精算済み"
+    "done": "精算済み",
+    "allocated": "精算済み未完了",
+    "finished": "精算済み完了"
   },
   "allocStatusColor": {
     "none": "blue",
     "unsupported": "warning",
     "processing": "processing",
-    "done": "green"
+    "done": "green",
+    "allocated": "orange",
+    "finished": "green"
   }
 }

@@ -241,19 +241,66 @@
       "pending": "Menunggu",
       "success": "Berhasil",
       "fail": "Gagal"
-    }
+    },
+    "allocatableLabel": "Jumlah Dapat Dialokasikan",
+    "amountExceed": "Total alokasi tidak boleh melebihi jumlah yang dapat dialokasikan",
+    "boundRequired": "Silakan pilih penerima terdaftar",
+    "boundSelectLabel": "Penerima Terdaftar",
+    "finish": {
+      "action": "Selesaikan Alokasi",
+      "confirmContent": "Setelah diselesaikan, sisa dana beku akan dilepas kembali ke merchant dan alokasi tidak dapat dilanjutkan. Lanjutkan?",
+      "confirmTitle": "Konfirmasi Selesaikan Alokasi",
+      "description": "Selesaikan alokasi",
+      "success": "Penyelesaian alokasi dimulai"
+    },
+    "group": {
+      "emptyMembers": "Grup alokasi ini belum memiliki anggota; atur rasio anggota di halaman \"Grup Alokasi\" terlebih dahulu",
+      "estimatedAmount": "Perkiraan Jumlah (yuan)",
+      "estimatedTotal": "Total Perkiraan Alokasi (selisih untuk merchant)",
+      "hint": "Hanya grup di bawah merchant saluran pesanan ini yang dapat dipilih; saat dikirim hanya nomor grup yang dikirim",
+      "label": "Grup Alokasi",
+      "memberLabel": "Penerima",
+      "memberPreview": "Pratinjau Anggota Grup",
+      "ratioExceed": "Total rasio anggota grup tidak boleh melebihi 100%",
+      "ratioTotal": "Total Rasio",
+      "required": "Silakan pilih grup alokasi",
+      "submitConfirm": "Alokasi akan dimulai dengan grup \"{group}\" dan langsung diselesaikan; perkiraan alokasi {amount} yuan (selisih untuk merchant). Lanjutkan?"
+    },
+    "groupIdLabel": "Grup Alokasi",
+    "groupTileDesc": "Kelola grup alokasi dan rasio anggota di bawah merchant saluran",
+    "groupTileTitle": "Grup Alokasi",
+    "mode": {
+      "bound": "Pilih Penerima Terikat",
+      "boundHint": "Pilih dari penerima terdaftar di merchant saluran ini; tipe dan akun terisi otomatis",
+      "group": "Berdasarkan Grup Alokasi",
+      "groupHint": "Setelah memilih grup, backend menghitung jumlah berdasarkan rasio anggota; selisih untuk merchant",
+      "manual": "Penerima Manual",
+      "manualHint": "Isi tipe penerima, akun, dan jumlah alokasi satu per satu"
+    },
+    "modeLabel": "Metode Alokasi",
+    "ratioLabel": "Rasio",
+    "receiverLimit": "Penerima per alokasi maksimal {limit}",
+    "type": {
+      "alloc": "Pesanan Alokasi",
+      "finish": "Pesanan Penyelesaian"
+    },
+    "typeLabel": "Tipe Alokasi"
   },
   "allocStatus": {
     "none": "Menunggu Alokasi",
     "unsupported": "Tidak Didukung",
     "processing": "Mengalokasikan",
-    "done": "Teralokasi"
+    "done": "Teralokasi",
+    "allocated": "Sudah Dialokasikan, Belum Selesai",
+    "finished": "Sudah Dialokasikan dan Selesai"
   },
   "allocStatusColor": {
     "none": "blue",
     "unsupported": "warning",
     "processing": "processing",
-    "done": "green"
+    "done": "green",
+    "allocated": "orange",
+    "finished": "green"
   },
   "receiverType": {
     "MERCHANT_ID": "ID Merchant",

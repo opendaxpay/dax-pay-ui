@@ -93,6 +93,8 @@
   "cardCapabilityBinding": "支付應用配置",
   "cardTransferScene": "轉帳場景管理",
   "cardTransferSceneDesc": "管理支付寶轉帳場景(2026年起新接入商戶轉帳必配)",
+  "cardAllocGroup": "分帳組",
+  "cardAllocGroupDesc": "按比例拆分資金的分帳組維護",
   "transferSceneManage": "轉帳場景管理",
   "transferSceneName": "轉帳場景名稱",
   "transferSceneSetDefaultConfirm": "確認將此場景設為預設? 發起轉帳未指定場景時將使用預設場景",

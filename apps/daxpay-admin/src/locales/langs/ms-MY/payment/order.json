@@ -241,19 +241,66 @@
       "pending": "Menunggu",
       "success": "Berjaya",
       "fail": "Gagal"
-    }
+    },
+    "allocatableLabel": "Jumlah Boleh Diperuntukkan",
+    "amountExceed": "Jumlah peruntukan tidak boleh melebihi jumlah boleh diperuntukkan",
+    "boundRequired": "Sila pilih penerima dilaporkan",
+    "boundSelectLabel": "Penerima Dilaporkan",
+    "finish": {
+      "action": "Tamatkan Peruntukan",
+      "confirmContent": "Selepas ditamatkan, baki dana beku akan dilepaskan kembali kepada pedagang dan peruntukan tidak boleh diteruskan. Teruskan?",
+      "confirmTitle": "Sahkan Tamatkan Peruntukan",
+      "description": "Tamatkan peruntukan",
+      "success": "Penamatan peruntukan dimulakan"
+    },
+    "group": {
+      "emptyMembers": "Kumpulan peruntukan ini tiada ahli; tetapkan nisbah ahli di halaman \"Kumpulan Peruntukan\" dahulu",
+      "estimatedAmount": "Anggaran Jumlah (yuan)",
+      "estimatedTotal": "Jumlah Anggaran Peruntukan (baki untuk pedagang)",
+      "hint": "Hanya kumpulan di bawah pedagang saluran pesanan ini boleh dipilih; hanya no. kumpulan dihantar",
+      "label": "Kumpulan Peruntukan",
+      "memberLabel": "Penerima",
+      "memberPreview": "Pratonton Ahli Kumpulan",
+      "ratioExceed": "Jumlah nisbah ahli kumpulan tidak boleh melebihi 100%",
+      "ratioTotal": "Jumlah Nisbah",
+      "required": "Sila pilih kumpulan peruntukan",
+      "submitConfirm": "Peruntukan akan dimulakan dengan kumpulan \"{group}\" dan ditamatkan serta-merta; anggaran peruntukan {amount} yuan (baki untuk pedagang). Teruskan?"
+    },
+    "groupIdLabel": "Kumpulan Peruntukan",
+    "groupTileDesc": "Urus kumpulan peruntukan dan nisbah ahli di bawah pedagang saluran",
+    "groupTileTitle": "Kumpulan Peruntukan",
+    "mode": {
+      "bound": "Pilih Penerima Terikat",
+      "boundHint": "Pilih daripada penerima dilaporkan di pedagang saluran ini; jenis dan akaun diisi automatik",
+      "group": "Mengikut Kumpulan Peruntukan",
+      "groupHint": "Selepas memilih kumpulan, backend mengira jumlah mengikut nisbah ahli; baki untuk pedagang",
+      "manual": "Penerima Manual",
+      "manualHint": "Isi jenis penerima, akaun, dan jumlah peruntukan satu demi satu"
+    },
+    "modeLabel": "Kaedah Peruntukan",
+    "ratioLabel": "Nisbah",
+    "receiverLimit": "Penerima setiap peruntukan tidak melebihi {limit}",
+    "type": {
+      "alloc": "Pesanan Peruntukan",
+      "finish": "Pesanan Penamatan"
+    },
+    "typeLabel": "Jenis Peruntukan"
   },
   "allocStatus": {
     "none": "Menunggu Peruntukan",
     "unsupported": "Tidak Disokong",
     "processing": "Memperuntukkan",
-    "done": "Diperuntukkan"
+    "done": "Diperuntukkan",
+    "allocated": "Telah Diperuntukkan, Belum Tamat",
+    "finished": "Telah Diperuntukkan dan Tamat"
   },
   "allocStatusColor": {
     "none": "blue",
     "unsupported": "warning",
     "processing": "processing",
-    "done": "green"
+    "done": "green",
+    "allocated": "orange",
+    "finished": "green"
   },
   "receiverType": {
     "MERCHANT_ID": "ID Peniaga",

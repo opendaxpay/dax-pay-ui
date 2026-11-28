@@ -252,12 +252,16 @@
     "none": "待分账",
     "unsupported": "不支持分账",
     "processing": "分账中",
+    "allocated": "已分账未完结",
+    "finished": "已完结",
     "done": "已分账"
   },
   "allocStatusColor": {
     "none": "blue",
     "unsupported": "warning",
     "processing": "processing",
+    "allocated": "processing",
+    "finished": "green",
     "done": "green"
   }
 }

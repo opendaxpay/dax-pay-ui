@@ -252,12 +252,16 @@
     "none": "분할 대기",
     "unsupported": "분할 미지원",
     "processing": "분할 중",
+    "allocated": "분배 완료(미완결)",
+    "finished": "완결됨",
     "done": "분할 완료"
   },
   "allocStatusColor": {
     "none": "blue",
     "unsupported": "warning",
     "processing": "processing",
+    "allocated": "processing",
+    "finished": "green",
     "done": "green"
   }
 }

@@ -9,11 +9,17 @@
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
   import { ALLOC_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+  import { formatRatioPercent } from '@daxpay/ui-biz/utils/alloc-ratio';
   import { currencyLabel } from '@daxpay/ui-biz/utils/currency';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
   import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
-  import { AllocOrderApi, type AllocOrderQuery, type AllocOrderResult } from '#/api/payment/order/alloc-order.api';
+  import {
+    AllocOrderApi,
+    type AllocOrderQuery,
+    type AllocOrderResult,
+    genFinishBizAllocNo,
+  } from '#/api/payment/order/alloc-order.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
@@ -25,7 +31,7 @@
   const { hasPermission } = usePermission();
 
   // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
-  const actionColumnWidth = useActionColumnWidth(160);
+  const actionColumnWidth = useActionColumnWidth(200);
 
   const loading = ref(false);
   const xTable = ref<VxeTableInstance>();
@@ -58,6 +64,14 @@
   const detailResultLabel = (result?: string): string => {
     if (!result) return '-';
     return $t(`payment.order.alloc.detailResult.${result}`);
+  };
+
+  // 分账单类型文案(alloc-分账单 / finish-完结单)
+  const allocTypeLabel = (allocType?: string): string => {
+    if (!allocType) return '-';
+    const key = `payment.order.alloc.type.${allocType}`;
+    const text = $t(key);
+    return text && text !== key ? text : allocType;
   };
 
   const queryFields = computed<QueryField[]>(() => [
@@ -170,6 +184,48 @@
     });
   }
 
+  /**
+   * 是否可对该分账单发起完结
+   *
+   * 完结语义: 分账单已成功/部分成功(资金已拆分)且非完结单, 且原支付未完结时收尾解冻剩余冻结资金。
+   * 列表中无原支付的分账状态字段, 以分账单自身的终态 + 类型 + 交易号判定。
+   */
+  function canFinishAlloc(row: AllocOrderResult): boolean {
+    return (
+      hasPermission(PermCodes.Trade.Alloc.MANAGE) &&
+      ['partial', 'success'].includes(row.status ?? '') &&
+      row.allocType !== 'finish' &&
+      !!row.tradeNo
+    );
+  }
+
+  /**
+   * 完结分账(解冻剩余冻结资金, 完结后不可再分账)
+   */
+  function handleFinishAlloc(row: AllocOrderResult) {
+    confirm({
+      title: $t('payment.order.alloc.finish.confirmTitle'),
+      content: $t('payment.order.alloc.finish.confirmContent'),
+      onOk() {
+        actionLoading.value = true;
+        return AllocOrderApi.finish({
+          mchNo: row.mchNo,
+          bizAllocNo: genFinishBizAllocNo(),
+          tradeNo: row.tradeNo,
+          bizOrderNo: row.bizOrderNo,
+          description: $t('payment.order.alloc.finish.description'),
+        })
+          .then(() => {
+            message.success($t('payment.order.alloc.finish.success'));
+            queryPage();
+          })
+          .finally(() => {
+            actionLoading.value = false;
+          });
+      },
+    });
+  }
+
   function handleDrawerClose() {
     drawerVisible.value = false;
     detail.value = {};
@@ -201,6 +257,14 @@
           <vxe-column field="allocNo" :title="$t('payment.order.field.allocNo')" :min-width="200" show-overflow />
           <vxe-column field="bizAllocNo" :title="$t('payment.order.field.bizAllocNo')" :min-width="180" show-overflow />
           <vxe-column field="tradeNo" :title="$t('payment.order.field.tradeNo')" :min-width="200" show-overflow />
+          <!-- 分账类型: 分账单/完结单(完结单为解冻剩余冻结资金的收尾单, 无接收方明细) -->
+          <vxe-column field="allocType" :title="$t('payment.order.alloc.typeLabel')" :width="110" align="center">
+            <template #default="{ row }">
+              <a-tag :color="row.allocType === 'finish' ? 'purple' : 'blue'">
+                {{ allocTypeLabel(row.allocType) }}
+              </a-tag>
+            </template>
+          </vxe-column>
           <vxe-column field="amount" :title="$t('payment.order.field.amount')" :min-width="100" align="right">
             <template #default="{ row }">
               {{ formatAmount(row.amount) }}
@@ -241,6 +305,16 @@
                   @click="handleSync(row)"
                 >
                   {{ $t('payment.order.action.sync') }}
+                </a-button>
+                <!-- 完结分账: 仅已成功/部分成功的非完结单, 解冻剩余冻结资金收尾 -->
+                <a-button
+                  v-if="canFinishAlloc(row)"
+                  type="link"
+                  size="small"
+                  :loading="actionLoading"
+                  @click="handleFinishAlloc(row)"
+                >
+                  {{ $t('payment.order.alloc.finish.action') }}
                 </a-button>
               </a-space>
             </template>
@@ -354,6 +428,10 @@
           <vxe-column field="receiverAccount" :title="$t('payment.order.field.receiverAccount')" :min-width="160" />
           <vxe-column field="amount" :title="$t('payment.order.field.amount')" :min-width="90" align="right">
             <template #default="{ row }">{{ formatAmount(row.amount) }}</template>
+          </vxe-column>
+          <!-- 分账比例: 万分比转百分比展示, 手填金额的明细无比例 -->
+          <vxe-column field="ratio" :title="$t('payment.order.alloc.ratioLabel')" :width="90" align="center">
+            <template #default="{ row }">{{ formatRatioPercent(row.ratio) }}</template>
           </vxe-column>
           <vxe-column
             field="result"

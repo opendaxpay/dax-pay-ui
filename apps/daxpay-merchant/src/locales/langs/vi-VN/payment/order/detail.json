@@ -160,7 +160,8 @@
     "colAmount": "Số tiền phân bổ (CNY)",
     "noPermission": "Không có quyền xem phân bổ",
     "emptyUnsupported": "Sản phẩm thanh toán này không hỗ trợ phân bổ",
-    "emptyNone": "Chưa tạo phân bổ"
+    "emptyNone": "Chưa tạo phân bổ",
+    "detailEmpty": "Không có chi tiết phân bổ"
   },
   "msg": {
     "callbackTitle": "Gọi lại kênh",

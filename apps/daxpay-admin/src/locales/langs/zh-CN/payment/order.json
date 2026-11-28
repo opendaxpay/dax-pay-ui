@@ -62,7 +62,50 @@
       "pending": "待分账",
       "success": "成功",
       "fail": "失败"
-    }
+    },
+    "typeLabel": "分账类型",
+    "type": {
+      "alloc": "分账单",
+      "finish": "完结单"
+    },
+    "ratioLabel": "比例",
+    "groupIdLabel": "分账组",
+    "modeLabel": "分账方式",
+    "mode": {
+      "manual": "手填接收方",
+      "bound": "选已绑定接收方",
+      "group": "按分账组",
+      "manualHint": "逐个填写接收方类型、账号与分账金额",
+      "boundHint": "从该通道商户已报备的接收方中选择, 类型与账号自动带出",
+      "groupHint": "选择分账组后由后端按组成员比例折算金额, 尾差留存商户"
+    },
+    "allocatableLabel": "可分金额",
+    "boundSelectLabel": "已报备接收方",
+    "boundRequired": "请选择已报备接收方",
+    "receiverLimit": "单次分账接收方不超过 {limit} 个",
+    "amountExceed": "分账总额不能超过可分金额",
+    "group": {
+      "label": "分账组",
+      "required": "请选择分账组",
+      "hint": "只能选择该订单通道商户下的分账组, 提交时只传组号",
+      "memberLabel": "接收方",
+      "memberPreview": "组成员预览",
+      "emptyMembers": "该分账组暂无成员, 请先到「分账组」页面配置成员比例",
+      "ratioTotal": "比例合计",
+      "ratioExceed": "组成员比例合计不能超过 100%",
+      "estimatedAmount": "预计金额(元)",
+      "estimatedTotal": "预计分账合计(尾差留存商户)",
+      "submitConfirm": "将按分账组「{group}」发起分账并立即完结, 预计分账 {amount} 元(尾差留存商户), 是否继续?"
+    },
+    "finish": {
+      "action": "完结分账",
+      "description": "完结分账",
+      "confirmTitle": "确认完结分账",
+      "confirmContent": "完结后剩余冻结资金将解冻回商户, 且不可再分账, 是否继续?",
+      "success": "分账完结发起成功"
+    },
+    "groupTileTitle": "分账组",
+    "groupTileDesc": "维护通道商户下的分账组与成员分账比例"
   },
   "field": {
     "bizOrderNo": "商户订单号",
@@ -253,12 +296,16 @@
     "none": "待分账",
     "unsupported": "不支持分账",
     "processing": "分账中",
+    "allocated": "已分账未完结",
+    "finished": "已分账已完结",
     "done": "已分账"
   },
   "allocStatusColor": {
     "none": "blue",
     "unsupported": "warning",
     "processing": "processing",
+    "allocated": "orange",
+    "finished": "green",
     "done": "green"
   }
 }

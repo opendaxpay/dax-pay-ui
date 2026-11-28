@@ -105,6 +105,13 @@
           description: $t('payment.channel.allocReceiver.cardDesc'),
         },
         {
+          // 分账组: 组内成员比例维护(按组分账的组选择来源)
+          key: 'allocGroup',
+          title: $t('payment.order.alloc.groupTileTitle'),
+          icon: 'ant-design:partition-outlined',
+          description: $t('payment.order.alloc.groupTileDesc'),
+        },
+        {
           key: 'transferScene',
           title: $t('payment.merchant.channelMerchant.cardTransferScene'),
           icon: 'ant-design:transaction-outlined',
@@ -184,6 +191,11 @@
     }
     if (card.key === 'allocReceiver') {
       allocReceiverRef.value?.open(mchNo.value, channelMchNo.value, channelMerchant.value.product || 'alipay');
+      return;
+    }
+    if (card.key === 'allocGroup') {
+      // 跳分账组页并按当前通道商户锁定作用域
+      router.push({ path: '/alloc/group', query: { channelMchNo: channelMchNo.value } });
       return;
     }
     // 转账场景配置

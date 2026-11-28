@@ -13,6 +13,7 @@
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
 
   import { MchNoticeApi } from '#/api/payment/notice/mch-notice.api';
+  import { AllocOrderApi } from '#/api/payment/order/alloc-order.api';
   import { OrderCloseApi } from '#/api/payment/order/close.api';
   import { OrderDetailApi } from '#/api/payment/order/order-detail.api';
   import { PayTradeApi } from '#/api/payment/order/pay-trade.api';
@@ -211,7 +212,19 @@
     () => hasPermission(PermCodes.Trade.Refund.MANAGE) && isPaid.value && (view.value.refundableBalance ?? 0) > 0,
   );
   const canAlloc = computed(
-    () => hasPermission(PermCodes.Trade.Alloc.MANAGE) && isPaid.value && view.value.allocStatus === 'none',
+    () =>
+      hasPermission(PermCodes.Trade.Alloc.MANAGE) &&
+      isPaid.value &&
+      // 待分账可发起首笔分账, 已分账未完结(多次分账中间态)可继续分账
+      ['allocated', 'none'].includes(view.value.allocStatus ?? ''),
+  );
+  // 完结分账入口: 待分账/已分账未完结时可用(完结单解冻剩余冻结资金, 完结后不可再分账)
+  const canFinishAlloc = computed(
+    () =>
+      hasPermission(PermCodes.Trade.Alloc.MANAGE) &&
+      isPaid.value &&
+      ['allocated', 'none'].includes(view.value.allocStatus ?? '') &&
+      !!view.value.tradeNo,
   );
   const canClose = computed(
     () => hasPermission(PermCodes.Trade.Order.MANAGE) && ['paying', 'wait_pay'].includes(view.value.status ?? ''),
@@ -341,6 +354,36 @@
     allocDrawerRef.value?.open({ id: view.value.id ?? undefined });
   }
 
+  /**
+   * 生成完结分账单号(幂等键, 与分账单共用商户维度)
+   */
+  function genFinishBizAllocNo(): string {
+    const ts = Date.now();
+    const rand = Math.floor(Math.random() * 9000) + 1000;
+    return `FINISH${ts}${rand}`;
+  }
+
+  /**
+   * 完结分账(解冻剩余冻结资金, 完结后不可再分账)
+   */
+  function finishAlloc() {
+    confirm({
+      title: $t('payment.order.alloc.finishConfirmTitle'),
+      content: $t('payment.order.alloc.finishConfirmContent'),
+      onOk() {
+        return AllocOrderApi.finish({
+          bizAllocNo: genFinishBizAllocNo(),
+          tradeNo: view.value.tradeNo,
+          bizOrderNo: view.value.bizOrderNo,
+          description: $t('payment.order.alloc.finishAction'),
+        }).then(() => {
+          message.success($t('payment.order.alloc.finishSuccess'));
+          loadDetail();
+        });
+      },
+    });
+  }
+
   /** 退款弹窗复用的详情回填 */
   function fetchRefundDetail() {
     return Promise.resolve({
@@ -421,6 +464,7 @@
       :refunded-amount="refundedAmount"
       :can-refund="canRefund"
       :can-alloc="canAlloc"
+      :can-finish-alloc="canFinishAlloc"
       :can-sync="canSync"
       :can-close="canClose"
       :loading="loading"
@@ -428,6 +472,7 @@
       @back="goBack"
       @refund="openRefund"
       @alloc="openAlloc"
+      @finish-alloc="finishAlloc"
       @sync="syncStatus"
       @close="closeOrder"
     >
