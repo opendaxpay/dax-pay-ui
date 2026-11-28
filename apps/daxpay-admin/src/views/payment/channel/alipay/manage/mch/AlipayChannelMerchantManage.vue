@@ -11,7 +11,6 @@
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
   import TerminalManageCard from '#/views/payment/device/terminal/channel/TerminalManageCard.vue';
-  import AllocReceiverDrawer from '#/views/payment/global/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/global/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import { channelConfigBadgeMap } from '#/views/payment/shared/channel-config-badge';
   import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
@@ -44,8 +43,6 @@
   // 应用授权令牌更新弹窗
   const authTokenUpdateRef = ref<InstanceType<typeof AlipayAppAuthTokenUpdate>>();
   const editNameRef = ref<InstanceType<typeof ChannelMerchantNameEditModal>>();
-  // 分账接收方抽屉
-  const allocReceiverRef = ref<InstanceType<typeof AllocReceiverDrawer>>();
 
   /** 功能卡片配置（服务商通道商户：基础信息 + 授权令牌） */
   const functionCards = computed<ChannelWorkbenchGroup[]>(() => [
@@ -142,7 +139,11 @@
       return;
     }
     if (card.key === 'allocReceiver') {
-      allocReceiverRef.value?.open(mchNo.value, channelMchNo.value, channelMerchant.value.product || 'alipay_isv');
+      // 跳分账接收方页(支付宝服务商子页)并按当前通道商户锁定作用域
+      router.push({
+        path: '/payment/channel/alipay/isv/alloc-receiver',
+        query: { channelMchNo: channelMchNo.value, mchNo: mchNo.value },
+      });
       return;
     }
     if (card.key === 'allocGroup') {
@@ -183,8 +184,6 @@
     />
 
     <ChannelMerchantNameEditModal ref="editNameRef" :channel-merchant="channelMerchant" @success="emit('success')" />
-
-    <AllocReceiverDrawer ref="allocReceiverRef" />
 
     <AlipayAppAuthTokenUpdate ref="authTokenUpdateRef" />
   </div>

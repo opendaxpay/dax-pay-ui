@@ -13,8 +13,6 @@
   import { PermCodes } from '#/constants/perm-codes';
   import { usePermission } from '#/hooks/usePermission';
   import AlipayIsvAuthDrawer from '#/views/payment/channel-merchant/detail/AlipayIsvAuthDrawer.vue';
-  // 分账接收方管理抽屉(通道侧绑定)
-  import AllocReceiverDrawer from '#/views/payment/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import CommonChannelMerchantBasicInfo from '#/views/payment/channel-merchant/detail/CommonChannelMerchantBasicInfo.vue';
   import { channelConfigBadgeMap } from '#/views/payment/shared/channel-config-badge';
@@ -31,8 +29,6 @@
   const router = useRouter();
 
   const channelMchNo = ref('');
-  // 分账接收方抽屉
-  const allocReceiverRef = ref<InstanceType<typeof AllocReceiverDrawer>>();
   const channelMerchant = ref<ChannelMerchantResult>({});
   const basicInfoRef = ref<InstanceType<typeof CommonChannelMerchantBasicInfo>>();
   const alipayIsvAuthRef = ref<InstanceType<typeof AlipayIsvAuthDrawer>>();
@@ -132,9 +128,12 @@
     if (!card) {
       return;
     }
-    // 分账接收方(商户端登录态绑定商户, 仅传通道商户号与产品)
+    // 分账接收方(跳转支付宝服务商分账接收方子页, 按当前通道商户锁定筛选)
     if (card.key === 'allocReceiver') {
-      allocReceiverRef.value?.open(channelMchNo.value, channelMerchant.value.product || 'alipay_isv');
+      router.push({
+        path: '/payment/channel/alipay/isv/alloc-receiver',
+        query: { channelMchNo: channelMchNo.value },
+      });
       return;
     }
     // 分账组(跳转分账组管理页, 按当前通道商户锁定筛选)
@@ -176,6 +175,5 @@
     />
     <ChannelMerchantNameEditModal ref="editNameRef" :channel-merchant="channelMerchant" @success="emit('success')" />
     <AlipayIsvAuthDrawer ref="alipayIsvAuthRef" />
-    <AllocReceiverDrawer ref="allocReceiverRef" />
   </div>
 </template>

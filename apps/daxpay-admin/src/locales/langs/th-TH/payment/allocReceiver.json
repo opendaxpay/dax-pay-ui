@@ -1,0 +1,141 @@
+{
+  "query": {
+    "merchant": "Merchant",
+    "channelMch": "Merchant ช่องทาง",
+    "channelMchPlaceholder": "กรุณาเลือก Merchant ช่องทาง",
+    "receiverType": "ประเภทผู้รับ",
+    "typePlaceholder": "ทุกประเภท",
+    "status": "สถานะการผูก",
+    "statusPlaceholder": "ทุกสถานะ",
+    "keyword": "คำค้นหา",
+    "keywordPlaceholder": "บัญชี/ชื่อ/ชื่อแทนผู้รับ",
+    "selectPlaceholder": "กรุณาเลือก"
+  },
+  "action": {
+    "query": "ค้นหา",
+    "reset": "รีเซ็ต",
+    "create": "เพิ่มผู้รับ",
+    "view": "ดู",
+    "unbind": "ยกเลิกการผูก",
+    "rebind": "ผูกใหม่",
+    "alias": "แก้ไขชื่อแทน",
+    "delete": "ลบ",
+    "more": "เพิ่มเติม"
+  },
+  "column": {
+    "seq": "ลำดับ",
+    "receiverType": "ประเภทผู้รับ",
+    "receiverAccount": "บัญชีผู้รับ",
+    "receiverName": "ชื่อผู้รับ",
+    "alias": "ชื่อแทน",
+    "relation": "ความสัมพันธ์การแบ่ง",
+    "app": "แอปที่ผูก",
+    "mchNo": "หมายเลข Merchant",
+    "channelMchNo": "หมายเลข Merchant ช่องทาง",
+    "status": "สถานะการผูก",
+    "bindTime": "เวลาที่ผูก",
+    "unbindTime": "เวลายกเลิกการผูก",
+    "action": "การดำเนินการ"
+  },
+  "type": {
+    "MERCHANT_ID": "หมายเลข Merchant",
+    "PERSONAL_OPENID": "openid บุคคล",
+    "PERSONAL_SUB_OPENID": "openid แอปผู้ค้าย่อย",
+    "USER_ID": "ID ผู้ใช้ Alipay",
+    "LOGIN_NAME": "บัญชีเข้าสู่ระบบ Alipay",
+    "mockUserId": "ID ผู้ใช้"
+  },
+  "status": {
+    "bound": "ผูกแล้ว",
+    "unbound": "ยกเลิกการผูกแล้ว",
+    "fail": "ผูกล้มเหลว"
+  },
+  "relation": {
+    "store": "ร้านค้า",
+    "staff": "พนักงาน",
+    "store_owner": "เจ้าของร้าน",
+    "partner": "พันธมิตร",
+    "headquarter": "สำนักงานใหญ่",
+    "brand": "เจ้าของแบรนด์",
+    "distributor": "ผู้จัดจำหน่าย",
+    "user": "ผู้ใช้",
+    "supplier": "ซัพพลายเออร์",
+    "custom": "กำหนดเอง"
+  },
+  "form": {
+    "channelMch": "Merchant ช่องทาง",
+    "receiverType": "ประเภทผู้รับ",
+    "receiverAccount": "บัญชีผู้รับ",
+    "accountPlaceholder": "กรอกบัญชีผู้รับ (openid ตามแอปที่เลือก)",
+    "receiverName": "ชื่อผู้รับ",
+    "namePlaceholder": "กรอกชื่อผู้รับ",
+    "nameMerchantTip": "ประเภทหมายเลข Merchant ต้องกรอกชื่อเต็มของ Merchant",
+    "alias": "ชื่อแทนผู้รับ",
+    "aliasTip": "เป็นบันทึกภายในเท่านั้น ไม่ซิงค์ไปยังช่องทาง",
+    "aliasPlaceholder": "กรอกชื่อแทน (ไม่บังคับ)",
+    "relation": "ความสัมพันธ์การแบ่ง",
+    "customRelation": "ชื่อความสัมพันธ์กำหนดเอง",
+    "customRelationPlaceholder": "กรอกชื่อความสัมพันธ์กำหนดเอง",
+    "app": "แอปที่ผูก",
+    "appPlaceholder": "กรุณาเลือกแอป",
+    "spApp": "แอป ISV",
+    "subApp": "แอปผู้ค้าย่อย",
+    "openidTip": "บัญชีผู้รับต้องเป็น openid ภายใต้แอปที่เลือก หากไม่ตรงจะผูกไม่สำเร็จ",
+    "selectPlaceholder": "กรุณาเลือก",
+    "scan": "สแกนเพื่อรับข้อมูล"
+  },
+  "validate": {
+    "type": "กรุณาเลือกประเภทผู้รับ",
+    "account": "กรุณากรอกบัญชีผู้รับ",
+    "nameMerchant": "ประเภทหมายเลข Merchant ต้องกรอกชื่อเต็มของ Merchant",
+    "relation": "กรุณาเลือกประเภทความสัมพันธ์การแบ่ง",
+    "customRelation": "กรุณากรอกชื่อความสัมพันธ์กำหนดเอง",
+    "app": "กรุณาเลือกแอปที่ผูก",
+    "spApp": "กรุณาเลือกแอป ISV",
+    "subApp": "ประเภท openid แอปผู้ค้าย่อยต้องเลือกแอปผู้ค้าย่อย"
+  },
+  "message": {
+    "selectChannelMchFirst": "กรุณาเลือก Merchant ช่องทางก่อน",
+    "mchUnresolved": "ไม่สามารถระบุ Merchant ที่เป็นเจ้าของ Merchant ช่องทางได้ จึงเพิ่มผู้รับไม่ได้",
+    "createSuccess": "ผูกสำเร็จ",
+    "bindSuccess": "ผูกใหม่สำเร็จ",
+    "unbindSuccess": "ยกเลิกการผูกสำเร็จ",
+    "deleteSuccess": "ลบสำเร็จ",
+    "aliasSaveSuccess": "บันทึกชื่อแทนสำเร็จ",
+    "scanSuccess": "สแกนสำเร็จ",
+    "scanFailed": "สแกนไม่สำเร็จหรือหมดอายุ กรุณาลองใหม่"
+  },
+  "confirm": {
+    "unbindTitle": "ยกเลิกการผูกผู้รับการแบ่ง",
+    "unbindContent": "ยกเลิกการผูกผู้รับ {account} หรือไม่? หลังยกเลิกจะไม่สามารถแบ่งให้ผู้รับนี้ได้ ผูกใหม่เพื่อกู้คืน",
+    "deleteTitle": "ลบผู้รับการแบ่ง",
+    "deleteContent": "ลบผู้รับ {account} หรือไม่? ลบเฉพาะโปรไฟล์ผู้รับในระบบเท่านั้น ไม่กระทบการผูกฝั่งช่องทาง"
+  },
+  "modal": {
+    "createTitle": "เพิ่มผู้รับการแบ่ง",
+    "bindTitle": "ผูกผู้รับการแบ่งใหม่",
+    "bindTip": "เริ่มการผูกฝั่งช่องทางใหม่ หากครั้งก่อนล้มเหลวเพราะเลือกแอปผิด สามารถเปลี่ยนที่นี่แล้วลองใหม่",
+    "aliasTitle": "แก้ไขชื่อแทน",
+    "scanTitle": "สแกนเพื่อรับบัญชีผู้รับ",
+    "detailTitle": "ดูผู้รับการแบ่ง"
+  },
+  "detail": {
+    "errorLabel": "สาเหตุที่ล้มเหลว"
+  },
+  "scanTip": {
+    "wechat": "ให้ผู้รับสแกนด้วย WeChat ของตนเอง OpenId จะถูกกรอกอัตโนมัติหลังอนุญาตผ่านเว็บ",
+    "alipay": "ให้ผู้รับสแกนด้วย Alipay ของตนเอง ID ผู้ใช้จะถูกกรอกอัตโนมัติหลังอนุญาต",
+    "douyin": "ให้ผู้รับสแกนด้วย Douyin ของตนเอง (เปิดหน้าอนุญาตในแอป Douyin) OpenId จะถูกกรอกอัตโนมัติหลังอนุญาต"
+  },
+  "empty": {
+    "selectChannelMch": "กรุณาเลือก Merchant ช่องทางก่อน",
+    "unsupportedProduct": "ผลิตภัณฑ์ของ Merchant ช่องทางนี้ไม่รองรับผู้รับการแบ่ง",
+    "none": "ยังไม่มีผู้รับ"
+  },
+  "contextScope": {
+    "mchSegment": "Merchant \"{value}\"",
+    "channelMchSegment": "Merchant ช่องทาง \"{value}\"",
+    "alert": "แสดงเฉพาะผู้รับการแบ่งของ {scope} การกรองด้วยตนเองในหน้านี้ไม่เปลี่ยนขอบเขตที่ล็อกไว้",
+    "showAll": "ดูทั้งหมด"
+  }
+}

@@ -13,7 +13,6 @@
   import { DyMchAppApi } from '#/api/payment/douyin/mch-app.api';
   import TerminalManageCard from '#/views/payment/device/terminal/channel/TerminalManageCard.vue';
   import DyChannelAppCapability from '#/views/payment/douyin/channel/DyChannelAppCapability.vue';
-  import AllocReceiverDrawer from '#/views/payment/global/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/global/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import { channelConfigBadgeMap } from '#/views/payment/shared/channel-config-badge';
   import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
@@ -54,8 +53,6 @@
   const keyConfigRef = ref<InstanceType<typeof DouyinDirectKeyConfigEdit>>();
   const capabilityRef = ref<InstanceType<typeof DyChannelAppCapability>>();
   const editNameRef = ref<InstanceType<typeof ChannelMerchantNameEditModal>>();
-  // 分账接收方抽屉
-  const allocReceiverRef = ref<InstanceType<typeof AllocReceiverDrawer>>();
   // 转账场景只读展示抽屉
   const transferSceneRef = ref<InstanceType<typeof DouyinTransferSceneConfig>>();
   // 转账发起应用配置抽屉
@@ -180,7 +177,12 @@
       editNameRef.value?.open();
     }
     if (card.key === 'allocReceiver') {
-      allocReceiverRef.value?.open(mchNo.value, channelMchNo.value, channelMerchant.value.product || 'douyin_pay');
+      // 跳分账接收方页(抖音直连子页)并按当前通道商户锁定作用域
+      router.push({
+        path: '/payment/channel/douyin/direct/alloc-receiver',
+        query: { channelMchNo: channelMchNo.value, mchNo: mchNo.value },
+      });
+      return;
     }
     if (card.key === 'allocGroup') {
       // 跳分账组页并按当前通道商户锁定作用域
@@ -255,8 +257,6 @@
     />
 
     <ChannelMerchantNameEditModal ref="editNameRef" :channel-merchant="channelMerchant" @success="emit('success')" />
-
-    <AllocReceiverDrawer ref="allocReceiverRef" />
 
     <DouyinDirectKeyConfigEdit ref="keyConfigRef" :channel-mch-no="channelMchNo" />
 

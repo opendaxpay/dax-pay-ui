@@ -209,6 +209,10 @@
       "types": "./src/components/alloc-receiver-select/index.ts",
       "default": "./src/components/alloc-receiver-select/index.ts"
     },
+    "./components/alloc-receiver-manage": {
+      "types": "./src/components/alloc-receiver-manage/index.ts",
+      "default": "./src/components/alloc-receiver-manage/index.ts"
+    },
     "./components/charts": {
       "types": "./src/components/charts/index.ts",
       "default": "./src/components/charts/index.ts"

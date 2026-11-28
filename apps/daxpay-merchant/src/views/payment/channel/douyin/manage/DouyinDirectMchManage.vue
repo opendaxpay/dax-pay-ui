@@ -10,8 +10,6 @@
 
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
-  // 分账接收方管理抽屉(通道侧绑定)
-  import AllocReceiverDrawer from '#/views/payment/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import DyChannelAppCapability from '#/views/payment/douyin/channel/DyChannelAppCapability.vue';
   import { channelConfigBadgeMap } from '#/views/payment/shared/channel-config-badge';
@@ -30,8 +28,6 @@
 
   const loading = ref(false);
   const channelMchNo = ref('');
-  // 分账接收方抽屉
-  const allocReceiverRef = ref<InstanceType<typeof AllocReceiverDrawer>>();
   const channelMerchant = ref<ChannelMerchantResult>({});
   const basicInfoRef = ref<InstanceType<typeof DouyinDirectChannelMerchantBasicInfo>>();
   const keyConfigRef = ref<InstanceType<typeof DouyinDirectKeyConfigEdit>>();
@@ -134,9 +130,12 @@
     if (!card) {
       return;
     }
-    // 分账接收方(商户端登录态绑定商户, 仅传通道商户号与产品)
+    // 分账接收方(跳转抖音直连分账接收方子页, 按当前通道商户锁定筛选)
     if (card.key === 'allocReceiver') {
-      allocReceiverRef.value?.open(channelMchNo.value, channelMerchant.value.product || 'douyin_pay');
+      router.push({
+        path: '/payment/channel/douyin/direct/alloc-receiver',
+        query: { channelMchNo: channelMchNo.value },
+      });
       return;
     }
     // 分账组(跳转分账组管理页, 按当前通道商户锁定筛选)
@@ -191,6 +190,5 @@
     <DouyinDirectKeyConfigEdit ref="keyConfigRef" :channel-mch-no="channelMchNo" />
 
     <DyChannelAppCapability ref="capabilityRef" />
-    <AllocReceiverDrawer ref="allocReceiverRef" />
   </div>
 </template>

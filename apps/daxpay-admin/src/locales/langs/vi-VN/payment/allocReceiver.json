@@ -1,0 +1,141 @@
+{
+  "query": {
+    "merchant": "Merchant",
+    "channelMch": "Merchant kênh",
+    "channelMchPlaceholder": "Vui lòng chọn merchant kênh",
+    "receiverType": "Loại người nhận",
+    "typePlaceholder": "Tất cả loại",
+    "status": "Trạng thái liên kết",
+    "statusPlaceholder": "Tất cả trạng thái",
+    "keyword": "Từ khóa",
+    "keywordPlaceholder": "Tài khoản/tên/bí danh người nhận",
+    "selectPlaceholder": "Vui lòng chọn"
+  },
+  "action": {
+    "query": "Tìm kiếm",
+    "reset": "Đặt lại",
+    "create": "Thêm người nhận",
+    "view": "Xem",
+    "unbind": "Hủy liên kết",
+    "rebind": "Liên kết lại",
+    "alias": "Sửa bí danh",
+    "delete": "Xóa",
+    "more": "Thêm"
+  },
+  "column": {
+    "seq": "STT",
+    "receiverType": "Loại người nhận",
+    "receiverAccount": "Tài khoản người nhận",
+    "receiverName": "Tên người nhận",
+    "alias": "Bí danh",
+    "relation": "Quan hệ phân bổ",
+    "app": "App liên kết",
+    "mchNo": "Mã merchant",
+    "channelMchNo": "Mã merchant kênh",
+    "status": "Trạng thái liên kết",
+    "bindTime": "Thời gian liên kết",
+    "unbindTime": "Thời gian hủy liên kết",
+    "action": "Thao tác"
+  },
+  "type": {
+    "MERCHANT_ID": "Mã merchant",
+    "PERSONAL_OPENID": "openid cá nhân",
+    "PERSONAL_SUB_OPENID": "openid app merchant con",
+    "USER_ID": "ID người dùng Alipay",
+    "LOGIN_NAME": "Tài khoản đăng nhập Alipay",
+    "mockUserId": "ID người dùng"
+  },
+  "status": {
+    "bound": "Đã liên kết",
+    "unbound": "Đã hủy liên kết",
+    "fail": "Liên kết thất bại"
+  },
+  "relation": {
+    "store": "Cửa hàng",
+    "staff": "Nhân viên",
+    "store_owner": "Chủ cửa hàng",
+    "partner": "Đối tác",
+    "headquarter": "Trụ sở chính",
+    "brand": "Thương hiệu",
+    "distributor": "Nhà phân phối",
+    "user": "Người dùng",
+    "supplier": "Nhà cung cấp",
+    "custom": "Tùy chỉnh"
+  },
+  "form": {
+    "channelMch": "Merchant kênh",
+    "receiverType": "Loại người nhận",
+    "receiverAccount": "Tài khoản người nhận",
+    "accountPlaceholder": "Nhập tài khoản người nhận (openid theo app đã chọn)",
+    "receiverName": "Tên người nhận",
+    "namePlaceholder": "Nhập tên người nhận",
+    "nameMerchantTip": "Loại mã merchant bắt buộc tên đầy đủ của merchant",
+    "alias": "Bí danh người nhận",
+    "aliasTip": "Chỉ ghi chú cục bộ; không đồng bộ lên kênh",
+    "aliasPlaceholder": "Nhập bí danh (tùy chọn)",
+    "relation": "Quan hệ phân bổ",
+    "customRelation": "Tên quan hệ tùy chỉnh",
+    "customRelationPlaceholder": "Nhập tên quan hệ tùy chỉnh",
+    "app": "App liên kết",
+    "appPlaceholder": "Vui lòng chọn app",
+    "spApp": "App ISV",
+    "subApp": "App merchant con",
+    "openidTip": "Tài khoản người nhận phải là openid thuộc app đã chọn; nếu không khớp sẽ liên kết thất bại",
+    "selectPlaceholder": "Vui lòng chọn",
+    "scan": "Quét để lấy"
+  },
+  "validate": {
+    "type": "Vui lòng chọn loại người nhận",
+    "account": "Vui lòng nhập tài khoản người nhận",
+    "nameMerchant": "Loại mã merchant bắt buộc tên đầy đủ của merchant",
+    "relation": "Vui lòng chọn loại quan hệ phân bổ",
+    "customRelation": "Vui lòng nhập tên quan hệ tùy chỉnh",
+    "app": "Vui lòng chọn app liên kết",
+    "spApp": "Vui lòng chọn app ISV",
+    "subApp": "Loại openid app merchant con phải chọn app merchant con"
+  },
+  "message": {
+    "selectChannelMchFirst": "Vui lòng chọn merchant kênh trước",
+    "mchUnresolved": "Không xác định được merchant sở hữu merchant kênh; không thể thêm người nhận",
+    "createSuccess": "Liên kết thành công",
+    "bindSuccess": "Liên kết lại thành công",
+    "unbindSuccess": "Hủy liên kết thành công",
+    "deleteSuccess": "Xóa thành công",
+    "aliasSaveSuccess": "Đã lưu bí danh",
+    "scanSuccess": "Quét thành công",
+    "scanFailed": "Quét thất bại hoặc đã hết hạn; vui lòng thử lại"
+  },
+  "confirm": {
+    "unbindTitle": "Hủy liên kết người nhận phân bổ",
+    "unbindContent": "Hủy liên kết người nhận {account}? Sau khi hủy sẽ không thể phân bổ cho người nhận này; liên kết lại để khôi phục.",
+    "deleteTitle": "Xóa người nhận phân bổ",
+    "deleteContent": "Xóa người nhận {account}? Chỉ xóa hồ sơ người nhận cục bộ, không ảnh hưởng liên kết phía kênh."
+  },
+  "modal": {
+    "createTitle": "Thêm người nhận phân bổ",
+    "bindTitle": "Liên kết lại người nhận phân bổ",
+    "bindTip": "Bắt đầu lại liên kết phía kênh; nếu lần trước thất bại do chọn sai app, đổi tại đây rồi thử lại.",
+    "aliasTitle": "Sửa bí danh",
+    "scanTitle": "Quét để lấy tài khoản người nhận",
+    "detailTitle": "Xem người nhận phân bổ"
+  },
+  "detail": {
+    "errorLabel": "Lý do thất bại"
+  },
+  "scanTip": {
+    "wechat": "Yêu cầu người nhận quét bằng WeChat của chính họ; OpenId được tự động điền sau khi ủy quyền web.",
+    "alipay": "Yêu cầu người nhận quét bằng Alipay của chính họ; ID người dùng được tự động điền sau khi ủy quyền.",
+    "douyin": "Yêu cầu người nhận quét bằng Douyin của chính họ (mở trang ủy quyền trong app Douyin); OpenId được tự động điền sau khi ủy quyền."
+  },
+  "empty": {
+    "selectChannelMch": "Vui lòng chọn merchant kênh trước",
+    "unsupportedProduct": "Sản phẩm của merchant kênh này không hỗ trợ người nhận phân bổ",
+    "none": "Chưa có người nhận"
+  },
+  "contextScope": {
+    "mchSegment": "Merchant \"{value}\"",
+    "channelMchSegment": "Merchant kênh \"{value}\"",
+    "alert": "Chỉ hiển thị người nhận phân bổ của {scope}. Bộ lọc thủ công trên trang không thay đổi phạm vi đã khóa.",
+    "showAll": "Xem tất cả"
+  }
+}

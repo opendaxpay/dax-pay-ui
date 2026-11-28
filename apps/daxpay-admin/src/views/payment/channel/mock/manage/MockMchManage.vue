@@ -17,7 +17,6 @@
   import { ProductEnum } from '#/enums/payment';
   import { usePermission } from '#/hooks/usePermission';
   import ChannelTerminalPanel from '#/views/payment/device/terminal/channel/ChannelTerminalPanel.vue';
-  import AllocReceiverDrawer from '#/views/payment/global/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/global/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import CredentialStatusTag from '#/views/payment/shared/CredentialStatusTag.vue';
 
@@ -54,8 +53,6 @@
   const terminalListRef = ref<InstanceType<typeof ChannelTerminalPanel>>();
   // 终端管理磁贴数量(加载成功后数字含 0, 加载失败保持缺省不展示)
   const terminalCount = ref<number>();
-  // 分账接收方抽屉(通道侧绑定档案)
-  const allocReceiverRef = ref<InstanceType<typeof AllocReceiverDrawer>>();
 
   /** 是否直连形态(mock_pay): 展示商户级「对接配置」卡(端点复用通道商户 channel:merchant 码) */
   const isDirectProduct = computed(() => channelMerchant.value.product === ProductEnum.MOCK_PAY);
@@ -223,7 +220,11 @@
       return;
     }
     if (key === 'allocReceiver') {
-      allocReceiverRef.value?.open(mchNo.value, channelMchNo.value, channelMerchant.value.product || '');
+      // 跳分账接收方页(模拟通道子页)并按当前通道商户锁定作用域
+      router.push({
+        path: '/payment/channel/mock/alloc-receiver',
+        query: { channelMchNo: channelMchNo.value, mchNo: mchNo.value },
+      });
       return;
     }
     if (key === 'allocGroup') {
@@ -274,9 +275,6 @@
 
     <!-- 对接配置抽屉(商户级拟真密钥, 保存成功后刷新磁贴状态) -->
     <MockMchAccessConfig ref="credentialDrawerRef" @saved="loadCredentialStatus" />
-
-    <!-- 分账接收方抽屉(通道侧绑定档案) -->
-    <AllocReceiverDrawer ref="allocReceiverRef" />
 
     <!-- 终端台账抽屉(通道侧终端登记/绑定/注销) -->
     <ChannelTerminalPanel ref="terminalListRef" :mch-no="mchNo" :channel-mch-no="channelMchNo" />

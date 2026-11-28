@@ -1,0 +1,141 @@
+{
+  "query": {
+    "merchant": "가맹점",
+    "channelMch": "채널 가맹점",
+    "channelMchPlaceholder": "채널 가맹점을 선택하세요",
+    "receiverType": "수취인 유형",
+    "typePlaceholder": "전체 유형",
+    "status": "바인딩 상태",
+    "statusPlaceholder": "전체 상태",
+    "keyword": "키워드",
+    "keywordPlaceholder": "수취인 계정/이름/별칭",
+    "selectPlaceholder": "선택하세요"
+  },
+  "action": {
+    "query": "조회",
+    "reset": "초기화",
+    "create": "수취인 추가",
+    "view": "보기",
+    "unbind": "바인딩 해제",
+    "rebind": "재바인딩",
+    "alias": "별칭 수정",
+    "delete": "삭제",
+    "more": "더보기"
+  },
+  "column": {
+    "seq": "번호",
+    "receiverType": "수취인 유형",
+    "receiverAccount": "수취인 계정",
+    "receiverName": "수취인 이름",
+    "alias": "별칭",
+    "relation": "분할 관계",
+    "app": "바인딩 앱",
+    "mchNo": "가맹점 번호",
+    "channelMchNo": "채널 가맹점 번호",
+    "status": "바인딩 상태",
+    "bindTime": "바인딩 시간",
+    "unbindTime": "해제 시간",
+    "action": "작업"
+  },
+  "type": {
+    "MERCHANT_ID": "가맹점 번호",
+    "PERSONAL_OPENID": "개인 openid",
+    "PERSONAL_SUB_OPENID": "하위 가맹점 앱 openid",
+    "USER_ID": "Alipay 사용자 ID",
+    "LOGIN_NAME": "Alipay 로그인 계정",
+    "mockUserId": "사용자 ID"
+  },
+  "status": {
+    "bound": "바인딩됨",
+    "unbound": "바인딩 해제됨",
+    "fail": "바인딩 실패"
+  },
+  "relation": {
+    "store": "매장",
+    "staff": "직원",
+    "store_owner": "점주",
+    "partner": "파트너",
+    "headquarter": "본사",
+    "brand": "브랜드",
+    "distributor": "유통업체",
+    "user": "사용자",
+    "supplier": "공급업체",
+    "custom": "사용자 지정"
+  },
+  "form": {
+    "channelMch": "채널 가맹점",
+    "receiverType": "수취인 유형",
+    "receiverAccount": "수취인 계정",
+    "accountPlaceholder": "수취인 계정을 입력하세요(openid는 선택한 앱 기준)",
+    "receiverName": "수취인 이름",
+    "namePlaceholder": "수취인 이름을 입력하세요",
+    "nameMerchantTip": "가맹점 번호 유형은 가맹점 전체 이름이 필수입니다",
+    "alias": "수취인 별칭",
+    "aliasTip": "로컬 메모만 해당하며 채널로 동기화되지 않습니다",
+    "aliasPlaceholder": "별칭 입력(선택)",
+    "relation": "분할 관계",
+    "customRelation": "사용자 지정 관계 이름",
+    "customRelationPlaceholder": "사용자 지정 관계 이름을 입력하세요",
+    "app": "바인딩 앱",
+    "appPlaceholder": "앱을 선택하세요",
+    "spApp": "ISV 앱",
+    "subApp": "하위 가맹점 앱",
+    "openidTip": "수취인 계정은 선택한 앱의 openid여야 하며, 일치하지 않으면 바인딩에 실패합니다",
+    "selectPlaceholder": "선택하세요",
+    "scan": "스캔하여 가져오기"
+  },
+  "validate": {
+    "type": "수취인 유형을 선택하세요",
+    "account": "수취인 계정을 입력하세요",
+    "nameMerchant": "가맹점 번호 유형은 가맹점 전체 이름이 필수입니다",
+    "relation": "분할 관계 유형을 선택하세요",
+    "customRelation": "사용자 지정 관계 이름을 입력하세요",
+    "app": "바인딩 앱을 선택하세요",
+    "spApp": "ISV 앱을 선택하세요",
+    "subApp": "하위 가맹점 앱 openid 유형은 하위 가맹점 앱을 선택해야 합니다"
+  },
+  "message": {
+    "selectChannelMchFirst": "먼저 채널 가맹점을 선택하세요",
+    "mchUnresolved": "채널 가맹점의 소속 가맹점을 확인할 수 없어 수취인을 추가할 수 없습니다",
+    "createSuccess": "바인딩되었습니다",
+    "bindSuccess": "재바인딩되었습니다",
+    "unbindSuccess": "바인딩이 해제되었습니다",
+    "deleteSuccess": "삭제되었습니다",
+    "aliasSaveSuccess": "별칭이 저장되었습니다",
+    "scanSuccess": "스캔 성공",
+    "scanFailed": "스캔에 실패했거나 만료되었습니다. 다시 시도하세요"
+  },
+  "confirm": {
+    "unbindTitle": "분할 수취인 바인딩 해제",
+    "unbindContent": "수취인 {account}의 바인딩을 해제하시겠습니까? 해제 후에는 이 수취인에게 분할할 수 없으며 재바인딩하면 복원됩니다.",
+    "deleteTitle": "분할 수취인 삭제",
+    "deleteContent": "수취인 {account}을(를) 삭제하시겠습니까? 로컬 수취인 프로필만 삭제되며 채널 측 바인딩에는 영향을 주지 않습니다."
+  },
+  "modal": {
+    "createTitle": "분할 수취인 추가",
+    "bindTitle": "분할 수취인 재바인딩",
+    "bindTip": "채널 측 바인딩을 다시 시작합니다. 이전 실패가 앱 선택 오류라면 여기서 변경 후 재시도하세요.",
+    "aliasTitle": "별칭 수정",
+    "scanTitle": "스캔하여 수취인 계정 가져오기",
+    "detailTitle": "분할 수취인 보기"
+  },
+  "detail": {
+    "errorLabel": "실패 사유"
+  },
+  "scanTip": {
+    "wechat": "수취인 본인의 WeChat으로 스캔하면 웹 인증 완료 후 OpenId가 자동 입력됩니다",
+    "alipay": "수취인 본인의 Alipay로 스캔하면 인증 완료 후 사용자 ID가 자동 입력됩니다",
+    "douyin": "수취인 본인의 Douyin으로 스캔(Douyin 앱 내에서 인증 페이지 열기). 인증 완료 후 OpenId가 자동 입력됩니다"
+  },
+  "empty": {
+    "selectChannelMch": "먼저 채널 가맹점을 선택하세요",
+    "unsupportedProduct": "이 채널 가맹점의 상품은 분할 수취인을 지원하지 않습니다",
+    "none": "수취인이 없습니다"
+  },
+  "contextScope": {
+    "mchSegment": "가맹점 \"{value}\"",
+    "channelMchSegment": "채널 가맹점 \"{value}\"",
+    "alert": "{scope}의 분할 수취인만 표시됩니다. 페이지 내 수동 필터는 고정 범위를 변경하지 않습니다.",
+    "showAll": "전체 보기"
+  }
+}

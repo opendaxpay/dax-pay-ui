@@ -11,8 +11,6 @@
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
   import { ProductEnum } from '#/enums/payment';
-  // 分账接收方管理抽屉(通道侧绑定)
-  import AllocReceiverDrawer from '#/views/payment/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import CommonChannelMerchantBasicInfo from '#/views/payment/channel-merchant/detail/CommonChannelMerchantBasicInfo.vue';
   import { channelConfigBadgeMap } from '#/views/payment/shared/channel-config-badge';
@@ -28,8 +26,6 @@
   const router = useRouter();
 
   const channelMchNo = ref('');
-  // 分账接收方抽屉
-  const allocReceiverRef = ref<InstanceType<typeof AllocReceiverDrawer>>();
   const channelMerchant = ref<ChannelMerchantResult>({});
   const basicInfoRef = ref<InstanceType<typeof CommonChannelMerchantBasicInfo>>();
   const capabilityRef = ref<InstanceType<typeof WxChannelAppCapability>>();
@@ -125,9 +121,12 @@
     if (!card) {
       return;
     }
-    // 分账接收方(商户端登录态绑定商户, 仅传通道商户号与产品)
+    // 分账接收方(跳转微信服务商分账接收方子页, 按当前通道商户锁定筛选)
     if (card.key === 'allocReceiver') {
-      allocReceiverRef.value?.open(channelMchNo.value, channelMerchant.value.product || 'wechat_isv');
+      router.push({
+        path: '/payment/channel/wechat/isv/alloc-receiver',
+        query: { channelMchNo: channelMchNo.value },
+      });
       return;
     }
     // 分账组(跳转分账组管理页, 按当前通道商户锁定筛选)
@@ -172,6 +171,5 @@
     />
     <ChannelMerchantNameEditModal ref="editNameRef" :channel-merchant="channelMerchant" @success="emit('success')" />
     <WxChannelAppCapability ref="capabilityRef" />
-    <AllocReceiverDrawer ref="allocReceiverRef" />
   </div>
 </template>

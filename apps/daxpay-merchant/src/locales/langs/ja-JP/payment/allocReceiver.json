@@ -1,0 +1,141 @@
+{
+  "query": {
+    "merchant": "加盟店",
+    "channelMch": "チャネル加盟店",
+    "channelMchPlaceholder": "チャネル加盟店を選択してください",
+    "receiverType": "受取人タイプ",
+    "typePlaceholder": "すべてのタイプ",
+    "status": "バインド状態",
+    "statusPlaceholder": "すべての状態",
+    "keyword": "キーワード",
+    "keywordPlaceholder": "受取人アカウント/名前/別名",
+    "selectPlaceholder": "選択してください"
+  },
+  "action": {
+    "query": "検索",
+    "reset": "リセット",
+    "create": "受取人を追加",
+    "view": "表示",
+    "unbind": "バインド解除",
+    "rebind": "再バインド",
+    "alias": "別名を編集",
+    "delete": "削除",
+    "more": "その他"
+  },
+  "column": {
+    "seq": "番号",
+    "receiverType": "受取人タイプ",
+    "receiverAccount": "受取人アカウント",
+    "receiverName": "受取人名",
+    "alias": "別名",
+    "relation": "精算関係",
+    "app": "バインドアプリ",
+    "mchNo": "加盟店番号",
+    "channelMchNo": "チャネル加盟店番号",
+    "status": "バインド状態",
+    "bindTime": "バインド日時",
+    "unbindTime": "解除日時",
+    "action": "操作"
+  },
+  "type": {
+    "MERCHANT_ID": "加盟店番号",
+    "PERSONAL_OPENID": "個人OpenID",
+    "PERSONAL_SUB_OPENID": "子加盟店アプリOpenID",
+    "USER_ID": "Alipay ユーザーID",
+    "LOGIN_NAME": "Alipay ログインアカウント",
+    "mockUserId": "ユーザーID"
+  },
+  "status": {
+    "bound": "バインド済み",
+    "unbound": "未バインド",
+    "fail": "バインド失敗"
+  },
+  "relation": {
+    "store": "店舗",
+    "staff": "従業員",
+    "store_owner": "店舗オーナー",
+    "partner": "パートナー",
+    "headquarter": "本部",
+    "brand": "ブランド",
+    "distributor": "販売代理店",
+    "user": "ユーザー",
+    "supplier": "サプライヤー",
+    "custom": "カスタム"
+  },
+  "form": {
+    "channelMch": "チャネル加盟店",
+    "receiverType": "受取人タイプ",
+    "receiverAccount": "受取人アカウント",
+    "accountPlaceholder": "受取人アカウントを入力（openid は選択アプリ単位）",
+    "receiverName": "受取人名",
+    "namePlaceholder": "受取人名を入力",
+    "nameMerchantTip": "加盟店番号タイプは加盟店の正式名称が必須です",
+    "alias": "受取人別名",
+    "aliasTip": "ローカルメモのみ。チャネルには同期されません",
+    "aliasPlaceholder": "別名を入力（任意）",
+    "relation": "精算関係",
+    "customRelation": "カスタム関係名",
+    "customRelationPlaceholder": "カスタム関係名を入力",
+    "app": "バインドアプリ",
+    "appPlaceholder": "アプリを選択してください",
+    "spApp": "ISV アプリ",
+    "subApp": "子加盟店アプリ",
+    "openidTip": "受取人アカウントは選択アプリの openid である必要があります。一致しない場合はバインドに失敗します",
+    "selectPlaceholder": "選択してください",
+    "scan": "スキャンで取得"
+  },
+  "validate": {
+    "type": "受取人タイプを選択してください",
+    "account": "受取人アカウントを入力してください",
+    "nameMerchant": "加盟店番号タイプは加盟店の正式名称が必須です",
+    "relation": "精算関係タイプを選択してください",
+    "customRelation": "カスタム関係名を入力してください",
+    "app": "バインドアプリを選択してください",
+    "spApp": "ISV アプリを選択してください",
+    "subApp": "子加盟店アプリ openid タイプは子加盟店アプリを選択する必要があります"
+  },
+  "message": {
+    "selectChannelMchFirst": "先にチャネル加盟店を選択してください",
+    "mchUnresolved": "チャネル加盟店の所属加盟店を特定できないため、受取人を追加できません",
+    "createSuccess": "バインドしました",
+    "bindSuccess": "再バインドしました",
+    "unbindSuccess": "バインドを解除しました",
+    "deleteSuccess": "削除しました",
+    "aliasSaveSuccess": "別名を保存しました",
+    "scanSuccess": "スキャンに成功しました",
+    "scanFailed": "スキャンに失敗したか期限切れです。再試行してください"
+  },
+  "confirm": {
+    "unbindTitle": "精算受取人のバインド解除",
+    "unbindContent": "受取人 {account} のバインドを解除しますか？解除後はこの受取人への精算ができなくなります。再バインドで復元できます。",
+    "deleteTitle": "精算受取人を削除",
+    "deleteContent": "受取人 {account} を削除しますか？ローカルの受取人プロフィールのみ削除され、チャネル側のバインド関係には影響しません。"
+  },
+  "modal": {
+    "createTitle": "精算受取人を追加",
+    "bindTitle": "精算受取人を再バインド",
+    "bindTip": "チャネル側のバインドを再実行します。前回の失敗がアプリ選択ミスの場合、ここで変更して再試行できます。",
+    "aliasTitle": "別名を編集",
+    "scanTitle": "スキャンで受取人アカウントを取得",
+    "detailTitle": "精算受取人を表示"
+  },
+  "detail": {
+    "errorLabel": "失敗理由"
+  },
+  "scanTip": {
+    "wechat": "受取人本人の WeChat でスキャンし、Web 認可完了後に OpenId が自動入力されます",
+    "alipay": "受取人本人の Alipay でスキャンし、認可完了後にユーザーIDが自動入力されます",
+    "douyin": "受取人本人の Douyin でスキャン（Douyin アプリ内で認可ページを開く必要あり）。認可完了後に OpenId が自動入力されます"
+  },
+  "empty": {
+    "selectChannelMch": "先にチャネル加盟店を選択してください",
+    "unsupportedProduct": "このチャネル加盟店の製品は精算受取人に対応していません",
+    "none": "受取人がありません"
+  },
+  "contextScope": {
+    "mchSegment": "加盟店「{value}」",
+    "channelMchSegment": "チャネル加盟店「{value}」",
+    "alert": "{scope} の精算受取人のみ表示しています。ページ内の手動絞り込みでは固定範囲は変わりません。",
+    "showAll": "すべて表示"
+  }
+}

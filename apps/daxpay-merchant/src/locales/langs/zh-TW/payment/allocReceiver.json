@@ -1,0 +1,141 @@
+{
+  "query": {
+    "merchant": "商戶",
+    "channelMch": "通道商戶",
+    "channelMchPlaceholder": "請選擇通道商戶",
+    "receiverType": "收款方類型",
+    "typePlaceholder": "全部類型",
+    "status": "綁定狀態",
+    "statusPlaceholder": "全部狀態",
+    "keyword": "關鍵字",
+    "keywordPlaceholder": "收款方帳號/名稱/別名",
+    "selectPlaceholder": "請選擇"
+  },
+  "action": {
+    "query": "查詢",
+    "reset": "重設",
+    "create": "新增收款方",
+    "view": "檢視",
+    "unbind": "解綁",
+    "rebind": "重新綁定",
+    "alias": "修改別名",
+    "delete": "刪除",
+    "more": "更多"
+  },
+  "column": {
+    "seq": "序號",
+    "receiverType": "收款方類型",
+    "receiverAccount": "收款方帳號",
+    "receiverName": "收款方名稱",
+    "alias": "別名",
+    "relation": "分帳關係",
+    "app": "綁定應用",
+    "mchNo": "商戶號",
+    "channelMchNo": "通道商戶號",
+    "status": "綁定狀態",
+    "bindTime": "綁定時間",
+    "unbindTime": "解綁時間",
+    "action": "操作"
+  },
+  "type": {
+    "MERCHANT_ID": "商戶號",
+    "PERSONAL_OPENID": "個人openid",
+    "PERSONAL_SUB_OPENID": "子商戶應用openid",
+    "USER_ID": "支付寶使用者ID",
+    "LOGIN_NAME": "支付寶登入帳號",
+    "mockUserId": "使用者ID"
+  },
+  "status": {
+    "bound": "已綁定",
+    "unbound": "已解綁",
+    "fail": "綁定失敗"
+  },
+  "relation": {
+    "store": "門店",
+    "staff": "員工",
+    "store_owner": "店主",
+    "partner": "合作夥伴",
+    "headquarter": "總部",
+    "brand": "品牌方",
+    "distributor": "分銷商",
+    "user": "使用者",
+    "supplier": "供應商",
+    "custom": "自訂"
+  },
+  "form": {
+    "channelMch": "通道商戶",
+    "receiverType": "收款方類型",
+    "receiverAccount": "收款方帳號",
+    "accountPlaceholder": "請輸入收款方帳號(openid 為所選應用維度)",
+    "receiverName": "收款方名稱",
+    "namePlaceholder": "請輸入收款方名稱",
+    "nameMerchantTip": "商戶號類型必填商戶全稱",
+    "alias": "收款方別名",
+    "aliasTip": "僅本地備註，不會同步到通道",
+    "aliasPlaceholder": "請輸入別名(選填)",
+    "relation": "分帳關係",
+    "customRelation": "自訂關係名",
+    "customRelationPlaceholder": "請輸入自訂關係名",
+    "app": "綁定應用",
+    "appPlaceholder": "請選擇應用",
+    "spApp": "服務商應用",
+    "subApp": "子商戶應用",
+    "openidTip": "收款方帳號須為所選應用下的 openid，不匹配將綁定失敗",
+    "selectPlaceholder": "請選擇",
+    "scan": "掃碼取得"
+  },
+  "validate": {
+    "type": "請選擇收款方類型",
+    "account": "請輸入收款方帳號",
+    "nameMerchant": "商戶號類型必填商戶全稱",
+    "relation": "請選擇分帳關係類型",
+    "customRelation": "請輸入自訂關係名",
+    "app": "請選擇綁定應用",
+    "spApp": "請選擇服務商應用",
+    "subApp": "子商戶應用 openid 類型必須選擇子商戶應用"
+  },
+  "message": {
+    "selectChannelMchFirst": "請先選擇通道商戶",
+    "mchUnresolved": "未解析到通道商戶歸屬商戶，無法新增收款方",
+    "createSuccess": "綁定成功",
+    "bindSuccess": "重新綁定成功",
+    "unbindSuccess": "解綁成功",
+    "deleteSuccess": "刪除成功",
+    "aliasSaveSuccess": "別名儲存成功",
+    "scanSuccess": "掃碼取得成功",
+    "scanFailed": "掃碼取得失敗或已過期，請重試"
+  },
+  "confirm": {
+    "unbindTitle": "解綁分帳收款方",
+    "unbindContent": "確定解綁收款方 {account} 嗎？解綁後將無法向該收款方分帳，可重新綁定恢復",
+    "deleteTitle": "刪除分帳收款方",
+    "deleteContent": "確定刪除收款方 {account} 嗎？僅刪除本地收款方檔案，不影響通道側綁定關係"
+  },
+  "modal": {
+    "createTitle": "新增分帳收款方",
+    "bindTitle": "重新綁定分帳收款方",
+    "bindTip": "重新發起通道側綁定；若上次失敗因選錯應用，可在此更換後重試",
+    "aliasTitle": "修改別名",
+    "scanTitle": "掃碼取得收款方帳號",
+    "detailTitle": "檢視分帳收款方"
+  },
+  "detail": {
+    "errorLabel": "失敗原因"
+  },
+  "scanTip": {
+    "wechat": "請使用收款方本人微信掃碼，完成網頁授權後自動回填 OpenId",
+    "alipay": "請使用收款方本人支付寶掃碼，完成授權後自動回填使用者ID",
+    "douyin": "請使用收款方本人抖音掃碼(需在抖音App內開啟授權頁)，完成授權後自動回填 OpenId"
+  },
+  "empty": {
+    "selectChannelMch": "請先選擇通道商戶",
+    "unsupportedProduct": "目前通道商戶的產品不支援分帳收款方",
+    "none": "暫無收款方"
+  },
+  "contextScope": {
+    "mchSegment": "商戶「{value}」",
+    "channelMchSegment": "通道商戶「{value}」",
+    "alert": "目前僅顯示{scope}的分帳收款方。頁內手動篩選不會改變鎖定範圍。",
+    "showAll": "查看全部"
+  }
+}

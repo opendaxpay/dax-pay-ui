@@ -1,0 +1,141 @@
+{
+  "query": {
+    "merchant": "Merchant",
+    "channelMch": "Merchant Saluran",
+    "channelMchPlaceholder": "Silakan pilih merchant saluran",
+    "receiverType": "Jenis Penerima",
+    "typePlaceholder": "Semua tipe",
+    "status": "Status Ikatan",
+    "statusPlaceholder": "Semua status",
+    "keyword": "Kata Kunci",
+    "keywordPlaceholder": "Akun/nama/alias penerima",
+    "selectPlaceholder": "Silakan pilih"
+  },
+  "action": {
+    "query": "Cari",
+    "reset": "Atur Ulang",
+    "create": "Tambah Penerima",
+    "view": "Lihat",
+    "unbind": "Lepas Ikatan",
+    "rebind": "Ikat Ulang",
+    "alias": "Edit Alias",
+    "delete": "Hapus",
+    "more": "Lagi"
+  },
+  "column": {
+    "seq": "No.",
+    "receiverType": "Jenis Penerima",
+    "receiverAccount": "Akun Penerima",
+    "receiverName": "Nama Penerima",
+    "alias": "Alias",
+    "relation": "Hubungan Alokasi",
+    "app": "App Terikat",
+    "mchNo": "No. Merchant",
+    "channelMchNo": "No. Merchant Saluran",
+    "status": "Status Ikatan",
+    "bindTime": "Waktu Ikatan",
+    "unbindTime": "Waktu Lepas Ikatan",
+    "action": "Aksi"
+  },
+  "type": {
+    "MERCHANT_ID": "ID Merchant",
+    "PERSONAL_OPENID": "OpenID Pribadi",
+    "PERSONAL_SUB_OPENID": "OpenID App Sub-merchant",
+    "USER_ID": "ID Pengguna Alipay",
+    "LOGIN_NAME": "Akun Login Alipay",
+    "mockUserId": "ID Pengguna"
+  },
+  "status": {
+    "bound": "Terikat",
+    "unbound": "Tidak Terikat",
+    "fail": "Ikatan Gagal"
+  },
+  "relation": {
+    "store": "Toko",
+    "staff": "Staf",
+    "store_owner": "Pemilik Toko",
+    "partner": "Mitra",
+    "headquarter": "Kantor Pusat",
+    "brand": "Merek",
+    "distributor": "Distributor",
+    "user": "Pengguna",
+    "supplier": "Pemasok",
+    "custom": "Kustom"
+  },
+  "form": {
+    "channelMch": "Merchant Saluran",
+    "receiverType": "Jenis Penerima",
+    "receiverAccount": "Akun Penerima",
+    "accountPlaceholder": "Masukkan akun penerima (openid sesuai app yang dipilih)",
+    "receiverName": "Nama Penerima",
+    "namePlaceholder": "Masukkan nama penerima",
+    "nameMerchantTip": "Tipe ID Merchant wajib nama lengkap merchant",
+    "alias": "Alias Penerima",
+    "aliasTip": "Hanya catatan lokal; tidak disinkronkan ke saluran",
+    "aliasPlaceholder": "Masukkan alias (opsional)",
+    "relation": "Hubungan Alokasi",
+    "customRelation": "Nama hubungan kustom",
+    "customRelationPlaceholder": "Masukkan nama hubungan kustom",
+    "app": "App Terikat",
+    "appPlaceholder": "Silakan pilih app",
+    "spApp": "App ISV",
+    "subApp": "App Sub-merchant",
+    "openidTip": "Akun penerima harus openid pada app yang dipilih; jika tidak cocok, ikatan gagal",
+    "selectPlaceholder": "Silakan pilih",
+    "scan": "Ambil via Pindai"
+  },
+  "validate": {
+    "type": "Silakan pilih jenis penerima",
+    "account": "Masukkan akun penerima",
+    "nameMerchant": "Tipe ID Merchant wajib nama lengkap merchant",
+    "relation": "Silakan pilih jenis hubungan alokasi",
+    "customRelation": "Masukkan nama hubungan kustom",
+    "app": "Silakan pilih app terikat",
+    "spApp": "Silakan pilih app ISV",
+    "subApp": "Tipe openid app sub-merchant wajib memilih app sub-merchant"
+  },
+  "message": {
+    "selectChannelMchFirst": "Silakan pilih merchant saluran terlebih dahulu",
+    "mchUnresolved": "Tidak dapat menentukan merchant pemilik merchant saluran; tidak dapat menambah penerima",
+    "createSuccess": "Berhasil terikat",
+    "bindSuccess": "Berhasil diikat ulang",
+    "unbindSuccess": "Berhasil dilepas",
+    "deleteSuccess": "Berhasil dihapus",
+    "aliasSaveSuccess": "Alias disimpan",
+    "scanSuccess": "Berhasil dipindai",
+    "scanFailed": "Pemindaian gagal atau kedaluwarsa; silakan coba lagi"
+  },
+  "confirm": {
+    "unbindTitle": "Lepas Ikatan Penerima Alokasi",
+    "unbindContent": "Lepas ikatan penerima {account}? Setelah dilepas, alokasi ke penerima ini tidak tersedia; ikat ulang untuk memulihkan.",
+    "deleteTitle": "Hapus Penerima Alokasi",
+    "deleteContent": "Hapus penerima {account}? Hanya profil penerima lokal yang dihapus; ikatan di sisi saluran tidak terpengaruh."
+  },
+  "modal": {
+    "createTitle": "Tambah Penerima Alokasi",
+    "bindTitle": "Ikat Ulang Penerima Alokasi",
+    "bindTip": "Memulai ulang ikatan di sisi saluran; jika kegagalan sebelumnya karena app salah, ubah di sini lalu coba lagi.",
+    "aliasTitle": "Edit Alias",
+    "scanTitle": "Pindai untuk Mendapatkan Akun Penerima",
+    "detailTitle": "Lihat Penerima Alokasi"
+  },
+  "detail": {
+    "errorLabel": "Alasan Gagal"
+  },
+  "scanTip": {
+    "wechat": "Minta penerima memindai dengan WeChat miliknya; OpenId terisi otomatis setelah otorisasi web.",
+    "alipay": "Minta penerima memindai dengan Alipay miliknya; ID pengguna terisi otomatis setelah otorisasi.",
+    "douyin": "Minta penerima memindai dengan Douyin miliknya (buka halaman otorisasi di dalam app Douyin); OpenId terisi otomatis setelah otorisasi."
+  },
+  "empty": {
+    "selectChannelMch": "Silakan pilih merchant saluran terlebih dahulu",
+    "unsupportedProduct": "Produk merchant saluran ini tidak mendukung penerima alokasi",
+    "none": "Tidak ada penerima"
+  },
+  "contextScope": {
+    "mchSegment": "Merchant \"{value}\"",
+    "channelMchSegment": "Merchant saluran \"{value}\"",
+    "alert": "Hanya menampilkan penerima alokasi {scope}. Filter manual pada halaman ini tidak mengubah cakupan terkunci.",
+    "showAll": "Lihat semua"
+  }
+}

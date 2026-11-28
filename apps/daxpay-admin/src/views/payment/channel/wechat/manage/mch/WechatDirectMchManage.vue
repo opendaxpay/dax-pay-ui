@@ -12,7 +12,6 @@
 
   import { WxMchAppApi } from '#/api/payment/wx/mch-app.api';
   import TerminalManageCard from '#/views/payment/device/terminal/channel/TerminalManageCard.vue';
-  import AllocReceiverDrawer from '#/views/payment/global/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/global/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import { channelConfigBadgeMap } from '#/views/payment/shared/channel-config-badge';
   import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
@@ -52,8 +51,6 @@
   const editNameRef = ref<InstanceType<typeof ChannelMerchantNameEditModal>>();
   // 转账场景配置抽屉
   const transferSceneRef = ref<InstanceType<typeof WechatTransferSceneConfig>>();
-  // 分账接收方抽屉
-  const allocReceiverRef = ref<InstanceType<typeof AllocReceiverDrawer>>();
 
   /** 功能卡片配置（直连通道商户：基础管理 + 交易配置 + 应用管理） */
   const functionCards = computed<ChannelWorkbenchGroup[]>(() => [
@@ -172,7 +169,12 @@
       transferSceneRef.value?.open(mchNo.value, channelMchNo.value);
     }
     if (card.key === 'allocReceiver') {
-      allocReceiverRef.value?.open(mchNo.value, channelMchNo.value, channelMerchant.value.product || 'wechat_pay');
+      // 跳分账接收方页(微信直连子页)并按当前通道商户锁定作用域
+      router.push({
+        path: '/payment/channel/wechat/direct/alloc-receiver',
+        query: { channelMchNo: channelMchNo.value, mchNo: mchNo.value },
+      });
+      return;
     }
     if (card.key === 'allocGroup') {
       // 跳分账组页并按当前通道商户锁定作用域
@@ -240,8 +242,6 @@
     <WechatDirectKeyConfigEdit ref="keyConfigRef" :channel-mch-no="channelMchNo" />
 
     <WechatTransferSceneConfig ref="transferSceneRef" />
-
-    <AllocReceiverDrawer ref="allocReceiverRef" />
 
     <WxChannelAppCapability ref="capabilityRef" />
   </div>

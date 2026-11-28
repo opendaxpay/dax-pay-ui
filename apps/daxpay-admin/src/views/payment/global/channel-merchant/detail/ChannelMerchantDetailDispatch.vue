@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-  import { type Component, computed, defineAsyncComponent, nextTick, onMounted, ref, shallowRef, watch } from 'vue';
+  import { type Component, computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
@@ -21,93 +21,11 @@
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
   import { normalizeRouteQueryValue, useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
+  import { getProductConsole } from '#/views/payment/shared/productConsoleRegistry';
 
   defineOptions({ name: 'ChannelMerchantDetailDispatch' });
 
-  /** 银联商务家族共用同一组件(多产品 → 同一组件实例, 切换产品不重挂载, 仅 re-init) */
-  const UmsDirectMchManage = defineAsyncComponent(
-    () => import('#/views/payment/channel/ums/manage/UmsDirectMchManage.vue'),
-  );
-
-  /** 模拟通道直连/服务商共用同一工作台组件(mock_pay / mock_isv) */
-  const MockMchManage = defineAsyncComponent(() => import('#/views/payment/channel/mock/manage/MockMchManage.vue'));
-
-  /**
-   * 支付产品 → 通道商户管理组件映射表(懒加载, 按需分包)
-   * 单一事实源: 新增/删除通道仅需在此增删一行
-   */
-  const channelMchManageMap: Record<string, Component> = {
-    [ProductEnum.ALIPAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/alipay/manage/mch/AlipayMchManage.vue'),
-    ),
-    [ProductEnum.ALIPAY_ISV]: defineAsyncComponent(
-      () => import('#/views/payment/channel/alipay/manage/mch/AlipayChannelMerchantManage.vue'),
-    ),
-    [ProductEnum.WECHAT_ISV]: defineAsyncComponent(
-      () => import('#/views/payment/channel/wechat/manage/mch/WechatChannelMerchantManage.vue'),
-    ),
-    [ProductEnum.WECHAT_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/wechat/manage/mch/WechatDirectMchManage.vue'),
-    ),
-    [ProductEnum.DOUYIN_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/douyin/manage/DouyinDirectMchManage.vue'),
-    ),
-    [ProductEnum.UNION_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/union/manage/UnionMchManage.vue'),
-    ),
-    [ProductEnum.STRIPE_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/stripe/manage/StripeMchManage.vue'),
-    ),
-    [ProductEnum.LAKALA_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/lakala/manage/mch/LakalaMchManage.vue'),
-    ),
-    [ProductEnum.ADA_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/adapay/manage/AdapayDirectMchManage.vue'),
-    ),
-    [ProductEnum.HKRT_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/hkrt/manage/mch/HkrtMchManage.vue'),
-    ),
-    [ProductEnum.LESHUA_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/leshua/manage/mch/LeshuaMchManage.vue'),
-    ),
-    [ProductEnum.DOUGONG_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/dougong/manage/mch/DougongMchManage.vue'),
-    ),
-    [ProductEnum.EASY_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/easypay/manage/mch/EasyPayMchManage.vue'),
-    ),
-    [ProductEnum.YEE_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/yeepay/manage/mch/YeepayMchManage.vue'),
-    ),
-    [ProductEnum.VBILL_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/vbill/manage/mch/VbillMchManage.vue'),
-    ),
-    [ProductEnum.FUYOU_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/fuyou/manage/mch/FuyouMchManage.vue'),
-    ),
-    [ProductEnum.FUYOU_DIRECT]: defineAsyncComponent(
-      () => import('#/views/payment/channel/fuyou/manage/mch/FuyouDirectMchManage.vue'),
-    ),
-    [ProductEnum.HM_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/hmpay/manage/mch/HmpayMchManage.vue'),
-    ),
-    [ProductEnum.SHENG_ISV]: defineAsyncComponent(
-      () => import('#/views/payment/channel/sheng/manage/mch/ShengIsvMchManage.vue'),
-    ),
-    [ProductEnum.SHENG_PAY]: defineAsyncComponent(
-      () => import('#/views/payment/channel/sheng/manage/mch/ShengMchManage.vue'),
-    ),
-    // 银联商务家族: 6 个产品共用同一组件
-    [ProductEnum.UMS_QRCODE]: UmsDirectMchManage,
-    [ProductEnum.UMS_JSAPI]: UmsDirectMchManage,
-    [ProductEnum.UMS_APP]: UmsDirectMchManage,
-    [ProductEnum.UMS_MINI]: UmsDirectMchManage,
-    [ProductEnum.UMS_H5]: UmsDirectMchManage,
-    [ProductEnum.UMS_BARCODE]: UmsDirectMchManage,
-    // 模拟通道: 直连/服务商共用同一工作台
-    [ProductEnum.MOCK_PAY]: MockMchManage,
-    [ProductEnum.MOCK_ISV]: MockMchManage,
-  };
+  /** 通道商户工作台组件由产品能力注册表统一提供(见 productConsoleRegistry) */
 
   /** 银联商务系列产品的页头标题 key */
   const UMS_MANAGE_TITLE_KEY = 'payment.channel.umsManage.manageTitle';
@@ -335,7 +253,7 @@
     if (!channelMchNo) {
       return;
     }
-    const comp = channelMchManageMap[resolvedProduct.value];
+    const comp = getProductConsole(resolvedProduct.value).manageComponent;
     if (!comp) {
       // 不支持的产品 → 清空激活组件, 模板走 a-empty 兜底
       activeComponent.value = undefined;

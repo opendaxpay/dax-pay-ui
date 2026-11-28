@@ -32,6 +32,7 @@ import mIamUser from './iam/user.json';
 import mPage from './page.json';
 import mPaymentAllocAuto from './payment/allocAuto.json';
 import mPaymentAllocGroup from './payment/allocGroup.json';
+import mPaymentAllocReceiver from './payment/allocReceiver.json';
 import mPaymentChannelAdapay from './payment/channel/adapay.json';
 import mPaymentChannelAdapayIsv from './payment/channel/adapayIsv.json';
 import mPaymentChannelAdapayManage from './payment/channel/adapayManage.json';
@@ -171,6 +172,7 @@ const entries: LocaleEntry[] = [
   [['page'], mPage],
   [['payment', 'allocAuto'], mPaymentAllocAuto],
   [['payment', 'allocGroup'], mPaymentAllocGroup],
+  [['payment', 'allocReceiver'], mPaymentAllocReceiver],
   [['payment', 'channel', 'adapay'], mPaymentChannelAdapay],
   [['payment', 'channel', 'adapayIsv'], mPaymentChannelAdapayIsv],
   [['payment', 'channel', 'adapayManage'], mPaymentChannelAdapayManage],

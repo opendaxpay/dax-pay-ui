@@ -10,8 +10,6 @@
 
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
-  // 分账接收方管理抽屉(通道侧绑定)
-  import AllocReceiverDrawer from '#/views/payment/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import { channelConfigBadgeMap } from '#/views/payment/shared/channel-config-badge';
   import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
@@ -35,8 +33,6 @@
   const basicInfoRef = ref<InstanceType<typeof AlipayChannelMerchantBasicInfo>>();
   const capabilityRef = ref<InstanceType<typeof AlipayMchAppCapability>>();
   const editNameRef = ref<InstanceType<typeof ChannelMerchantNameEditModal>>();
-  // 分账接收方抽屉
-  const allocReceiverRef = ref<InstanceType<typeof AllocReceiverDrawer>>();
   // 转账场景配置抽屉
   const transferSceneRef = ref<InstanceType<typeof AlipayTransferSceneConfig>>();
   // 转账应用配置抽屉
@@ -164,9 +160,12 @@
       editNameRef.value?.open();
       return;
     }
-    // 分账接收方(商户端登录态绑定商户, 仅传通道商户号与产品)
+    // 分账接收方(跳转支付宝直连分账接收方子页, 按当前通道商户锁定筛选)
     if (card.key === 'allocReceiver') {
-      allocReceiverRef.value?.open(channelMchNo.value, channelMerchant.value.product || 'alipay');
+      router.push({
+        path: '/payment/channel/alipay/direct/alloc-receiver',
+        query: { channelMchNo: channelMchNo.value },
+      });
       return;
     }
     // 分账组(跳转分账组管理页, 按当前通道商户锁定筛选)
@@ -221,7 +220,6 @@
       :channel-merchant="channelMerchant"
     />
     <ChannelMerchantNameEditModal ref="editNameRef" :channel-merchant="channelMerchant" @success="emit('success')" />
-    <AllocReceiverDrawer ref="allocReceiverRef" />
     <AlipayMchAppCapability ref="capabilityRef" />
 
     <AlipayTransferSceneConfig ref="transferSceneRef" />

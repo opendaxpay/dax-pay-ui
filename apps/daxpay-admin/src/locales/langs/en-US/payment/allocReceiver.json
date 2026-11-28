@@ -1,0 +1,141 @@
+{
+  "query": {
+    "merchant": "Merchant",
+    "channelMch": "Channel Merchant",
+    "channelMchPlaceholder": "Please select a channel merchant",
+    "receiverType": "Receiver Type",
+    "typePlaceholder": "All types",
+    "status": "Bind Status",
+    "statusPlaceholder": "All statuses",
+    "keyword": "Keyword",
+    "keywordPlaceholder": "Receiver account / name / alias",
+    "selectPlaceholder": "Please select"
+  },
+  "action": {
+    "query": "Search",
+    "reset": "Reset",
+    "create": "Add Receiver",
+    "view": "View",
+    "unbind": "Unbind",
+    "rebind": "Rebind",
+    "alias": "Edit Alias",
+    "delete": "Delete",
+    "more": "More"
+  },
+  "column": {
+    "seq": "No.",
+    "receiverType": "Receiver Type",
+    "receiverAccount": "Receiver Account",
+    "receiverName": "Receiver Name",
+    "alias": "Alias",
+    "relation": "Relation",
+    "app": "Bound App",
+    "mchNo": "Merchant No.",
+    "channelMchNo": "Channel Merchant No.",
+    "status": "Bind Status",
+    "bindTime": "Bound At",
+    "unbindTime": "Unbound At",
+    "action": "Actions"
+  },
+  "type": {
+    "MERCHANT_ID": "Merchant ID",
+    "PERSONAL_OPENID": "Personal OpenID",
+    "PERSONAL_SUB_OPENID": "Sub-merchant App OpenID",
+    "USER_ID": "Alipay User ID",
+    "LOGIN_NAME": "Alipay Login Account",
+    "mockUserId": "User ID"
+  },
+  "status": {
+    "bound": "Bound",
+    "unbound": "Unbound",
+    "fail": "Bind Failed"
+  },
+  "relation": {
+    "store": "Store",
+    "staff": "Staff",
+    "store_owner": "Store Owner",
+    "partner": "Partner",
+    "headquarter": "Headquarter",
+    "brand": "Brand",
+    "distributor": "Distributor",
+    "user": "User",
+    "supplier": "Supplier",
+    "custom": "Custom"
+  },
+  "form": {
+    "channelMch": "Channel Merchant",
+    "receiverType": "Receiver Type",
+    "receiverAccount": "Receiver Account",
+    "accountPlaceholder": "Enter receiver account (openid is scoped to the selected app)",
+    "receiverName": "Receiver Name",
+    "namePlaceholder": "Enter receiver name",
+    "nameMerchantTip": "Merchant ID type requires the full merchant name",
+    "alias": "Receiver Alias",
+    "aliasTip": "Local remark only; not synced to the channel",
+    "aliasPlaceholder": "Enter alias (optional)",
+    "relation": "Allocation Relation",
+    "customRelation": "Custom relation name",
+    "customRelationPlaceholder": "Enter custom relation name",
+    "app": "Bound App",
+    "appPlaceholder": "Please select an app",
+    "spApp": "ISV App",
+    "subApp": "Sub-merchant App",
+    "openidTip": "The receiver account must be an openid under the selected app; mismatch will fail the bind",
+    "selectPlaceholder": "Please select",
+    "scan": "Scan to Fill"
+  },
+  "validate": {
+    "type": "Please select a receiver type",
+    "account": "Please enter the receiver account",
+    "nameMerchant": "Merchant ID type requires the full merchant name",
+    "relation": "Please select an allocation relation",
+    "customRelation": "Please enter the custom relation name",
+    "app": "Please select a bound app",
+    "spApp": "Please select an ISV app",
+    "subApp": "Sub-merchant app openid type requires a sub-merchant app"
+  },
+  "message": {
+    "selectChannelMchFirst": "Please select a channel merchant first",
+    "mchUnresolved": "Could not resolve the merchant owning the channel merchant; cannot add a receiver",
+    "createSuccess": "Bound successfully",
+    "bindSuccess": "Rebound successfully",
+    "unbindSuccess": "Unbound successfully",
+    "deleteSuccess": "Deleted successfully",
+    "aliasSaveSuccess": "Alias saved",
+    "scanSuccess": "Scanned successfully",
+    "scanFailed": "Scan failed or expired; please try again"
+  },
+  "confirm": {
+    "unbindTitle": "Unbind Allocation Receiver",
+    "unbindContent": "Unbind receiver {account}? Allocation to this receiver will be unavailable; rebind to restore.",
+    "deleteTitle": "Delete Allocation Receiver",
+    "deleteContent": "Delete receiver {account}? Only the local receiver profile is deleted; the channel-side binding is unaffected."
+  },
+  "modal": {
+    "createTitle": "Add Allocation Receiver",
+    "bindTitle": "Rebind Allocation Receiver",
+    "bindTip": "Re-initiates the channel-side bind; if the last failure was due to a wrong app, change it here and retry.",
+    "aliasTitle": "Edit Alias",
+    "scanTitle": "Scan to Get Receiver Account",
+    "detailTitle": "View Allocation Receiver"
+  },
+  "detail": {
+    "errorLabel": "Failure Reason"
+  },
+  "scanTip": {
+    "wechat": "Ask the receiver to scan with their own WeChat; OpenId is filled automatically after web authorization.",
+    "alipay": "Ask the receiver to scan with their own Alipay; the user ID is filled automatically after authorization.",
+    "douyin": "Ask the receiver to scan with their own Douyin (open the authorization page inside the Douyin app); OpenId is filled automatically after authorization."
+  },
+  "empty": {
+    "selectChannelMch": "Please select a channel merchant first",
+    "unsupportedProduct": "The product of this channel merchant does not support allocation receivers",
+    "none": "No receivers"
+  },
+  "contextScope": {
+    "mchSegment": "Merchant \"{value}\"",
+    "channelMchSegment": "Channel merchant \"{value}\"",
+    "alert": "Showing allocation receivers for {scope} only. Manual filters on this page do not change the locked scope.",
+    "showAll": "View all"
+  }
+}

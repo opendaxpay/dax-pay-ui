@@ -12,7 +12,6 @@
 
   import { AlipayMchAppApi } from '#/api/payment/channel/alipay/mch-app.api';
   import TerminalManageCard from '#/views/payment/device/terminal/channel/TerminalManageCard.vue';
-  import AllocReceiverDrawer from '#/views/payment/global/channel-merchant/detail/AllocReceiverDrawer.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/global/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import { channelConfigBadgeMap } from '#/views/payment/shared/channel-config-badge';
   import ConfigStatusBadge from '#/views/payment/shared/ConfigStatusBadge.vue';
@@ -53,8 +52,6 @@
   const basicInfoRef = ref<InstanceType<typeof AlipayChannelMerchantBasicInfo>>();
   const capabilityRef = ref<InstanceType<typeof AlipayMchAppCapability>>();
   const editNameRef = ref<InstanceType<typeof ChannelMerchantNameEditModal>>();
-  // 分账接收方抽屉
-  const allocReceiverRef = ref<InstanceType<typeof AllocReceiverDrawer>>();
   // 转账场景配置抽屉
   const transferSceneRef = ref<InstanceType<typeof AlipayTransferSceneConfig>>();
   // 转账应用配置抽屉
@@ -190,7 +187,11 @@
       return;
     }
     if (card.key === 'allocReceiver') {
-      allocReceiverRef.value?.open(mchNo.value, channelMchNo.value, channelMerchant.value.product || 'alipay');
+      // 跳分账接收方页(支付宝直连子页)并按当前通道商户锁定作用域
+      router.push({
+        path: '/payment/channel/alipay/direct/alloc-receiver',
+        query: { channelMchNo: channelMchNo.value, mchNo: mchNo.value },
+      });
       return;
     }
     if (card.key === 'allocGroup') {
@@ -267,8 +268,6 @@
     />
 
     <ChannelMerchantNameEditModal ref="editNameRef" :channel-merchant="channelMerchant" @success="emit('success')" />
-
-    <AllocReceiverDrawer ref="allocReceiverRef" />
 
     <AlipayMchAppCapability ref="capabilityRef" />
 
