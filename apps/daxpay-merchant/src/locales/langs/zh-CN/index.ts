@@ -26,6 +26,8 @@ import mIamMenu from './iam/menu.json';
 import mIamSocial from './iam/social.json';
 import mIamUser from './iam/user.json';
 import mPage from './page.json';
+import mPaymentAllocAuto from './payment/allocAuto.json';
+import mPaymentAllocGroup from './payment/allocGroup.json';
 import mPaymentChannelAllocReceiver from './payment/channel/allocReceiver.json';
 import mPaymentChannelCommon from './payment/channel/common.json';
 import mPaymentChannelDouyin from './payment/channel/douyin.json';
@@ -103,6 +105,8 @@ const entries: LocaleEntry[] = [
   [['iam', 'social'], mIamSocial],
   [['iam', 'user'], mIamUser],
   [['page'], mPage],
+  [['payment', 'allocAuto'], mPaymentAllocAuto],
+  [['payment', 'allocGroup'], mPaymentAllocGroup],
   [['payment', 'channel', 'allocReceiver'], mPaymentChannelAllocReceiver],
   [['payment', 'channel', 'common'], mPaymentChannelCommon],
   [['payment', 'channel', 'douyin'], mPaymentChannelDouyin],

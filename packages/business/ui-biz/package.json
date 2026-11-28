@@ -193,6 +193,10 @@
       "types": "./src/types/password-policy.ts",
       "default": "./src/types/password-policy.ts"
     },
+    "./components/alloc-auto-config-card": {
+      "types": "./src/components/alloc-auto-config-card/index.ts",
+      "default": "./src/components/alloc-auto-config-card/index.ts"
+    },
     "./components/alloc-group-manage": {
       "types": "./src/components/alloc-group-manage/index.ts",
       "default": "./src/components/alloc-group-manage/index.ts"

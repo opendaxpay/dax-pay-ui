@@ -1,0 +1,78 @@
+{
+  "title": "Phân bổ tự động",
+  "desc": "Sau khi thanh toán thành công, tự động chia và kết thúc theo nhóm phân bổ đã chọn sau thời gian trì hoãn. Sau khi bật, đơn hàng của app và merchant kênh này sẽ tự động được đánh dấu là đơn phân bổ khi thanh toán thành công.",
+  "selectApp": "Chọn app thanh toán",
+  "selectAppHint": "Vui lòng chọn app thanh toán ở trên trước, sau đó xem hoặc bảo trì quy tắc phân bổ tự động của app đó.",
+  "empty": "App này chưa cấu hình quy tắc phân bổ tự động",
+  "loadFailed": "Không tải được quy tắc phân bổ tự động; vui lòng làm mới trang và thử lại",
+  "addPlaceholder": "Chọn merchant kênh để thêm",
+  "addEmpty": "Không có merchant kênh nào để thêm",
+  "addHint": "Chỉ sản phẩm hỗ trợ phân bổ mới cấu hình được phân bổ tự động",
+  "delayPlaceholder": "Để trống để dùng 30 phút",
+  "delayTip": "Phạm vi trì hoãn 0–10080 phút (7 ngày); để trống để dùng 30 phút. Giá trị hiệu lực sẽ lấy giá trị lớn hơn giữa giá trị này và khoảng tối thiểu của kênh.",
+  "delayValue": "{minutes} phút",
+  "groupPlaceholder": "Vui lòng chọn nhóm phân bổ",
+  "groupEmpty": "Merchant kênh này chưa có nhóm phân bổ",
+  "groupDefaultOption": "{name} (Mặc định)",
+  "field": {
+    "app": "App thanh toán"
+  },
+  "unit": {
+    "minute": "phút"
+  },
+  "column": {
+    "channelMch": "Merchant kênh",
+    "product": "Sản phẩm thanh toán",
+    "group": "Nhóm phân bổ",
+    "delay": "Trì hoãn (phút)",
+    "enabled": "Trạng thái",
+    "action": "Thao tác"
+  },
+  "action": {
+    "save": "Lưu",
+    "records": "Lịch sử thực thi"
+  },
+  "status": {
+    "enabled": "Bật",
+    "disabled": "Tắt"
+  },
+  "confirm": {
+    "removeTitle": "Xóa quy tắc phân bổ tự động",
+    "removeContent": "Xóa quy tắc phân bổ tự động của merchant kênh \"{name}\"? Có hiệu lực sau khi lưu.",
+    "clearTitle": "Xóa toàn bộ quy tắc phân bổ tự động",
+    "clearContent": "Hiện chưa thêm quy tắc nào; lưu sẽ xóa toàn bộ quy tắc phân bổ tự động hiện có của app này. Tiếp tục?",
+    "retryTitle": "Chạy lại phân bổ tự động",
+    "retryContent": "Tác vụ sẽ được đặt lại và chạy lại ngay. Tiếp tục?"
+  },
+  "message": {
+    "saveSuccess": "Đã lưu quy tắc phân bổ tự động",
+    "groupRequired": "Vui lòng chọn nhóm phân bổ cho merchant kênh \"{name}\"",
+    "retrySuccess": "Đã đặt lại tác vụ và chạy lại"
+  },
+  "taskStatus": {
+    "pending": "Chờ xử lý",
+    "processing": "Đang xử lý",
+    "done": "Hoàn thành",
+    "skipped": "Bỏ qua",
+    "failed": "Thất bại"
+  },
+  "task": {
+    "title": "Lịch sử thực thi phân bổ tự động",
+    "desc": "Ghi lại tình hình thực thi tác vụ phân bổ tự động của app này tại merchant kênh \"{name}\"; tác vụ bị bỏ qua/thất bại có thể chạy lại (đặt lại và chạy ngay).",
+    "tradeNoPlaceholder": "Nhập số giao dịch thanh toán",
+    "statusPlaceholder": "Tất cả trạng thái",
+    "query": "Tìm kiếm",
+    "retry": "Chạy lại",
+    "column": {
+      "seq": "STT",
+      "status": "Trạng thái",
+      "tradeNo": "Số giao dịch",
+      "planTime": "Thời gian dự kiến",
+      "finishTime": "Thời gian hoàn thành",
+      "allocNo": "Số phân bổ",
+      "reason": "Ghi chú",
+      "action": "Thao tác"
+    }
+  },
+  "readonlyHint": "Tài khoản này chỉ có quyền xem; bảo trì quy tắc và chạy lại tác vụ cần quyền quản lý phân bổ."
+}

@@ -1,0 +1,78 @@
+{
+  "title": "自动分账",
+  "desc": "支付成功后延迟指定时间，按所选分账组自动拆分并完结；启用后，该应用在该通道商户下的分账订单支付成功会自动置为分账订单。",
+  "readonlyHint": "运营端仅供查看：规则维护与任务重新执行请在商户端操作。",
+  "selectApp": "选择支付应用",
+  "selectAppHint": "请先在上方选择支付应用，再查看或维护该应用的自动分账规则。",
+  "empty": "该应用暂未配置自动分账规则",
+  "loadFailed": "自动分账规则加载失败，请刷新页面后重试",
+  "addPlaceholder": "选择要添加的通道商户",
+  "addEmpty": "暂无可添加的通道商户",
+  "addHint": "仅支持分账的产品可配置自动分账",
+  "delayPlaceholder": "留空按 30 分钟",
+  "delayTip": "延迟范围 0 ~ 10080 分钟（7 天），留空按 30 分钟处理；实际生效值还会与通道允许的最小间隔取大。",
+  "delayValue": "{minutes} 分钟",
+  "groupPlaceholder": "请选择分账组",
+  "groupEmpty": "该通道商户暂无分账组",
+  "groupDefaultOption": "{name}（默认）",
+  "field": {
+    "app": "支付应用"
+  },
+  "unit": {
+    "minute": "分钟"
+  },
+  "column": {
+    "channelMch": "通道商户",
+    "product": "支付产品",
+    "group": "分账组",
+    "delay": "延迟（分钟）",
+    "enabled": "状态",
+    "action": "操作"
+  },
+  "action": {
+    "save": "保存",
+    "records": "执行记录"
+  },
+  "status": {
+    "enabled": "启用",
+    "disabled": "停用"
+  },
+  "confirm": {
+    "removeTitle": "删除自动分账规则",
+    "removeContent": "确定删除通道商户「{name}」的自动分账规则吗？保存后生效。",
+    "clearTitle": "清空自动分账规则",
+    "clearContent": "当前未添加任何规则，保存将清空该应用原有的全部自动分账规则，是否继续？",
+    "retryTitle": "重新执行自动分账",
+    "retryContent": "将重置该任务并立即重新执行，是否继续？"
+  },
+  "message": {
+    "saveSuccess": "自动分账规则已保存",
+    "groupRequired": "请为通道商户「{name}」选择分账组",
+    "retrySuccess": "已重置任务并重新执行"
+  },
+  "taskStatus": {
+    "pending": "待执行",
+    "processing": "执行中",
+    "done": "完成",
+    "skipped": "跳过",
+    "failed": "失败"
+  },
+  "task": {
+    "title": "自动分账执行记录",
+    "desc": "记录该应用在通道商户「{name}」下的自动分账任务执行情况；「跳过/失败」的任务可重新执行（重置任务并立即执行）。",
+    "tradeNoPlaceholder": "请输入支付交易号",
+    "statusPlaceholder": "全部状态",
+    "query": "查询",
+    "retry": "重新执行",
+    "column": {
+      "seq": "序号",
+      "status": "状态",
+      "tradeNo": "交易号",
+      "planTime": "计划时间",
+      "finishTime": "完成时间",
+      "allocNo": "分账单号",
+      "reason": "说明",
+      "action": "操作"
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "title": "自動分帳",
+  "desc": "支付成功後延遲指定時間，按所選分帳組自動拆分並完結；啟用後，該應用在該通道商戶下的分帳訂單支付成功會自動置為分帳訂單。",
+  "selectApp": "選擇支付應用",
+  "selectAppHint": "請先在上方選擇支付應用，再檢視或維護該應用的自動分帳規則。",
+  "empty": "該應用尚未設定自動分帳規則",
+  "loadFailed": "自動分帳規則載入失敗，請重新整理頁面後重試",
+  "addPlaceholder": "選擇要新增的通道商戶",
+  "addEmpty": "暫無可新增的通道商戶",
+  "addHint": "僅支援分帳的產品可設定自動分帳",
+  "delayPlaceholder": "留空按 30 分鐘",
+  "delayTip": "延遲範圍 0 ~ 10080 分鐘（7 天），留空按 30 分鐘處理；實際生效值還會與通道允許的最小間隔取大。",
+  "delayValue": "{minutes} 分鐘",
+  "groupPlaceholder": "請選擇分帳組",
+  "groupEmpty": "該通道商戶尚無分帳組",
+  "groupDefaultOption": "{name}（預設）",
+  "field": {
+    "app": "支付應用"
+  },
+  "unit": {
+    "minute": "分鐘"
+  },
+  "column": {
+    "channelMch": "通道商戶",
+    "product": "支付產品",
+    "group": "分帳組",
+    "delay": "延遲（分鐘）",
+    "enabled": "狀態",
+    "action": "操作"
+  },
+  "action": {
+    "save": "儲存",
+    "records": "執行記錄"
+  },
+  "status": {
+    "enabled": "啟用",
+    "disabled": "停用"
+  },
+  "confirm": {
+    "removeTitle": "刪除自動分帳規則",
+    "removeContent": "確定刪除通道商戶「{name}」的自動分帳規則嗎？儲存後生效。",
+    "clearTitle": "清空自動分帳規則",
+    "clearContent": "目前未新增任何規則，儲存將清空該應用原有的全部自動分帳規則，是否繼續？",
+    "retryTitle": "重新執行自動分帳",
+    "retryContent": "將重設該任務並立即重新執行，是否繼續？"
+  },
+  "message": {
+    "saveSuccess": "自動分帳規則已儲存",
+    "groupRequired": "請為通道商戶「{name}」選擇分帳組",
+    "retrySuccess": "已重設任務並重新執行"
+  },
+  "taskStatus": {
+    "pending": "待執行",
+    "processing": "執行中",
+    "done": "完成",
+    "skipped": "跳過",
+    "failed": "失敗"
+  },
+  "task": {
+    "title": "自動分帳執行記錄",
+    "desc": "記錄該應用在通道商戶「{name}」下的自動分帳任務執行情況；「跳過/失敗」的任務可重新執行（重設任務並立即執行）。",
+    "tradeNoPlaceholder": "請輸入支付交易號",
+    "statusPlaceholder": "全部狀態",
+    "query": "查詢",
+    "retry": "重新執行",
+    "column": {
+      "seq": "序號",
+      "status": "狀態",
+      "tradeNo": "交易號",
+      "planTime": "計劃時間",
+      "finishTime": "完成時間",
+      "allocNo": "分帳單號",
+      "reason": "說明",
+      "action": "操作"
+    }
+  },
+  "readonlyHint": "營運端僅供檢視：規則維護與任務重新執行請在商戶端操作。"
+}

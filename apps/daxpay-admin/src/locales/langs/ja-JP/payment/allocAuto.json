@@ -1,0 +1,78 @@
+{
+  "title": "自動精算",
+  "desc": "支払い成功後、指定時間遅延して選択した精算グループで自動的に分割・完了します。有効化すると、このアプリとチャネル加盟店の注文は支払い成功時に自動的に精算注文としてマークされます。",
+  "selectApp": "決済アプリを選択",
+  "selectAppHint": "上で決済アプリを選択してから、そのアプリの自動精算ルールを表示・管理してください。",
+  "empty": "このアプリには自動精算ルールが未設定です",
+  "loadFailed": "自動精算ルールの読み込みに失敗しました。ページを更新して再試行してください",
+  "addPlaceholder": "追加するチャネル加盟店を選択",
+  "addEmpty": "追加できるチャネル加盟店がありません",
+  "addHint": "精算対応製品のみ自動精算を設定できます",
+  "delayPlaceholder": "空欄の場合は 30 分",
+  "delayTip": "遅延範囲は 0～10080 分（7 日）です。空欄の場合は 30 分として扱われます。実際の値はチャネルが許容する最小間隔との大きい方になります。",
+  "delayValue": "{minutes} 分",
+  "groupPlaceholder": "精算グループを選択してください",
+  "groupEmpty": "このチャネル加盟店には精算グループがありません",
+  "groupDefaultOption": "{name}（デフォルト）",
+  "field": {
+    "app": "決済アプリ"
+  },
+  "unit": {
+    "minute": "分"
+  },
+  "column": {
+    "channelMch": "チャネル加盟店",
+    "product": "決済製品",
+    "group": "精算グループ",
+    "delay": "遅延（分）",
+    "enabled": "状態",
+    "action": "操作"
+  },
+  "action": {
+    "save": "保存",
+    "records": "実行記録"
+  },
+  "status": {
+    "enabled": "有効",
+    "disabled": "無効"
+  },
+  "confirm": {
+    "removeTitle": "自動精算ルールを削除",
+    "removeContent": "チャネル加盟店「{name}」の自動精算ルールを削除しますか？保存後に反映されます。",
+    "clearTitle": "自動精算ルールをクリア",
+    "clearContent": "ルールが追加されていません。保存するとこのアプリの既存の自動精算ルールがすべてクリアされます。続行しますか？",
+    "retryTitle": "自動精算を再実行",
+    "retryContent": "このタスクをリセットし、直ちに再実行します。続行しますか？"
+  },
+  "message": {
+    "saveSuccess": "自動精算ルールを保存しました",
+    "groupRequired": "チャネル加盟店「{name}」の精算グループを選択してください",
+    "retrySuccess": "タスクをリセットして再実行しました"
+  },
+  "taskStatus": {
+    "pending": "待機中",
+    "processing": "処理中",
+    "done": "完了",
+    "skipped": "スキップ",
+    "failed": "失敗"
+  },
+  "task": {
+    "title": "自動精算実行記録",
+    "desc": "このアプリのチャネル加盟店「{name}」における自動精算タスクの実行状況を記録します。「スキップ/失敗」のタスクは再実行できます（リセットして即時実行）。",
+    "tradeNoPlaceholder": "支払い取引番号を入力",
+    "statusPlaceholder": "すべての状態",
+    "query": "検索",
+    "retry": "再実行",
+    "column": {
+      "seq": "番号",
+      "status": "状態",
+      "tradeNo": "取引番号",
+      "planTime": "予定時刻",
+      "finishTime": "完了時刻",
+      "allocNo": "精算番号",
+      "reason": "説明",
+      "action": "操作"
+    }
+  },
+  "readonlyHint": "運営側は閲覧のみです。ルールの保守とタスクの再実行は加盟店側で行ってください。"
+}

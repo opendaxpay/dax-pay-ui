@@ -1,0 +1,78 @@
+{
+  "title": "Alokasi Otomatis",
+  "desc": "Setelah pembayaran berhasil, bagi dan selesaikan secara otomatis berdasarkan grup alokasi yang dipilih setelah penundaan yang ditentukan. Setelah diaktifkan, pesanan pada app dan merchant saluran ini otomatis ditandai sebagai pesanan alokasi saat pembayaran berhasil.",
+  "selectApp": "Pilih App Pembayaran",
+  "selectAppHint": "Pilih app pembayaran di atas terlebih dahulu, lalu lihat atau kelola aturan alokasi otomatisnya.",
+  "empty": "App ini belum memiliki aturan alokasi otomatis",
+  "loadFailed": "Gagal memuat aturan alokasi otomatis; silakan muat ulang halaman dan coba lagi",
+  "addPlaceholder": "Pilih merchant saluran untuk ditambahkan",
+  "addEmpty": "Tidak ada merchant saluran yang dapat ditambahkan",
+  "addHint": "Hanya produk yang mendukung alokasi dapat mengonfigurasi alokasi otomatis",
+  "delayPlaceholder": "Kosongkan untuk 30 menit",
+  "delayTip": "Rentang penundaan 0–10080 menit (7 hari); kosongkan untuk 30 menit. Nilai efektif akan memakai yang lebih besar antara nilai ini dan interval minimum saluran.",
+  "delayValue": "{minutes} menit",
+  "groupPlaceholder": "Silakan pilih grup alokasi",
+  "groupEmpty": "Merchant saluran ini belum memiliki grup alokasi",
+  "groupDefaultOption": "{name} (Default)",
+  "field": {
+    "app": "App Pembayaran"
+  },
+  "unit": {
+    "minute": "menit"
+  },
+  "column": {
+    "channelMch": "Merchant Saluran",
+    "product": "Produk Pembayaran",
+    "group": "Grup Alokasi",
+    "delay": "Penundaan (menit)",
+    "enabled": "Status",
+    "action": "Aksi"
+  },
+  "action": {
+    "save": "Simpan",
+    "records": "Riwayat Eksekusi"
+  },
+  "status": {
+    "enabled": "Aktif",
+    "disabled": "Nonaktif"
+  },
+  "confirm": {
+    "removeTitle": "Hapus Aturan Alokasi Otomatis",
+    "removeContent": "Hapus aturan alokasi otomatis merchant saluran \"{name}\"? Berlaku setelah disimpan.",
+    "clearTitle": "Kosongkan Aturan Alokasi Otomatis",
+    "clearContent": "Tidak ada aturan yang ditambahkan saat ini; menyimpan akan menghapus semua aturan alokasi otomatis app ini. Lanjutkan?",
+    "retryTitle": "Jalankan Ulang Alokasi Otomatis",
+    "retryContent": "Tugas akan direset dan segera dijalankan ulang. Lanjutkan?"
+  },
+  "message": {
+    "saveSuccess": "Aturan alokasi otomatis disimpan",
+    "groupRequired": "Silakan pilih grup alokasi untuk merchant saluran \"{name}\"",
+    "retrySuccess": "Tugas direset dan dijalankan ulang"
+  },
+  "taskStatus": {
+    "pending": "Menunggu",
+    "processing": "Diproses",
+    "done": "Selesai",
+    "skipped": "Dilewati",
+    "failed": "Gagal"
+  },
+  "task": {
+    "title": "Riwayat Eksekusi Alokasi Otomatis",
+    "desc": "Mencatat eksekusi tugas alokasi otomatis app ini pada merchant saluran \"{name}\"; tugas yang dilewati/gagal dapat dijalankan ulang (reset dan jalankan segera).",
+    "tradeNoPlaceholder": "Masukkan no. transaksi pembayaran",
+    "statusPlaceholder": "Semua status",
+    "query": "Cari",
+    "retry": "Jalankan Ulang",
+    "column": {
+      "seq": "No.",
+      "status": "Status",
+      "tradeNo": "No. Transaksi",
+      "planTime": "Waktu Rencana",
+      "finishTime": "Waktu Selesai",
+      "allocNo": "No. Alokasi",
+      "reason": "Keterangan",
+      "action": "Aksi"
+    }
+  },
+  "readonlyHint": "Hanya lihat di sisi platform; kelola aturan dan jalankan ulang tugas di sisi merchant."
+}

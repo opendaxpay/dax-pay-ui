@@ -1,0 +1,78 @@
+{
+  "title": "자동 분할",
+  "desc": "결제 성공 후 지정된 시간이 지나면 선택한 분할 그룹으로 자동 분할 및 완료합니다. 활성화하면 해당 앱과 채널 가맹점의 주문은 결제 성공 시 자동으로 분할 주문으로 표시됩니다.",
+  "selectApp": "결제 앱 선택",
+  "selectAppHint": "위에서 결제 앱을 선택한 후 해당 앱의 자동 분할 규칙을 조회하거나 관리하세요.",
+  "empty": "이 앱에는 자동 분할 규칙이 설정되지 않았습니다",
+  "loadFailed": "자동 분할 규칙을 불러오지 못했습니다. 페이지를 새로고침한 후 다시 시도하세요",
+  "addPlaceholder": "추가할 채널 가맹점 선택",
+  "addEmpty": "추가할 수 있는 채널 가맹점이 없습니다",
+  "addHint": "분할을 지원하는 상품만 자동 분할을 설정할 수 있습니다",
+  "delayPlaceholder": "비워두면 30분",
+  "delayTip": "지연 범위는 0~10080분(7일)이며, 비워두면 30분으로 처리됩니다. 실제 적용값은 채널이 허용하는 최소 간격과 비교해 더 큰 값이 됩니다.",
+  "delayValue": "{minutes}분",
+  "groupPlaceholder": "분할 그룹을 선택하세요",
+  "groupEmpty": "이 채널 가맹점에는 분할 그룹이 없습니다",
+  "groupDefaultOption": "{name}(기본)",
+  "field": {
+    "app": "결제 앱"
+  },
+  "unit": {
+    "minute": "분"
+  },
+  "column": {
+    "channelMch": "채널 가맹점",
+    "product": "결제 상품",
+    "group": "분할 그룹",
+    "delay": "지연(분)",
+    "enabled": "상태",
+    "action": "작업"
+  },
+  "action": {
+    "save": "저장",
+    "records": "실행 기록"
+  },
+  "status": {
+    "enabled": "사용",
+    "disabled": "사용 안 함"
+  },
+  "confirm": {
+    "removeTitle": "자동 분할 규칙 삭제",
+    "removeContent": "채널 가맹점 \"{name}\"의 자동 분할 규칙을 삭제하시겠습니까? 저장 후 적용됩니다.",
+    "clearTitle": "자동 분할 규칙 비우기",
+    "clearContent": "현재 추가된 규칙이 없습니다. 저장하면 이 앱의 기존 자동 분할 규칙이 모두 삭제됩니다. 계속하시겠습니까?",
+    "retryTitle": "자동 분할 재실행",
+    "retryContent": "해당 작업을 재설정하고 즉시 다시 실행합니다. 계속하시겠습니까?"
+  },
+  "message": {
+    "saveSuccess": "자동 분할 규칙이 저장되었습니다",
+    "groupRequired": "채널 가맹점 \"{name}\"의 분할 그룹을 선택하세요",
+    "retrySuccess": "작업을 재설정하고 다시 실행했습니다"
+  },
+  "taskStatus": {
+    "pending": "대기",
+    "processing": "처리 중",
+    "done": "완료",
+    "skipped": "건너뜀",
+    "failed": "실패"
+  },
+  "task": {
+    "title": "자동 분할 실행 기록",
+    "desc": "이 앱의 채널 가맹점 \"{name}\"에서의 자동 분할 작업 실행 현황을 기록합니다. \"건너뜀/실패\" 작업은 재실행할 수 있습니다(재설정 후 즉시 실행).",
+    "tradeNoPlaceholder": "결제 거래 번호를 입력하세요",
+    "statusPlaceholder": "전체 상태",
+    "query": "조회",
+    "retry": "재실행",
+    "column": {
+      "seq": "번호",
+      "status": "상태",
+      "tradeNo": "거래 번호",
+      "planTime": "계획 시간",
+      "finishTime": "완료 시간",
+      "allocNo": "분할 번호",
+      "reason": "설명",
+      "action": "작업"
+    }
+  },
+  "readonlyHint": "운영 측은 조회만 가능합니다. 규칙 유지보수와 작업 재실행은 가맹점 측에서 진행하세요."
+}

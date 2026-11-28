@@ -30,6 +30,7 @@ import mIamRole from './iam/role.json';
 import mIamSocial from './iam/social.json';
 import mIamUser from './iam/user.json';
 import mPage from './page.json';
+import mPaymentAllocAuto from './payment/allocAuto.json';
 import mPaymentAllocGroup from './payment/allocGroup.json';
 import mPaymentChannelAdapay from './payment/channel/adapay.json';
 import mPaymentChannelAdapayIsv from './payment/channel/adapayIsv.json';
@@ -168,6 +169,7 @@ const entries: LocaleEntry[] = [
   [['iam', 'social'], mIamSocial],
   [['iam', 'user'], mIamUser],
   [['page'], mPage],
+  [['payment', 'allocAuto'], mPaymentAllocAuto],
   [['payment', 'allocGroup'], mPaymentAllocGroup],
   [['payment', 'channel', 'adapay'], mPaymentChannelAdapay],
   [['payment', 'channel', 'adapayIsv'], mPaymentChannelAdapayIsv],
