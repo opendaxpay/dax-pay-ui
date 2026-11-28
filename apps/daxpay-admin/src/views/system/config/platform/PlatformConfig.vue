@@ -15,6 +15,7 @@
   import { $t } from '#/locales';
 
   import AiConfigForm from './ai/AiConfigForm.vue';
+  import DevDebugConfigForm from './dev-debug/DevDebugConfigForm.vue';
   import MailConfigForm from './mail/MailConfigForm.vue';
   import MqttConfigForm from './mqtt/MqttConfigForm.vue';
   import OssConfigForm from './oss/OssConfigForm.vue';
@@ -97,6 +98,17 @@
       description: $t('system.platform.mqtt.description'),
       // 头部长说明(地址随设备激活下发到 APP)
       headerDescription: $t('system.platform.mqtt.headerDescription'),
+    },
+    {
+      key: 'dev-debug',
+      // 开发调试标题
+      label: $t('system.platform.devDebug.title'),
+      // 开发调试描述
+      description: $t('system.platform.devDebug.description'),
+      // 开发调试头部长描述(生产只读口径)
+      headerDescription: $t('system.platform.devDebug.headerDescription'),
+      // 开发调试查看权限(与后端查询权限一致, 编辑入口另由 MANAGE 控制)
+      perm: PermCodes.System.PlatformConfig.VIEW,
     },
   ];
 
@@ -226,6 +238,7 @@
     <MailConfigForm v-if="activeKey === 'mail'" ref="subForm" />
     <SensitiveWordConfigForm v-if="activeKey === 'sensitive-word'" ref="subForm" />
     <MqttConfigForm v-if="activeKey === 'mqtt'" ref="subForm" />
+    <DevDebugConfigForm v-if="activeKey === 'dev-debug'" ref="subForm" />
   </PageShell>
 </template>
 

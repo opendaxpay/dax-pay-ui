@@ -300,5 +300,24 @@
     "passwordDesc": "Stored and echoed in plain text for comparison with the broker side; must match the broker app-device account. After changing it, sync the broker side as well, otherwise devices cannot connect",
     "inputPassword": "Enter the MQTT access password",
     "confirmSaveContent": "Save the MQTT access configuration?"
+  },
+  "devDebug": {
+    "title": "Development Debug",
+    "description": "Manage debug switches and mock service addresses available only outside production",
+    "headerDescription": "Debug switches such as mock authorization can only be configured outside production; they are forcibly disabled and read-only in production mode",
+    "prodTitle": "Currently in production mode (PROD)",
+    "prodDescription": "Development debug configuration is read-only and cannot be modified; mock authorization is forcibly disabled in production mode.",
+    "sectionMock": "Mock Authorization",
+    "mockAuthEnabled": "Mock authorization switch",
+    "mockAuthEnabledDesc": "When enabled, WeChat/Alipay OAuth authorization links in the payment gateway point to the mock sub-application simulated authorization page, and authorization codes with the mockcode_ prefix are exchanged for user identifiers; effective only outside production, forcibly disabled in production mode",
+    "mockChannelBaseUrl": "Mock sub-application URL",
+    "mockChannelBaseUrlDesc": "Base URL of the standalone mock sub-application (daxpay-mock-channel); it must be reachable both by the backend and by users' browsers/phones. For real-device debugging, use a LAN or public address; do not use 127.0.0.1",
+    "inputMockChannelBaseUrl": "Enter the mock sub-application base URL, e.g. http://192.168.1.220:10400",
+    "check": "Check",
+    "checkUrlRequired": "Please enter the URL before checking",
+    "reset": "Restore defaults",
+    "resetConfirm": "Are you sure to restore defaults? The saved configuration will be deleted and mock authorization and the mock URL will revert to built-in defaults.",
+    "resetSuccess": "Defaults restored",
+    "confirmSave": "Are you sure to save the development debug configuration?"
   }
 }

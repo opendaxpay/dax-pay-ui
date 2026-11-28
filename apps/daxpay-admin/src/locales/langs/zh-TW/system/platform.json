@@ -300,5 +300,24 @@
     "passwordDesc": "明文保存並回顯, 便於與 broker 側帳號對照; 須與 broker 的 app-device 帳號一致, 修改後需在 broker 側同步, 否則設備無法連線",
     "inputPassword": "請輸入 MQTT 接入密碼",
     "confirmSaveContent": "確定要保存 MQTT 接入配置嗎？"
+  },
+  "devDebug": {
+    "title": "開發調試",
+    "description": "管理僅非生產可用的調試開關與模擬服務地址",
+    "headerDescription": "模擬授權等開發調試開關, 僅非生產環境可配置; 生產模式強制關閉並唯讀",
+    "prodTitle": "當前為生產模式(PROD)",
+    "prodDescription": "開發調試配置僅可檢視, 不可修改; 模擬授權在生產模式強制關閉。",
+    "sectionMock": "模擬授權",
+    "mockAuthEnabled": "模擬授權開關",
+    "mockAuthEnabledDesc": "開啟後支付閘道的微信/支付寶 OAuth 授權連結指向 mock 子應用擬真授權頁, 授權碼經 mockcode_ 前綴分流換取使用者標識; 僅非生產環境生效, 生產模式強制關閉",
+    "mockChannelBaseUrl": "mock 子應用地址",
+    "mockChannelBaseUrlDesc": "獨立 mock 子應用(daxpay-mock-channel)的基礎地址; 該地址需同時被後端呼叫與使用者瀏覽器/手機直接開啟, 真機聯調請填區域網路或公網可達地址, 不要填 127.0.0.1",
+    "inputMockChannelBaseUrl": "請輸入 mock 子應用基礎地址, 如 http://192.168.1.220:10400",
+    "check": "檢查",
+    "checkUrlRequired": "請先輸入地址後再檢查",
+    "reset": "恢復預設值",
+    "resetConfirm": "確定要恢復預設值嗎？將刪除介面儲存的配置, 模擬授權與 mock 地址恢復為內建預設值。",
+    "resetSuccess": "已恢復預設值",
+    "confirmSave": "確定要儲存開發調試配置嗎？"
   }
 }

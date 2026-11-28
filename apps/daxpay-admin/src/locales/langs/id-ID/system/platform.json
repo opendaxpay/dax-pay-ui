@@ -300,5 +300,24 @@
     "passwordDesc": "Disimpan dan ditampilkan sebagai teks biasa untuk perbandingan dengan sisi broker; harus cocok dengan akun app-device broker. Setelah diubah, sinkronkan juga sisi broker, jika tidak perangkat tidak dapat terhubung",
     "inputPassword": "Masukkan kata sandi akses MQTT",
     "confirmSaveContent": "Simpan konfigurasi akses MQTT?"
+  },
+  "devDebug": {
+    "title": "Debug Pengembangan",
+    "description": "Kelola sakelar debug dan alamat layanan mock yang hanya tersedia di luar lingkungan produksi",
+    "headerDescription": "Sakelar debug seperti otorisasi mock hanya dapat dikonfigurasi di luar produksi; pada mode produksi dipaksa nonaktif dan hanya-baca",
+    "prodTitle": "Saat ini dalam mode produksi (PROD)",
+    "prodDescription": "Konfigurasi debug pengembangan hanya dapat dilihat dan tidak dapat diubah; otorisasi mock dipaksa nonaktif dalam mode produksi.",
+    "sectionMock": "Otorisasi Mock",
+    "mockAuthEnabled": "Sakelar otorisasi mock",
+    "mockAuthEnabledDesc": "Jika diaktifkan, tautan otorisasi OAuth WeChat/Alipay di gateway pembayaran mengarah ke halaman otorisasi simulasi sub-aplikasi mock, dan kode otorisasi berawalan mockcode_ ditukar dengan identitas pengguna; hanya berlaku di luar produksi, dipaksa nonaktif dalam mode produksi",
+    "mockChannelBaseUrl": "Alamat sub-aplikasi mock",
+    "mockChannelBaseUrlDesc": "Alamat dasar sub-aplikasi mock mandiri (daxpay-mock-channel); alamat ini harus dapat diakses oleh backend dan juga langsung oleh browser/ponsel pengguna. Untuk pengujian perangkat nyata, gunakan alamat LAN atau publik, jangan gunakan 127.0.0.1",
+    "inputMockChannelBaseUrl": "Masukkan alamat dasar sub-aplikasi mock, mis. http://192.168.1.220:10400",
+    "check": "Periksa",
+    "checkUrlRequired": "Silakan masukkan alamat sebelum memeriksa",
+    "reset": "Pulihkan default",
+    "resetConfirm": "Yakin ingin memulihkan default? Konfigurasi yang disimpan akan dihapus dan otorisasi mock serta alamat mock akan kembali ke default bawaan.",
+    "resetSuccess": "Default telah dipulihkan",
+    "confirmSave": "Yakin ingin menyimpan konfigurasi debug pengembangan?"
   }
 }

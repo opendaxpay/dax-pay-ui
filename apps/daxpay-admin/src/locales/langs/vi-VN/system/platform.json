@@ -300,5 +300,24 @@
     "passwordDesc": "Lưu và hiển thị dạng văn bản thuần để đối chiếu với phía broker; phải khớp tài khoản app-device của broker. Sau khi thay đổi cần đồng bộ phía broker, nếu không thiết bị không thể kết nối",
     "inputPassword": "Nhập mật khẩu truy cập MQTT",
     "confirmSaveContent": "Lưu cấu hình truy cập MQTT?"
+  },
+  "devDebug": {
+    "title": "Gỡ lỗi phát triển",
+    "description": "Quản lý công tắc gỡ lỗi và địa chỉ dịch vụ mô phỏng chỉ khả dụng ngoài môi trường sản xuất",
+    "headerDescription": "Các công tắc gỡ lỗi như ủy quyền mô phỏng chỉ có thể cấu hình ngoài sản xuất; ở chế độ sản xuất sẽ bị vô hiệu hóa cưỡng bức và chỉ đọc",
+    "prodTitle": "Hiện đang ở chế độ sản xuất (PROD)",
+    "prodDescription": "Cấu hình gỡ lỗi phát triển chỉ có thể xem, không thể sửa; ủy quyền mô phỏng bị vô hiệu hóa cưỡng bức ở chế độ sản xuất.",
+    "sectionMock": "Ủy quyền mô phỏng",
+    "mockAuthEnabled": "Công tắc ủy quyền mô phỏng",
+    "mockAuthEnabledDesc": "Khi bật, liên kết ủy quyền OAuth WeChat/Alipay trong cổng thanh toán sẽ trỏ đến trang ủy quyền mô phỏng của ứng dụng con mock, mã ủy quyền có tiền tố mockcode_ được đổi lấy định danh người dùng; chỉ có hiệu lực ngoài môi trường sản xuất, bị vô hiệu hóa cưỡng bức ở chế độ sản xuất",
+    "mockChannelBaseUrl": "Địa chỉ ứng dụng con mock",
+    "mockChannelBaseUrlDesc": "Địa chỉ cơ sở của ứng dụng con mock độc lập (daxpay-mock-channel); địa chỉ này cần được cả backend gọi và người dùng mở trực tiếp trên trình duyệt/điện thoại. Khi thử nghiệm trên thiết bị thật, hãy dùng địa chỉ LAN hoặc công cộng, không dùng 127.0.0.1",
+    "inputMockChannelBaseUrl": "Nhập địa chỉ cơ sở của ứng dụng con mock, ví dụ http://192.168.1.220:10400",
+    "check": "Kiểm tra",
+    "checkUrlRequired": "Vui lòng nhập địa chỉ trước khi kiểm tra",
+    "reset": "Khôi phục mặc định",
+    "resetConfirm": "Bạn có chắc muốn khôi phục mặc định? Cấu hình đã lưu sẽ bị xóa và ủy quyền mô phỏng cùng địa chỉ mock sẽ trở về mặc định tích hợp.",
+    "resetSuccess": "Đã khôi phục mặc định",
+    "confirmSave": "Bạn có chắc muốn lưu cấu hình gỡ lỗi phát triển?"
   }
 }

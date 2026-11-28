@@ -300,5 +300,24 @@
     "passwordDesc": "broker 측 계정과 대조할 수 있도록 평문으로 저장 및 표시됩니다. broker의 app-device 계정과 일치해야 하며, 변경 후 broker 측에도 동기화해야 합니다. 그렇지 않으면 디바이스가 연결할 수 없습니다",
     "inputPassword": "MQTT 액세스 비밀번호를 입력하세요",
     "confirmSaveContent": "MQTT 액세스 설정을 저장하시겠습니까?"
+  },
+  "devDebug": {
+    "title": "개발 디버그",
+    "description": "비프로덕션 환경에서만 사용할 수 있는 디버그 스위치와 모의 서비스 주소를 관리합니다",
+    "headerDescription": "모의 인증 등 개발 디버그 스위치는 비프로덕션 환경에서만 구성할 수 있으며, 프로덕션 모드에서는 강제로 비활성화되고 읽기 전용입니다",
+    "prodTitle": "현재 프로덕션 모드(PROD)입니다",
+    "prodDescription": "개발 디버그 설정은 조회만 가능하며 수정할 수 없습니다. 모의 인증은 프로덕션 모드에서 강제로 비활성화됩니다.",
+    "sectionMock": "모의 인증",
+    "mockAuthEnabled": "모의 인증 스위치",
+    "mockAuthEnabledDesc": "활성화하면 결제 게이트웨이의 WeChat/Alipay OAuth 인증 링크가 모의 하위 애플리케이션의 모의 인증 페이지를 가리키며, mockcode_ 접두사 인증 코드로 사용자 식별자를 교환합니다. 비프로덕션 환경에서만 적용되며 프로덕션 모드에서는 강제로 비활성화됩니다",
+    "mockChannelBaseUrl": "모의 하위 애플리케이션 주소",
+    "mockChannelBaseUrlDesc": "독립 모의 하위 애플리케이션(daxpay-mock-channel)의 기본 주소입니다. 백엔드 호출과 사용자 브라우저/휴대폰 직접 접속 모두 가능해야 합니다. 실제 기기 연동 시 LAN 또는 공인 주소를 입력하고 127.0.0.1을 사용하지 마세요",
+    "inputMockChannelBaseUrl": "모의 하위 애플리케이션 기본 주소를 입력하세요. 예: http://192.168.1.220:10400",
+    "check": "확인",
+    "checkUrlRequired": "확인하기 전에 주소를 입력하세요",
+    "reset": "기본값 복원",
+    "resetConfirm": "기본값으로 복원하시겠습니까? 저장된 설정이 삭제되고 모의 인증과 모의 주소가 내장 기본값으로 복원됩니다.",
+    "resetSuccess": "기본값이 복원되었습니다",
+    "confirmSave": "개발 디버그 설정을 저장하시겠습니까?"
   }
 }

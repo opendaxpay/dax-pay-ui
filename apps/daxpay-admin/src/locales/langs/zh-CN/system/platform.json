@@ -300,5 +300,24 @@
     "passwordDesc": "明文保存并回显, 便于与 broker 侧账号对照; 须与 broker 的 app-device 账号一致, 修改后需在 broker 侧同步, 否则设备无法连接",
     "inputPassword": "请输入 MQTT 接入密码",
     "confirmSaveContent": "确定要保存 MQTT 接入配置吗？"
+  },
+  "devDebug": {
+    "title": "开发调试",
+    "description": "管理仅非生产可用的调试开关与模拟服务地址",
+    "headerDescription": "模拟授权等开发调试开关, 仅非生产环境可配置; 生产模式强制关闭并只读",
+    "prodTitle": "当前为生产模式(PROD)",
+    "prodDescription": "开发调试配置仅可查看, 不可修改; 模拟授权在生产模式强制关闭。",
+    "sectionMock": "模拟授权",
+    "mockAuthEnabled": "模拟授权开关",
+    "mockAuthEnabledDesc": "开启后支付网关的微信/支付宝 OAuth 授权链接指向 mock 子应用拟真授权页, 授权码经 mockcode_ 前缀分流换取用户标识; 仅非生产环境生效, 生产模式强制关闭",
+    "mockChannelBaseUrl": "mock 子应用地址",
+    "mockChannelBaseUrlDesc": "独立 mock 子应用(daxpay-mock-channel)的基础地址; 该地址需同时被后端调用与用户浏览器/手机直接打开, 真机联调请填局域网或公网可达地址, 不要填 127.0.0.1",
+    "inputMockChannelBaseUrl": "请输入 mock 子应用基础地址, 如 http://192.168.1.220:10400",
+    "check": "检查",
+    "checkUrlRequired": "请先输入地址后再检查",
+    "reset": "恢复默认值",
+    "resetConfirm": "确定要恢复默认值吗？将删除界面保存的配置, 模拟授权与 mock 地址恢复为内置默认值。",
+    "resetSuccess": "已恢复默认值",
+    "confirmSave": "确定要保存开发调试配置吗？"
   }
 }

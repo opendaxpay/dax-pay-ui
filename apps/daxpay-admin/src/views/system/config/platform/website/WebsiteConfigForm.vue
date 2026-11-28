@@ -145,7 +145,7 @@
 <template>
   <a-spin :spinning="loading" class="w-full">
     <a-form ref="formRef" :model="formState" :rules="formRules" layout="vertical" class="module-form">
-        <!-- 基础信息 -->
+        <!-- 基本信息 -->
         <div class="config-section">
           <div class="config-section__title">{{ $t('system.platform.website.section.basic') }}</div>
 

@@ -300,5 +300,24 @@
     "passwordDesc": "Disimpan dan dipaparkan sebagai teks biasa untuk perbandingan dengan pihak broker; mesti sepadan dengan akaun app-device broker. Selepas diubah, segerakkan pihak broker juga, jika tidak peranti tidak boleh disambungkan",
     "inputPassword": "Masukkan kata laluan akses MQTT",
     "confirmSaveContent": "Simpan konfigurasi akses MQTT?"
+  },
+  "devDebug": {
+    "title": "Nyahpepijat Pembangunan",
+    "description": "Urus suis nyahpepijat dan alamat perkhidmatan mock yang tersedia hanya di luar persekitaran pengeluaran",
+    "headerDescription": "Suis nyahpepijat seperti kebenaran simulasi hanya boleh dikonfigurasikan di luar pengeluaran; dalam mod pengeluaran ia dinyahaktifkan secara paksa dan baca sahaja",
+    "prodTitle": "Kini dalam mod pengeluaran (PROD)",
+    "prodDescription": "Konfigurasi nyahpepijat pembangunan hanya boleh dilihat dan tidak boleh diubah; kebenaran simulasi dinyahaktifkan secara paksa dalam mod pengeluaran.",
+    "sectionMock": "Kebenaran Simulasi",
+    "mockAuthEnabled": "Suis kebenaran simulasi",
+    "mockAuthEnabledDesc": "Apabila didayakan, pautan kebenaran OAuth WeChat/Alipay dalam gerbang pembayaran menuju ke halaman kebenaran simulasi sub-aplikasi mock, dan kod kebenaran berawalan mockcode_ ditukar dengan identiti pengguna; berkuat kuasa hanya di luar pengeluaran, dinyahaktifkan secara paksa dalam mod pengeluaran",
+    "mockChannelBaseUrl": "Alamat sub-aplikasi mock",
+    "mockChannelBaseUrlDesc": "Alamat asas sub-aplikasi mock berdiri sendiri (daxpay-mock-channel); alamat ini perlu boleh diakses oleh backend dan juga dibuka terus oleh pelayar/telefon pengguna. Untuk ujian peranti sebenar, gunakan alamat LAN atau awam, jangan gunakan 127.0.0.1",
+    "inputMockChannelBaseUrl": "Masukkan alamat asas sub-aplikasi mock, cth. http://192.168.1.220:10400",
+    "check": "Semak",
+    "checkUrlRequired": "Sila masukkan alamat sebelum menyemak",
+    "reset": "Pulihkan nilai lalai",
+    "resetConfirm": "Pasti mahu memulihkan nilai lalai? Konfigurasi yang disimpan akan dipadamkan dan kebenaran simulasi serta alamat mock akan kembali kepada nilai lalai terbina dalam.",
+    "resetSuccess": "Nilai lalai telah dipulihkan",
+    "confirmSave": "Pasti mahu menyimpan konfigurasi nyahpepijat pembangunan?"
   }
 }
