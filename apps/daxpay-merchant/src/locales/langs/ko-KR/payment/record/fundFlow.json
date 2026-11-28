@@ -5,6 +5,12 @@
   "typeRefund": "환불",
   "finishTime": "자금 완료 시간",
   "title": "자금 흐름",
+  "appId": "앱 ID",
+  "section": {
+    "trade": "거래 정보",
+    "channel": "채널 정보",
+    "owner": "소속 정보"
+  },
   "action": {
     "export": "내보내기",
     "exportFailed": "내보내기에 실패했습니다. 잠시 후 다시 시도해 주세요",

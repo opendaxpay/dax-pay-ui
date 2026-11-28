@@ -1,27 +1,31 @@
 <script lang="ts" setup>
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
+  import type { DescItem } from '#/components/detail';
+
   import { computed, onMounted, ref } from 'vue';
 
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
-  import dayjs from 'dayjs';
-
   import { currencyLabel } from '@daxpay/ui-biz/utils/currency';
   import { buildExportFileName, confirmExport } from '@daxpay/ui-biz/utils/export-download';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
+  import dayjs from 'dayjs';
 
   import { FundFlowApi, type FundFlowQuery, type FundFlowResult } from '#/api/payment/record/fund-flow.api';
+  import { DescGrid, DetailSection, hasVisibleItem } from '#/components/detail';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
+  import { useOrderLabels } from '#/views/payment/order/composables/useOrderLabels';
 
   defineOptions({ name: 'FundFlowList' });
 
   const { hasPermission } = usePermission();
   const { message } = useMessage();
+  const { channelLabel, providerLabel } = useOrderLabels();
 
   const loading = ref(false);
   const xTable = ref<VxeTableInstance>();
@@ -127,6 +131,71 @@
     if (type === 'refund') return $t('payment.record.fundFlow.typeRefund');
     return type || '-';
   }
+
+  // 详情分组字段(单号/编码类可复制, 空值项由 DescGrid 自动过滤)
+  // 交易信息: 原支付交易号 / 退款号(仅退款流水) / 商户订单号 / 订单标题
+  const tradeItems = computed<DescItem[]>(() => [
+    {
+      label: $t('payment.order.field.tradeNo'),
+      value: detail.value.tradeNo,
+      mono: true,
+      copyable: true,
+    },
+    {
+      label: $t('payment.order.field.refundNo'),
+      value: detail.value.refundNo,
+      mono: true,
+      copyable: true,
+    },
+    {
+      label: $t('payment.order.field.bizOrderNo'),
+      value: detail.value.bizOrderNo,
+      mono: true,
+      copyable: true,
+    },
+    {
+      label: $t('payment.order.field.title'),
+      value: detail.value.title,
+    },
+  ]);
+
+  // 通道信息: 通道/渠道编码翻译后展示, 通道商户号与通道交易号保留可复制原值
+  const channelItems = computed<DescItem[]>(() => [
+    {
+      label: $t('payment.order.field.channel'),
+      value: channelLabel(detail.value.channel),
+    },
+    {
+      label: $t('payment.order.field.provider'),
+      value: providerLabel(detail.value.provider),
+    },
+    {
+      label: $t('payment.order.field.channelMchNo'),
+      value: detail.value.channelMchNo,
+      mono: true,
+      copyable: true,
+    },
+    {
+      label: $t('payment.order.field.outOrderNo'),
+      value: detail.value.outOrderNo,
+      mono: true,
+      copyable: true,
+    },
+  ]);
+
+  // 归属信息: 应用编号 / 币种(商户端为自家流水, 不重复展示商户)
+  const ownerItems = computed<DescItem[]>(() => [
+    {
+      label: $t('payment.record.fundFlow.appId'),
+      value: detail.value.appId,
+      mono: true,
+      copyable: true,
+    },
+    {
+      label: $t('payment.order.field.currency'),
+      value: currencyLabel(detail.value.currency),
+    },
+  ]);
 
   async function queryPage() {
     loading.value = true;
@@ -234,30 +303,38 @@
       </a-card>
     </div>
 
-    <a-drawer v-model:open="drawerVisible" :title="$t('payment.record.fundFlow.detail')" default-size="640" destroy-on-hidden>
-      <div class="space-y-2 text-sm">
-        <div>
-          {{ $t('payment.record.fundFlow.flowType') }}:
-          <a-tag :color="detail.flowType === 'pay' ? 'success' : 'warning'">
-            {{ flowTypeLabel(detail.flowType) }}
-          </a-tag>
-        </div>
-        <div>{{ $t('payment.order.field.tradeNo') }}: {{ detail.tradeNo || '-' }}</div>
-        <div v-if="detail.flowType === 'refund'">
-          {{ $t('payment.order.field.refundNo') }}: {{ detail.refundNo || '-' }}
-        </div>
-        <div>{{ $t('payment.order.field.bizOrderNo') }}: {{ detail.bizOrderNo || '-' }}</div>
-        <div>{{ $t('payment.order.field.title') }}: {{ detail.title || '-' }}</div>
-        <div>{{ $t('payment.order.field.amount') }}: {{ formatAmount(detail.amount) }}</div>
-        <div>{{ $t('payment.order.field.currency') }}: {{ currencyLabel(detail.currency) }}</div>
-        <div>{{ $t('payment.order.field.channel') }}: {{ detail.channel || '-' }}</div>
-        <div>{{ $t('payment.order.field.provider') }}: {{ detail.provider || '-' }}</div>
-        <div>{{ $t('payment.order.field.outOrderNo') }}: {{ detail.outOrderNo || '-' }}</div>
-        <div>
-          {{ $t('payment.record.fundFlow.finishTime') }}:
-          {{ formatDateTime(detail.finishTime) || '-' }}
-        </div>
+    <a-drawer
+      v-model:open="drawerVisible"
+      :title="$t('payment.record.fundFlow.detail')"
+      default-size="720"
+      destroy-on-hidden
+    >
+      <!-- 头部: 流水类型 + 金额(退款红色调) + 币种 + 资金完成时间 -->
+      <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+        <a-tag :color="detail.flowType === 'pay' ? 'success' : 'warning'">
+          {{ flowTypeLabel(detail.flowType) }}
+        </a-tag>
+        <span
+          class="text-2xl font-bold"
+          :class="detail.flowType === 'refund' ? 'text-red-600 dark:text-red-400' : 'text-foreground'"
+        >
+          {{ formatAmount(detail.amount) }}
+        </span>
+        <span class="text-xs text-muted-foreground">{{ currencyLabel(detail.currency) }}</span>
+        <span class="text-xs text-muted-foreground">
+          {{ $t('payment.record.fundFlow.finishTime') }} · {{ formatDateTime(detail.finishTime) || '-' }}
+        </span>
       </div>
+
+      <DetailSection v-if="hasVisibleItem(tradeItems)" :title="$t('payment.record.fundFlow.section.trade')">
+        <DescGrid :columns="2" :items="tradeItems" />
+      </DetailSection>
+      <DetailSection v-if="hasVisibleItem(channelItems)" :title="$t('payment.record.fundFlow.section.channel')">
+        <DescGrid :columns="2" :items="channelItems" />
+      </DetailSection>
+      <DetailSection v-if="hasVisibleItem(ownerItems)" :title="$t('payment.record.fundFlow.section.owner')">
+        <DescGrid :columns="2" :items="ownerItems" />
+      </DetailSection>
     </a-drawer>
   </div>
 </template>
