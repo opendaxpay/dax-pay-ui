@@ -53,6 +53,8 @@
   "menu.trade.transfer.create": "送金開始",
   "menu.trade.transfer.channel": "チャネル送金",
   "menu.trade.allocOrder": "精算注文",
+  "menu.trade.alloc": "分帳",
+  "menu.trade.allocGroup": "分帳グループ",
   "menu.trade.abnormalOrder": "異常注文",
   "menu.trade.fundFlow": "資金フロー",
   "menu.trade.unipayLog": "決済APIログ",

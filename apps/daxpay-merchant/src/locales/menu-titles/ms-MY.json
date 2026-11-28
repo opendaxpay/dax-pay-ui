@@ -53,6 +53,8 @@
   "menu.trade.transfer.create": "Mulakan Pindahan",
   "menu.trade.transfer.channel": "Pindahan Saluran",
   "menu.trade.allocOrder": "Pesanan Pengasingan",
+  "menu.trade.alloc": "Pembahagian",
+  "menu.trade.allocGroup": "Kumpulan Pembahagian",
   "menu.trade.abnormalOrder": "Pesanan Tidak Normal",
   "menu.trade.fundFlow": "Aliran Dana",
   "menu.trade.unipayLog": "Log API Pembayaran",

@@ -53,6 +53,8 @@
   "menu.trade.transfer.create": "Bắt đầu chuyển khoản",
   "menu.trade.transfer.channel": "Chuyển khoản kênh",
   "menu.trade.allocOrder": "Đơn Phân Toán",
+  "menu.trade.alloc": "Chia tiền",
+  "menu.trade.allocGroup": "Nhóm chia tiền",
   "menu.trade.abnormalOrder": "Đơn hàng bất thường",
   "menu.trade.fundFlow": "Dòng tiền",
   "menu.trade.unipayLog": "Nhật ký API thanh toán",

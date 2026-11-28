@@ -145,6 +145,10 @@
       "types": "./src/hooks/useActionColumnWidth.ts",
       "default": "./src/hooks/useActionColumnWidth.ts"
     },
+    "./utils/alloc-ratio": {
+      "types": "./src/utils/alloc-ratio.ts",
+      "default": "./src/utils/alloc-ratio.ts"
+    },
     "./utils/file": {
       "types": "./src/utils/file.ts",
       "default": "./src/utils/file.ts"
@@ -188,6 +192,18 @@
     "./types/password-policy": {
       "types": "./src/types/password-policy.ts",
       "default": "./src/types/password-policy.ts"
+    },
+    "./components/alloc-group-manage": {
+      "types": "./src/components/alloc-group-manage/index.ts",
+      "default": "./src/components/alloc-group-manage/index.ts"
+    },
+    "./components/alloc-group-select": {
+      "types": "./src/components/alloc-group-select/index.ts",
+      "default": "./src/components/alloc-group-select/index.ts"
+    },
+    "./components/alloc-receiver-select": {
+      "types": "./src/components/alloc-receiver-select/index.ts",
+      "default": "./src/components/alloc-receiver-select/index.ts"
     },
     "./components/charts": {
       "types": "./src/components/charts/index.ts",
