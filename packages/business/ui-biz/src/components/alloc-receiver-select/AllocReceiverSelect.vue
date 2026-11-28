@@ -223,21 +223,12 @@
     emit('change', item);
   }
 
-  /** 下拉底栏: 展示匹配总数, 超过单页条数时提示只显示前 N 条 */
+  /** 下拉底栏: 仅结果被截断时提示继续输入关键字(未截断时选项已全部列出, 不报总数) */
   function renderPopup(menu: VNode) {
     return h('div', [
       menu,
-      total.value > 0
-        ? h(
-            'div',
-            { class: 'alloc-receiver-total' },
-            total.value > PAGE_SIZE
-              ? $t('payment.allocGroup.select.receiverTotalLimited', {
-                  total: total.value,
-                  limit: PAGE_SIZE,
-                })
-              : $t('payment.allocGroup.select.receiverTotal', { total: total.value }),
-          )
+      total.value > PAGE_SIZE
+        ? h('div', { class: 'alloc-receiver-total' }, $t('components.query.truncatedHint', { limit: PAGE_SIZE }))
         : null,
     ]);
   }

@@ -61,18 +61,12 @@
   /** 输入框占位文案(未显式传入时走词条) */
   const placeholderText = computed(() => props.placeholder || $t('components.query.storeSearchPlaceholder'));
 
-  /** 下拉底栏: 展示匹配总数, 超过单页条数时提示只显示前 N 条 */
+  /** 下拉底栏: 仅结果被截断时提示继续输入关键字(未截断时选项已全部列出, 不报总数) */
   function renderPopup(menu: VNode) {
     return h('div', [
       menu,
-      total.value > 0
-        ? h(
-            'div',
-            { class: 'store-total' },
-            total.value > pageSize
-              ? $t('components.query.totalCountLimited', { total: total.value, limit: pageSize })
-              : $t('components.query.totalCount', { total: total.value }),
-          )
+      total.value > pageSize
+        ? h('div', { class: 'store-total' }, $t('components.query.truncatedHint', { limit: pageSize }))
         : null,
     ]);
   }

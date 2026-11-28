@@ -122,7 +122,7 @@ export function useRemoteOptions<TItem>(config: UseRemoteOptionsConfig<TItem>) {
         return;
       }
       items.value = result.records ?? [];
-      // 后端未返回 total 时退化为当前条数, 下拉底栏仍能给出「共 N 条」
+      // 后端未返回 total 时退化为当前条数, 截断提示依赖该值判断是否还有更多
       total.value = result.total == null ? items.value.length : Number(result.total);
     } catch (error: any) {
       if (seq !== requestSeq) {
