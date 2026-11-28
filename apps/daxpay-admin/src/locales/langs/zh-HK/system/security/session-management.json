@@ -7,6 +7,7 @@
     "online": "在線 {hours} 小時",
     "active": "活躍 {hours} 小時",
     "concurrent": "併發 {count} 個",
+    "concurrentUnlimited": "併發 未限制",
     "scope": "範圍 {name}",
     "strategy": "策略 {name}"
   },
@@ -31,7 +32,7 @@
   },
   "maxConcurrentSessions": {
     "label": "最大併發會話數",
-    "desc": "單個賬號允許同時在線的會話上限。",
+    "desc": "單個賬號允許同時在線的會話上限，留空表示不限制。",
     "placeholder": "請輸入最大併發會話數"
   },
   "concurrentStrategy": {

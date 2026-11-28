@@ -44,6 +44,16 @@
     return concurrentScopeOptions.find((item) => item.value === formState.value.concurrentScope)?.label || '-';
   });
 
+  // 并发数量摘要：留空或非正数表示不限制并发
+  const concurrentLimitLabel = computed(() => {
+    const count = formState.value.maxConcurrentSessions;
+    // 清空后为 null、未回填时为 undefined，均按不限制展示
+    if ((count ?? 0) <= 0) {
+      return $t('system.security.session-management.summary.concurrentUnlimited');
+    }
+    return $t('system.security.session-management.summary.concurrent', { count });
+  });
+
   const summaryItems = computed(() => {
     return [
       // 控制启用状态
@@ -55,9 +65,7 @@
       // 活跃时长
       $t('system.security.session-management.summary.active', { hours: formState.value.activeTimeoutHours ?? 0 }),
       // 并发数量
-      $t('system.security.session-management.summary.concurrent', {
-        count: formState.value.maxConcurrentSessions ?? 0,
-      }),
+      concurrentLimitLabel.value,
       // 计数范围
       $t('system.security.session-management.summary.scope', { name: currentScopeLabel.value }),
       // 策略名称
@@ -227,7 +235,8 @@
               <a-input-number
                 v-model:value="formState.maxConcurrentSessions"
                 :min="1"
-                :max="10"
+                :max="20"
+                allow-clear
                 :placeholder="$t('system.security.session-management.maxConcurrentSessions.placeholder')"
                 :disabled="!isEditing"
                 style="width: 180px"

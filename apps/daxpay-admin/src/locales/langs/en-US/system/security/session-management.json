@@ -7,6 +7,7 @@
     "online": "Online {hours} hours",
     "active": "Active {hours} hours",
     "concurrent": "Concurrent {count} sessions",
+    "concurrentUnlimited": "Concurrent sessions unlimited",
     "scope": "Scope {name}",
     "strategy": "Strategy {name}"
   },
@@ -31,7 +32,7 @@
   },
   "maxConcurrentSessions": {
     "label": "Max Concurrent Sessions",
-    "desc": "Maximum concurrent sessions per account.",
+    "desc": "Maximum concurrent sessions per account. Leave empty for no limit.",
     "placeholder": "Enter max concurrent sessions"
   },
   "concurrentStrategy": {

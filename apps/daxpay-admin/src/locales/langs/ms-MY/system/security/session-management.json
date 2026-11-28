@@ -3,10 +3,11 @@
   "description": "Urus tempoh dalam talian, sesi serentak dan dasar pembersihan",
   "summary": {
     "enabled": "Kawalan didayakan",
-    "disabled": "Kawalan dilumpuhkan",
+    "disabled": "Kawalan dinyahaktifkan",
     "online": "Dalam talian {hours} jam",
     "active": "Aktif {hours} jam",
     "concurrent": "{count} sesi serentak",
+    "concurrentUnlimited": "Sesi serentak tanpa had",
     "scope": "Skop {name}",
     "strategy": "Strategi {name}"
   },
@@ -31,7 +32,7 @@
   },
   "maxConcurrentSessions": {
     "label": "Sesi Serentak Maks",
-    "desc": "Sesi serentak maksimum bagi setiap akaun.",
+    "desc": "Sesi serentak maksimum bagi setiap akaun. Biarkan kosong untuk tanpa had.",
     "placeholder": "Masukkan sesi serentak maks"
   },
   "concurrentStrategy": {

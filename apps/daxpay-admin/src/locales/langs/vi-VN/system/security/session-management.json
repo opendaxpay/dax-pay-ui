@@ -7,6 +7,7 @@
     "online": "Trực tuyến {hours} giờ",
     "active": "Hoạt động {hours} giờ",
     "concurrent": "{count} phiên đồng thời",
+    "concurrentUnlimited": "Không giới hạn phiên đồng thời",
     "scope": "Phạm vi {name}",
     "strategy": "Chiến lược {name}"
   },
@@ -31,7 +32,7 @@
   },
   "maxConcurrentSessions": {
     "label": "Phiên đồng thời tối đa",
-    "desc": "Số phiên đồng thời tối đa cho mỗi tài khoản.",
+    "desc": "Số phiên đồng thời tối đa cho mỗi tài khoản. Để trống nếu không giới hạn.",
     "placeholder": "Nhập số phiên đồng thời tối đa"
   },
   "concurrentStrategy": {

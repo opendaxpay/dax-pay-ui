@@ -7,6 +7,7 @@
     "online": "オンライン{hours}時間",
     "active": "アクティブ {hours} 時間",
     "concurrent": "同時{count}セッション",
+    "concurrentUnlimited": "同時セッション数無制限",
     "scope": "範囲 {name}",
     "strategy": "戦略 {name}"
   },
@@ -31,7 +32,7 @@
   },
   "maxConcurrentSessions": {
     "label": "最大同時セッション数",
-    "desc": "アカウントあたりの最大同時セッション数。",
+    "desc": "アカウントあたりの最大同時セッション数。空欄の場合は無制限です。",
     "placeholder": "最大同時セッションを入力してください"
   },
   "concurrentStrategy": {

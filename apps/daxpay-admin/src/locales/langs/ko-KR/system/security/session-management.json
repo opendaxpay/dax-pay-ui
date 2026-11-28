@@ -7,6 +7,7 @@
     "online": "온라인 {hours}시간",
     "active": "활성 {hours}시간",
     "concurrent": "동시 {count} 세션",
+    "concurrentUnlimited": "동시 세션 무제한",
     "scope": "범위 {name}",
     "strategy": "전략 {name}"
   },
@@ -31,7 +32,7 @@
   },
   "maxConcurrentSessions": {
     "label": "최대 동시 세션",
-    "desc": "계정당 최대 동시 세션 수입니다.",
+    "desc": "계정당 최대 동시 세션 수입니다. 비워 두면 제한이 없습니다.",
     "placeholder": "최대 동시 세션 입력"
   },
   "concurrentStrategy": {
