@@ -43,23 +43,28 @@
     }
   }
 
-  /** 有值的报文块(订单报文与交易报文可能同时存在) */
-  const payloadBlocks = computed(() =>
-    [
-      {
-        body: props.orderPayBody,
-        key: 'order',
-        title: $t('payment.order.detail.raw.orderPayBody'),
-        type: props.orderPayBodyType,
-      },
-      {
-        body: props.tradePayBody,
-        key: 'trade',
-        title: $t('payment.order.detail.raw.tradePayBody'),
-        type: props.tradePayBodyType,
-      },
-    ].filter((block) => !!block.body),
-  );
+  /** 有值的报文块(交易侧 payBody 由后端从业务容器回填, 与订单侧同值时只保留订单侧一份) */
+  const payloadBlocks = computed(() => {
+    const orderBlock = {
+      body: props.orderPayBody,
+      key: 'order',
+      title: $t('payment.order.detail.raw.orderPayBody'),
+      type: props.orderPayBodyType,
+    };
+    const tradeBlock = {
+      body: props.tradePayBody,
+      key: 'trade',
+      title: $t('payment.order.detail.raw.tradePayBody'),
+      type: props.tradePayBodyType,
+    };
+    const blocks = [orderBlock, tradeBlock].filter((block) => !!block.body);
+    // 资金交易无独立 pay_body 列, 详情接口按容器回填(见 TradeOrderDetailAssembler#fillFromNormal),
+    // 两值相同即同一条报文, 去重避免页面出现两份一模一样的支付参数
+    if (blocks.length === 2 && orderBlock.body === tradeBlock.body) {
+      return [orderBlock];
+    }
+    return blocks;
+  });
 
   /** 错误信息(订单与交易两侧任一存在即展示, 两行都有关键信息时不合并丢失) */
   const errorMessages = computed(() => [
