@@ -219,5 +219,14 @@
     "pending": "Menunggu",
     "confirmed": "Disahkan",
     "ignored": "Diabaikan"
+  },
+  "goods": {
+    "title": "Butiran Barang",
+    "name": "Nama Barang",
+    "goodsId": "ID Barang",
+    "unitPrice": "Harga Seunit",
+    "quantity": "Kuantiti",
+    "subtotal": "Jumlah Kecil",
+    "total": "{count} item, jumlah {amount}"
   }
 }

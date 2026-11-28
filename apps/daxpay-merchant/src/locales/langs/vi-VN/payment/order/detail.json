@@ -219,5 +219,14 @@
     "pending": "Chờ xử lý",
     "confirmed": "Đã xác nhận",
     "ignored": "Đã bỏ qua"
+  },
+  "goods": {
+    "title": "Chi tiết hàng hóa",
+    "name": "Tên hàng hóa",
+    "goodsId": "Mã hàng hóa",
+    "unitPrice": "Đơn giá",
+    "quantity": "Số lượng",
+    "subtotal": "Tạm tính",
+    "total": "{count} mục, tổng cộng {amount}"
   }
 }

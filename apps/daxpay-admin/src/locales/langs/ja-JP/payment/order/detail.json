@@ -44,6 +44,7 @@
     "keyInfo": "重要情報",
     "recent": "最近の動き",
     "business": "業務情報",
+    "goodsDetail": "商品明細",
     "payParam": "支払いパラメータ",
     "notifyReturn": "通知とリダイレクト",
     "channelReceipt": "チャネル応答",
@@ -133,13 +134,18 @@
     "allocTitle": "精算タイトル",
     "amount": "金額",
     "finishTime": "完了時間",
+    "goodsId": "商品コード",
+    "goodsName": "商品名",
     "no": "番号",
+    "quantity": "数量",
     "receiveTime": "受信時間",
     "receiverName": "受取人名",
     "remark": "備考",
     "status": "ステータス",
+    "subtotal": "小計",
     "time": "時間",
     "tradeStatus": "取引ステータス",
+    "unitPrice": "単価",
     "type": "種別"
   },
   "link": {
@@ -222,5 +228,6 @@
       "mch_cashier": "加盟店レジ",
       "user": "ユーザー操作"
     }
-  }
+  },
+  "goodsSummary": "{count} 点、商品合計 {amount}"
 }

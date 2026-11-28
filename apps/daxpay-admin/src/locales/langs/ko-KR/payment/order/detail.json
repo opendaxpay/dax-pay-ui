@@ -44,6 +44,7 @@
     "keyInfo": "주요 정보",
     "recent": "최근 동향",
     "business": "비즈니스 정보",
+    "goodsDetail": "상품 내역",
     "payParam": "결제 파라미터",
     "notifyReturn": "알림 및 리다이렉트",
     "channelReceipt": "채널 응답",
@@ -133,13 +134,18 @@
     "allocTitle": "분할 제목",
     "amount": "금액",
     "finishTime": "완료 시간",
+    "goodsId": "상품 코드",
+    "goodsName": "상품명",
     "no": "번호",
+    "quantity": "수량",
     "receiveTime": "수신 시간",
     "receiverName": "수취인 이름",
     "remark": "비고",
     "status": "상태",
+    "subtotal": "소계",
     "time": "시간",
     "tradeStatus": "거래 상태",
+    "unitPrice": "단가",
     "type": "유형"
   },
   "link": {
@@ -222,5 +228,6 @@
       "mch_cashier": "가맹점 계산대",
       "user": "사용자 작업"
     }
-  }
+  },
+  "goodsSummary": "총 {count}건, 상품 합계 {amount}"
 }

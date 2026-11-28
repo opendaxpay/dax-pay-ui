@@ -4,6 +4,8 @@ import { downloadExportFile } from '@daxpay/ui-biz/utils/export-download';
 
 import { defHttp, requestClient } from '#/api/request';
 
+import type { OrderGoodsItem } from './normal-order.api';
+
 /**
  * 网关支付业务订单 API（商户端）
  */
@@ -96,6 +98,8 @@ export interface GatewayOrderResult extends MchEntity {
   clientIp?: string;
   storeNo?: string;
   extraParam?: string;
+  /** 订单商品明细(下单时快照, 仅详情接口下发) */
+  goodsDetail?: OrderGoodsItem[];
   // 资金凭证(详情)
   tradeNo?: string;
   outOrderNo?: string;

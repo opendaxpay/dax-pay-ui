@@ -219,5 +219,14 @@
     "pending": "รอดำเนินการ",
     "confirmed": "ยืนยันแล้ว",
     "ignored": "เพิกเฉย"
+  },
+  "goods": {
+    "title": "รายละเอียดสินค้า",
+    "name": "ชื่อสินค้า",
+    "goodsId": "รหัสสินค้า",
+    "unitPrice": "ราคาต่อหน่วย",
+    "quantity": "จำนวน",
+    "subtotal": "ยอดรวมย่อย",
+    "total": "{count} รายการ รวม {amount}"
   }
 }

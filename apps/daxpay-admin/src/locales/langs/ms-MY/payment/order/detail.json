@@ -44,6 +44,7 @@
     "keyInfo": "Maklumat Utama",
     "recent": "Aktiviti Terkini",
     "business": "Maklumat Perniagaan",
+    "goodsDetail": "Butiran Barang",
     "payParam": "Parameter Pembayaran",
     "notifyReturn": "Pemberitahuan & Ubah Hala",
     "channelReceipt": "Resit Saluran",
@@ -133,13 +134,18 @@
     "allocTitle": "Tajuk Peruntukan",
     "amount": "Amaun",
     "finishTime": "Masa Selesai",
+    "goodsId": "ID Barang",
+    "goodsName": "Nama Barang",
     "no": "No.",
+    "quantity": "Kuantiti",
     "receiveTime": "Masa Diterima",
     "receiverName": "Nama Penerima",
     "remark": "Catatan",
     "status": "Status",
+    "subtotal": "Jumlah Kecil",
     "time": "Masa",
     "tradeStatus": "Status Transaksi",
+    "unitPrice": "Harga Seunit",
     "type": "Jenis"
   },
   "link": {
@@ -222,5 +228,6 @@
       "mch_cashier": "Kaunter Peniaga",
       "user": "Tindakan Pengguna"
     }
-  }
+  },
+  "goodsSummary": "{count} item, jumlah {amount}"
 }

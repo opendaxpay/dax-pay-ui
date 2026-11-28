@@ -44,6 +44,7 @@
     "keyInfo": "Info Kunci",
     "recent": "Aktivitas Terbaru",
     "business": "Info Bisnis",
+    "goodsDetail": "Rincian Barang",
     "payParam": "Parameter Pembayaran",
     "notifyReturn": "Notifikasi & Pengalihan",
     "channelReceipt": "Tanda Terima Saluran",
@@ -133,13 +134,18 @@
     "allocTitle": "Judul Alokasi",
     "amount": "Jumlah",
     "finishTime": "Waktu Selesai",
+    "goodsId": "ID Barang",
+    "goodsName": "Nama Barang",
     "no": "No.",
+    "quantity": "Jumlah",
     "receiveTime": "Waktu Diterima",
     "receiverName": "Nama Penerima",
     "remark": "Keterangan",
     "status": "Status",
+    "subtotal": "Subtotal",
     "time": "Waktu",
     "tradeStatus": "Status Transaksi",
+    "unitPrice": "Harga Satuan",
     "type": "Tipe"
   },
   "link": {
@@ -222,5 +228,6 @@
       "mch_cashier": "Kasir Pedagang",
       "user": "Tindakan Pengguna"
     }
-  }
+  },
+  "goodsSummary": "{count} item, total {amount}"
 }

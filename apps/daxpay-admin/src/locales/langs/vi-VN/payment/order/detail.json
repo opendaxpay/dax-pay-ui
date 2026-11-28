@@ -44,6 +44,7 @@
     "keyInfo": "Thông tin chính",
     "recent": "Hoạt động gần đây",
     "business": "Thông tin nghiệp vụ",
+    "goodsDetail": "Chi tiết hàng hóa",
     "payParam": "Tham số thanh toán",
     "notifyReturn": "Thông báo & Chuyển hướng",
     "channelReceipt": "Xác nhận kênh",
@@ -133,13 +134,18 @@
     "allocTitle": "Tiêu đề phân bổ",
     "amount": "Số tiền",
     "finishTime": "Thời gian hoàn tất",
+    "goodsId": "Mã hàng hóa",
+    "goodsName": "Tên hàng hóa",
     "no": "Số",
+    "quantity": "Số lượng",
     "receiveTime": "Thời gian nhận",
     "receiverName": "Tên người nhận",
     "remark": "Ghi chú",
     "status": "Trạng thái",
+    "subtotal": "Tạm tính",
     "time": "Thời gian",
     "tradeStatus": "Trạng thái giao dịch",
+    "unitPrice": "Đơn giá",
     "type": "Loại"
   },
   "link": {
@@ -222,5 +228,6 @@
       "mch_cashier": "Thu ngân người bán",
       "user": "Thao tác người dùng"
     }
-  }
+  },
+  "goodsSummary": "{count} mục, tổng cộng {amount}"
 }

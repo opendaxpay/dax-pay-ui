@@ -1,6 +1,7 @@
 import type { MchNoticeTaskResult } from '#/api/payment/notice/mch-notice.api';
 import type { AbnormalOrderResult } from '#/api/payment/order/abnormal-order.api';
 import type { AllocOrderResult } from '#/api/payment/order/alloc-order.api';
+import type { OrderGoodsItem } from '#/api/payment/order/normal-order.api';
 import type { PayTradeResult } from '#/api/payment/order/pay-trade.api';
 import type { RefundOrderResult } from '#/api/payment/order/refund-order.api';
 import type { PayCallbackRecordResult } from '#/api/payment/record/callback-record.api';
@@ -56,6 +57,8 @@ export interface PayOrderView {
   outTerminalNo?: string;
   storeNo?: string;
   qrCode?: string;
+  /** 订单商品明细(下单时快照, 仅详情接口下发) */
+  goodsDetail?: OrderGoodsItem[];
   buyerId?: string;
   openid?: string;
   authCode?: string;

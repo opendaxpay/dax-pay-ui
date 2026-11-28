@@ -219,5 +219,14 @@
     "pending": "대기 중",
     "confirmed": "확인됨",
     "ignored": "무시됨"
+  },
+  "goods": {
+    "title": "상품 내역",
+    "name": "상품명",
+    "goodsId": "상품 코드",
+    "unitPrice": "단가",
+    "quantity": "수량",
+    "subtotal": "소계",
+    "total": "총 {count}건, 상품 합계 {amount}"
   }
 }

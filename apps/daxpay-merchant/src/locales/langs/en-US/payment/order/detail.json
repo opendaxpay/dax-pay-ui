@@ -219,5 +219,14 @@
     "pending": "Pending",
     "confirmed": "Confirmed",
     "ignored": "Ignored"
+  },
+  "goods": {
+    "title": "Goods Details",
+    "name": "Goods Name",
+    "goodsId": "Goods ID",
+    "unitPrice": "Unit Price",
+    "quantity": "Qty",
+    "subtotal": "Subtotal",
+    "total": "{count} item(s), total {amount}"
   }
 }

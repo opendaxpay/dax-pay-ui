@@ -77,6 +77,24 @@ export interface NormalOrderQuery {
 }
 
 /** 业务订单结果(含详情联表字段) */
+/** 订单商品明细(下单时快照, 仅详情接口下发) */
+export interface OrderGoodsItem {
+  /** 商户侧商品编码 */
+  goodsId?: string;
+  /** 商品名称 */
+  goodsName?: string;
+  /** 商品数量 */
+  quantity?: number;
+  /** 商品单价(分) */
+  unitPrice?: number;
+  /** 商品分类 */
+  category?: string;
+  /** 商品描述 */
+  description?: string;
+  /** 商品展示链接 */
+  showUrl?: string;
+}
+
 export interface NormalOrderResult extends MchEntity {
   /** 平台业务单号 */
   orderNo?: string;
@@ -128,6 +146,8 @@ export interface NormalOrderResult extends MchEntity {
   storeNo?: string;
   /** 码牌编码 */
   qrCode?: string;
+  /** 订单商品明细(下单时快照, 仅详情接口下发) */
+  goodsDetail?: OrderGoodsItem[];
   // ===== 资金凭证联表字段(详情) =====
   /** 资金交易号 */
   tradeNo?: string;

@@ -44,6 +44,7 @@
     "keyInfo": "关键信息",
     "recent": "最近动态",
     "business": "业务信息",
+    "goodsDetail": "商品明细",
     "payParam": "支付参数",
     "notifyReturn": "通知与回跳",
     "channelReceipt": "通道回执",
@@ -133,13 +134,18 @@
     "allocTitle": "分账标题",
     "amount": "金额",
     "finishTime": "完成时间",
+    "goodsId": "商品编码",
+    "goodsName": "商品名称",
     "no": "单号",
+    "quantity": "数量",
     "receiveTime": "接收时间",
     "receiverName": "接收方姓名",
     "remark": "说明",
     "status": "状态",
+    "subtotal": "小计",
     "time": "时间",
     "tradeStatus": "交易状态",
+    "unitPrice": "单价",
     "type": "类型"
   },
   "link": {
@@ -222,5 +228,6 @@
       "mch_cashier": "商户收银",
       "user": "用户操作"
     }
-  }
+  },
+  "goodsSummary": "共 {count} 件，商品合计 {amount}"
 }

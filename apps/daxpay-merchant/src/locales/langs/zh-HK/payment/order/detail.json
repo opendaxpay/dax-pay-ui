@@ -219,5 +219,14 @@
     "pending": "待處理",
     "confirmed": "已確認成功",
     "ignored": "已忽略"
+  },
+  "goods": {
+    "title": "商品明細",
+    "name": "商品名稱",
+    "goodsId": "商品編碼",
+    "unitPrice": "單價",
+    "quantity": "數量",
+    "subtotal": "小計",
+    "total": "共 {count} 件，商品合計 {amount}"
   }
 }

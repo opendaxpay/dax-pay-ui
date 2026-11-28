@@ -44,6 +44,7 @@
     "keyInfo": "關鍵資訊",
     "recent": "最近動態",
     "business": "業務資訊",
+    "goodsDetail": "商品明細",
     "payParam": "支付參數",
     "notifyReturn": "通知與回跳",
     "channelReceipt": "通道回執",
@@ -133,13 +134,18 @@
     "allocTitle": "分帳標題",
     "amount": "金額",
     "finishTime": "完成時間",
+    "goodsId": "商品編碼",
+    "goodsName": "商品名稱",
     "no": "單號",
+    "quantity": "數量",
     "receiveTime": "接收時間",
     "receiverName": "接收方姓名",
     "remark": "說明",
     "status": "狀態",
+    "subtotal": "小計",
     "time": "時間",
     "tradeStatus": "交易狀態",
+    "unitPrice": "單價",
     "type": "類型"
   },
   "link": {
@@ -222,5 +228,6 @@
       "mch_cashier": "商戶收銀",
       "user": "用戶操作"
     }
-  }
+  },
+  "goodsSummary": "共 {count} 件，商品合計 {amount}"
 }

@@ -140,6 +140,7 @@
       outTerminalNo: n?.outTerminalNo,
       storeNo: o?.storeNo ?? t?.storeNo,
       qrCode: n?.qrCode,
+      goodsDetail: o?.goodsDetail,
       buyerId: o?.buyerId ?? t?.buyerId,
       openid: o?.openid ?? t?.openid,
       authCode: t?.authCode,

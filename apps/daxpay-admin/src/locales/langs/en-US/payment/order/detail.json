@@ -44,6 +44,7 @@
     "keyInfo": "Key Info",
     "recent": "Recent Activity",
     "business": "Business Info",
+    "goodsDetail": "Goods Details",
     "payParam": "Payment Params",
     "notifyReturn": "Notify & Return",
     "channelReceipt": "Channel Receipt",
@@ -133,13 +134,18 @@
     "allocTitle": "Alloc Title",
     "amount": "Amount",
     "finishTime": "Finish Time",
+    "goodsId": "Goods ID",
+    "goodsName": "Goods Name",
     "no": "No.",
+    "quantity": "Qty",
     "receiveTime": "Received At",
     "receiverName": "Receiver Name",
     "remark": "Remark",
     "status": "Status",
+    "subtotal": "Subtotal",
     "time": "Time",
     "tradeStatus": "Trade Status",
+    "unitPrice": "Unit Price",
     "type": "Type"
   },
   "link": {
@@ -222,5 +228,6 @@
       "mch_cashier": "Merchant Cashier",
       "user": "User Action"
     }
-  }
+  },
+  "goodsSummary": "{count} item(s), total {amount}"
 }
