@@ -2,7 +2,6 @@
   import { computed, onMounted, ref } from 'vue';
 
   import { $t } from '@vben/locales';
-  import { formatDateTime } from '@vben/utils';
 
   import { IconifyIcon } from '@vben-core/icons';
 
@@ -84,18 +83,6 @@
     return preview
       ? $t('payment.common.secretStatus.configured', { preview })
       : $t('payment.common.secretStatus.configuredNoPreview');
-  });
-
-  /** 最近配置时间（头部描述区；任一商户侧密钥已配置才展示，自动建档空行的时间不代表配置时间） */
-  const lastConfiguredText = computed(() => {
-    const { lastModifiedTime, publicKeyConfigured, secretKeyConfigured } = originalForm.value;
-    if (!lastModifiedTime || !(publicKeyConfigured || secretKeyConfigured)) {
-      return '';
-    }
-    // 最近配置时间：{time}
-    return $t('payment.merchant.credential.credential.lastConfiguredTime', {
-      time: formatDateTime(lastModifiedTime),
-    });
   });
 
   /**
@@ -268,7 +255,7 @@
 </script>
 
 <template>
-  <PageShell :title="$t('menu.payment.merchant.credential')" :description="lastConfiguredText" :loading="loading">
+  <PageShell :title="$t('menu.payment.merchant.credential')" :loading="loading">
     <!-- 对接配置（与菜单 menu.payment.merchant.credential 一致） -->
     <template #actions>
       <template v-if="!isEditing">

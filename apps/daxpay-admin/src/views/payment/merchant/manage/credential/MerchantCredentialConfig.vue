@@ -3,7 +3,6 @@
   import { useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
-  import { formatDateTime } from '@vben/utils';
 
   import { IconifyIcon } from '@vben-core/icons';
 
@@ -96,18 +95,6 @@
     return preview
       ? $t('payment.common.secretStatus.configured', { preview })
       : $t('payment.common.secretStatus.configuredNoPreview');
-  });
-
-  /** 最近配置时间（头部描述区；任一商户侧密钥已配置才展示，自动建档空行的时间不代表配置时间） */
-  const lastConfiguredText = computed(() => {
-    const { lastModifiedTime, publicKeyConfigured, secretKeyConfigured } = originalForm.value;
-    if (!lastModifiedTime || !(publicKeyConfigured || secretKeyConfigured)) {
-      return '';
-    }
-    // 最近配置时间：{time}
-    return $t('payment.merchant.credential.credential.lastConfiguredTime', {
-      time: formatDateTime(lastModifiedTime),
-    });
   });
 
   /**
@@ -304,7 +291,6 @@
     back
     :title="$t('payment.merchant.credential.credential.title')"
     :name="merchantInfo.mchName || ''"
-    :description="lastConfiguredText"
     :loading="loading"
     @back="handleBack"
   >
