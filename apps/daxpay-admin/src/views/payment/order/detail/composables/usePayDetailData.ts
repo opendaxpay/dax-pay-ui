@@ -32,7 +32,7 @@ const OWN_PATHS = ['/trade/order/detail', '/trade/pay-order/gateway/detail', '/t
 const FALLBACK_PATH = '/trade/pay-order/normal';
 
 /** Tab 标识(与原型 ?tab= 取值一致) */
-export type PayDetailTab = 'alloc' | 'fund' | 'msg' | 'order' | 'overview' | 'raw';
+export type PayDetailTab = 'alloc' | 'fund' | 'goods' | 'msg' | 'order' | 'overview' | 'raw';
 
 /** Tab 项 */
 export interface PayDetailTabItem {
@@ -41,7 +41,7 @@ export interface PayDetailTabItem {
   count?: number;
 }
 
-const TAB_KEYS = new Set<PayDetailTab>(['alloc', 'fund', 'msg', 'order', 'overview', 'raw']);
+const TAB_KEYS = new Set<PayDetailTab>(['alloc', 'fund', 'goods', 'msg', 'order', 'overview', 'raw']);
 
 /**
  * 支付详情页数据模型
@@ -253,11 +253,17 @@ export function usePayDetailData() {
   /** 最近动态时间线(订单/交易/退款/回调/通知/分账事件, 时间倒序) */
   const timelineEvents = computed(() => buildTimelineEvents(viewContext.value));
 
-  /** 可见 Tab(按 permittedSections 裁剪, 概览/订单信息/原始数据恒显示) */
+  /** 可见 Tab(按 permittedSections 裁剪, 概览/订单信息/商品/原始数据恒显示) */
   const visibleTabs = computed<PayDetailTabItem[]>(() => {
     const tabs: PayDetailTabItem[] = [
       { key: 'overview', label: $t('payment.order.detail.tab.overview') },
       { key: 'order', label: $t('payment.order.detail.tab.order') },
+      // 商品明细: 恒显示, 无商品时页签内给空态(说明该单未提交商品快照)
+      {
+        count: order.value?.goodsDetail?.length ?? 0,
+        key: 'goods',
+        label: $t('payment.order.detail.tab.goods'),
+      },
     ];
     if (sections.value.some((section) => ['fundFlow', 'refund', 'trade'].includes(section))) {
       tabs.push({ count: refunds.value.length, key: 'fund', label: $t('payment.order.detail.tab.fund') });

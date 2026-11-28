@@ -24,6 +24,7 @@
   import PayDetailRail from './components/PayDetailRail.vue';
   import PayAllocTab from './components/tabs/PayAllocTab.vue';
   import PayFundTab from './components/tabs/PayFundTab.vue';
+  import PayGoodsTab from './components/tabs/PayGoodsTab.vue';
   import PayMessageTab from './components/tabs/PayMessageTab.vue';
   import PayOrderInfoTab from './components/tabs/PayOrderInfoTab.vue';
   import PayOverviewTab from './components/tabs/PayOverviewTab.vue';
@@ -354,6 +355,12 @@
             />
             <PayOrderInfoTab
               v-else-if="activeTab === 'order'"
+              :gateway-order="gatewayOrder"
+              :normal-order="normalOrder"
+              :order-type="orderType"
+            />
+            <PayGoodsTab
+              v-else-if="activeTab === 'goods'"
               :gateway-order="gatewayOrder"
               :normal-order="normalOrder"
               :order-type="orderType"

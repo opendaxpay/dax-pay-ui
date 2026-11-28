@@ -2,22 +2,14 @@
   import type { DescItem } from '../../types';
 
   import type { GatewayOrderResult } from '#/api/payment/order/gateway-order.api';
-  import type { NormalOrderResult, OrderGoodsItem } from '#/api/payment/order/normal-order.api';
+  import type { NormalOrderResult } from '#/api/payment/order/normal-order.api';
 
   import { computed } from 'vue';
 
   import { $t } from '@vben/locales';
 
   import { useOrderLabels } from '../../../composables/useOrderLabels';
-  import {
-    capabilityText,
-    formatMoney,
-    formatTime,
-    gatewayTypeText,
-    hasVisibleItem,
-    sourceText,
-    toAmount,
-  } from '../../constants';
+  import { capabilityText, formatTime, gatewayTypeText, hasVisibleItem, sourceText } from '../../constants';
   import DescGrid from '../DescGrid.vue';
   import DetailSection from '../DetailSection.vue';
 
@@ -26,7 +18,8 @@
   /**
    * 支付详情 · 订单信息 Tab
    *
-   * 业务信息 / 商品明细 / 支付参数 / 通知与回跳 / 通道回执五组;
+   * 业务信息 / 支付参数 / 通知与回跳 / 通道回执四组;
+   * 商品明细已独立成「商品」页签(见 [PayGoodsTab]), 此处不再重复;
    * 头部 / 左栏 / 步骤条已展示的事实不在此重复,
    * 普通订单与网关订单共用骨架, 按类型增减字段。空值字段不渲染, 整组没有有值项则整组不渲染。
    */
@@ -138,99 +131,12 @@
       { label: $t('payment.order.field.errorMsg'), value: normal?.errorMsg, span: 3 },
     ];
   });
-
-  /** 商品明细行(带表格 key 与小计; 商品编码允许重复, 不用编码作 key) */
-  interface GoodsRow extends OrderGoodsItem {
-    key: number;
-    /** 小计(分) = 单价 × 数量 */
-    subtotal: number;
-  }
-
-  /** 商品明细表格列 */
-  interface GoodsColumn {
-    align?: 'right';
-    dataIndex?: string;
-    key: string;
-    title: string;
-    width?: number;
-  }
-
-  /** 商品明细行(后端 Long 可能序列化为字符串, 计算前统一归一到数字) */
-  const goodsRows = computed<GoodsRow[]>(() =>
-    (order.value?.goodsDetail ?? []).map((item, index) => ({
-      ...item,
-      key: index,
-      subtotal: (toAmount(item.unitPrice) ?? 0) * (toAmount(item.quantity) ?? 0),
-    })),
-  );
-
-  /** 商品明细列 */
-  const goodsColumns = computed<GoodsColumn[]>(() => [
-    { dataIndex: 'goodsName', key: 'goodsName', title: $t('payment.order.detail.column.goodsName') },
-    { dataIndex: 'goodsId', key: 'goodsId', title: $t('payment.order.detail.column.goodsId'), width: 180 },
-    {
-      align: 'right',
-      dataIndex: 'unitPrice',
-      key: 'unitPrice',
-      title: $t('payment.order.detail.column.unitPrice'),
-      width: 120,
-    },
-    {
-      align: 'right',
-      dataIndex: 'quantity',
-      key: 'quantity',
-      title: $t('payment.order.detail.column.quantity'),
-      width: 90,
-    },
-    {
-      align: 'right',
-      dataIndex: 'subtotal',
-      key: 'subtotal',
-      title: $t('payment.order.detail.column.subtotal'),
-      width: 130,
-    },
-  ]);
-
-  /** 商品件数合计 */
-  const goodsCount = computed(() => goodsRows.value.reduce((sum, row) => sum + (toAmount(row.quantity) ?? 0), 0));
-
-  /** 商品金额合计(分) */
-  const goodsAmount = computed(() => goodsRows.value.reduce((sum, row) => sum + row.subtotal, 0));
 </script>
 
 <template>
   <div>
     <DetailSection v-if="hasVisibleItem(businessItems)" :title="$t('payment.order.detail.section.business')">
       <DescGrid :items="businessItems" />
-    </DetailSection>
-    <DetailSection
-      v-if="goodsRows.length > 0"
-      :hint="$t('payment.order.detail.goodsSummary', { amount: formatMoney(goodsAmount), count: goodsCount })"
-      :title="$t('payment.order.detail.section.goodsDetail')"
-    >
-      <a-table
-        :columns="goodsColumns"
-        :data-source="goodsRows"
-        :pagination="false"
-        row-key="key"
-        size="small"
-        table-layout="fixed"
-      >
-        <template #bodyCell="{ column, record }">
-          <template v-if="column.key === 'goodsId'">
-            <span class="font-mono text-xs">{{ (record as GoodsRow).goodsId || '-' }}</span>
-          </template>
-          <template v-else-if="column.key === 'unitPrice'">
-            <span class="font-mono">{{ formatMoney((record as GoodsRow).unitPrice) }}</span>
-          </template>
-          <template v-else-if="column.key === 'quantity'">
-            <span class="font-mono">{{ (record as GoodsRow).quantity ?? '-' }}</span>
-          </template>
-          <template v-else-if="column.key === 'subtotal'">
-            <span class="font-mono font-medium">{{ formatMoney((record as GoodsRow).subtotal) }}</span>
-          </template>
-        </template>
-      </a-table>
     </DetailSection>
     <DetailSection v-if="hasVisibleItem(payParamItems)" :title="$t('payment.order.detail.section.payParam')">
       <DescGrid :items="payParamItems" />
