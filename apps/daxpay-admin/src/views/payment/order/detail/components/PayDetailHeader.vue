@@ -180,7 +180,7 @@
     </div>
 
     <!-- 步骤条 -->
-    <div v-if="$slots.steps" class="mt-3 border-t border-gray-100 pt-4 dark:border-gray-500/30">
+    <div v-if="$slots.steps" class="mt-3 border-t border-gray-200 pt-4 dark:border-gray-500/30">
       <slot name="steps"></slot>
     </div>
   </a-card>

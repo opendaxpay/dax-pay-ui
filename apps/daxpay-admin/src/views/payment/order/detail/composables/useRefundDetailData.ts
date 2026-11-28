@@ -200,53 +200,102 @@ export function useRefundDetailData() {
   }
 
   /** 生命周期各节点时间 */
-  const latestCallbackTime = computed(() => latestTime(callbacks.value.map((item) => item.createTime)));
   const latestNoticeTime = computed(() => latestTime(notices.value.map((item) => item.latestTime || item.createTime)));
+
+  /**
+   * 回调节点: 表达「退款结果的确认方式」而不是「有没有收到回调」
+   *
+   * 成功回调 → 异步确认; 仅忽略记录 → 已忽略(同步已确认); 异常/失败/未找到/关闭 → 回调异常(红叉);
+   * 无回调但退款已有终态 → 同步确认(不适用态); 其余 → 等待回调。
+   */
+  function buildCallbackStep(resultDetermined: boolean): DetailStep {
+    const step: DetailStep = { key: 'callback', name: $t('payment.order.detail.step.callback') };
+    const successCallback = callbacks.value.findLast((item) => item.status === 'success');
+    if (successCallback) {
+      return {
+        ...step,
+        done: true,
+        time: successCallback.createTime,
+        notes: [{ text: $t('payment.order.detail.step.callbackAsync'), tone: 'muted' }],
+      };
+    }
+    const abnormalCallback = callbacks.value.findLast((item) =>
+      ['close', 'exception', 'fail', 'not_found'].includes(item.status ?? ''),
+    );
+    if (abnormalCallback) {
+      return {
+        ...step,
+        error: true,
+        time: abnormalCallback.createTime,
+        notes: [{ text: $t('payment.order.detail.step.callbackException'), tone: 'danger' }],
+      };
+    }
+    const ignoredCallback = callbacks.value.findLast((item) => item.status === 'ignore');
+    if (ignoredCallback) {
+      return {
+        ...step,
+        done: true,
+        time: ignoredCallback.createTime,
+        notes: [{ text: $t('payment.order.detail.step.callbackIgnored'), tone: 'muted' }],
+      };
+    }
+    // 无任何回调但结果已确定: 由同步返回或主动查单确认, 回调链路不适用
+    if (resultDetermined) {
+      return { ...step, na: true, pendingText: $t('payment.order.detail.step.callbackSyncOnly') };
+    }
+    return {
+      ...step,
+      pendingText:
+        refundStatus.value === 'progress'
+          ? $t('payment.order.detail.step.callbackWaiting')
+          : $t('payment.order.detail.step.pendingReceived'),
+    };
+  }
 
   /**
    * 退款进度步骤条
    *
-   * 已发生节点带时间; 未发生节点用 pendingText 写事实(未收到 / 未通知 / 未配置 / 退款中),
-   * 退款失败节点带 error 标记(红色叉号)。
+   * 已发生节点带时间; 未发生节点用 pendingText 写事实(未通知 / 未配置 / 退款中),
+   * 失败节点带 error 标记(红色叉号, 第二行只保留通道回传的完成时间), 关闭节点用 closed 表达流程终止。
    */
-  const steps = computed<DetailStep[]>(() => [
-    {
-      done: !!refund.value?.createTime,
-      key: 'create',
-      name: $t('payment.order.detail.step.raiseRefund'),
-      time: refund.value?.createTime ?? undefined,
-    },
-    {
-      done: !!latestCallbackTime.value,
-      key: 'callback',
-      name: $t('payment.order.detail.step.callback'),
-      pendingText: latestCallbackTime.value ? undefined : $t('payment.order.detail.step.pendingReceived'),
-      time: latestCallbackTime.value,
-    },
-    {
-      done: !!refund.value?.finishTime,
-      error: refundStatus.value === 'fail',
-      key: 'finish',
-      name: refundStatus.value ? refundStatusText(refundStatus.value) : $t('payment.order.detail.step.refundResult'),
-      pendingText:
-        !refund.value?.finishTime && refundStatus.value === 'progress'
-          ? $t('payment.order.detail.step.pendingRefunding')
-          : undefined,
-      time: refund.value?.finishTime ?? undefined,
-    },
-    {
-      done: !!latestNoticeTime.value,
-      key: 'notice',
-      na: !latestNoticeTime.value && !refund.value?.notifyUrl,
-      name: $t('payment.order.detail.step.notice'),
-      pendingText: latestNoticeTime.value
-        ? undefined
-        : refund.value?.notifyUrl
-          ? $t('payment.order.detail.step.pendingNotNotified')
-          : $t('payment.order.detail.step.pendingNotConfigured'),
-      time: latestNoticeTime.value,
-    },
-  ]);
+  const steps = computed<DetailStep[]>(() => {
+    const status = refundStatus.value;
+    const finishTime = refund.value?.finishTime ?? undefined;
+    // 已有终态即视为结果已确定(不依赖完成时间: 通道失败可能不返回时间)
+    const resultDetermined = !!status && status !== 'progress';
+    return [
+      {
+        done: !!refund.value?.createTime,
+        key: 'create',
+        name: $t('payment.order.detail.step.raiseRefund'),
+        time: refund.value?.createTime ?? undefined,
+      },
+      buildCallbackStep(resultDetermined),
+      {
+        // 仅成功算完成; 失败/关闭是终态, 不再染绿(避免「已失败仍带对勾」)
+        done: status === 'success' || (!status && !!finishTime),
+        closed: status === 'close',
+        error: status === 'fail',
+        key: 'finish',
+        name: status ? refundStatusText(status) : $t('payment.order.detail.step.refundResult'),
+        pendingText:
+          !finishTime && status === 'progress' ? $t('payment.order.detail.step.pendingRefunding') : undefined,
+        time: finishTime,
+      },
+      {
+        done: !!latestNoticeTime.value,
+        key: 'notice',
+        na: !latestNoticeTime.value && !refund.value?.notifyUrl,
+        name: $t('payment.order.detail.step.notice'),
+        pendingText: latestNoticeTime.value
+          ? undefined
+          : refund.value?.notifyUrl
+            ? $t('payment.order.detail.step.pendingNotNotified')
+            : $t('payment.order.detail.step.pendingNotConfigured'),
+        time: latestNoticeTime.value,
+      },
+    ];
+  });
 
   /** 退款动态(发起/回调/通知/结果, 时间倒序) */
   const timelineEvents = computed<TimelineEvent[]>(() => {

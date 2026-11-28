@@ -13,8 +13,10 @@
    * 生命周期步骤条(订单/支付/回调确认/通知多源聚合)
    *
    * 节点可点击(带 tab 时), 点击后由父页切对应 Tab;
-   * 已发生节点为绿底对勾 + 时间, 未发生为灰色空心圆 + 事实说明(pendingText),
-   * 不适用(na)为虚线圆 + 弱化展示, 失败节点为红底叉号。
+   * 已发生节点为绿底对勾 + 时间, 未发生为浅灰底 + 深一档描边的空心圆 + 事实说明(pendingText),
+   * 不适用(na)为虚线圆 + 弱化展示, 失败节点为红底叉号(第二行只保留发生时间, 原因看详情页签)。
+   * 轨道按推进状态着色: 已完成段为绿(任一端完成即视为推进到位, 不适用节点不阻断),
+   * 进入失败/终止节点保持中性, 失败之后的线段为虚线(流程中断)。
    * 支付成功节点的副行可带退款状态等补充项(notes), 语义色文字可点击下钻(不用 tag, 避免破坏水平基线)。
    */
   const props = defineProps<{
@@ -41,12 +43,36 @@
   }
 
   /**
-   * 连接线是否成功贯通(当前节点与下一节点都已完成且都不是失败节点)
+   * 连接线样式: 完成段着色(任一端已完成即视为推进到位), 进入失败/终止节点保持中性,
+   * 失败节点之后的线段用虚线表达流程中断(静态字面量, 保证 Tailwind 可扫描生成)
    */
-  function isLinked(index: number): boolean {
+  function linkClass(index: number): string {
     const current = props.steps[index];
     const next = props.steps[index + 1];
-    return !!current?.done && !current.error && !!next?.done && !next.error;
+    // 失败之后的所有线段: 后续仍无完成节点则一律虚线(中断链), 避免失败后先虚线又接实线的割裂;
+    // 若失败之后又有节点完成(结果由其他来源补齐), 视为流程已恢复, 退回中性实线
+    const lastErrorIndex = props.steps.findLastIndex((step) => step.error);
+    const recoveredAfterError =
+      lastErrorIndex !== -1 && props.steps.slice(lastErrorIndex + 1, index + 1).some((step) => step.done);
+    const interrupted = lastErrorIndex !== -1 && index >= lastErrorIndex && !recoveredAfterError;
+    if (interrupted) {
+      return next?.done
+        ? 'h-[1.5px] bg-gray-200 dark:bg-gray-600'
+        : 'border-t-[1.5px] border-dashed border-gray-400 dark:border-gray-500';
+    }
+    // 进入失败节点: 失败不属于正常推进, 该段保持中性灰
+    if (next?.error) {
+      return 'h-[1.5px] bg-gray-200 dark:bg-gray-600';
+    }
+    // 终止节点(关闭/超时)前后不做完成着色, 避免「已终止仍显示为推进中」
+    if (current?.closed || next?.closed) {
+      return 'h-[1.5px] bg-gray-200 dark:bg-gray-600';
+    }
+    // 任一端已完成即视为推进到位(不适用节点不阻断, 如无回调的同步确认)
+    if (current?.done || next?.done) {
+      return 'h-[1.5px] bg-green-500';
+    }
+    return 'h-[1.5px] bg-gray-200 dark:bg-gray-600';
   }
 
   /**
@@ -62,10 +88,12 @@
     if (step.closed) {
       return 'bg-gray-400 text-white';
     }
+    // 不适用: 虚线空心, 与「待发生」的实心浅灰底区分
     if (step.na) {
-      return 'border border-dashed border-gray-300 bg-white text-gray-400 dark:border-gray-600 dark:bg-transparent';
+      return 'border-[1.5px] border-dashed border-gray-400 bg-card text-gray-400 dark:border-gray-500';
     }
-    return 'border border-gray-300 bg-white dark:border-gray-600 dark:bg-transparent';
+    // 待发生: 实线深一档 + 浅灰填充, 避免白底空心圆在白卡上"消失"
+    return 'border-[1.5px] border-gray-400 bg-gray-50 text-gray-400 dark:border-gray-500 dark:bg-gray-800/40';
   }
 
   /**
@@ -134,12 +162,12 @@
         <!-- 轨道线: 从当前圆点中心连到下一圆点中心, 绝对定位不参与宽度分配 -->
         <span
           v-if="index < steps.length - 1"
-          class="absolute top-[9px] left-3 -right-3 h-px"
-          :class="isLinked(index) ? 'bg-green-400' : 'bg-gray-200 dark:bg-gray-600'"
+          class="absolute top-[9px] left-3 -right-3"
+          :class="linkClass(index)"
         ></span>
         <div class="relative flex items-center">
           <span
-            class="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px]"
+            class="relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs"
             :class="nodeClass(step)"
           >
             <IconifyIcon v-if="step.error" icon="ant-design:close-outlined" />
@@ -147,7 +175,8 @@
             <IconifyIcon v-else-if="step.na" icon="ant-design:minus-outlined" />
             <IconifyIcon v-else-if="step.done" icon="ant-design:check-outlined" />
           </span>
-          <span class="ml-2 min-w-0 truncate text-xs" :class="nameClass(step)">
+          <!-- 节点名加盖卡片底色: 轨道线从圆点连到下一圆点, 不压穿文字 -->
+          <span class="relative z-10 ml-2 min-w-0 truncate bg-card pr-2 text-xs" :class="nameClass(step)">
             {{ step.name }}
           </span>
         </div>
@@ -165,8 +194,10 @@
           >
             {{ step.pendingText }}
           </span>
-          <template v-for="note in step.notes" :key="note.text">
-            <span class="shrink-0 text-muted-foreground/50">·</span>
+          <template v-for="(note, noteIndex) in step.notes" :key="note.text">
+            <span v-if="noteIndex > 0 || step.time || step.pendingText" class="shrink-0 text-muted-foreground/50">
+              ·
+            </span>
             <!-- 副行补充项(如退款状态): 语义色文字, 点击下钻; 不用 tag, 避免破坏步骤条水平基线 -->
             <button
               class="shrink-0 border-0 bg-transparent p-0 text-xs whitespace-nowrap"

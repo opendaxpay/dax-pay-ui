@@ -182,7 +182,8 @@ export function buildOverviewKeyInfo(ctx: PayDetailViewContext): DescItem[] {
  * 生命周期步骤条(创建/支付/回调确认/通知四源聚合的主流程)
  *
  * 已发生节点带时间; 未发生节点用 pendingText 写事实(未配置 / 等待回调 / 未收到),
- * 支付失败节点带 error 标记(红色叉号); 应用未配通知地址时通知节点标记 na(不适用)。
+ * 支付失败节点带 error 标记(红色叉号), 第二行只保留发生时间(失败原因在详情页签查看);
+ * 应用未配通知地址时通知节点标记 na(不适用)。
  * 退款是支付成功后的可选分支(0~N 笔, 与通知互不依赖), 以支付成功节点副行文字表达, 不作为主流程节点。
  */
 export function buildSteps(ctx: PayDetailViewContext): DetailStep[] {
@@ -217,7 +218,8 @@ export function buildSteps(ctx: PayDetailViewContext): DetailStep[] {
       key: 'pay',
       name: payName,
       notes: buildRefundNotes(ctx),
-      time: ctx.payTime ?? (payClosed ? (ctx.order?.closeTime ?? ctx.trade?.closeTime) : undefined),
+      // 失败与关闭都由后端写入 close_time(失败时刻), 一并作为节点时间, 避免失败节点缺时间
+      time: ctx.payTime ?? (payClosed || payFailed ? (ctx.order?.closeTime ?? ctx.trade?.closeTime) : undefined),
     },
     buildCallbackStep(ctx, payCallbacks),
     {
@@ -263,7 +265,7 @@ function buildRefundNotes(ctx: PayDetailViewContext): DetailStepNote[] | undefin
  * 回调节点: 表达「支付结果的确认方式」而不是「有没有收到回调」
  *
  * 成功回调 → 异步确认; 仅忽略记录 → 已忽略(同步已确认);
- * 异常/失败/未找到/关闭 → 回调异常(红叉); 无回调但已成功 → 同步确认(不适用态); 其余 → 等待回调。
+ * 异常/失败/未找到/关闭 → 回调异常(红叉); 无回调但已有终态(成功/失败) → 同步确认(不适用态); 其余 → 等待回调。
  */
 function buildCallbackStep(ctx: PayDetailViewContext, payCallbacks: PayCallbackRecordResult[]): DetailStep {
   const step: DetailStep = { key: 'callback', name: $t('payment.order.detail.step.callbackConfirm') };
@@ -304,13 +306,11 @@ function buildCallbackStep(ctx: PayDetailViewContext, payCallbacks: PayCallbackR
     // 订单已关闭/超时: 不会再有支付回调, 回调链路同样不适用
     return { ...step, na: true, pendingText: $t('payment.order.detail.step.callbackNotNeeded') };
   }
-  return {
-    ...step,
-    pendingText:
-      ctx.orderStatus === 'failed'
-        ? $t('payment.order.detail.step.pendingReceived')
-        : $t('payment.order.detail.step.callbackWaiting'),
-  };
+  if (ctx.orderStatus === 'failed') {
+    // 支付已失败且无回调记录: 失败由同步返回或主动查单确认, 回调链路不适用(与退款详情同口径)
+    return { ...step, na: true, pendingText: $t('payment.order.detail.step.callbackSyncOnly') };
+  }
+  return { ...step, pendingText: $t('payment.order.detail.step.callbackWaiting') };
 }
 
 /**
