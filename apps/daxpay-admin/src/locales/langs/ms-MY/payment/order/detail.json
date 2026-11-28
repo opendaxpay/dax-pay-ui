@@ -27,9 +27,9 @@
     "tabUnsupported": "Bahagian ini tidak disokong untuk pesanan ini."
   },
   "tab": {
-    "alloc": "Peruntukan",
+    "alloc": "Rekod Peruntukan",
     "fund": "Dana & Bayaran Balik",
-    "goods": "Barangan",
+    "goods": "Butiran Barangan",
     "info": "Info Bayaran Balik",
     "msg": "Mesej & Panggil Balik",
     "order": "Info Pesanan",

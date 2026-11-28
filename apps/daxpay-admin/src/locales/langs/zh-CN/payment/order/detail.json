@@ -27,9 +27,9 @@
     "tabUnsupported": "当前订单不支持该区块"
   },
   "tab": {
-    "alloc": "分账",
+    "alloc": "分账记录",
     "fund": "资金与退款",
-    "goods": "商品",
+    "goods": "商品明细",
     "info": "退款信息",
     "msg": "消息与回调",
     "order": "订单信息",

@@ -27,9 +27,9 @@
     "tabUnsupported": "This section is not available for this order."
   },
   "tab": {
-    "alloc": "Allocation",
+    "alloc": "Allocation Records",
     "fund": "Funds & Refunds",
-    "goods": "Goods",
+    "goods": "Goods Details",
     "info": "Refund Info",
     "msg": "Messages & Callbacks",
     "order": "Order Info",

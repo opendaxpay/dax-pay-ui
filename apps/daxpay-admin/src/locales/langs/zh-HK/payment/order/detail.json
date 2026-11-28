@@ -27,9 +27,9 @@
     "tabUnsupported": "當前訂單不支援該區塊"
   },
   "tab": {
-    "alloc": "分帳",
+    "alloc": "分賬記錄",
     "fund": "資金與退款",
-    "goods": "商品",
+    "goods": "商品明細",
     "info": "退款信息",
     "msg": "消息與回調",
     "order": "訂單信息",

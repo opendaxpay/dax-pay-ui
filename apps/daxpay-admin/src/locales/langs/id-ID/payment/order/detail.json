@@ -27,9 +27,9 @@
     "tabUnsupported": "Bagian ini tidak tersedia untuk pesanan ini."
   },
   "tab": {
-    "alloc": "Alokasi",
+    "alloc": "Catatan Alokasi",
     "fund": "Dana & Pengembalian Dana",
-    "goods": "Barang",
+    "goods": "Rincian Barang",
     "info": "Info Pengembalian Dana",
     "msg": "Pesan & Panggilan Balik",
     "order": "Info Pesanan",

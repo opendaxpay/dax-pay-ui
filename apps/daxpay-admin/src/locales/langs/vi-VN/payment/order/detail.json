@@ -27,9 +27,9 @@
     "tabUnsupported": "Đơn hàng này không hỗ trợ mục này."
   },
   "tab": {
-    "alloc": "Phân bổ",
+    "alloc": "Bản ghi phân bổ",
     "fund": "Quỹ & Hoàn tiền",
-    "goods": "Hàng hóa",
+    "goods": "Chi tiết hàng hóa",
     "info": "Thông tin hoàn tiền",
     "msg": "Thông điệp & Gọi lại",
     "order": "Thông tin đơn hàng",

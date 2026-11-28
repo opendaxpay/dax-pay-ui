@@ -210,7 +210,7 @@
 
 <template>
   <DetailEmpty v-if="!trade" :text="$t('payment.order.detail.empty.noFundTrade')" />
-  <DetailSection v-else :title="$t('payment.order.detail.section.fundFlow')" :hint="hint">
+  <DetailSection v-else :hint="hint">
     <a-table :columns="columns" :data-source="rows" :pagination="false" row-key="key" size="small" table-layout="fixed">
       <template #bodyCell="{ column, record }">
         <template v-if="column.key === 'time'">

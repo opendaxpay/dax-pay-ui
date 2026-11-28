@@ -104,7 +104,6 @@
     <DetailSection
       v-if="goodsRows.length > 0"
       :hint="$t('payment.order.detail.goodsSummary', { amount: formatMoney(goodsAmount), count: goodsCount })"
-      :title="$t('payment.order.detail.section.goodsDetail')"
     >
       <a-table
         :columns="goodsColumns"
@@ -137,7 +136,7 @@
         </template>
       </a-table>
     </DetailSection>
-    <DetailSection v-else :title="$t('payment.order.detail.section.goodsDetail')">
+    <DetailSection v-else>
       <DetailEmpty :text="$t('payment.order.detail.empty.noGoods')" />
     </DetailSection>
   </div>

@@ -134,10 +134,7 @@
 
 <template>
   <div>
-    <DetailSection
-      :title="$t('payment.order.detail.section.allocRecords')"
-      :hint="$t('payment.order.detail.count', { count: allocs.length })"
-    >
+    <DetailSection :hint="$t('payment.order.detail.count', { count: allocs.length })">
       <a-table
         v-if="allocs.length > 0"
         :columns="allocColumns"
