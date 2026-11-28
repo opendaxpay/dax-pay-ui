@@ -188,7 +188,6 @@
   "raw": {
     "errorTitle": "오류 정보",
     "orderPayBody": "주문 결제 파라미터(payBody)",
-    "payloadHint": "마스킹 표시",
     "payloadTitle": "결제 파라미터(payBody)",
     "refundPayBody": "원 결제 주문 메시지",
     "refundPayBodyTitle": "원 결제 주문 메시지",

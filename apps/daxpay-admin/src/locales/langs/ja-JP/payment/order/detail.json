@@ -188,7 +188,6 @@
   "raw": {
     "errorTitle": "エラー情報",
     "orderPayBody": "注文支払いパラメータ（payBody）",
-    "payloadHint": "マスク表示",
     "payloadTitle": "支払いパラメータ（payBody）",
     "refundPayBody": "元の支払い注文メッセージ",
     "refundPayBodyTitle": "元の支払い注文メッセージ",

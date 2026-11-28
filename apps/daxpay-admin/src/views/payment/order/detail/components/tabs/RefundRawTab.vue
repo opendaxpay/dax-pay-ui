@@ -9,7 +9,7 @@
   /**
    * 退款详情 · 原始数据 Tab
    *
-   * 退款错误信息 + 原支付下单报文(来自原资金交易的 payBody, 脱敏由后端保证);
+   * 退款错误信息 + 原支付下单报文(来自原资金交易的 payBody, 原样展示);
    * 退款发起/完成时间已在步骤条展示, 本 Tab 不再重复。
    */
   defineProps<{
@@ -43,10 +43,7 @@
       <DetailEmpty v-else :text="$t('payment.order.detail.empty.noRefundError')" />
     </DetailSection>
 
-    <DetailSection
-      :title="$t('payment.order.detail.raw.refundPayBodyTitle')"
-      :hint="$t('payment.order.detail.raw.payloadHint')"
-    >
+    <DetailSection :title="$t('payment.order.detail.raw.refundPayBodyTitle')">
       <details v-if="payBody" class="mb-2 rounded-md border border-gray-100 dark:border-gray-500/30" open>
         <summary class="cursor-pointer px-3 py-2 text-xs font-medium">
           {{ $t('payment.order.detail.raw.refundPayBody') }}{{ payBodyType ? `(${payBodyType})` : '' }}

@@ -12,7 +12,10 @@
    * 支付详情 · 原始数据 Tab
    *
    * 订单与资金交易的支付参数报文(payBody) + 通道错误信息;
-   * 报文只做只读展示(脱敏由后端保证), 不在此发起任何操作。
+   * 报文原样只读展示, 不在此发起任何操作。
+   *
+   * 不做脱敏: payBody 是支付链接/JSAPI 参数等公开下单项(商户侧同样拿得到), 后端也原样返回;
+   * 原始数据页签的用途就是核对原文, 打星反而失去排查价值。
    */
   const props = defineProps<{
     /** 订单侧错误信息 */
@@ -74,10 +77,7 @@
 
 <template>
   <div>
-    <DetailSection
-      :title="$t('payment.order.detail.raw.payloadTitle')"
-      :hint="$t('payment.order.detail.raw.payloadHint')"
-    >
+    <DetailSection :title="$t('payment.order.detail.raw.payloadTitle')">
       <template v-if="payloadBlocks.length > 0">
         <details
           v-for="block in payloadBlocks"

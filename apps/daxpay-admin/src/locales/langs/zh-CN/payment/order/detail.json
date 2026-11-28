@@ -188,7 +188,6 @@
   "raw": {
     "errorTitle": "错误信息",
     "orderPayBody": "订单支付参数（payBody）",
-    "payloadHint": "脱敏展示",
     "payloadTitle": "支付参数（payBody）",
     "refundPayBody": "原支付下单报文",
     "refundPayBodyTitle": "原支付下单报文",

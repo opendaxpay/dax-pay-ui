@@ -188,7 +188,6 @@
   "raw": {
     "errorTitle": "Error Info",
     "orderPayBody": "Order Payment Params (payBody)",
-    "payloadHint": "Masked",
     "payloadTitle": "Payment Params (payBody)",
     "refundPayBody": "Original Payment Payload",
     "refundPayBodyTitle": "Original Payment Payload",

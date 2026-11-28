@@ -188,7 +188,6 @@
   "raw": {
     "errorTitle": "Maklumat Ralat",
     "orderPayBody": "Parameter Pembayaran Pesanan (payBody)",
-    "payloadHint": "Dipaparkan bertopeng",
     "payloadTitle": "Parameter Pembayaran (payBody)",
     "refundPayBody": "Mesej Pesanan Pembayaran Asal",
     "refundPayBodyTitle": "Mesej Pesanan Pembayaran Asal",

@@ -188,7 +188,6 @@
   "raw": {
     "errorTitle": "Info Kesalahan",
     "orderPayBody": "Parameter Pembayaran Pesanan (payBody)",
-    "payloadHint": "Ditampilkan tersamarkan",
     "payloadTitle": "Parameter Pembayaran (payBody)",
     "refundPayBody": "Pesan Pesanan Pembayaran Asli",
     "refundPayBodyTitle": "Pesan Pesanan Pembayaran Asli",

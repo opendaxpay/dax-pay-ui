@@ -188,7 +188,6 @@
   "raw": {
     "errorTitle": "ข้อมูลข้อผิดพลาด",
     "orderPayBody": "พารามิเตอร์การชำระเงินคำสั่งซื้อ (payBody)",
-    "payloadHint": "แสดงแบบปิดบัง",
     "payloadTitle": "พารามิเตอร์การชำระเงิน (payBody)",
     "refundPayBody": "ข้อความคำสั่งซื้อที่ชำระเดิม",
     "refundPayBodyTitle": "ข้อความคำสั่งซื้อที่ชำระเดิม",

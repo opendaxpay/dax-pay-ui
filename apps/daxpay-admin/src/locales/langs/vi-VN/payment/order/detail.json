@@ -188,7 +188,6 @@
   "raw": {
     "errorTitle": "Thông tin lỗi",
     "orderPayBody": "Tham số thanh toán đơn hàng (payBody)",
-    "payloadHint": "Hiển thị che dữ liệu",
     "payloadTitle": "Tham số thanh toán (payBody)",
     "refundPayBody": "Thông điệp đơn thanh toán gốc",
     "refundPayBodyTitle": "Thông điệp đơn thanh toán gốc",
