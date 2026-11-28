@@ -10,6 +10,7 @@
   "tab": {
     "overview": "개요",
     "order": "주문 정보",
+    "goods": "상품",
     "fund": "자금 및 환불",
     "alloc": "분할 정산",
     "msg": "메시지 및 콜백",
@@ -227,6 +228,9 @@
     "unitPrice": "단가",
     "quantity": "수량",
     "subtotal": "소계",
-    "total": "총 {count}건, 상품 합계 {amount}"
+    "category": "분류",
+    "description": "설명",
+    "total": "총 {count}건, 상품 합계 {amount}",
+    "empty": "이 주문에는 상품 상세가 없습니다"
   }
 }

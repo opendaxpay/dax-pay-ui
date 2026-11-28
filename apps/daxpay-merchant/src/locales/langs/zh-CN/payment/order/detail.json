@@ -10,6 +10,7 @@
   "tab": {
     "overview": "概览",
     "order": "订单信息",
+    "goods": "商品",
     "fund": "资金与退款",
     "alloc": "分账",
     "msg": "消息与回调",
@@ -227,6 +228,9 @@
     "unitPrice": "单价",
     "quantity": "数量",
     "subtotal": "小计",
-    "total": "共 {count} 件，商品合计 {amount}"
+    "category": "分类",
+    "description": "描述",
+    "total": "共 {count} 件，商品合计 {amount}",
+    "empty": "该订单未提交商品明细"
   }
 }

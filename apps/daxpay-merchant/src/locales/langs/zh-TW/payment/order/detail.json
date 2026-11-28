@@ -10,6 +10,7 @@
   "tab": {
     "overview": "概覽",
     "order": "訂單資訊",
+    "goods": "商品",
     "fund": "資金與退款",
     "alloc": "分帳",
     "msg": "訊息與回呼",
@@ -227,6 +228,9 @@
     "unitPrice": "單價",
     "quantity": "數量",
     "subtotal": "小計",
-    "total": "共 {count} 件，商品合計 {amount}"
+    "category": "分類",
+    "description": "描述",
+    "total": "共 {count} 件，商品合計 {amount}",
+    "empty": "此訂單未提交商品明細"
   }
 }

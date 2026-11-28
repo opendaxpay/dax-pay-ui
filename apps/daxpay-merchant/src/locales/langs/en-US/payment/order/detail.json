@@ -10,6 +10,7 @@
   "tab": {
     "overview": "Overview",
     "order": "Order Info",
+    "goods": "Goods",
     "fund": "Funds & Refunds",
     "alloc": "Split",
     "msg": "Messages & Callbacks",
@@ -227,6 +228,9 @@
     "unitPrice": "Unit Price",
     "quantity": "Qty",
     "subtotal": "Subtotal",
-    "total": "{count} item(s), total {amount}"
+    "category": "Category",
+    "description": "Description",
+    "total": "{count} item(s), total {amount}",
+    "empty": "No goods detail submitted for this order"
   }
 }

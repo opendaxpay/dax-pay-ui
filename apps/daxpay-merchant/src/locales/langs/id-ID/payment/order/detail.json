@@ -10,6 +10,7 @@
   "tab": {
     "overview": "Ringkasan",
     "order": "Info Pesanan",
+    "goods": "Barang",
     "fund": "Dana & Pengembalian",
     "alloc": "Alokasi",
     "msg": "Pesan & Callback",
@@ -227,6 +228,9 @@
     "unitPrice": "Harga Satuan",
     "quantity": "Jumlah",
     "subtotal": "Subtotal",
-    "total": "{count} item, total {amount}"
+    "category": "Kategori",
+    "description": "Deskripsi",
+    "total": "{count} item, total {amount}",
+    "empty": "Pesanan ini tidak mengirimkan detail barang"
   }
 }

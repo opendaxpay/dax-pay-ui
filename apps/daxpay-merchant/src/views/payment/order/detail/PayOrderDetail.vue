@@ -28,6 +28,7 @@
   import { useTradeActions } from '../composables/useTradeActions';
   import PayAllocTab from './components/PayAllocTab.vue';
   import PayFundTab from './components/PayFundTab.vue';
+  import PayGoodsTab from './components/PayGoodsTab.vue';
   import PayLifecycleSteps from './components/PayLifecycleSteps.vue';
   import PayMessageTab from './components/PayMessageTab.vue';
   import PayOrderHeaderCard from './components/PayOrderHeaderCard.vue';
@@ -188,7 +189,15 @@
   const messageCount = computed(() => (view.value.callbacks?.length ?? 0) + (view.value.notices?.length ?? 0));
 
   // 可见 Tab 键集合(无权限分节时不额外隐藏, 分节自身按 permittedSections 展示)
-  const tabKeys = computed(() => ['overview', 'order', 'fund', 'alloc', 'msg', 'raw']);
+  const tabKeys = computed(() => ['overview', 'order', 'goods', 'fund', 'alloc', 'msg', 'raw']);
+
+  // 商品页签文案(有商品时追加件数)
+  const goodsTabText = computed(() => {
+    const count = view.value.goodsDetail?.length ?? 0;
+    return count > 0
+      ? $t('payment.order.detail.tabWithCount', { count, name: $t('payment.order.detail.tab.goods') })
+      : $t('payment.order.detail.tab.goods');
+  });
 
   // Tab 文案(存在关联数据时追加数量)
   const fundTabText = computed(() =>
@@ -495,6 +504,9 @@
             </a-tab-pane>
             <a-tab-pane key="order" :tab="$t('payment.order.detail.tab.order')">
               <PayOrderInfoTab :detail="view" />
+            </a-tab-pane>
+            <a-tab-pane key="goods" :tab="goodsTabText">
+              <PayGoodsTab :detail="view" />
             </a-tab-pane>
             <a-tab-pane key="fund" :tab="fundTabText">
               <PayFundTab :detail="view" @view-refund="viewRefund" />

@@ -10,6 +10,7 @@
   "tab": {
     "overview": "Tổng quan",
     "order": "Thông tin đơn hàng",
+    "goods": "Hàng hóa",
     "fund": "Tiền và hoàn tiền",
     "alloc": "Phân bổ",
     "msg": "Tin nhắn và gọi lại",
@@ -227,6 +228,9 @@
     "unitPrice": "Đơn giá",
     "quantity": "Số lượng",
     "subtotal": "Tạm tính",
-    "total": "{count} mục, tổng cộng {amount}"
+    "category": "Danh mục",
+    "description": "Mô tả",
+    "total": "{count} mục, tổng cộng {amount}",
+    "empty": "Đơn hàng này chưa gửi chi tiết hàng hóa"
   }
 }

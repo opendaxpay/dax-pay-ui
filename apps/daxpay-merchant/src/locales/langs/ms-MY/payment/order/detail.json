@@ -10,6 +10,7 @@
   "tab": {
     "overview": "Gambaran Keseluruhan",
     "order": "Maklumat Pesanan",
+    "goods": "Barangan",
     "fund": "Dana & Bayaran Balik",
     "alloc": "Peruntukan",
     "msg": "Mesej & Panggilan Balik",
@@ -227,6 +228,9 @@
     "unitPrice": "Harga Seunit",
     "quantity": "Kuantiti",
     "subtotal": "Jumlah Kecil",
-    "total": "{count} item, jumlah {amount}"
+    "category": "Kategori",
+    "description": "Penerangan",
+    "total": "{count} item, jumlah {amount}",
+    "empty": "Pesanan ini tidak menghantar butiran barangan"
   }
 }

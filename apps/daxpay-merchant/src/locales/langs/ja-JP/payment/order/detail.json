@@ -10,6 +10,7 @@
   "tab": {
     "overview": "概要",
     "order": "注文情報",
+    "goods": "商品",
     "fund": "資金と返金",
     "alloc": "精算",
     "msg": "メッセージとコールバック",
@@ -227,6 +228,9 @@
     "unitPrice": "単価",
     "quantity": "数量",
     "subtotal": "小計",
-    "total": "{count} 点、商品合計 {amount}"
+    "category": "カテゴリ",
+    "description": "説明",
+    "total": "{count} 点、商品合計 {amount}",
+    "empty": "この注文には商品明細がありません"
   }
 }
