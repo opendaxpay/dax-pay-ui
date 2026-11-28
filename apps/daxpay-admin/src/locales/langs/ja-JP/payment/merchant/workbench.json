@@ -9,7 +9,6 @@
     "cardChannelMerchant": "チャネルマーチャント",
     "cardChannelMerchantDesc": "決済チャネル全体にわたる加盟店番号の設定と管理",
     "channelMerchantPending": "{n} 件未設定",
-    "cardProductAuthDesc": "加盟店が利用可能な決済商品の明示的な開通/ブロックと継承リセット",
     "cardApp": "アプリ管理",
     "cardAppDesc": "販売者向けアプリの作成と管理",
     "cardCredentialConfig": "API認証情報",

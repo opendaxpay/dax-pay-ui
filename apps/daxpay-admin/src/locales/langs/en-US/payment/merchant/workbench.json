@@ -9,7 +9,6 @@
     "cardChannelMerchant": "Channel Merchant",
     "cardChannelMerchantDesc": "Merchant No. configuration and management across payment channels",
     "channelMerchantPending": "{n} Pending",
-    "cardProductAuthDesc": "Explicit enable/block and inheritance reset of payment products available to the merchant",
     "cardApp": "App Management",
     "cardAppDesc": "Merchant app creation and management",
     "cardCredentialConfig": "API Credentials",

@@ -57,7 +57,6 @@
     if (baseCounts.value.publicKeyConfigured === false) {
       // 商户公钥
       missing.push($t('payment.merchant.credential.credential.publicKey'));
-    }
     if (baseCounts.value.secretKeyConfigured === false) {
       // 通信密钥
       missing.push($t('payment.merchant.credential.credential.secretKey'));
@@ -178,16 +177,6 @@
         countUnit: $t('payment.merchant.workbench.workbench.unitPiece'),
       },
     ];
-    // 产品授权磁贴插组首(平台对该商户的支付产品开通/封禁授权, 持查看权限才展示)
-    if (hasPermission(PermCodes.Merchant.ProductConfig.VIEW)) {
-      paymentCards.unshift({
-        key: 'productAuth',
-        // 产品授权 — 标题与菜单 i18n_key 一致(跳转产品授权子页, URL 带 mchNo)
-        title: $t('menu.payment.merchant.productAuth'),
-        icon: 'lucide:layers',
-        // 商户可用支付产品的显式开通/封禁与恢复继承
-        description: $t('payment.merchant.workbench.workbench.cardProductAuthDesc'),
-      });
     }
     groups.push({
       group: $t('payment.merchant.workbench.workbench.groupPayment'),
@@ -374,7 +363,6 @@
       credentialConfig: { path: '/payment/merchant/manage/credential' },
       dyApp: { path: '/payment/douyin/app', query: { tab: 'merchant' } },
       mchInfo: { path: '/payment/merchant/manage/info' },
-      productAuth: { path: '/payment/merchant/product-auth' },
       qrcode: { path: '/device/qrcode' },
       store: { path: '/payment/merchant/store' },
       terminal: { path: '/payment/device/terminal/system' },

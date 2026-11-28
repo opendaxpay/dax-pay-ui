@@ -103,7 +103,6 @@
   "menu.plugin.easypay.order": "Pesanan EasyPay",
   "menu.plugin.easypay.refund": "Bayaran balik EasyPay",
   "menu.payment.merchant.gatewayPayConfig": "Laluan Pembayaran Gateway",
-  "menu.payment.merchant.productAuth": "Kebenaran Produk",
   "menu.trade.transfer": "Pesanan Pindahan",
   "menu.trade.transfer.wechat": "Pindahan WeChat",
   "menu.trade.transfer.alipay": "Pindahan Alipay",

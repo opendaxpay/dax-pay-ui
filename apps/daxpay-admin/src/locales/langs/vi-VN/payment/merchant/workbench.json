@@ -9,7 +9,6 @@
     "cardChannelMerchant": "Người bán kênh",
     "cardChannelMerchantDesc": "Cấu hình và quản lý số người bán trên các kênh thanh toán",
     "channelMerchantPending": "{n} chưa cấu hình",
-    "cardProductAuthDesc": "Mở/chặn rõ ràng và đặt lại kế thừa sản phẩm thanh toán khả dụng của người bán",
     "cardApp": "Quản lý ứng dụng",
     "cardAppDesc": "Tạo và quản lý ứng dụng người bán",
     "cardCredentialConfig": "Thông tin xác thực API",

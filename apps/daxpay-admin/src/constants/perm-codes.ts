@@ -19,7 +19,6 @@ export const PermCodes = {
     Menu: {
       VIEW: 'iam:menu:view',
       MANAGE: 'iam:menu:manage',
-    },
     Role: {
       VIEW: 'iam:role:view',
       MANAGE: 'iam:role:manage',
@@ -104,10 +103,6 @@ export const PermCodes = {
       VIEW: 'merchant:wx-verify:view',
       MANAGE: 'merchant:wx-verify:manage',
     },
-    /** 商户支付产品授权 menuCode=merchant:product-config */
-    ProductConfig: {
-      VIEW: 'merchant:product-config:view',
-      MANAGE: 'merchant:product-config:manage',
     },
   },
 

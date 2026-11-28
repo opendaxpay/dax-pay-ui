@@ -9,7 +9,6 @@
     "cardChannelMerchant": "พ่อค้าช่องทาง",
     "cardChannelMerchantDesc": "การกำหนดค่าและการจัดการหมายเลขร้านค้าผ่านช่องทางการชำระเงิน",
     "channelMerchantPending": "รอตั้งค่า {n} รายการ",
-    "cardProductAuthDesc": "เปิดใช้/บล็อกอย่างชัดเจนและตั้งค่าการสืบทอดใหม่ของสินค้าชำระเงินที่ผู้ค้าใช้ได้",
     "cardApp": "การจัดการแอป",
     "cardAppDesc": "การสร้างและการจัดการแอปผู้ค้า",
     "cardCredentialConfig": "ข้อมูลรับรอง API",
