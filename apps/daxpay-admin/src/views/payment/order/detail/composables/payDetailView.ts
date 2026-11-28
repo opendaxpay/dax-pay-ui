@@ -187,8 +187,9 @@ export function buildOverviewKeyInfo(ctx: PayDetailViewContext): DescItem[] {
 }
 
 /**
- * 生命周期步骤条(创建/支付/回调确认/通知四源聚合的主流程)
+ * 生命周期步骤条(创建/回调确认/支付/通知四源聚合的主流程)
  *
+ * 顺序按「来源 → 结果」: 创建 → 回调确认(结果来源) → 支付(结果) → 商户通知。
  * 已发生节点带时间; 未发生节点用 pendingText 写事实(未配置 / 等待回调 / 未收到),
  * 支付失败节点带 error 标记(红色叉号), 第二行只保留发生时间(失败原因在详情页签查看);
  * 应用未配通知地址时通知节点标记 na(不适用)。
@@ -211,26 +212,24 @@ export function buildSteps(ctx: PayDetailViewContext): DetailStep[] {
               : 'payment.order.detail.step.payClosed',
           )
         : payPendingText(ctx.orderStatus);
-  return [
-    {
-      done: !!ctx.order?.createTime,
-      key: 'create',
-      name: $t('payment.order.detail.step.create'),
-      time: ctx.order?.createTime ?? undefined,
-    },
-    {
-      closed: payClosed,
-      done: payDone,
-      error: payFailed,
-      key: 'pay',
-      name: payName,
-      notes: buildRefundNotes(ctx),
-      // 失败与关闭都由后端写入 close_time(失败时刻), 一并作为节点时间, 避免失败节点缺时间
-      time: ctx.payTime ?? (payClosed || payFailed ? (ctx.order?.closeTime ?? ctx.trade?.closeTime) : undefined),
-    },
-    buildCallbackStep(ctx, payCallbacks),
-    buildNoticeStep(ctx, payClosed),
-  ];
+  const createStep: DetailStep = {
+    done: !!ctx.order?.createTime,
+    key: 'create',
+    name: $t('payment.order.detail.step.create'),
+    time: ctx.order?.createTime ?? undefined,
+  };
+  const payStep: DetailStep = {
+    closed: payClosed,
+    done: payDone,
+    error: payFailed,
+    key: 'pay',
+    name: payName,
+    notes: buildRefundNotes(ctx),
+    // 失败与关闭都由后端写入 close_time(失败时刻), 一并作为节点时间, 避免失败节点缺时间
+    time: ctx.payTime ?? (payClosed || payFailed ? (ctx.order?.closeTime ?? ctx.trade?.closeTime) : undefined),
+  };
+  // 顺序按「来源 → 结果」: 创建 → 回调确认 → 支付 → 商户通知
+  return [createStep, buildCallbackStep(ctx, payCallbacks), payStep, buildNoticeStep(ctx, payClosed)];
 }
 
 /**
@@ -296,8 +295,10 @@ function buildRefundNotes(ctx: PayDetailViewContext): DetailStepNote[] | undefin
 /**
  * 回调节点: 表达「支付结果的确认方式」而不是「有没有收到回调」
  *
- * 成功回调 → 异步确认; 仅忽略记录 → 已忽略(同步已确认);
- * 异常/失败/未找到/关闭 → 回调异常(红叉); 无回调但已有终态(成功/失败) → 同步确认(不适用态); 其余 → 等待回调。
+ * 成功回调 → 异步确认; 异常回调在结果已成功时视为重复/晚到(已确认), 结果未成功时才是回调异常(红叉);
+ * 失败/未找到/关闭 → 回调异常(红叉); 仅忽略记录 → 已忽略(同步已确认);
+ * 无回调但已有终态(成功/失败) → 同步确认(绿勾); 其余 → 等待回调。
+ * 正常完成 / 重复回调 / 已忽略不显示时间, 仅回调异常保留发生时间。
  */
 function buildCallbackStep(ctx: PayDetailViewContext, payCallbacks: PayCallbackRecordResult[]): DetailStep {
   const step: DetailStep = { key: 'callback', name: $t('payment.order.detail.step.callbackConfirm') };
@@ -306,44 +307,69 @@ function buildCallbackStep(ctx: PayDetailViewContext, payCallbacks: PayCallbackR
   }
   const successCallback = payCallbacks.findLast((item) => item.status === 'success');
   if (successCallback) {
+    // 正常完成(异步确认): 结果已确定, 不显示回调时间(时间语义由支付节点表达)
     return {
       ...step,
       done: true,
-      time: successCallback.createTime,
       notes: [{ text: $t('payment.order.detail.step.callbackAsync'), tone: 'muted' }],
     };
   }
-  const abnormalCallback = payCallbacks.findLast((item) =>
-    ['close', 'exception', 'fail', 'not_found'].includes(item.status ?? ''),
-  );
-  if (abnormalCallback) {
+  // 异常回调拆两态: 结果已成功时属终态后重复/晚到回调(已确认), 结果未成功时才是真异常
+  const exceptionCallback = payCallbacks.findLast((item) => item.status === 'exception');
+  if (exceptionCallback) {
+    if (ctx.payTime) {
+      return {
+        ...step,
+        done: true,
+        notes: [{ text: $t('payment.order.detail.step.callbackDuplicate'), tone: 'muted' }],
+      };
+    }
     return {
       ...step,
       error: true,
-      time: abnormalCallback.createTime,
+      time: exceptionCallback.createTime,
+      notes: [{ text: $t('payment.order.detail.step.callbackException'), tone: 'danger' }],
+    };
+  }
+  const failedCallback = payCallbacks.findLast((item) => ['close', 'fail', 'not_found'].includes(item.status ?? ''));
+  if (failedCallback) {
+    return {
+      ...step,
+      error: true,
+      time: failedCallback.createTime,
       notes: [{ text: $t('payment.order.detail.step.callbackException'), tone: 'danger' }],
     };
   }
   const ignoredCallback = payCallbacks.findLast((item) => item.status === 'ignore');
   if (ignoredCallback) {
+    // 已忽略: 同步已确认, 不显示回调时间(时间语义由支付/同步确认表达)
     return {
       ...step,
       done: true,
-      time: ignoredCallback.createTime,
       notes: [{ text: $t('payment.order.detail.step.callbackIgnored'), tone: 'muted' }],
     };
   }
   if (ctx.payTime) {
-    // 无任何回调但支付已成功: 结果由同步返回或主动查单确认, 回调链路不适用
-    return { ...step, na: true, pendingText: $t('payment.order.detail.step.callbackSyncOnly') };
+    // 无任何回调但支付已成功: 结果由同步返回或主动查单确认, 回调链路以「同步确认」收尾
+    return {
+      ...step,
+      done: true,
+      name: $t('payment.order.detail.step.callbackSync'),
+      pendingText: $t('payment.order.detail.step.callbackNoCallback'),
+    };
   }
   if (['closed', 'expired'].includes(ctx.orderStatus ?? '')) {
-    // 订单已关闭/超时: 不会再有支付回调, 回调链路同样不适用
+    // 订单已关闭/超时: 不会再有支付回调, 回调链路不适用
     return { ...step, na: true, pendingText: $t('payment.order.detail.step.callbackNotNeeded') };
   }
   if (ctx.orderStatus === 'failed') {
-    // 支付已失败且无回调记录: 失败由同步返回或主动查单确认, 回调链路不适用(与退款详情同口径)
-    return { ...step, na: true, pendingText: $t('payment.order.detail.step.callbackSyncOnly') };
+    // 支付已失败且无回调记录: 失败由同步返回或主动查单确认, 回调链路同样以「同步确认」收尾
+    return {
+      ...step,
+      done: true,
+      name: $t('payment.order.detail.step.callbackSync'),
+      pendingText: $t('payment.order.detail.step.callbackNoCallback'),
+    };
   }
   return { ...step, pendingText: $t('payment.order.detail.step.callbackWaiting') };
 }

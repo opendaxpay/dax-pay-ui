@@ -208,46 +208,70 @@ export function useRefundDetailData() {
   /**
    * 回调节点: 表达「退款结果的确认方式」而不是「有没有收到回调」
    *
-   * 成功回调 → 异步确认; 仅忽略记录 → 已忽略(同步已确认); 异常/失败/未找到/关闭 → 回调异常(红叉);
-   * 无回调但退款已有终态 → 同步确认(不适用态); 其余 → 等待回调。
+   * 成功回调 → 异步确认; 异常回调在退款已成功时视为重复/晚到(已确认), 未成功时才是回调异常(红叉);
+   * 失败/未找到/关闭 → 回调异常(红叉); 仅忽略记录 → 已忽略(同步已确认);
+   * 无回调但退款已有终态 → 同步确认(绿勾); 其余 → 等待回调。
+   * 正常完成 / 重复回调 / 已忽略不显示时间, 仅回调异常保留发生时间。
    */
   function buildCallbackStep(resultDetermined: boolean): DetailStep {
-    const step: DetailStep = { key: 'callback', name: $t('payment.order.detail.step.callback') };
+    const step: DetailStep = { key: 'callback', name: $t('payment.order.detail.step.callbackConfirm') };
     if (!sections.value.includes('callback')) {
       return { ...step, na: true, pendingText: $t('payment.order.detail.step.noPermission') };
     }
     const successCallback = callbacks.value.findLast((item) => item.status === 'success');
     if (successCallback) {
+      // 正常完成(异步确认): 结果已确定, 不显示回调时间(时间语义由退款结果节点表达)
       return {
         ...step,
         done: true,
-        time: successCallback.createTime,
         notes: [{ text: $t('payment.order.detail.step.callbackAsync'), tone: 'muted' }],
       };
     }
-    const abnormalCallback = callbacks.value.findLast((item) =>
-      ['close', 'exception', 'fail', 'not_found'].includes(item.status ?? ''),
-    );
-    if (abnormalCallback) {
+    // 异常回调拆两态: 退款已成功时属终态后重复/晚到回调(已确认), 未成功时才是真异常
+    const exceptionCallback = callbacks.value.findLast((item) => item.status === 'exception');
+    if (exceptionCallback) {
+      if (refundStatus.value === 'success') {
+        return {
+          ...step,
+          done: true,
+          notes: [{ text: $t('payment.order.detail.step.callbackDuplicate'), tone: 'muted' }],
+        };
+      }
       return {
         ...step,
         error: true,
-        time: abnormalCallback.createTime,
+        time: exceptionCallback.createTime,
+        notes: [{ text: $t('payment.order.detail.step.callbackException'), tone: 'danger' }],
+      };
+    }
+    const failedCallback = callbacks.value.findLast((item) =>
+      ['close', 'fail', 'not_found'].includes(item.status ?? ''),
+    );
+    if (failedCallback) {
+      return {
+        ...step,
+        error: true,
+        time: failedCallback.createTime,
         notes: [{ text: $t('payment.order.detail.step.callbackException'), tone: 'danger' }],
       };
     }
     const ignoredCallback = callbacks.value.findLast((item) => item.status === 'ignore');
     if (ignoredCallback) {
+      // 已忽略: 同步已确认, 不显示回调时间(时间语义由退款结果节点表达)
       return {
         ...step,
         done: true,
-        time: ignoredCallback.createTime,
         notes: [{ text: $t('payment.order.detail.step.callbackIgnored'), tone: 'muted' }],
       };
     }
-    // 无任何回调但结果已确定: 由同步返回或主动查单确认, 回调链路不适用
+    // 无任何回调但结果已确定: 由同步返回或主动查单确认, 回调链路以「同步确认」收尾
     if (resultDetermined) {
-      return { ...step, na: true, pendingText: $t('payment.order.detail.step.callbackSyncOnly') };
+      return {
+        ...step,
+        done: true,
+        name: $t('payment.order.detail.step.callbackSync'),
+        pendingText: $t('payment.order.detail.step.callbackNoCallback'),
+      };
     }
     return {
       ...step,

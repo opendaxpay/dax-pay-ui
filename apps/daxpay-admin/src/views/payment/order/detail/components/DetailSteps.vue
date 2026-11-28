@@ -16,7 +16,7 @@
    * 已发生节点为绿底对勾 + 时间, 未发生为浅灰底 + 深一档描边的空心圆 + 事实说明(pendingText),
    * 不适用(na)为虚线圆 + 弱化展示, 失败节点为红底叉号(第二行只保留发生时间, 原因看详情页签)。
    * 轨道按推进状态着色: 右端已完成且左端已完成/不适用才染绿, 右端不适用为灰虚线(跳过),
-   * 进入失败/终止节点保持中性, 失败之后的线段为虚线(流程中断)。
+   * 进入失败节点为红色实线, 进入终止节点保持中性, 失败之后的线段为虚线(流程中断)。
    * 支付成功节点的副行可带退款状态等补充项(notes), 语义色文字可点击下钻(不用 tag, 避免破坏水平基线)。
    */
   const props = defineProps<{
@@ -62,25 +62,26 @@
 
   /**
    * 连接线样式: 右端完成且左端已完成/不适用才染绿(跳过的不适用节点不阻断), 右端不适用为灰虚线,
-   * 进入失败/终止节点保持中性, 失败节点之后的线段用虚线表达流程中断(静态字面量, 保证 Tailwind 可扫描生成)
+   * 进入失败节点为红色实线, 进入终止节点保持中性, 失败节点之后的线段用虚线表达流程中断
+   * (静态字面量, 保证 Tailwind 可扫描生成)
    */
   function linkClass(index: number): string {
     const current = props.steps[index];
     const next = props.steps[index + 1];
+    // 进入失败节点: 红色实线标记失败发生处(优先于中断虚线)
+    if (next?.error) {
+      return 'h-[1.5px] bg-red-400 dark:bg-red-500';
+    }
     // 失败之后的所有线段: 后续仍无完成节点则一律虚线(中断链), 避免失败后先虚线又接实线的割裂;
-    // 若失败之后又有节点完成(结果由其他来源补齐), 视为流程已恢复, 退回中性实线
+    // 若失败之后又有节点完成(结果由其他来源补齐), 视为流程已恢复, 该段着绿
     const lastErrorIndex = props.steps.findLastIndex((step) => step.error);
     const recoveredAfterError =
       lastErrorIndex !== -1 && props.steps.slice(lastErrorIndex + 1, index + 1).some((step) => step.done);
     const interrupted = lastErrorIndex !== -1 && index >= lastErrorIndex && !recoveredAfterError;
     if (interrupted) {
       return next?.done
-        ? 'h-[1.5px] bg-gray-200 dark:bg-gray-600'
+        ? 'h-[1.5px] bg-green-500'
         : 'border-t-[1.5px] border-dashed border-gray-400 dark:border-gray-500';
-    }
-    // 进入失败节点: 失败不属于正常推进, 该段保持中性灰
-    if (next?.error) {
-      return 'h-[1.5px] bg-gray-200 dark:bg-gray-600';
     }
     // 终止节点(关闭/超时)前后不做完成着色, 避免「已终止仍显示为推进中」
     if (current?.closed || next?.closed) {

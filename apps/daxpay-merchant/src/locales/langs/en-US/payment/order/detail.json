@@ -78,7 +78,14 @@
     "refundedPartial": "Refunded {amount} (Partial)",
     "payClosed": "Payment Closed",
     "payExpired": "Payment Expired",
-    "callbackNotNeeded": "No Callback Needed"
+    "callbackNotNeeded": "No Callback Needed",
+    "callbackSync": "Sync confirmed",
+    "callbackNoCallback": "No callback",
+    "callbackDuplicate": "Duplicate callback (confirmed)",
+    "noticeFailed": "Notification failed",
+    "noticeRetrying": "Retrying notification (#{count})",
+    "noticeNotNeeded": "No notification needed",
+    "noPermission": "No permission to view"
   },
   "rail": {
     "amountTitle": "Amount Breakdown",

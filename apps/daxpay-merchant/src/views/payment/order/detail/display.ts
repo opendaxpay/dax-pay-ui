@@ -8,6 +8,8 @@ import type {
 
 import type { PayOrderView, RefundOrderView } from './types';
 
+import type { MchNoticeTaskResult } from '#/api/payment/notice/mch-notice.api';
+
 import { $t } from '@vben/locales';
 
 import { BIZ_STATUS_TAG_COLOR, REFUND_STATUS_TAG_COLOR } from '@daxpay/ui-biz/enums/payment';
@@ -21,6 +23,35 @@ import { latestByTime, moneyText, statusLabel, statusTagColor, statusText, sumAm
  * (metaItems / statusTags / steps / actions), 展示组件不感知商户端字段与 i18n key;
  * 码值文案与金额/时间格式化统一复用 detailDictionaries。
  */
+
+/** 通知重试上限(与后端 NoticeRetryPolicy.MAX_DELAY_COUNT 对齐) */
+const MAX_NOTICE_RETRY = 16;
+
+/**
+ * 取最新的一条通知任务(按 latestTime / createTime 的最大值; 无时间记录跳过)
+ */
+function latestNoticeOf(list: MchNoticeTaskResult[]): MchNoticeTaskResult | undefined {
+  let latest: MchNoticeTaskResult | undefined;
+  let latestTimeValue = '';
+  for (const item of list) {
+    const time = item.latestTime || item.createTime;
+    if (time && time > latestTimeValue) {
+      latestTimeValue = time;
+      latest = item;
+    }
+  }
+  return latest;
+}
+
+/** 支付详情可见分节(后端未下发时按全量可见兜底) */
+function paySections(d: PayOrderView): string[] {
+  return d.permittedSections ?? ['trade', 'refund', 'alloc', 'fundFlow', 'callback', 'notice'];
+}
+
+/** 退款详情可见分节(后端未下发时按全量可见兜底) */
+function refundSections(d: RefundOrderView): string[] {
+  return d.permittedSections ?? ['trade', 'callback', 'notice'];
+}
 
 /**
  * 支付退款标签: 已退金额达到订单金额为全额退款, 否则部分退款; 无退款返回空串
@@ -103,34 +134,60 @@ function buildRefundNotes(d: PayOrderView): DetailStepNote[] | undefined {
 /**
  * 回调节点: 表达「支付结果的确认方式」而不是「有没有收到回调」
  *
- * 成功回调 → 异步确认; 仅忽略记录 → 已忽略(同步已确认);
- * 异常/失败/未找到/关闭 → 回调异常(红叉); 无回调但已成功 → 同步确认(不适用态); 其余 → 等待回调。
+ * 成功回调 → 异步确认; 异常回调在支付已成功时视为重复/晚到(已确认), 未成功时才是回调异常(红叉);
+ * 失败/未找到/关闭 → 回调异常(红叉); 仅忽略记录 → 已忽略(同步已确认);
+ * 无回调但已成功/已失败 → 同步确认(绿勾); 其余 → 等待回调。
+ * 正常完成 / 重复回调 / 已忽略不显示时间, 仅回调异常保留发生时间。
  */
 function buildCallbackStep(d: PayOrderView): DetailStep {
-  const payCallbacks = (d.callbacks ?? []).filter((row) => row.callbackType === 'pay');
   const step: DetailStep = { key: 'callback', name: $t('payment.order.detail.steps.callbackConfirm') };
+  if (!paySections(d).includes('callback')) {
+    return { ...step, na: true, pendingText: $t('payment.order.detail.steps.noPermission') };
+  }
+  const payCallbacks = (d.callbacks ?? []).filter((row) => row.callbackType === 'pay');
+  const payDone = !!d.payTime || d.fundStatus === 'success';
   const success = latestByTime(
     payCallbacks.filter((row) => row.status === 'success'),
     (row) => row.createTime,
   );
   if (success) {
+    // 正常完成(异步确认): 结果已确定, 不显示回调时间(时间语义由支付节点表达)
     return {
       ...step,
       done: true,
       notes: [{ text: $t('payment.order.detail.steps.callbackAsync'), tone: 'muted' }],
-      time: success.createTime ?? undefined,
     };
   }
-  const abnormal = latestByTime(
-    payCallbacks.filter((row) => ['close', 'exception', 'fail', 'not_found'].includes(row.status ?? '')),
+  // 异常回调拆两态: 支付已成功时属终态后重复/晚到回调(已确认), 未成功时才是真异常
+  const exception = latestByTime(
+    payCallbacks.filter((row) => row.status === 'exception'),
     (row) => row.createTime,
   );
-  if (abnormal) {
+  if (exception) {
+    if (payDone) {
+      return {
+        ...step,
+        done: true,
+        notes: [{ text: $t('payment.order.detail.steps.callbackDuplicate'), tone: 'muted' }],
+      };
+    }
     return {
       ...step,
       error: true,
       notes: [{ text: $t('payment.order.detail.steps.callbackException'), tone: 'danger' }],
-      time: abnormal.createTime ?? undefined,
+      time: exception.createTime ?? undefined,
+    };
+  }
+  const failed = latestByTime(
+    payCallbacks.filter((row) => ['close', 'fail', 'not_found'].includes(row.status ?? '')),
+    (row) => row.createTime,
+  );
+  if (failed) {
+    return {
+      ...step,
+      error: true,
+      notes: [{ text: $t('payment.order.detail.steps.callbackException'), tone: 'danger' }],
+      time: failed.createTime ?? undefined,
     };
   }
   const ignored = latestByTime(
@@ -138,84 +195,107 @@ function buildCallbackStep(d: PayOrderView): DetailStep {
     (row) => row.createTime,
   );
   if (ignored) {
+    // 已忽略: 同步已确认, 不显示回调时间(时间语义由支付节点表达)
     return {
       ...step,
       done: true,
       notes: [{ text: $t('payment.order.detail.steps.callbackIgnored'), tone: 'muted' }],
-      time: ignored.createTime ?? undefined,
     };
   }
-  const payDone = !!d.payTime || d.fundStatus === 'success';
   if (payDone) {
-    // 无任何回调但支付已成功: 结果由同步返回或主动查单确认, 回调链路不适用
-    return { ...step, na: true, pendingText: $t('payment.order.detail.steps.callbackSyncOnly') };
+    // 无任何回调但支付已成功: 结果由同步返回或主动查单确认, 回调链路以「同步确认」收尾
+    return {
+      ...step,
+      done: true,
+      name: $t('payment.order.detail.steps.callbackSync'),
+      pendingText: $t('payment.order.detail.steps.callbackNoCallback'),
+    };
   }
-  if (['cancel', 'closed', 'expired'].includes(d.status ?? '')) {
+  if (['closed', 'expired'].includes(d.status ?? '')) {
     // 订单已关闭/超时: 不会再有支付回调, 回调链路同样不适用
     return { ...step, na: true, pendingText: $t('payment.order.detail.steps.callbackNotNeeded') };
   }
-  return {
-    ...step,
-    pendingText: $t(
-      d.status === 'failed'
-        ? 'payment.order.detail.steps.idleNotReceived'
-        : 'payment.order.detail.steps.callbackWaiting',
-    ),
-  };
+  if (d.status === 'failed') {
+    // 支付已失败且无回调记录: 失败由同步返回或主动查单确认, 回调链路同样以「同步确认」收尾
+    return {
+      ...step,
+      done: true,
+      name: $t('payment.order.detail.steps.callbackSync'),
+      pendingText: $t('payment.order.detail.steps.callbackNoCallback'),
+    };
+  }
+  return { ...step, pendingText: $t('payment.order.detail.steps.callbackWaiting') };
 }
 
-/** 支付详情生命周期步骤条(创建 / 支付 / 回调确认 / 商户通知) */
+/** 支付详情生命周期步骤条(创建 / 回调确认 / 支付 / 商户通知, 顺序按「来源 → 结果」) */
 export function buildPaySteps(d: PayOrderView): DetailStep[] {
-  const notice = latestByTime(d.notices, (row) => row.latestTime ?? row.createTime);
-  const noticeDone = notice?.success === true;
-  const payFailed = d.status === 'failed';
   const payDone = !!d.payTime || d.fundStatus === 'success';
+  const payFailed = !payDone && d.status === 'failed';
   // 支付关闭/超时: 流程终止(灰实心圆 + 横线), 时间取订单关闭时间, 后续节点转不适用
   const payClosed = !payDone && ['closed', 'expired'].includes(d.status ?? '');
-  return [
-    {
-      done: !!d.createTime,
-      key: 'create',
-      name: $t('payment.order.detail.steps.created'),
-      time: d.createTime ?? undefined,
-    },
-    {
-      closed: payClosed,
-      done: payDone,
-      error: payFailed,
-      key: 'pay',
-      name: payDone
-        ? $t('payment.order.detail.steps.paid')
-        : payFailed
-          ? $t('payment.order.bizStatus.failed')
-          : payClosed
-            ? $t(
-                d.status === 'expired'
-                  ? 'payment.order.detail.steps.payExpired'
-                  : 'payment.order.detail.steps.payClosed',
-              )
-            : d.status === 'paying'
-              ? $t('payment.order.bizStatus.paying')
-              : $t('payment.order.detail.steps.idleUnpaid'),
-      notes: buildRefundNotes(d),
-      time: d.payTime ?? (payClosed ? d.closeTime : undefined),
-    },
-    buildCallbackStep(d),
-    {
-      done: noticeDone,
-      key: 'notice',
-      name: $t('payment.order.detail.steps.notice'),
-      na: !notice && (!d.notifyUrl || payClosed),
-      pendingText: noticeDone
-        ? undefined
-        : notice
-          ? $t('common.fail')
-          : d.notifyUrl
-            ? $t('payment.order.detail.steps.idleNotNotified')
-            : $t('payment.order.detail.steps.idleNotConfigured'),
-      time: notice?.latestTime ?? notice?.createTime ?? undefined,
-    },
-  ];
+  const createStep: DetailStep = {
+    done: !!d.createTime,
+    key: 'create',
+    name: $t('payment.order.detail.steps.created'),
+    time: d.createTime ?? undefined,
+  };
+  const payStep: DetailStep = {
+    closed: payClosed,
+    done: payDone,
+    error: payFailed,
+    key: 'pay',
+    name: payDone
+      ? $t('payment.order.detail.steps.paid')
+      : payFailed
+        ? $t('payment.order.bizStatus.failed')
+        : payClosed
+          ? $t(
+              d.status === 'expired' ? 'payment.order.detail.steps.payExpired' : 'payment.order.detail.steps.payClosed',
+            )
+          : d.status === 'paying'
+            ? $t('payment.order.bizStatus.paying')
+            : $t('payment.order.detail.steps.idleUnpaid'),
+    notes: buildRefundNotes(d),
+    // 失败与关闭都由后端写入关闭时间, 一并作为节点时间, 避免失败节点缺时间
+    time: d.payTime ?? (payClosed || payFailed ? d.closeTime : undefined),
+  };
+  return [createStep, buildCallbackStep(d), payStep, buildPayNoticeStep(d, payClosed)];
+}
+
+/**
+ * 商户通知节点: 表达最近一条支付通知任务的投递结果
+ *
+ * 成功 → 已完成; 重试耗尽 → 失败(红叉); 重试中 → 状态文案 + 最近时间;
+ * 未产生任务时按通知地址与订单终态区分「未配置」「无需通知」「未通知」。
+ */
+function buildPayNoticeStep(d: PayOrderView, payClosed: boolean): DetailStep {
+  const step: DetailStep = { key: 'notice', name: $t('payment.order.detail.steps.notice') };
+  if (!paySections(d).includes('notice')) {
+    return { ...step, na: true, pendingText: $t('payment.order.detail.steps.noPermission') };
+  }
+  const payNotices = (d.notices ?? []).filter((row) => (row.event ?? '').startsWith('pay.'));
+  const notice = latestNoticeOf(payNotices);
+  const noticeSuccess = notice?.success === true;
+  const noticeExhausted = !!notice && !noticeSuccess && (notice.delayCount ?? 0) >= MAX_NOTICE_RETRY;
+  const noticeRetrying = !!notice && !noticeSuccess && !noticeExhausted && (notice.sendCount ?? 0) > 0;
+  return {
+    ...step,
+    done: noticeSuccess,
+    error: noticeExhausted,
+    na: !notice && (!d.notifyUrl || payClosed),
+    pendingText: noticeSuccess
+      ? undefined
+      : noticeExhausted
+        ? $t('payment.order.detail.steps.noticeFailed')
+        : noticeRetrying
+          ? $t('payment.order.detail.steps.noticeRetrying', { count: Math.max(notice?.delayCount ?? 0, 1) })
+          : !notice && !d.notifyUrl
+            ? $t('payment.order.detail.steps.idleNotConfigured')
+            : !notice && payClosed
+              ? $t('payment.order.detail.steps.noticeNotNeeded')
+              : $t('payment.order.detail.steps.idleNotNotified'),
+    time: notice ? (notice.latestTime ?? notice.createTime) : undefined,
+  };
 }
 
 /** 支付详情头部操作矩阵(已支付→退款/分账; 待支付→同步/关闭; 收尾项入更多) */
@@ -295,24 +375,133 @@ export function buildRefundMetaItems(d: RefundOrderView): MetaItem[] {
 }
 
 /**
- * 退款详情生命周期步骤条(发起退款 / 提交通道 / 通道受理 / 退款结果 / 商户通知)
+ * 退款回调节点: 表达「退款结果的确认方式」而不是「有没有收到回调」
  *
- * 中间环节无独立时间字段, 完成情况由退款单状态推导, 未完成节点写事实说明。
+ * 成功回调 → 异步确认; 异常回调在退款已成功时视为重复/晚到(已确认), 未成功时才是回调异常(红叉);
+ * 失败/未找到/关闭 → 回调异常(红叉); 仅忽略记录 → 已忽略(同步已确认);
+ * 无回调但退款已有终态 → 同步确认(绿勾); 其余 → 等待回调/未收到。
+ * 正常完成 / 重复回调 / 已忽略不显示时间, 仅回调异常保留发生时间。
+ */
+function buildRefundCallbackStep(d: RefundOrderView, resultDetermined: boolean): DetailStep {
+  const step: DetailStep = { key: 'callback', name: $t('payment.order.detail.steps.callbackConfirm') };
+  if (!refundSections(d).includes('callback')) {
+    return { ...step, na: true, pendingText: $t('payment.order.detail.steps.noPermission') };
+  }
+  const callbacks = d.callbacks ?? [];
+  const success = latestByTime(
+    callbacks.filter((row) => row.status === 'success'),
+    (row) => row.createTime,
+  );
+  if (success) {
+    // 正常完成(异步确认): 结果已确定, 不显示回调时间(时间语义由退款结果节点表达)
+    return {
+      ...step,
+      done: true,
+      notes: [{ text: $t('payment.order.detail.steps.callbackAsync'), tone: 'muted' }],
+    };
+  }
+  // 异常回调拆两态: 退款已成功时属终态后重复/晚到回调(已确认), 未成功时才是真异常
+  const exception = latestByTime(
+    callbacks.filter((row) => row.status === 'exception'),
+    (row) => row.createTime,
+  );
+  if (exception) {
+    if (d.status === 'success') {
+      return {
+        ...step,
+        done: true,
+        notes: [{ text: $t('payment.order.detail.steps.callbackDuplicate'), tone: 'muted' }],
+      };
+    }
+    return {
+      ...step,
+      error: true,
+      notes: [{ text: $t('payment.order.detail.steps.callbackException'), tone: 'danger' }],
+      time: exception.createTime ?? undefined,
+    };
+  }
+  const failed = latestByTime(
+    callbacks.filter((row) => ['close', 'fail', 'not_found'].includes(row.status ?? '')),
+    (row) => row.createTime,
+  );
+  if (failed) {
+    return {
+      ...step,
+      error: true,
+      notes: [{ text: $t('payment.order.detail.steps.callbackException'), tone: 'danger' }],
+      time: failed.createTime ?? undefined,
+    };
+  }
+  const ignored = latestByTime(
+    callbacks.filter((row) => row.status === 'ignore'),
+    (row) => row.createTime,
+  );
+  if (ignored) {
+    // 已忽略: 同步已确认, 不显示回调时间(时间语义由退款结果节点表达)
+    return {
+      ...step,
+      done: true,
+      notes: [{ text: $t('payment.order.detail.steps.callbackIgnored'), tone: 'muted' }],
+    };
+  }
+  if (resultDetermined) {
+    // 无任何回调但退款已有终态: 结果由同步返回或主动查单确认, 回调链路以「同步确认」收尾
+    return {
+      ...step,
+      done: true,
+      name: $t('payment.order.detail.steps.callbackSync'),
+      pendingText: $t('payment.order.detail.steps.callbackNoCallback'),
+    };
+  }
+  return {
+    ...step,
+    pendingText:
+      d.status === 'progress'
+        ? $t('payment.order.detail.steps.callbackWaiting')
+        : $t('payment.order.detail.steps.idleNotReceived'),
+  };
+}
+
+/**
+ * 商户通知节点: 表达最近一条退款通知任务的投递结果(口径与支付线一致)
+ */
+function buildRefundNoticeStep(d: RefundOrderView): DetailStep {
+  const step: DetailStep = { key: 'notice', name: $t('payment.order.detail.steps.notice') };
+  if (!refundSections(d).includes('notice')) {
+    return { ...step, na: true, pendingText: $t('payment.order.detail.steps.noPermission') };
+  }
+  const refundNotices = (d.notices ?? []).filter((row) => (row.event ?? '').startsWith('refund.'));
+  const notice = latestNoticeOf(refundNotices);
+  const noticeSuccess = notice?.success === true;
+  const noticeExhausted = !!notice && !noticeSuccess && (notice.delayCount ?? 0) >= MAX_NOTICE_RETRY;
+  const noticeRetrying = !!notice && !noticeSuccess && !noticeExhausted && (notice.sendCount ?? 0) > 0;
+  return {
+    ...step,
+    done: noticeSuccess,
+    error: noticeExhausted,
+    na: !notice && (!d.notifyUrl || d.status === 'close'),
+    pendingText: noticeSuccess
+      ? undefined
+      : noticeExhausted
+        ? $t('payment.order.detail.steps.noticeFailed')
+        : noticeRetrying
+          ? $t('payment.order.detail.steps.noticeRetrying', { count: Math.max(notice?.delayCount ?? 0, 1) })
+          : !notice && !d.notifyUrl
+            ? $t('payment.order.detail.steps.idleNotConfigured')
+            : !notice && d.status === 'close'
+              ? $t('payment.order.detail.steps.noticeNotNeeded')
+              : $t('payment.order.detail.steps.idleNotNotified'),
+    time: notice ? (notice.latestTime ?? notice.createTime) : undefined,
+  };
+}
+
+/**
+ * 退款详情生命周期步骤条(发起退款 / 回调确认 / 退款结果 / 商户通知)
  */
 export function buildRefundSteps(d: RefundOrderView): DetailStep[] {
   const status = d.status;
-  const isSuccess = status === 'success';
-  const isProgress = status === 'progress';
-  const isFail = status === 'fail';
-  const isClose = status === 'close';
-  const notice = latestByTime(d.notices, (row) => row.latestTime ?? row.createTime);
-  const noticeDone = notice?.success === true;
-  // 结果节点名称随状态变化: 失败/关闭直接写结果, 避免「退款成功 + 红叉」的自相矛盾
-  const resultName = isFail
-    ? $t('payment.order.refund.status.fail')
-    : isClose
-      ? $t('payment.order.refund.status.close')
-      : $t('payment.order.detail.steps.refundSuccess');
+  // 已有终态即视为结果已确定(不依赖完成时间: 通道失败可能不返回时间)
+  const resultDetermined = !!status && status !== 'progress';
   return [
     {
       done: !!d.createTime,
@@ -320,39 +509,18 @@ export function buildRefundSteps(d: RefundOrderView): DetailStep[] {
       name: $t('payment.order.detail.steps.refundCreated'),
       time: d.createTime ?? undefined,
     },
+    buildRefundCallbackStep(d, resultDetermined),
     {
-      done: isSuccess || isProgress,
-      key: 'submit',
-      name: $t('payment.order.detail.steps.submitChannel'),
-    },
-    {
-      done: isSuccess,
-      key: 'accept',
-      name: $t('payment.order.detail.steps.channelAccepted'),
-      pendingText: isProgress ? $t('payment.order.detail.steps.idleProcessing') : undefined,
-    },
-    {
-      done: isSuccess,
-      error: isFail,
+      // 仅成功算完成; 失败/关闭是终态, 不再染绿(避免「已失败仍带对勾」)
+      closed: status === 'close',
+      done: status === 'success',
+      error: status === 'fail',
       key: 'result',
-      name: resultName,
-      pendingText: isProgress ? $t('payment.order.detail.steps.idleProcessing') : undefined,
-      time: isSuccess ? (d.finishTime ?? undefined) : undefined,
+      name: status ? statusLabel('payment.order.refund.status.', status) : $t('payment.order.detail.steps.refund'),
+      pendingText: status === 'progress' ? $t('payment.order.detail.steps.idleProcessing') : undefined,
+      time: d.finishTime ?? undefined,
     },
-    {
-      done: noticeDone,
-      key: 'notice',
-      name: $t('payment.order.detail.steps.notice'),
-      na: !notice && !d.notifyUrl,
-      pendingText: noticeDone
-        ? undefined
-        : notice
-          ? $t('common.fail')
-          : d.notifyUrl
-            ? $t('payment.order.detail.steps.idleNotNotified')
-            : $t('payment.order.detail.steps.idleNotConfigured'),
-      time: notice?.latestTime ?? notice?.createTime ?? undefined,
-    },
+    buildRefundNoticeStep(d),
   ];
 }
 

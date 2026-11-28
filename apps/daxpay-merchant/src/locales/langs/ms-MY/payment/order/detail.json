@@ -78,7 +78,14 @@
     "refundedPartial": "Bayaran balik {amount} (sebahagian)",
     "payClosed": "Pembayaran Ditutup",
     "payExpired": "Pembayaran Tamat Tempoh",
-    "callbackNotNeeded": "Callback Tidak Diperlukan"
+    "callbackNotNeeded": "Callback Tidak Diperlukan",
+    "callbackSync": "Pengesahan segerak",
+    "callbackNoCallback": "Tiada callback",
+    "callbackDuplicate": "Callback pendua (disahkan)",
+    "noticeFailed": "Pemberitahuan gagal",
+    "noticeRetrying": "Mencuba semula pemberitahuan (kali ke-{count})",
+    "noticeNotNeeded": "Tiada pemberitahuan diperlukan",
+    "noPermission": "Tiada kebenaran untuk lihat"
   },
   "rail": {
     "amountTitle": "Pecahan Jumlah",

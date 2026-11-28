@@ -78,7 +78,14 @@
     "refundedPartial": "已退 {amount}（部分）",
     "payClosed": "支付关闭",
     "payExpired": "支付超时",
-    "callbackNotNeeded": "无需回调"
+    "callbackNotNeeded": "无需回调",
+    "callbackSync": "同步确认",
+    "callbackNoCallback": "无回调",
+    "callbackDuplicate": "重复回调(已确认)",
+    "noticeFailed": "通知失败",
+    "noticeRetrying": "通知重试中（第 {count} 次）",
+    "noticeNotNeeded": "无需通知",
+    "noPermission": "无查看权限"
   },
   "rail": {
     "amountTitle": "金额构成",
