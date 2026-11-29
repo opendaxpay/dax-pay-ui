@@ -14,7 +14,6 @@
   "delayValue": "{minutes} 分",
   "groupPlaceholder": "精算グループを選択してください",
   "groupEmpty": "このチャネル加盟店には精算グループがありません",
-  "groupDefaultOption": "{name}（デフォルト）",
   "field": {
     "app": "決済アプリ"
   },

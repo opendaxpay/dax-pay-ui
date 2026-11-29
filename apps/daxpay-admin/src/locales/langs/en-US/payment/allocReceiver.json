@@ -1,4 +1,11 @@
 {
+  "capability": {
+    "report": "Report",
+    "alloc": "Split",
+    "multi": "Multi-split",
+    "finish": "Finish"
+  },
+  "isvOnlyReport": "This product only supports receiver registration and cannot initiate profit sharing; allocation groups can be preconfigured",
   "query": {
     "merchant": "Merchant",
     "channelMch": "Channel Merchant",
@@ -85,6 +92,7 @@
     "scan": "Scan to Fill"
   },
   "validate": {
+    "namePersonal": "Please enter the receiver's real name (required when initiating profit sharing)",
     "type": "Please select a receiver type",
     "account": "Please enter the receiver account",
     "nameMerchant": "Merchant ID type requires the full merchant name",

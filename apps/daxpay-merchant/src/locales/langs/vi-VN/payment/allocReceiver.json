@@ -1,4 +1,11 @@
 {
+  "capability": {
+    "report": "Đăng ký",
+    "alloc": "Chia tiền",
+    "multi": "Chia nhiều lần",
+    "finish": "Kết thúc"
+  },
+  "isvOnlyReport": "Sản phẩm này chỉ hỗ trợ đăng ký người nhận, không thể khởi tạo chia tiền; nhóm chia tiền có thể cấu hình trước",
   "query": {
     "merchant": "Merchant",
     "channelMch": "Merchant kênh",
@@ -85,6 +92,7 @@
     "scan": "Quét để lấy"
   },
   "validate": {
+    "namePersonal": "Vui lòng nhập tên thật của người nhận (bắt buộc khi khởi tạo chia tiền)",
     "type": "Vui lòng chọn loại người nhận",
     "account": "Vui lòng nhập tài khoản người nhận",
     "nameMerchant": "Loại mã merchant bắt buộc tên đầy đủ của merchant",

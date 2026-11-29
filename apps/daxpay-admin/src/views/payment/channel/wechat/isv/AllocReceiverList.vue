@@ -24,7 +24,9 @@
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <AllocReceiverManage
+      :channel-context="{ channel: 'wechat' }"
       :adapter="allocReceiverApiAdapter"
+      back-path="/payment/global/channel-merchant"
       fixed-product="wechat_isv"
       :readonly="!canManage"
       show-merchant

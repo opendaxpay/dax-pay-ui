@@ -1,9 +1,10 @@
 {
-  "title": "Pengurusan Kumpulan Pembahagian",
-  "empty": "Tiada kumpulan pembahagian",
+  "title": "Pengurusan Kumpulan Peruntukan",
+  "isvOnlyReport": "Kumpulan pembahagian boleh dikonfigurasikan terlebih dahulu untuk produk ini, tetapi pembahagian tidak boleh dimulakan; gunakan produk sambungan langsung untuk pelaksanaan",
+  "empty": "Tiada kumpulan peruntukan",
   "contextScope": {
-    "alert": "Hanya memaparkan kumpulan pembahagian {scope}; penapis manual pada halaman ini tidak mengubah skop terkunci",
-    "showAll": "Lihat semua kumpulan pembahagian"
+    "alert": "Hanya memaparkan kumpulan peruntukan {scope}; penapis manual pada halaman ini tidak mengubah skop terkunci",
+    "showAll": "Lihat semua kumpulan peruntukan"
   },
   "query": {
     "merchant": "Pedagang",
@@ -13,20 +14,19 @@
     "selectPlaceholder": "Sila pilih"
   },
   "action": {
+    "maintain": "Urus",
     "query": "Cari",
     "reset": "Set Semula",
-    "create": "Kumpulan Pembahagian Baharu",
+    "create": "Kumpulan Peruntukan Baharu",
     "edit": "Sunting",
     "memberConfig": "Konfigurasi Ahli",
     "memberView": "Lihat Ahli",
     "more": "Lagi",
-    "setDefault": "Jadikan Lalai",
-    "clearDefault": "Buang Lalai",
     "delete": "Padam",
     "cancel": "Batal",
     "close": "Tutup",
     "save": "Simpan",
-    "createSubmit": "Cipta Kumpulan Pembahagian",
+    "createSubmit": "Cipta Kumpulan Peruntukan",
     "saveMembers": "Simpan Ahli",
     "addReceiver": "Tambah Penerima",
     "add": "Tambah",
@@ -37,7 +37,6 @@
     "name": "Nama Kumpulan",
     "mchNo": "Pedagang",
     "channelMchNo": "Pedagang Saluran",
-    "defaultGroup": "Lalai",
     "memberCount": "Ahli",
     "totalRatio": "Jumlah Nisbah",
     "updateTime": "Dikemas Kini",
@@ -49,7 +48,6 @@
     "ratio": "Nisbah"
   },
   "tag": {
-    "defaultGroup": "Lalai",
     "reported": "Dilaporkan"
   },
   "bindStatus": {
@@ -65,23 +63,17 @@
     "LOGIN_NAME": "Akaun Log Masuk Alipay"
   },
   "confirm": {
-    "setDefaultTitle": "Jadikan Kumpulan Lalai",
-    "setDefaultContent": "Kumpulan lalai \"{name}\" akan digunakan apabila pembahagian automatik tiada kumpulan ditentukan. Teruskan?",
-    "clearDefaultTitle": "Buang Kumpulan Lalai",
-    "clearDefaultContent": "Selepas dibuang, pembahagian automatik tidak lagi menggunakan \"{name}\". Teruskan?",
-    "deleteTitle": "Padam Kumpulan Pembahagian",
-    "deleteContent": "Padam kumpulan pembahagian \"{name}\"? Konfigurasi ahlinya juga akan dipadam.",
+    "deleteTitle": "Padam Kumpulan Peruntukan",
+    "deleteContent": "Padam kumpulan peruntukan \"{name}\"? Konfigurasi ahlinya juga akan dipadam.",
     "membersSaveTitle": "Simpan Ahli Kumpulan",
     "membersSaveContent": "Konfigurasi ahli semasa akan menimpa semua ahli lama kumpulan ini ({count} orang). Teruskan?"
   },
   "message": {
-    "setDefaultSuccess": "Kumpulan lalai ditetapkan",
-    "clearDefaultSuccess": "Kumpulan lalai dibuang",
-    "deleteSuccess": "Kumpulan pembahagian dipadam",
-    "createSuccess": "Kumpulan pembahagian dicipta",
-    "saveSuccess": "Kumpulan pembahagian disimpan",
+    "maintainUnavailable": "Produk pembayaran tidak dapat dikenal pasti. Sila urus kumpulan ini dari workbench pedagang saluran.",
+    "deleteSuccess": "Kumpulan peruntukan dipadam",
+    "createSuccess": "Kumpulan peruntukan dicipta",
+    "saveSuccess": "Kumpulan peruntukan disimpan",
     "membersSaveSuccess": "Ahli kumpulan disimpan",
-    "defaultCannotDelete": "Kumpulan pembahagian lalai tidak boleh dipadam; buang lalai dahulu",
     "channelChanged": "Pedagang saluran ditukar; ahli kumpulan dikosongkan, sila tambah semula",
     "maxMembers": "Maksimum {max} ahli setiap kumpulan",
     "maxMembersPartial": "Maksimum {max} ahli setiap kumpulan; hanya {count} ditambah kali ini",
@@ -100,18 +92,16 @@
     "memberEmpty": "Kekalkan sekurang-kurangnya seorang ahli; padam kumpulan untuk mengosongkannya"
   },
   "form": {
-    "createTitle": "Kumpulan Pembahagian Baharu",
-    "editTitle": "Sunting Kumpulan Pembahagian",
+    "createTitle": "Kumpulan Peruntukan Baharu",
+    "editTitle": "Sunting Kumpulan Peruntukan",
     "sectionBasic": "Pemilikan & Nama",
-    "sectionBasicHint": "Kumpulan dimiliki pedagang saluran; beberapa kumpulan dibenarkan dengan maksimum satu lalai",
+    "sectionBasicHint": "Kumpulan dimiliki pedagang saluran; beberapa kumpulan dibenarkan",
     "channelMch": "Pedagang Saluran",
     "channelMchPlaceholder": "Pilih pedagang saluran",
-    "channelMchHint": "Hanya produk yang menyokong pembahagian boleh mencipta kumpulan",
+    "channelMchHint": "Hanya produk yang menyokong peruntukan boleh mencipta kumpulan",
     "channelMchLocked": "Pemilikan tidak boleh diubah selepas dicipta",
     "name": "Nama Kumpulan",
     "namePlaceholder": "Masukkan nama kumpulan",
-    "defaultGroup": "Jadikan Lalai",
-    "defaultGroupHint": "Menjadikan lalai akan menggantikan lalai semasa pedagang saluran ini",
     "belongMch": "Pedagang: {mchNo}",
     "belongMchEmpty": "Diisi automatik selepas memilih pedagang saluran",
     "sectionMembers": "Ahli Kumpulan",
@@ -132,7 +122,7 @@
   },
   "picker": {
     "title": "Tambah Penerima",
-    "hint": "Hanya penerima dilaporkan (terikat) pedagang saluran ini dipaparkan; laporkan penerima yang belum terikat di \"Penerima Pembahagian\" dahulu.",
+    "hint": "Hanya penerima dilaporkan (terikat) pedagang saluran ini dipaparkan; laporkan penerima yang belum terikat di \"Penerima Peruntukan\" dahulu.",
     "searchPlaceholder": "Cari nama / akaun",
     "empty": "Tiada penerima untuk ditambah",
     "emptyUnavailable": "Tidak dapat mengambil produk pembayaran; penerima tidak tersedia",
@@ -141,8 +131,8 @@
   "members": {
     "configTitle": "Konfigurasi Ahli",
     "viewTitle": "Lihat Ahli",
-    "readonlyHint": "Ahli dan nisbah kumpulan ini hanya untuk paparan; urus tetapan pembahagian di pihak pedagang",
-    "editableHint": "Ahli berkongsi dana pembahagian pesanan mengikut nisbah; bakinya untuk pedagang; jumlah nisbah tidak boleh melebihi 100%",
+    "readonlyHint": "Ahli dan nisbah kumpulan ini hanya untuk paparan; urus tetapan peruntukan di pihak pedagang",
+    "editableHint": "Ahli berkongsi dana peruntukan pesanan mengikut nisbah; bakinya untuk pedagang; jumlah nisbah tidak boleh melebihi 100%",
     "addSection": "Tambah Penerima",
     "receiver": "Penerima",
     "ratio": "Nisbah",
@@ -155,14 +145,14 @@
   },
   "select": {
     "groupPlaceholder": "Cari mengikut nama / no. kumpulan",
-    "groupNotFound": "Tiada kumpulan pembahagian sepadan",
+    "groupNotFound": "Tiada kumpulan peruntukan sepadan",
     "groupLoading": "Memuatkan…",
-    "groupNoPermission": "Tiada kebenaran melihat kumpulan pembahagian",
+    "groupNoPermission": "Tiada kebenaran melihat kumpulan peruntukan",
     "groupLoadFailed": "Gagal memuatkan, sila cuba lagi kemudian",
     "receiverPlaceholder": "Cari penerima dilaporkan mengikut nama / akaun",
     "receiverNotFound": "Tiada penerima sepadan",
     "receiverLoading": "Memuatkan…",
-    "receiverNoPermission": "Tiada kebenaran melihat penerima pembahagian",
+    "receiverNoPermission": "Tiada kebenaran melihat penerima peruntukan",
     "receiverLoadFailed": "Gagal memuatkan, sila cuba lagi kemudian"
   }
 }

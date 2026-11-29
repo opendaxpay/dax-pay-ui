@@ -25,7 +25,9 @@
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <AllocReceiverManage
+      :channel-context="{ channel: 'mock' }"
       :adapter="allocReceiverApiAdapter"
+      back-path="/payment/global/channel-merchant"
       :fixed-products="['mock_pay', 'mock_isv']"
       :readonly="!canManage"
       show-merchant

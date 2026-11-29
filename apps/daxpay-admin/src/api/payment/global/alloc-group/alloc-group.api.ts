@@ -30,7 +30,7 @@ import { defHttp } from '#/api/request';
  * 分账组管理 API(运营端 /admin/alloc-group/*)
  *
  * 分账组属于单个通道商户: 组内成员为「已报备接收方 + 万分比比例」, 发起分账时可按组号提交,
- * 由后端按比例拆分金额; 每个通道商户可有一个默认组(自动分账未指定组时使用)。
+ * 由后端按比例拆分金额。
  */
 export const AllocGroupApi = {
   /** 分页查询(通道商户号/商户号/关键字) */
@@ -57,14 +57,6 @@ export const AllocGroupApi = {
   delete(id: string): Promise<Result<void>> {
     return defHttp.post({ url: '/admin/alloc-group/delete', data: { id } });
   },
-  /** 设为默认组 */
-  setDefault(id: string): Promise<Result<void>> {
-    return defHttp.post({ url: '/admin/alloc-group/set-default', data: { id } });
-  },
-  /** 取消默认组 */
-  clearDefault(id: string): Promise<Result<void>> {
-    return defHttp.post({ url: '/admin/alloc-group/clear-default', data: { id } });
-  },
   /** 组成员列表 */
   memberList(groupNo: string): Promise<Result<AllocGroupMemberResult[]>> {
     return defHttp.get({ url: '/admin/alloc-group/member-list', params: { groupNo } });
@@ -87,8 +79,21 @@ export const AllocGroupApi = {
   },
 };
 
-/** 支持分账的支付产品白名单(与后端分账策略同口径: 仅直连产品, 服务商产品不支持) */
-const ALLOC_SUPPORTED_PRODUCTS = new Set(['alipay', 'douyin_pay', 'mock_isv', 'mock_pay', 'wechat_pay']);
+/**
+ * 支持分账的支付产品白名单
+ *
+ * 与后端分账策略同口径: 直连产品与服务商产品均按所属通道是否实现分账策略判定,
+ * 服务商产品(wechat_isv / alipay_isv)自 2026-11-28 起放开分账组维护。
+ */
+const ALLOC_SUPPORTED_PRODUCTS = new Set([
+  'alipay',
+  'alipay_isv',
+  'douyin_pay',
+  'mock_isv',
+  'mock_pay',
+  'wechat_isv',
+  'wechat_pay',
+]);
 
 /**
  * 通道商户结果 → 通道商户下拉项(带产品/通道与归属商户号)
@@ -162,8 +167,6 @@ export const allocGroupApiAdapter: AllocGroupApiAdapter = {
   createWithMembers: (data) => AllocGroupApi.createWithMembers(data).then((res) => res.data),
   update: (data) => AllocGroupApi.update(data).then(() => undefined),
   remove: (id) => AllocGroupApi.delete(id).then(() => undefined),
-  setDefault: (id) => AllocGroupApi.setDefault(id).then(() => undefined),
-  clearDefault: (id) => AllocGroupApi.clearDefault(id).then(() => undefined),
   memberList: (groupNo) => AllocGroupApi.memberList(groupNo).then((res) => res.data ?? []),
   memberAdd: (data) => AllocGroupApi.memberAdd(data).then(() => undefined),
   memberUpdate: (data) => AllocGroupApi.memberUpdate(data).then(() => undefined),

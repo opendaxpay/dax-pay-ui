@@ -1,4 +1,11 @@
 {
+  "capability": {
+    "report": "报备",
+    "alloc": "分账",
+    "multi": "多次",
+    "finish": "完结"
+  },
+  "isvOnlyReport": "该产品仅支持接收方报备，不能发起分账；分账组可预先配置",
   "query": {
     "merchant": "商户",
     "channelMch": "通道商户",
@@ -85,6 +92,7 @@
     "scan": "扫码获取"
   },
   "validate": {
+    "namePersonal": "请输入接收方实名（分账发起时强制）",
     "type": "请选择接收方类型",
     "account": "请输入接收方账号",
     "nameMerchant": "商户号类型必填商户全称",

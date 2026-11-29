@@ -24,6 +24,12 @@
 
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
-    <AllocReceiverManage :adapter="allocReceiverApiAdapter" fixed-product="alipay_isv" :readonly="!canManage" />
+    <AllocReceiverManage
+      :adapter="allocReceiverApiAdapter"
+      back-path="/mch/channel-merchant"
+      :channel-context="{ channel: 'alipay' }"
+      fixed-product="alipay_isv"
+      :readonly="!canManage"
+    />
   </div>
 </template>

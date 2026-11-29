@@ -24,6 +24,12 @@
 
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
-    <AllocReceiverManage :adapter="allocReceiverApiAdapter" fixed-product="wechat_pay" :readonly="!canManage" />
+    <AllocReceiverManage
+      :adapter="allocReceiverApiAdapter"
+      back-path="/mch/channel-merchant"
+      :channel-context="{ channel: 'wechat' }"
+      fixed-product="wechat_pay"
+      :readonly="!canManage"
+    />
   </div>
 </template>

@@ -14,7 +14,6 @@
   "delayValue": "{minutes}분",
   "groupPlaceholder": "분할 그룹을 선택하세요",
   "groupEmpty": "이 채널 가맹점에는 분할 그룹이 없습니다",
-  "groupDefaultOption": "{name}(기본)",
   "field": {
     "app": "결제 앱"
   },

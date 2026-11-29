@@ -1,4 +1,11 @@
 {
+  "capability": {
+    "report": "Pendaftaran",
+    "alloc": "Pembahagian",
+    "multi": "Pembahagian berbilang",
+    "finish": "Selesai"
+  },
+  "isvOnlyReport": "Produk ini hanya menyokong pendaftaran penerima dan tidak boleh memulakan pembahagian; kumpulan pembahagian boleh dikonfigurasikan terlebih dahulu",
   "query": {
     "merchant": "Pedagang",
     "channelMch": "Pedagang Saluran",
@@ -85,6 +92,7 @@
     "scan": "Imbas untuk Dapatkan"
   },
   "validate": {
+    "namePersonal": "Sila masukkan nama sebenar penerima (wajib semasa memulakan pembahagian)",
     "type": "Sila pilih jenis penerima",
     "account": "Sila masukkan akaun penerima",
     "nameMerchant": "Jenis ID Pedagang wajib nama penuh pedagang",

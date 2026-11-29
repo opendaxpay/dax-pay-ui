@@ -1,9 +1,10 @@
 {
-  "title": "Manajemen Grup Pembagian",
-  "empty": "Belum ada grup pembagian",
+  "title": "Manajemen Grup Alokasi",
+  "isvOnlyReport": "Grup bagi hasil dapat dikonfigurasi terlebih dahulu untuk produk ini, tetapi bagi hasil tidak dapat dimulai; gunakan produk direct untuk eksekusi",
+  "empty": "Belum ada grup alokasi",
   "contextScope": {
-    "alert": "Hanya menampilkan grup pembagian {scope}; filter manual di halaman ini tidak mengubah cakupan yang terkunci",
-    "showAll": "Lihat semua grup pembagian"
+    "alert": "Hanya menampilkan grup alokasi {scope}; filter manual di halaman ini tidak mengubah cakupan yang terkunci",
+    "showAll": "Lihat semua grup alokasi"
   },
   "query": {
     "merchant": "Merchant",
@@ -13,20 +14,19 @@
     "selectPlaceholder": "Silakan pilih"
   },
   "action": {
+    "maintain": "Kelola",
     "query": "Cari",
     "reset": "Atur Ulang",
-    "create": "Grup Pembagian Baru",
+    "create": "Grup Alokasi Baru",
     "edit": "Edit",
     "memberConfig": "Konfigurasi Anggota",
     "memberView": "Lihat Anggota",
     "more": "Lainnya",
-    "setDefault": "Jadikan Default",
-    "clearDefault": "Hapus Default",
     "delete": "Hapus",
     "cancel": "Batal",
     "close": "Tutup",
     "save": "Simpan",
-    "createSubmit": "Buat Grup Pembagian",
+    "createSubmit": "Buat Grup Alokasi",
     "saveMembers": "Simpan Anggota",
     "addReceiver": "Tambah Penerima",
     "add": "Tambah",
@@ -37,7 +37,6 @@
     "name": "Nama Grup",
     "mchNo": "Merchant",
     "channelMchNo": "Merchant Saluran",
-    "defaultGroup": "Default",
     "memberCount": "Anggota",
     "totalRatio": "Total Rasio",
     "updateTime": "Diperbarui",
@@ -49,7 +48,6 @@
     "ratio": "Rasio"
   },
   "tag": {
-    "defaultGroup": "Default",
     "reported": "Terdaftar"
   },
   "bindStatus": {
@@ -65,23 +63,17 @@
     "LOGIN_NAME": "Akun Login Alipay"
   },
   "confirm": {
-    "setDefaultTitle": "Jadikan Grup Default",
-    "setDefaultContent": "Grup default \"{name}\" akan digunakan saat pembagian otomatis tidak menentukan grup. Lanjutkan?",
-    "clearDefaultTitle": "Hapus Grup Default",
-    "clearDefaultContent": "Setelah dihapus, pembagian otomatis tidak akan menggunakan \"{name}\". Lanjutkan?",
-    "deleteTitle": "Hapus Grup Pembagian",
-    "deleteContent": "Hapus grup pembagian \"{name}\"? Konfigurasi anggotanya juga akan dihapus.",
+    "deleteTitle": "Hapus Grup Alokasi",
+    "deleteContent": "Hapus grup alokasi \"{name}\"? Konfigurasi anggotanya juga akan dihapus.",
     "membersSaveTitle": "Simpan Anggota Grup",
     "membersSaveContent": "Konfigurasi anggota saat ini akan menimpa seluruh anggota lama grup ini ({count} orang). Lanjutkan?"
   },
   "message": {
-    "setDefaultSuccess": "Grup default ditetapkan",
-    "clearDefaultSuccess": "Grup default dihapus",
-    "deleteSuccess": "Grup pembagian dihapus",
-    "createSuccess": "Grup pembagian dibuat",
-    "saveSuccess": "Grup pembagian disimpan",
+    "maintainUnavailable": "Produk pembayaran tidak dikenali. Kelola grup ini dari workbench merchant channel.",
+    "deleteSuccess": "Grup alokasi dihapus",
+    "createSuccess": "Grup alokasi dibuat",
+    "saveSuccess": "Grup alokasi disimpan",
     "membersSaveSuccess": "Anggota grup disimpan",
-    "defaultCannotDelete": "Grup pembagian default tidak dapat dihapus; hapus default terlebih dahulu",
     "channelChanged": "Merchant saluran diubah; anggota grup dikosongkan, silakan tambah lagi",
     "maxMembers": "Maksimal {max} anggota per grup",
     "maxMembersPartial": "Maksimal {max} anggota per grup; hanya {count} ditambahkan kali ini",
@@ -100,18 +92,16 @@
     "memberEmpty": "Pertahankan minimal satu anggota; hapus grup untuk mengosongkannya"
   },
   "form": {
-    "createTitle": "Grup Pembagian Baru",
-    "editTitle": "Edit Grup Pembagian",
+    "createTitle": "Grup Alokasi Baru",
+    "editTitle": "Edit Grup Alokasi",
     "sectionBasic": "Kepemilikan & Nama",
-    "sectionBasicHint": "Grup dimiliki merchant saluran; beberapa grup diperbolehkan dengan maksimal satu default",
+    "sectionBasicHint": "Grup dimiliki merchant saluran; beberapa grup diperbolehkan",
     "channelMch": "Merchant Saluran",
     "channelMchPlaceholder": "Pilih merchant saluran",
-    "channelMchHint": "Hanya produk yang mendukung pembagian dapat membuat grup",
+    "channelMchHint": "Hanya produk yang mendukung alokasi dapat membuat grup",
     "channelMchLocked": "Kepemilikan tidak dapat diubah setelah dibuat",
     "name": "Nama Grup",
     "namePlaceholder": "Masukkan nama grup",
-    "defaultGroup": "Jadikan Default",
-    "defaultGroupHint": "Menjadikan default akan menggantikan default merchant saluran saat ini",
     "belongMch": "Merchant: {mchNo}",
     "belongMchEmpty": "Terisi otomatis setelah memilih merchant saluran",
     "sectionMembers": "Anggota Grup",
@@ -132,7 +122,7 @@
   },
   "picker": {
     "title": "Tambah Penerima",
-    "hint": "Hanya penerima terdaftar (terikat) dari merchant saluran ini yang ditampilkan; daftarkan penerima yang belum terikat di \"Penerima Pembagian\" terlebih dahulu.",
+    "hint": "Hanya penerima terdaftar (terikat) dari merchant saluran ini yang ditampilkan; daftarkan penerima yang belum terikat di \"Penerima Alokasi\" terlebih dahulu.",
     "searchPlaceholder": "Cari nama / akun",
     "empty": "Tidak ada penerima yang dapat ditambahkan",
     "emptyUnavailable": "Tidak dapat mengambil produk pembayaran; penerima tidak tersedia",
@@ -141,8 +131,8 @@
   "members": {
     "configTitle": "Konfigurasi Anggota",
     "viewTitle": "Lihat Anggota",
-    "readonlyHint": "Anggota dan rasio grup ini hanya dapat dilihat; kelola pengaturan pembagian di sisi merchant",
-    "editableHint": "Anggota berbagi dana pembagian pesanan sesuai rasio; sisanya untuk merchant; total rasio tidak boleh melebihi 100%",
+    "readonlyHint": "Anggota dan rasio grup ini hanya dapat dilihat; kelola pengaturan alokasi di sisi merchant",
+    "editableHint": "Anggota berbagi dana alokasi pesanan sesuai rasio; sisanya untuk merchant; total rasio tidak boleh melebihi 100%",
     "addSection": "Tambah Penerima",
     "receiver": "Penerima",
     "ratio": "Rasio",
@@ -155,14 +145,14 @@
   },
   "select": {
     "groupPlaceholder": "Cari berdasarkan nama / no. grup",
-    "groupNotFound": "Tidak ada grup pembagian yang cocok",
+    "groupNotFound": "Tidak ada grup alokasi yang cocok",
     "groupLoading": "Memuat…",
-    "groupNoPermission": "Tidak memiliki izin melihat grup pembagian",
+    "groupNoPermission": "Tidak memiliki izin melihat grup alokasi",
     "groupLoadFailed": "Gagal memuat, coba lagi nanti",
     "receiverPlaceholder": "Cari penerima terdaftar berdasarkan nama / akun",
     "receiverNotFound": "Tidak ada penerima yang cocok",
     "receiverLoading": "Memuat…",
-    "receiverNoPermission": "Tidak memiliki izin melihat penerima pembagian",
+    "receiverNoPermission": "Tidak memiliki izin melihat penerima alokasi",
     "receiverLoadFailed": "Gagal memuat, coba lagi nanti"
   }
 }

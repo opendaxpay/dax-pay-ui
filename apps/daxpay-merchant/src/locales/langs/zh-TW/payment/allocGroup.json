@@ -1,5 +1,6 @@
 {
   "title": "分帳組管理",
+  "isvOnlyReport": "該產品可預先配置分帳組，但不能發起分帳；執行時使用直連產品",
   "empty": "尚無分帳組",
   "contextScope": {
     "alert": "目前僅顯示 {scope} 的分帳組，頁內手動篩選不會改變鎖定範圍",
@@ -13,6 +14,7 @@
     "selectPlaceholder": "請選擇"
   },
   "action": {
+    "maintain": "去維護",
     "query": "查詢",
     "reset": "重設",
     "create": "新增分帳組",
@@ -20,8 +22,6 @@
     "memberConfig": "成員設定",
     "memberView": "查看成員",
     "more": "更多",
-    "setDefault": "設為預設",
-    "clearDefault": "取消預設",
     "delete": "刪除",
     "cancel": "取消",
     "close": "關閉",
@@ -37,7 +37,6 @@
     "name": "組名稱",
     "mchNo": "所屬商戶",
     "channelMchNo": "通道商戶",
-    "defaultGroup": "預設組",
     "memberCount": "成員數",
     "totalRatio": "比例合計",
     "updateTime": "更新時間",
@@ -49,7 +48,6 @@
     "ratio": "分帳比例"
   },
   "tag": {
-    "defaultGroup": "預設組",
     "reported": "已報備"
   },
   "bindStatus": {
@@ -65,23 +63,17 @@
     "LOGIN_NAME": "支付寶登入帳號"
   },
   "confirm": {
-    "setDefaultTitle": "設為預設組",
-    "setDefaultContent": "自動分帳未指定分帳組時將使用預設組「{name}」，是否繼續？",
-    "clearDefaultTitle": "取消預設組",
-    "clearDefaultContent": "取消後自動分帳將不再使用「{name}」，是否繼續？",
     "deleteTitle": "刪除分帳組",
     "deleteContent": "確定刪除分帳組「{name}」嗎？組內成員設定將一併刪除。",
     "membersSaveTitle": "儲存組成員",
     "membersSaveContent": "目前成員設定將全量覆蓋該分帳組的原有成員（共 {count} 人），是否繼續？"
   },
   "message": {
-    "setDefaultSuccess": "已設為預設組",
-    "clearDefaultSuccess": "已取消預設組",
+    "maintainUnavailable": "未識別到支付產品，請從通道商戶工作台維護該分帳組",
     "deleteSuccess": "分帳組已刪除",
     "createSuccess": "分帳組已建立",
     "saveSuccess": "分帳組已儲存",
     "membersSaveSuccess": "組成員已儲存",
-    "defaultCannotDelete": "預設分帳組不可刪除，請先取消預設",
     "channelChanged": "已切換通道商戶，組成員已清空，請重新新增",
     "maxMembers": "單組最多 {max} 人",
     "maxMembersPartial": "單組最多 {max} 人，本次僅新增 {count} 人",
@@ -103,15 +95,13 @@
     "createTitle": "新增分帳組",
     "editTitle": "編輯分帳組",
     "sectionBasic": "歸屬與名稱",
-    "sectionBasicHint": "分帳組掛在通道商戶下，一個通道商戶可建立多個組，最多一個預設組",
+    "sectionBasicHint": "分帳組掛在通道商戶下，一個通道商戶可建立多個組",
     "channelMch": "通道商戶",
     "channelMchPlaceholder": "選擇通道商戶",
     "channelMchHint": "僅支援分帳的產品可建立分帳組",
     "channelMchLocked": "歸屬建立後不可修改",
     "name": "組名稱",
     "namePlaceholder": "請輸入分帳組名稱",
-    "defaultGroup": "設為預設組",
-    "defaultGroupHint": "設為預設會替換該通道商戶原預設組",
     "belongMch": "歸屬商戶：{mchNo}",
     "belongMchEmpty": "選擇通道商戶後自動帶出",
     "sectionMembers": "組成員",

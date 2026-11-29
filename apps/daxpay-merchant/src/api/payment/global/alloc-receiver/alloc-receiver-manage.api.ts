@@ -60,18 +60,21 @@ const RECEIVER_PRODUCT_CONFIG: Record<string, AllocReceiverProductConfig> = {
     hasRelation: false,
     receiverTypes: ['USER_ID', 'LOGIN_NAME'],
     spAppRequired: false,
+    allocSupported: true,
   },
   alipay_isv: {
     appMode: 'none',
     hasRelation: false,
     receiverTypes: ['USER_ID', 'LOGIN_NAME'],
     spAppRequired: false,
+    allocSupported: false,
   },
   douyin_pay: {
     appMode: 'douyin',
     hasRelation: true,
     receiverTypes: ['MERCHANT_ID', 'PERSONAL_OPENID'],
     spAppRequired: false,
+    allocSupported: true,
   },
   // 模拟通道(直连/服务商共用): 零资料接入, 无应用维度、无分账关系语义, 类型只开商户编号与用户ID
   mock_isv: {
@@ -79,24 +82,28 @@ const RECEIVER_PRODUCT_CONFIG: Record<string, AllocReceiverProductConfig> = {
     hasRelation: false,
     receiverTypes: ['MERCHANT_ID', 'USER_ID'],
     spAppRequired: false,
+    allocSupported: true,
   },
   mock_pay: {
     appMode: 'none',
     hasRelation: false,
     receiverTypes: ['MERCHANT_ID', 'USER_ID'],
     spAppRequired: false,
+    allocSupported: true,
   },
   wechat_isv: {
     appMode: 'wechat-isv',
     hasRelation: true,
     receiverTypes: ['MERCHANT_ID', 'PERSONAL_OPENID', 'PERSONAL_SUB_OPENID'],
     spAppRequired: false,
+    allocSupported: false,
   },
   wechat_pay: {
     appMode: 'wechat-merchant',
     hasRelation: true,
     receiverTypes: ['MERCHANT_ID', 'PERSONAL_OPENID'],
     spAppRequired: false,
+    allocSupported: true,
   },
 };
 

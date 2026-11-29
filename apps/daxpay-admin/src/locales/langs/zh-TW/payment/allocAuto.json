@@ -14,7 +14,6 @@
   "delayValue": "{minutes} 分鐘",
   "groupPlaceholder": "請選擇分帳組",
   "groupEmpty": "該通道商戶尚無分帳組",
-  "groupDefaultOption": "{name}（預設）",
   "field": {
     "app": "支付應用"
   },

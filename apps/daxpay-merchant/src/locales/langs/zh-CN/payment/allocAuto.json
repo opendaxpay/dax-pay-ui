@@ -15,7 +15,6 @@
   "delayValue": "{minutes} 分钟",
   "groupPlaceholder": "请选择分账组",
   "groupEmpty": "该通道商户暂无分账组",
-  "groupDefaultOption": "{name}（默认）",
   "field": {
     "app": "支付应用"
   },

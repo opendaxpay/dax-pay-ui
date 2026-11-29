@@ -14,7 +14,6 @@
   "delayValue": "{minutes} minit",
   "groupPlaceholder": "Sila pilih kumpulan peruntukan",
   "groupEmpty": "Pedagang saluran ini tiada kumpulan peruntukan",
-  "groupDefaultOption": "{name} (Lalai)",
   "field": {
     "app": "App Pembayaran"
   },

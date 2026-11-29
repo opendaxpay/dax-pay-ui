@@ -24,7 +24,9 @@
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <AllocReceiverManage
+      :channel-context="{ channel: 'douyin' }"
       :adapter="allocReceiverApiAdapter"
+      back-path="/payment/global/channel-merchant"
       fixed-product="douyin_pay"
       :readonly="!canManage"
       show-merchant

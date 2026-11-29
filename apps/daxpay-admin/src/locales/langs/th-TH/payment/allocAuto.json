@@ -14,7 +14,6 @@
   "delayValue": "{minutes} นาที",
   "groupPlaceholder": "กรุณาเลือกกลุ่มการแบ่ง",
   "groupEmpty": "Merchant ช่องทางนี้ยังไม่มีกลุ่มการแบ่ง",
-  "groupDefaultOption": "{name} (ค่าเริ่มต้น)",
   "field": {
     "app": "แอปชำระเงิน"
   },

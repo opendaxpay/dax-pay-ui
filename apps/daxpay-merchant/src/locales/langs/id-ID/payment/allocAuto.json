@@ -14,7 +14,6 @@
   "delayValue": "{minutes} menit",
   "groupPlaceholder": "Silakan pilih grup alokasi",
   "groupEmpty": "Merchant saluran ini belum memiliki grup alokasi",
-  "groupDefaultOption": "{name} (Default)",
   "field": {
     "app": "App Pembayaran"
   },

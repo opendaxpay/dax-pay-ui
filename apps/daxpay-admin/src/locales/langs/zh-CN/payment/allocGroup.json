@@ -1,5 +1,6 @@
 {
   "title": "分账组管理",
+  "isvOnlyReport": "该产品可预配置分账组，但不能发起分账；执行时使用直连产品",
   "empty": "暂无分账组",
   "contextScope": {
     "alert": "当前仅显示 {scope} 的分账组，页内手动筛选不会改变锁定范围",
@@ -13,6 +14,7 @@
     "selectPlaceholder": "请选择"
   },
   "action": {
+    "maintain": "去维护",
     "query": "查询",
     "reset": "重置",
     "create": "新建分账组",
@@ -20,8 +22,6 @@
     "memberConfig": "成员配置",
     "memberView": "查看成员",
     "more": "更多",
-    "setDefault": "设为默认",
-    "clearDefault": "取消默认",
     "delete": "删除",
     "cancel": "取消",
     "close": "关闭",
@@ -37,7 +37,6 @@
     "name": "组名称",
     "mchNo": "所属商户",
     "channelMchNo": "通道商户",
-    "defaultGroup": "默认组",
     "memberCount": "成员数",
     "totalRatio": "比例合计",
     "updateTime": "更新时间",
@@ -49,7 +48,6 @@
     "ratio": "分账比例"
   },
   "tag": {
-    "defaultGroup": "默认组",
     "reported": "已报备"
   },
   "bindStatus": {
@@ -65,23 +63,17 @@
     "LOGIN_NAME": "支付宝登录账号"
   },
   "confirm": {
-    "setDefaultTitle": "设为默认组",
-    "setDefaultContent": "自动分账未指定分账组时将使用默认组「{name}」，是否继续？",
-    "clearDefaultTitle": "取消默认组",
-    "clearDefaultContent": "取消后自动分账将不再使用「{name}」，是否继续？",
     "deleteTitle": "删除分账组",
     "deleteContent": "确定删除分账组「{name}」吗？组内成员配置将一并删除。",
     "membersSaveTitle": "保存组成员",
     "membersSaveContent": "当前成员配置将全量覆盖该分账组的原有成员（共 {count} 人），是否继续？"
   },
   "message": {
-    "setDefaultSuccess": "已设为默认组",
-    "clearDefaultSuccess": "已取消默认组",
+    "maintainUnavailable": "未识别到支付产品，请从通道商户工作台维护该分账组",
     "deleteSuccess": "分账组已删除",
     "createSuccess": "分账组已创建",
     "saveSuccess": "分账组已保存",
     "membersSaveSuccess": "组成员已保存",
-    "defaultCannotDelete": "默认分账组不可删除，请先取消默认",
     "channelChanged": "已切换通道商户，组成员已清空，请重新添加",
     "maxMembers": "单组最多 {max} 人",
     "maxMembersPartial": "单组最多 {max} 人，本次仅添加 {count} 人",
@@ -103,15 +95,13 @@
     "createTitle": "新建分账组",
     "editTitle": "编辑分账组",
     "sectionBasic": "归属与名称",
-    "sectionBasicHint": "分账组挂在通道商户下，一个通道商户可建多个组，最多一个默认组",
+    "sectionBasicHint": "分账组挂在通道商户下，一个通道商户可建多个组",
     "channelMch": "通道商户",
     "channelMchPlaceholder": "选择通道商户",
     "channelMchHint": "仅支持分账的产品可创建分账组",
     "channelMchLocked": "归属创建后不可修改",
     "name": "组名称",
     "namePlaceholder": "请输入分账组名称",
-    "defaultGroup": "设为默认组",
-    "defaultGroupHint": "设为默认会替换该通道商户原默认组",
     "belongMch": "归属商户：{mchNo}",
     "belongMchEmpty": "选择通道商户后自动带出",
     "sectionMembers": "组成员",

@@ -1,5 +1,6 @@
 {
   "title": "Allocation Group Management",
+  "isvOnlyReport": "Allocation groups can be preconfigured for this product, but profit sharing cannot be initiated; use the direct product to execute",
   "empty": "No allocation groups",
   "contextScope": {
     "alert": "Showing allocation groups for {scope} only; manual filters on this page do not change the locked scope",
@@ -13,6 +14,7 @@
     "selectPlaceholder": "Please select"
   },
   "action": {
+    "maintain": "Maintain",
     "query": "Search",
     "reset": "Reset",
     "create": "New Allocation Group",
@@ -20,8 +22,6 @@
     "memberConfig": "Configure Members",
     "memberView": "View Members",
     "more": "More",
-    "setDefault": "Set as Default",
-    "clearDefault": "Clear Default",
     "delete": "Delete",
     "cancel": "Cancel",
     "close": "Close",
@@ -37,7 +37,6 @@
     "name": "Group Name",
     "mchNo": "Merchant",
     "channelMchNo": "Channel Merchant",
-    "defaultGroup": "Default",
     "memberCount": "Members",
     "totalRatio": "Total Ratio",
     "updateTime": "Updated At",
@@ -49,7 +48,6 @@
     "ratio": "Ratio"
   },
   "tag": {
-    "defaultGroup": "Default",
     "reported": "Reported"
   },
   "bindStatus": {
@@ -65,23 +63,17 @@
     "LOGIN_NAME": "Alipay Login Account"
   },
   "confirm": {
-    "setDefaultTitle": "Set as Default Group",
-    "setDefaultContent": "The default group \"{name}\" will be used when automatic allocation has no group specified. Continue?",
-    "clearDefaultTitle": "Clear Default Group",
-    "clearDefaultContent": "After clearing, automatic allocation will no longer use \"{name}\". Continue?",
     "deleteTitle": "Delete Allocation Group",
     "deleteContent": "Delete allocation group \"{name}\"? Its member configuration will also be deleted.",
     "membersSaveTitle": "Save Group Members",
     "membersSaveContent": "The current member configuration will fully overwrite the existing members of this group ({count} in total). Continue?"
   },
   "message": {
-    "setDefaultSuccess": "Default group set",
-    "clearDefaultSuccess": "Default group cleared",
+    "maintainUnavailable": "Payment product not found. Please maintain this group from the channel merchant workbench.",
     "deleteSuccess": "Allocation group deleted",
     "createSuccess": "Allocation group created",
     "saveSuccess": "Allocation group saved",
     "membersSaveSuccess": "Group members saved",
-    "defaultCannotDelete": "The default allocation group cannot be deleted; clear default first",
     "channelChanged": "Channel merchant switched; group members cleared, please add again",
     "maxMembers": "At most {max} members per group",
     "maxMembersPartial": "At most {max} members per group; only {count} added this time",
@@ -103,15 +95,13 @@
     "createTitle": "New Allocation Group",
     "editTitle": "Edit Allocation Group",
     "sectionBasic": "Ownership & Name",
-    "sectionBasicHint": "Groups belong to a channel merchant; multiple groups are allowed with at most one default",
+    "sectionBasicHint": "Groups belong to a channel merchant; multiple groups are allowed",
     "channelMch": "Channel Merchant",
     "channelMchPlaceholder": "Select a channel merchant",
     "channelMchHint": "Only products supporting allocation can create groups",
     "channelMchLocked": "Ownership cannot be changed after creation",
     "name": "Group Name",
     "namePlaceholder": "Enter the group name",
-    "defaultGroup": "Set as Default",
-    "defaultGroupHint": "Setting default replaces the channel merchant's current default",
     "belongMch": "Merchant: {mchNo}",
     "belongMchEmpty": "Filled automatically after selecting a channel merchant",
     "sectionMembers": "Group Members",

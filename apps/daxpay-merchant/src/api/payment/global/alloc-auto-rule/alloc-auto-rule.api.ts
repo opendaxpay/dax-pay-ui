@@ -180,7 +180,6 @@ export const allocAutoConfigAdapter: AllocAutoConfigAdapter = {
       (res.records ?? [])
         .filter((item) => !!item.id)
         .map<AllocAutoGroupOption>((item) => ({
-          defaultGroup: item.defaultGroup,
           id: item.id ?? '',
           name: item.name || item.groupNo || item.id || '',
         })),

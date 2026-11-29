@@ -1,4 +1,11 @@
 {
+  "capability": {
+    "report": "報備",
+    "alloc": "分帳",
+    "multi": "多次",
+    "finish": "完結"
+  },
+  "isvOnlyReport": "該產品僅支援接收方報備，不能發起分帳；分帳組可預先配置",
   "query": {
     "merchant": "商戶",
     "channelMch": "通道商戶",
@@ -85,6 +92,7 @@
     "scan": "掃碼獲取"
   },
   "validate": {
+    "namePersonal": "請輸入接收方實名（發起分帳時強制）",
     "type": "請選擇收款方類型",
     "account": "請輸入收款方賬號",
     "nameMerchant": "商戶號類型必填商戶全稱",

@@ -1,4 +1,11 @@
 {
+  "capability": {
+    "report": "Pendaftaran",
+    "alloc": "Bagi hasil",
+    "multi": "Multi bagi hasil",
+    "finish": "Selesai"
+  },
+  "isvOnlyReport": "Produk ini hanya mendukung pendaftaran penerima dan tidak dapat memulai bagi hasil; grup bagi hasil dapat dikonfigurasi terlebih dahulu",
   "query": {
     "merchant": "Merchant",
     "channelMch": "Merchant Saluran",
@@ -85,6 +92,7 @@
     "scan": "Ambil via Pindai"
   },
   "validate": {
+    "namePersonal": "Masukkan nama asli penerima (wajib saat memulai bagi hasil)",
     "type": "Silakan pilih jenis penerima",
     "account": "Masukkan akun penerima",
     "nameMerchant": "Tipe ID Merchant wajib nama lengkap merchant",

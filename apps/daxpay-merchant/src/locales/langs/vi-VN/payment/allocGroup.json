@@ -1,9 +1,10 @@
 {
-  "title": "Quản lý nhóm chia tiền",
-  "empty": "Chưa có nhóm chia tiền",
+  "title": "Quản lý nhóm phân bổ",
+  "isvOnlyReport": "Có thể cấu hình trước nhóm chia tiền cho sản phẩm này, nhưng không thể khởi tạo chia tiền; hãy dùng sản phẩm kết nối trực tiếp để thực thi",
+  "empty": "Chưa có nhóm phân bổ",
   "contextScope": {
-    "alert": "Chỉ hiển thị nhóm chia tiền của {scope}; bộ lọc thủ công trên trang không thay đổi phạm vi đã khóa",
-    "showAll": "Xem tất cả nhóm chia tiền"
+    "alert": "Chỉ hiển thị nhóm phân bổ của {scope}; bộ lọc thủ công trên trang không thay đổi phạm vi đã khóa",
+    "showAll": "Xem tất cả nhóm phân bổ"
   },
   "query": {
     "merchant": "Merchant",
@@ -13,20 +14,19 @@
     "selectPlaceholder": "Vui lòng chọn"
   },
   "action": {
+    "maintain": "Quản lý",
     "query": "Tìm kiếm",
     "reset": "Đặt lại",
-    "create": "Nhóm chia tiền mới",
+    "create": "Nhóm phân bổ mới",
     "edit": "Sửa",
     "memberConfig": "Cấu hình thành viên",
     "memberView": "Xem thành viên",
     "more": "Thêm",
-    "setDefault": "Đặt làm mặc định",
-    "clearDefault": "Bỏ mặc định",
     "delete": "Xóa",
     "cancel": "Hủy",
     "close": "Đóng",
     "save": "Lưu",
-    "createSubmit": "Tạo nhóm chia tiền",
+    "createSubmit": "Tạo nhóm phân bổ",
     "saveMembers": "Lưu thành viên",
     "addReceiver": "Thêm người nhận",
     "add": "Thêm",
@@ -37,7 +37,6 @@
     "name": "Tên nhóm",
     "mchNo": "Merchant",
     "channelMchNo": "Merchant kênh",
-    "defaultGroup": "Mặc định",
     "memberCount": "Thành viên",
     "totalRatio": "Tổng tỷ lệ",
     "updateTime": "Cập nhật lúc",
@@ -49,7 +48,6 @@
     "ratio": "Tỷ lệ"
   },
   "tag": {
-    "defaultGroup": "Mặc định",
     "reported": "Đã đăng ký"
   },
   "bindStatus": {
@@ -65,23 +63,17 @@
     "LOGIN_NAME": "Tài khoản đăng nhập Alipay"
   },
   "confirm": {
-    "setDefaultTitle": "Đặt làm nhóm mặc định",
-    "setDefaultContent": "Nhóm mặc định \"{name}\" sẽ được dùng khi chia tiền tự động không chỉ định nhóm. Tiếp tục?",
-    "clearDefaultTitle": "Bỏ nhóm mặc định",
-    "clearDefaultContent": "Sau khi bỏ, chia tiền tự động sẽ không dùng \"{name}\" nữa. Tiếp tục?",
-    "deleteTitle": "Xóa nhóm chia tiền",
-    "deleteContent": "Xóa nhóm chia tiền \"{name}\"? Cấu hình thành viên cũng sẽ bị xóa.",
+    "deleteTitle": "Xóa nhóm phân bổ",
+    "deleteContent": "Xóa nhóm phân bổ \"{name}\"? Cấu hình thành viên cũng sẽ bị xóa.",
     "membersSaveTitle": "Lưu thành viên nhóm",
     "membersSaveContent": "Cấu hình thành viên hiện tại sẽ ghi đè toàn bộ thành viên cũ của nhóm này (tổng {count} người). Tiếp tục?"
   },
   "message": {
-    "setDefaultSuccess": "Đã đặt nhóm mặc định",
-    "clearDefaultSuccess": "Đã bỏ nhóm mặc định",
-    "deleteSuccess": "Đã xóa nhóm chia tiền",
-    "createSuccess": "Đã tạo nhóm chia tiền",
-    "saveSuccess": "Đã lưu nhóm chia tiền",
+    "maintainUnavailable": "Không xác định được sản phẩm thanh toán. Vui lòng quản lý nhóm này từ bàn làm việc của merchant kênh.",
+    "deleteSuccess": "Đã xóa nhóm phân bổ",
+    "createSuccess": "Đã tạo nhóm phân bổ",
+    "saveSuccess": "Đã lưu nhóm phân bổ",
     "membersSaveSuccess": "Đã lưu thành viên nhóm",
-    "defaultCannotDelete": "Không thể xóa nhóm chia tiền mặc định; hãy bỏ mặc định trước",
     "channelChanged": "Đã đổi merchant kênh; thành viên nhóm đã được xóa, vui lòng thêm lại",
     "maxMembers": "Tối đa {max} thành viên mỗi nhóm",
     "maxMembersPartial": "Tối đa {max} thành viên mỗi nhóm; lần này chỉ thêm {count}",
@@ -100,18 +92,16 @@
     "memberEmpty": "Giữ ít nhất một thành viên; xóa nhóm để làm trống"
   },
   "form": {
-    "createTitle": "Nhóm chia tiền mới",
-    "editTitle": "Sửa nhóm chia tiền",
+    "createTitle": "Nhóm phân bổ mới",
+    "editTitle": "Sửa nhóm phân bổ",
     "sectionBasic": "Quyền sở hữu & tên",
-    "sectionBasicHint": "Nhóm thuộc merchant kênh; có thể tạo nhiều nhóm với tối đa một nhóm mặc định",
+    "sectionBasicHint": "Nhóm thuộc merchant kênh; có thể tạo nhiều nhóm",
     "channelMch": "Merchant kênh",
     "channelMchPlaceholder": "Chọn merchant kênh",
-    "channelMchHint": "Chỉ sản phẩm hỗ trợ chia tiền mới tạo được nhóm",
+    "channelMchHint": "Chỉ sản phẩm hỗ trợ phân bổ mới tạo được nhóm",
     "channelMchLocked": "Quyền sở hữu không thể thay đổi sau khi tạo",
     "name": "Tên nhóm",
     "namePlaceholder": "Nhập tên nhóm",
-    "defaultGroup": "Đặt làm mặc định",
-    "defaultGroupHint": "Đặt mặc định sẽ thay thế nhóm mặc định hiện tại của merchant kênh",
     "belongMch": "Merchant: {mchNo}",
     "belongMchEmpty": "Tự động điền sau khi chọn merchant kênh",
     "sectionMembers": "Thành viên nhóm",
@@ -132,7 +122,7 @@
   },
   "picker": {
     "title": "Thêm người nhận",
-    "hint": "Chỉ hiển thị người nhận đã đăng ký (đã liên kết) của merchant kênh này; hãy đăng ký người nhận chưa liên kết tại \"Người nhận chia tiền\" trước.",
+    "hint": "Chỉ hiển thị người nhận đã đăng ký (đã liên kết) của merchant kênh này; hãy đăng ký người nhận chưa liên kết tại \"Người nhận phân bổ\" trước.",
     "searchPlaceholder": "Tìm tên / tài khoản",
     "empty": "Không có người nhận để thêm",
     "emptyUnavailable": "Không lấy được sản phẩm thanh toán; người nhận tạm không khả dụng",
@@ -141,7 +131,7 @@
   "members": {
     "configTitle": "Cấu hình thành viên",
     "viewTitle": "Xem thành viên",
-    "readonlyHint": "Thành viên và tỷ lệ của nhóm này chỉ để xem; vui lòng quản lý cài đặt chia tiền ở phía merchant",
+    "readonlyHint": "Thành viên và tỷ lệ của nhóm này chỉ để xem; vui lòng quản lý cài đặt phân bổ ở phía merchant",
     "editableHint": "Thành viên chia sẻ tiền chia của đơn hàng theo tỷ lệ; phần dư thuộc merchant; tổng tỷ lệ không được vượt quá 100%",
     "addSection": "Thêm người nhận",
     "receiver": "Người nhận",
@@ -155,14 +145,14 @@
   },
   "select": {
     "groupPlaceholder": "Tìm theo tên / số nhóm",
-    "groupNotFound": "Không tìm thấy nhóm chia tiền phù hợp",
+    "groupNotFound": "Không tìm thấy nhóm phân bổ phù hợp",
     "groupLoading": "Đang tải…",
-    "groupNoPermission": "Không có quyền xem nhóm chia tiền",
+    "groupNoPermission": "Không có quyền xem nhóm phân bổ",
     "groupLoadFailed": "Tải thất bại, vui lòng thử lại sau",
     "receiverPlaceholder": "Tìm người nhận đã đăng ký theo tên / tài khoản",
     "receiverNotFound": "Không tìm thấy người nhận phù hợp",
     "receiverLoading": "Đang tải…",
-    "receiverNoPermission": "Không có quyền xem người nhận chia tiền",
+    "receiverNoPermission": "Không có quyền xem người nhận phân bổ",
     "receiverLoadFailed": "Tải thất bại, vui lòng thử lại sau"
   }
 }

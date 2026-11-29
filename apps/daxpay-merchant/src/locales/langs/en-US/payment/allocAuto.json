@@ -14,7 +14,6 @@
   "delayValue": "{minutes} min",
   "groupPlaceholder": "Please select an allocation group",
   "groupEmpty": "No allocation groups under this channel merchant",
-  "groupDefaultOption": "{name} (Default)",
   "field": {
     "app": "Payment App"
   },
