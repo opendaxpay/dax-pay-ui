@@ -139,6 +139,8 @@
       .then(({ data }) => {
         productList.value = data?.records || [];
         loading.value = false;
+        // 产品配置页新增入口: 预选中路由携带的产品
+        applyQueryProduct();
       })
       .catch(() => {
         loading.value = false;
@@ -150,6 +152,22 @@
    */
   function handleSelectProduct(item: PayProductResult) {
     selectedProduct.value = item;
+  }
+
+  /**
+   * 路由携带的产品编码预选中
+   * 来源: 产品配置页「新增通道商户」入口(?product=xxx), 同时对齐服务商/直连筛选避免"看不见但已选中"
+   */
+  function applyQueryProduct() {
+    const queryProduct = route.query.product ? String(route.query.product) : '';
+    if (!queryProduct || selectedProduct.value) {
+      return;
+    }
+    const matched = productList.value.find((item) => item.code === queryProduct);
+    if (matched) {
+      selectedProduct.value = matched;
+      modeFilter.value = matched.isv === true ? 'isv' : 'direct';
+    }
   }
 
   /**

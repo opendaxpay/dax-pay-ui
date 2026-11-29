@@ -44,7 +44,10 @@ export interface PayProductCapabilityItem {
 export interface PayProductResult extends BaseEntity {
   code?: string;
   name?: string;
+  /** 是否启用 */
   enabled?: boolean;
+  /** 是否已对接上线(true=通道已实连; false=规划中, 前端不提供配置入口) */
+  online?: boolean;
   channel?: string;
   channelName?: string;
   description?: string;

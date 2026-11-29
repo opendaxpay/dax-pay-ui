@@ -19,6 +19,7 @@ export const PermCodes = {
     Menu: {
       VIEW: 'iam:menu:view',
       MANAGE: 'iam:menu:manage',
+    },
     Role: {
       VIEW: 'iam:role:view',
       MANAGE: 'iam:role:manage',
@@ -102,7 +103,6 @@ export const PermCodes = {
     WxDomainVerify: {
       VIEW: 'merchant:wx-verify:view',
       MANAGE: 'merchant:wx-verify:manage',
-    },
     },
   },
 
@@ -306,7 +306,7 @@ export const PermCodes = {
       MANAGE: 'system:notify:notice:manage',
       PUBLISH: 'system:notify:notice:publish',
     },
-    /** 已发消息: 运营手工定向发送的站内消息台账 menuCode=system:notify:message */
+    /** 用户通知: 运营手工定向发送的站内消息台账 menuCode=system:notify:message */
     NotifyMessage: {
       VIEW: 'system:notify:message:view',
       MANAGE: 'system:notify:message:manage',

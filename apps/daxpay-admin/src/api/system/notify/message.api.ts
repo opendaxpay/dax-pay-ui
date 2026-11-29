@@ -13,7 +13,7 @@ export const NotifyMessageApi = {
     return defHttp.post({ url: '/notify/message/send', data });
   },
   /**
-   * 已发消息分页查询(按发送批次聚合)
+   * 用户通知分页查询(按发送批次聚合)
    */
   page(params: NotifyMessageQuery): Promise<Result<PageResult<NotifyMessageRecord>>> {
     return defHttp.get({ url: '/notify/message/page', params });
@@ -53,7 +53,7 @@ export interface NotifyMessageSendParam {
 }
 
 /**
- * 已发消息查询参数
+ * 用户通知查询参数
  */
 export interface NotifyMessageQuery {
   /** 发送人用户ID(可选, 为空查看全部发送人) */
@@ -71,7 +71,7 @@ export interface NotifyMessageQuery {
 }
 
 /**
- * 已发消息台账行(按发送批次聚合)
+ * 用户通知台账行(按发送批次聚合)
  */
 export interface NotifyMessageRecord extends BaseEntity {
   /** 批次号(一次发送共享) */

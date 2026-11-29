@@ -275,7 +275,7 @@
           </div>
         </div>
 
-        <!-- 底部分栏: 规划中=灰字占位不可点; 其余进入详情配置, 无配置组件的产品由详情页空状态提示 -->
+        <!-- 底部分栏: 规划中=灰字占位不可点; 其余进入产品工作台(专属工作台或通用落地页) -->
         <div class="flex border-t border-border h-10 bg-muted/50">
           <div v-if="isComing(row)" class="flex-1 flex items-center justify-center">
             <span class="text-[10px] font-bold text-muted-foreground/70 uppercase">

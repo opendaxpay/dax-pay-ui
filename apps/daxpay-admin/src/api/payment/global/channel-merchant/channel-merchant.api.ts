@@ -116,6 +116,8 @@ export interface ChannelMerchantQueryParam {
   channelMchNo?: string;
   /** 通道商户名称 */
   channelMerchantName?: string;
+  /** 所属支付产品(按产品筛选) */
+  product?: string;
   /** 是否沙箱环境 */
   sandbox?: boolean;
 }

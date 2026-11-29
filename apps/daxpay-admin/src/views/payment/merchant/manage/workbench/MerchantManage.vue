@@ -57,6 +57,7 @@
     if (baseCounts.value.publicKeyConfigured === false) {
       // 商户公钥
       missing.push($t('payment.merchant.credential.credential.publicKey'));
+    }
     if (baseCounts.value.secretKeyConfigured === false) {
       // 通信密钥
       missing.push($t('payment.merchant.credential.credential.secretKey'));
@@ -177,7 +178,6 @@
         countUnit: $t('payment.merchant.workbench.workbench.unitPiece'),
       },
     ];
-    }
     groups.push({
       group: $t('payment.merchant.workbench.workbench.groupPayment'),
       color: 'green',
