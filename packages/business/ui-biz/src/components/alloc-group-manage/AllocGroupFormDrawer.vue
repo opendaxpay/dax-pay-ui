@@ -27,6 +27,8 @@
     defineProps<{
       /** 分账组接口适配器(各端注入) */
       adapter: AllocGroupApiAdapter;
+      /** 通道商户锁定(通道商户工作台上下文作用域进入): 新建时归属不可改 */
+      channelMchLocked?: boolean;
       /**
        * 固定支付产品范围(通道子页注入)
        *
@@ -34,7 +36,7 @@
        */
       fixedProducts?: string[];
     }>(),
-    { fixedProducts: () => [] },
+    { channelMchLocked: false, fixedProducts: () => [] },
   );
 
   const emit = defineEmits<{
@@ -83,9 +85,8 @@
 
   const form = ref<{
     channelMchNo?: string;
-    defaultGroup: boolean;
     name: string;
-  }>({ name: '', defaultGroup: false });
+  }>({ name: '' });
 
   /** 新建时预填的归属商户号(通道商户候选未命中时的接收方接口兜底) */
   const prefillMchNo = ref<string>();
@@ -291,7 +292,7 @@
     editingRow.value = undefined;
     editingProduct.value = undefined;
     prefillMchNo.value = prefill?.mchNo;
-    form.value = { channelMchNo: prefill?.channelMchNo, defaultGroup: false, name: '' };
+    form.value = { channelMchNo: prefill?.channelMchNo, name: '' };
     resetMembers();
     pendingSection.value = 'basic';
     visible.value = true;
@@ -309,7 +310,6 @@
     prefillMchNo.value = undefined;
     form.value = {
       channelMchNo: row.channelMchNo,
-      defaultGroup: !!row.defaultGroup,
       name: row.name || '',
     };
     resetMembers();
@@ -568,7 +568,6 @@
     props.adapter
       .createWithMembers({
         channelMchNo: form.value.channelMchNo,
-        defaultGroup: form.value.defaultGroup,
         members,
         name,
       })
@@ -621,7 +620,7 @@
               <template v-else>
                 <ChannelMerchantSelect
                   :value="form.channelMchNo"
-                  :disabled="channelLoading"
+                  :disabled="channelLoading || channelMchLocked"
                   :options="channelOptions"
                   :placeholder="$t('payment.allocGroup.form.channelMchPlaceholder')"
                   @change="handleChannelChange"
@@ -642,15 +641,6 @@
                 allow-clear
                 :placeholder="$t('payment.allocGroup.form.namePlaceholder')"
               />
-            </div>
-            <div v-if="!isEdit">
-              <div class="mb-1 text-xs text-muted-foreground">
-                {{ $t('payment.allocGroup.form.defaultGroup') }}
-              </div>
-              <a-switch v-model:checked="form.defaultGroup" />
-              <div class="mt-1 text-xs text-muted-foreground">
-                {{ $t('payment.allocGroup.form.defaultGroupHint') }}
-              </div>
             </div>
           </div>
           <div class="mt-3 rounded-md bg-muted px-3 py-2 text-xs leading-5 text-muted-foreground">

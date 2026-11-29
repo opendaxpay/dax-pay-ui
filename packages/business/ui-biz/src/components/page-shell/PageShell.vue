@@ -140,7 +140,10 @@
     gap: 16px;
     align-items: flex-start;
     justify-content: space-between;
-    padding: 20px 28px 16px;
+
+    /* 上下 12px: 标题行(返回按钮 32px) + 24px = 56px, 与卡片页 a-card 标题栏(56px)等高,
+       避免工作台子页的页头比应用配置/列表页高出一截 */
+    padding: 12px 28px;
     border-bottom: 1px solid hsl(var(--border));
   }
 

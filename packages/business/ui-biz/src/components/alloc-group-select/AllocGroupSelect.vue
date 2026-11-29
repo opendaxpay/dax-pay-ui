@@ -237,7 +237,6 @@
     }
     return {
       name: optionName(item),
-      tag: item.defaultGroup ? $t('payment.allocGroup.tag.defaultGroup') : undefined,
       no: item.groupNo,
     };
   }
@@ -260,12 +259,11 @@
     @dropdown-visible-change="handleOpenChange"
     @search="handleSearch"
   >
-    <!-- 下拉项: 分账组名称 + 默认组标记 + 组号 -->
+    <!-- 下拉项: 分账组名称 + 组号 -->
     <template #optionRender="{ option }">
       <EntityOption
         v-if="optionView(option)"
         :name="optionView(option)!.name"
-        :tag="optionView(option)!.tag"
         :no="optionView(option)!.no"
       />
       <div v-else class="alloc-group-option--plain">{{ option.label }}</div>
@@ -274,7 +272,6 @@
       <EntityOption
         v-if="selected"
         :name="optionName(selected)"
-        :tag="selected.defaultGroup ? $t('payment.allocGroup.tag.defaultGroup') : undefined"
         :no="selected.groupNo"
         inline
       />

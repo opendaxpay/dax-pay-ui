@@ -46,8 +46,6 @@ export interface AllocAutoChannelOption {
 
 /** 分账组候选(按通道商户懒加载) */
 export interface AllocAutoGroupOption {
-  /** 是否默认组(自动分账未指定分账组时使用) */
-  defaultGroup?: boolean;
   /** 主键 */
   id: string;
   /** 分账组名称 */

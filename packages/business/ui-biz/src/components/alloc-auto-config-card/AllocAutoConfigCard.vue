@@ -82,7 +82,7 @@
   // 分账组候选按通道商户懒加载(只读态不需要)
   const groupOptionsMap = ref<Record<string, AllocAutoGroupOption[]>>({});
   const groupLoadingMap = ref<Record<string, boolean>>({});
-  // 加载中请求复用(同通道商户并发触发时等待同一请求, 避免重复调用与首次添加取不到默认组)
+  // 加载中请求复用(同通道商户并发触发时等待同一请求, 避免重复调用与首次添加取不到分账组候选)
   const groupRequests = new Map<string, Promise<AllocAutoGroupOption[]>>();
 
   // 执行记录抽屉(固定 应用 + 通道商户, 抽屉内按状态/交易号收窄)
@@ -307,18 +307,13 @@
   }
 
   /**
-   * 分账组下拉选项(默认组置顶并标注; 已选组不在候选中时补回显项)
+   * 分账组下拉选项(已选组不在候选中时补回显项)
    */
   function groupOptionsOf(row: AllocAutoEditRow) {
-    const list = [...(groupOptionsMap.value[row.channelMchNo] ?? [])].toSorted(
-      (a, b) => Number(!!b.defaultGroup) - Number(!!a.defaultGroup),
-    );
-    const options = list
+    const options = (groupOptionsMap.value[row.channelMchNo] ?? [])
       .filter((item) => !!item.id)
       .map((item) => ({
-        label: item.defaultGroup
-          ? $t('payment.allocAuto.groupDefaultOption', { name: item.name })
-          : item.name,
+        label: item.name,
         value: item.id,
       }));
     if (row.groupId && !options.some((option) => option.value === row.groupId)) {
@@ -374,7 +369,7 @@
   }
 
   /**
-   * 追加通道商户行(默认启用 + 延迟 30 分钟; 有默认组则自动选中, 否则留空由保存前必填校验)
+   * 追加通道商户行(默认启用 + 延迟 30 分钟; 只有唯一分账组时自动选中, 多个时留空由保存前必填校验兜底)
    */
   async function handleAddChannel(value?: string) {
     if (!value || usedChannelMchNos.value.has(value)) {
@@ -394,13 +389,14 @@
       product: option.product,
     });
     addingChannelMchNo.value = undefined;
-    // 等分组候选就绪后再按默认组回填, 首次添加也能自动选中
+    // 等分组候选就绪后再回填: 只有唯一分账组时自动选中, 多个时留空由用户选择
     const options = await ensureGroupOptions(value);
-    const defaultGroup = options.find((item) => item.defaultGroup && item.id);
+    const candidates = options.filter((item) => !!item.id);
+    const onlyGroup = candidates.length === 1 ? candidates[0] : undefined;
     const row = rows.value.find((item) => item.channelMchNo === value);
-    if (row && defaultGroup?.id) {
-      row.groupId = defaultGroup.id;
-      row.groupName = defaultGroup.name;
+    if (row && onlyGroup?.id) {
+      row.groupId = onlyGroup.id;
+      row.groupName = onlyGroup.name;
     }
     commit();
   }

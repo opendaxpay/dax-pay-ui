@@ -13,6 +13,19 @@ export interface AllocChannelMchOption extends ChannelMchOption {
   mchNo?: string;
 }
 
+/**
+ * 通道上下文(通道商户工作台子页传入, 公共页不传)
+ *
+ * 仅用于页头身份标识与服务商能力提示; 分账组本身是通道无关模型,
+ * 组归属仍以 channelMchNo 为准。
+ */
+export interface AllocGroupChannelContext {
+  /** 该产品是否支持发起分账(服务商产品只可预配置组, 为 false) */
+  allocSupported: boolean;
+  /** 通道编码(wechat/alipay/douyin/mock), 用于页头配色与图标字 */
+  channel: string;
+}
+
 /** 分账组查询参数 */
 export interface AllocGroupQueryParam {
   /** 通道商户号 */
@@ -29,8 +42,6 @@ export interface AllocGroupQueryParam {
 
 /** 分账组结果(列表行) */
 export interface AllocGroupResult extends MchEntity {
-  /** 是否默认组(自动分账未指定分账组时使用) */
-  defaultGroup?: boolean;
   /** 分账组号 */
   groupNo?: string;
   /** 成员数 */
@@ -73,8 +84,6 @@ export interface AllocGroupDetailResult extends AllocGroupResult {
 export interface AllocGroupCreateParam {
   /** 通道商户号(归属, 创建后不可改) */
   channelMchNo: string;
-  /** 是否设为默认组 */
-  defaultGroup?: boolean;
   /** 组名称 */
   name: string;
 }
@@ -99,8 +108,6 @@ export interface AllocGroupMemberItemParam {
 export interface AllocGroupCreateWithMembersParam {
   /** 通道商户号(归属, 创建后不可改) */
   channelMchNo: string;
-  /** 是否设为默认组 */
-  defaultGroup?: boolean;
   /** 组成员(可空, 空数组等价建空组) */
   members?: AllocGroupMemberItemParam[];
   /** 组名称 */
@@ -148,8 +155,6 @@ export interface AllocGroupMemberUpdateParam {
  * 各方法返回已解包的业务数据(不是 axios 响应体), 便于组件内直接消费。
  */
 export interface AllocGroupApiAdapter {
-  /** 取消默认组 */
-  clearDefault: (id: string) => Promise<void>;
   /** 新建分账组 */
   create: (data: AllocGroupCreateParam) => Promise<void>;
   /** 新建分账组并同时配置成员(成员可空, 建组与成员同一事务) */
@@ -176,8 +181,6 @@ export interface AllocGroupApiAdapter {
   page: (params: AllocGroupQueryParam) => Promise<PageResult<AllocGroupResult>>;
   /** 删除分账组 */
   remove: (id: string) => Promise<void>;
-  /** 设为默认组 */
-  setDefault: (id: string) => Promise<void>;
   /** 修改组名称 */
   update: (data: AllocGroupUpdateParam) => Promise<void>;
 }

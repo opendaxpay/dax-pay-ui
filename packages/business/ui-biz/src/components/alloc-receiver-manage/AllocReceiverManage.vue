@@ -3,6 +3,7 @@
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
   import type {
+    AllocChannelContext,
     AllocReceiverApiAdapter,
     AllocReceiverAppOption,
     AllocReceiverBindParam,
@@ -14,6 +15,7 @@
   } from './types';
 
   import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from 'vue';
+  import { useRoute, useRouter } from 'vue-router';
 
   import { IconifyIcon } from '@vben/icons';
   import { $t } from '@vben/locales';
@@ -28,6 +30,7 @@
   import { ChannelMerchantSelect } from '../channel';
   import { ContextScopeAlert } from '../context-scope-alert';
   import { MerchantSelect } from '../merchant-select';
+  import { PageTitleBar } from '../page-title-bar';
   import { QrCode } from '../qrcode';
 
   defineOptions({ name: 'AllocReceiverManage' });
@@ -44,6 +47,19 @@
     defineProps<{
       /** 接收方接口适配器(各端注入) */
       adapter: AllocReceiverApiAdapter;
+      /**
+       * 无历史时的返回兜底路径(通道子页壳页传入通道商户列表路由)
+       *
+       * 有历史时直接回来源页(工作台/列表); 直接打开子页 URL 无历史时跳到该列表页。
+       */
+      backPath?: string;
+      /**
+       * 通道上下文(通道商户工作台子页传入; 公共页不传)
+       *
+       * 传入后页头展示通道身份与能力标签, 并隐藏已锁定的商户/通道商户筛选;
+       * 产品仍按 fixedProduct(s) 或选中通道商户反解, 不在此重复。
+       */
+      channelContext?: AllocChannelContext;
       /** 固定通道商户(通道子页可直接锁死; 未传时由 URL 上下文带入锁定) */
       fixedChannelMchNo?: string;
       /** 固定支付产品(通道子页注入; 等价固定产品范围的单项写法) */
@@ -63,6 +79,8 @@
       showMerchant?: boolean;
     }>(),
     {
+      backPath: undefined,
+      channelContext: undefined,
       fixedChannelMchNo: '',
       fixedProduct: '',
       fixedProducts: () => [],
@@ -109,6 +127,8 @@
   } as const;
 
   const { confirm, message } = useMessage();
+  const route = useRoute();
+  const router = useRouter();
 
   // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
   const actionColumnWidth = useActionColumnWidth(props.readonly ? 110 : 220);
@@ -226,6 +246,51 @@
 
   /** 当前产品的接收方配置(未匹配时为 undefined, 列表/新增按不可用处理) */
   const config = computed(() => (product.value ? props.adapter.productConfig[product.value] : undefined));
+
+  /** 是否通道商户工作台子页(页头返回与筛选收敛只在子页生效, 公共页保持原样) */
+  const channelScoped = computed(() => !!props.channelContext);
+
+  /** 通道子页标题(菜单 i18n_key 在路由 meta.title, 渲染层二次翻译; 已是文案时直接使用) */
+  const channelPageTitle = computed(() => {
+    const title = route.meta?.title;
+    if (typeof title !== 'string' || !title) {
+      return '';
+    }
+    return title.includes('.') ? $t(title) : title;
+  });
+
+  /** 通道商户展示名(候选未加载到时回退通道商户号) */
+  const channelMchName = computed(() => {
+    const option = channelMchOptions.value.find(
+      (item) => item.channelMchNo === lockedChannelMchNo.value,
+    );
+    return option?.channelMerchantName || lockedChannelMchNo.value;
+  });
+
+  /**
+   * 返回上级页
+   *
+   * 来源可能是通道商户工作台, 也可能是分账接收方列表; 有历史时回来源页(工作台路由要求通道商户主键 id,
+   * 子页 URL 不带 id, 直接拼工作台路由会报「缺少通道商户编号」); 无历史(直接打开子页)时回通道商户列表兜底。
+   */
+  function handleBack() {
+    if (!props.backPath) {
+      return;
+    }
+    if (window.history.length > 1) {
+      router.back();
+      return;
+    }
+    const query: Record<string, string> = {};
+    if (lockedMchNo.value) {
+      query.mchNo = lockedMchNo.value;
+    }
+    router.push({ path: props.backPath, query });
+  }
+
+  /** 已锁定的筛选器隐藏(通道子页从工作台带参进入时); 无锁定值时保留筛选器供手工选择 */
+  const hideMerchantFilter = computed(() => channelScoped.value && !!lockedMchNo.value);
+  const hideChannelMchFilter = computed(() => channelScoped.value && !!lockedChannelMchNo.value);
 
   /** 生效的商户号: 上下文锁定 > 页内商户筛选 > 通道商户归属(运营端创建/扫码需要) */
   const effectiveMchNo = computed(() => {
@@ -352,15 +417,19 @@
   /** 新增表单校验规则(应用字段按 appMode 显隐, 隐藏项不注册不参与校验) */
   const createRules = computed(() => {
     const mode = config.value?.appMode;
+    // 商户号类型必填商户全称; 个人 openid 在分账发起时强制姓名, 仅在可发起分账的产品上提前要求,
+    // 避免生成“绑定成功但无法分账”的档案(服务商产品只报备, 不强制)
+    const receiverNameRules = isMerchantType.value
+      ? [{ required: true, whitespace: true, message: $t('payment.allocReceiver.validate.nameMerchant') }]
+      : isOpenidType.value && config.value?.allocSupported
+        ? [{ required: true, whitespace: true, message: $t('payment.allocReceiver.validate.namePersonal') }]
+        : [];
     return {
       receiverType: requiredRule($t('payment.allocReceiver.validate.type')),
       receiverAccount: [
         { required: true, whitespace: true, message: $t('payment.allocReceiver.validate.account') },
       ],
-      // 商户号类型必填商户全称(通道添加接收方要求, 与表单项 extra 提示一致)
-      receiverName: isMerchantType.value
-        ? [{ required: true, whitespace: true, message: $t('payment.allocReceiver.validate.nameMerchant') }]
-        : [],
+      receiverName: receiverNameRules,
       relationType: config.value?.hasRelation ? requiredRule($t('payment.allocReceiver.validate.relation')) : [],
       customRelation:
         formData.relationType === 'custom'
@@ -1112,7 +1181,8 @@
 
 <template>
   <div class="list-page-compact">
-    <div v-if="active" class="mb-4">
+    <!-- 公共页: 上下文提示条保持原有形态 -->
+    <div v-if="active && !channelScoped" class="mb-4">
       <ContextScopeAlert
         :action-text="$t('payment.allocReceiver.contextScope.showAll')"
         @show-all="scope.exitScope()"
@@ -1121,9 +1191,10 @@
       </ContextScopeAlert>
     </div>
 
-    <a-card>
+    <!-- 公共页查询卡(子页只有类型/状态/关键字, 并入表格卡顶部, 不再单独占一张空卡) -->
+    <a-card v-if="!channelScoped">
       <a-form layout="inline" class="!mb-0">
-        <a-form-item v-if="showMerchant" :label="$t('payment.allocReceiver.query.merchant')">
+        <a-form-item v-if="showMerchant && !hideMerchantFilter" :label="$t('payment.allocReceiver.query.merchant')">
           <MerchantSelect
             v-model="queryForm.mchNo"
             :disabled="!!lockedMchNo"
@@ -1132,7 +1203,7 @@
             style="width: 220px"
           />
         </a-form-item>
-        <a-form-item :label="$t('payment.allocReceiver.query.channelMch')">
+        <a-form-item v-if="!hideChannelMchFilter" :label="$t('payment.allocReceiver.query.channelMch')">
           <ChannelMerchantSelect
             v-model:value="queryForm.channelMchNo"
             :disabled="!!lockedChannelMchNo || channelMchLoading"
@@ -1180,8 +1251,51 @@
       </a-form>
     </a-card>
 
-    <div class="mt-4">
+    <div :class="channelScoped ? '' : 'mt-4'">
       <a-card>
+        <!-- 工作台子页页头: 与内容同卡(对齐通道路由等子页), 通道商户名按统一形态灰色括号展示 -->
+        <template v-if="channelScoped" #title>
+          <PageTitleBar back :title="channelPageTitle" :name="channelMchName" @back="handleBack" />
+        </template>
+        <!-- 子页查询行: 上下文已锁定, 只剩类型/状态/关键字 -->
+        <a-form v-if="channelScoped" layout="inline" class="!mb-3">
+          <a-form-item :label="$t('payment.allocReceiver.query.receiverType')">
+            <a-select
+              v-model:value="queryForm.receiverType"
+              allow-clear
+              :disabled="!config"
+              :options="receiverTypeQueryOptions"
+              :placeholder="$t('payment.allocReceiver.query.typePlaceholder')"
+              style="width: 180px"
+            />
+          </a-form-item>
+          <a-form-item :label="$t('payment.allocReceiver.query.status')">
+            <a-select
+              v-model:value="queryForm.status"
+              allow-clear
+              :options="statusOptions"
+              :placeholder="$t('payment.allocReceiver.query.statusPlaceholder')"
+              style="width: 160px"
+            />
+          </a-form-item>
+          <a-form-item :label="$t('payment.allocReceiver.query.keyword')">
+            <a-input
+              v-model:value="queryForm.keyword"
+              allow-clear
+              :placeholder="$t('payment.allocReceiver.query.keywordPlaceholder')"
+              style="width: 220px"
+              @press-enter="handleQuery"
+            />
+          </a-form-item>
+          <a-form-item>
+            <a-space>
+              <a-button type="primary" @click="handleQuery">
+                {{ $t('payment.allocReceiver.action.query') }}
+              </a-button>
+              <a-button @click="resetQuery">{{ $t('payment.allocReceiver.action.reset') }}</a-button>
+            </a-space>
+          </a-form-item>
+        </a-form>
         <vxe-toolbar ref="xToolbar" custom refresh :refresh-options="{ queryMethod: loadRecords }">
           <template #buttons>
             <a-button v-if="!readonly" type="primary" :disabled="!config" @click="openCreate">
@@ -1226,7 +1340,8 @@
               </a-tooltip>
             </template>
           </vxe-column>
-          <vxe-column v-if="showMerchant" field="mchNo" :title="$t('payment.allocReceiver.column.mchNo')" :min-width="150" show-overflow>
+          <!-- 所属商户在子页里由上下文固定, 不再占列; 公共页照常展示 -->
+          <vxe-column v-if="showMerchant && !channelScoped" field="mchNo" :title="$t('payment.allocReceiver.column.mchNo')" :min-width="150" show-overflow>
             <template #default="{ row }">{{ row.mchNo || '-' }}</template>
           </vxe-column>
           <vxe-column
@@ -1366,7 +1481,13 @@
           </a-input>
         </a-form-item>
         <a-form-item
-          :extra="isMerchantType ? $t('payment.allocReceiver.form.nameMerchantTip') : undefined"
+          :extra="
+            isMerchantType
+              ? $t('payment.allocReceiver.form.nameMerchantTip')
+              : isOpenidType && config?.allocSupported
+                ? $t('payment.allocReceiver.validate.namePersonal')
+                : undefined
+          "
           :label="$t('payment.allocReceiver.form.receiverName')"
           name="receiverName"
         >

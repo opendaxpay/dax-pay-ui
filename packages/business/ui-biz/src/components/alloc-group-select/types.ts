@@ -1,7 +1,5 @@
 /** 分账组下拉选项(后端 options 端点裁剪) */
 export interface AllocGroupOptionItem {
-  /** 是否默认组 */
-  defaultGroup?: boolean;
   /** 分账组号 */
   groupNo?: string;
   /** 主键 */

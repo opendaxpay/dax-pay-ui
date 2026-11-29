@@ -1,12 +1,16 @@
 <script lang="ts" setup>
-  import type { MenuProps } from 'antdv-next';
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
-  import type { AllocChannelMchOption, AllocGroupApiAdapter, AllocGroupResult } from './types';
+  import type {
+    AllocChannelMchOption,
+    AllocGroupApiAdapter,
+    AllocGroupChannelContext,
+    AllocGroupResult,
+  } from './types';
 
   import { computed, onMounted, ref, watch } from 'vue';
+  import { useRoute, useRouter } from 'vue-router';
 
-  import { IconifyIcon } from '@vben/icons';
   import { $t } from '@vben/locales';
 
   import { productI18nMap } from '../../enums/payment/productEnum';
@@ -18,6 +22,7 @@
   import { ContextScopeAlert } from '../context-scope-alert';
   import { MerchantSelect } from '../merchant-select';
   import { NameNoCell } from '../name-no-cell';
+  import { PageTitleBar } from '../page-title-bar';
   import AllocGroupFormDrawer from './AllocGroupFormDrawer.vue';
   import AllocGroupMemberDrawer from './AllocGroupMemberDrawer.vue';
 
@@ -26,8 +31,7 @@
   /**
    * 分账组管理(两端共用主体)
    *
-   * 分账组 = 一组「已报备接收方 + 分账比例」的集合, 发起分账时可按组提交组号, 由后端按比例拆分金额;
-   * 每个通道商户可设一个默认组(自动分账未指定分账组时使用)。
+   * 分账组 = 一组「已报备接收方 + 分账比例」的集合, 发起分账时可按组提交组号, 由后端按比例拆分金额。
    * 接口由各端适配器注入(运营端 /admin/alloc-group/*, 商户端 /mch/alloc-group/*);
    * 从通道商户工作台带 channelMchNo/mchNo 跳入时按上下文作用域锁定对应筛选(菜单直连保持全部可选)。
    */
@@ -36,13 +40,33 @@
       /** 分账组接口适配器(各端注入) */
       adapter: AllocGroupApiAdapter;
       /**
+       * 无历史时的返回兜底路径(通道子页壳页传入通道商户列表路由)
+       *
+       * 有历史时直接回来源页(工作台/索引列表); 直接打开子页 URL 无历史时跳到该列表页。
+       */
+      backPath?: string;
+      /**
+       * 通道上下文(通道商户工作台子页传入; 公共页不传)
+       *
+       * 传入后页头展示通道身份与服务商能力提示, 并隐藏已锁定的商户/通道商户筛选;
+       * 组归属仍以 channelMchNo 为准, 不在此重复。
+       */
+      channelContext?: AllocGroupChannelContext;
+      /**
        * 固定支付产品范围(通道子页注入)
        *
        * 单项时产品直接取该值, 不再依赖选中的通道商户反解; 多项(mock 的 mock_pay/mock_isv 共用子页)时
        * 仍按选中通道商户反解; 不传保持跨通道总览(共享页行为不变)。通道商户候选同步按此收窄。
        */
       fixedProducts?: string[];
-      /** 只读模式(运营端全局台账): 隐藏新建/编辑/删除/默认组/成员维护, 仅保留查询与成员查看 */
+      /**
+       * 只读索引模式(两端公共分账组页)
+       *
+       * 索引页只负责跨商户/跨通道查询与跳转, 不提供任何写入口;
+       * 操作列保留成员查看, 并增加“去维护”跳转到该组所属通道商户的工作台子页。
+       */
+      indexMode?: boolean;
+      /** 只读模式(运营端全局台账): 隐藏新建/编辑/删除/成员维护, 仅保留查询与成员查看 */
       readonly?: boolean;
       /** 本页路由 path(上下文作用域按页签门控) */
       routePath?: string | string[];
@@ -50,7 +74,10 @@
       showMerchant?: boolean;
     }>(),
     {
+      backPath: undefined,
+      channelContext: undefined,
       fixedProducts: () => [],
+      indexMode: false,
       readonly: false,
       routePath: undefined,
       showMerchant: false,
@@ -58,9 +85,19 @@
   );
 
   const { confirm, message } = useMessage();
+  const route = useRoute();
+  const router = useRouter();
 
   // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
-  const actionColumnWidth = useActionColumnWidth(props.readonly ? 110 : 200);
+  // 索引模式保留“成员查看 + 去维护”两个按钮, 需要比纯只读台账宽
+  let actionWidthBase = 200;
+  if (props.readonly) {
+    actionWidthBase = 110;
+  }
+  if (props.indexMode) {
+    actionWidthBase = 180;
+  }
+  const actionColumnWidth = useActionColumnWidth(actionWidthBase);
 
   const loading = ref(false);
   const xTable = ref<VxeTableInstance>();
@@ -121,6 +158,68 @@
 
   /** 固定单产品(通道子页只固定一个产品时直接决定产品, 多项时留空走通道商户反解) */
   const fixedProduct = computed(() => (props.fixedProducts.length === 1 ? (props.fixedProducts[0] ?? '') : ''));
+
+  /** 是否通道商户工作台子页(页头返回与筛选收敛只在子页生效, 公共页保持原样) */
+  const channelScoped = computed(() => !!props.channelContext);
+
+  /** 只读视图(只读台账或只读索引): 隐藏所有写入口, 成员抽屉只查看 */
+  const viewOnly = computed(() => props.readonly || props.indexMode);
+
+  /** 通道子页标题(菜单 i18n_key 在路由 meta.title, 渲染层二次翻译; 已是文案时直接使用) */
+  const channelPageTitle = computed(() => {
+    const title = route.meta?.title;
+    if (typeof title !== 'string' || !title) {
+      return '';
+    }
+    return title.includes('.') ? $t(title) : title;
+  });
+
+  /** 产品 → 通道商户工作台分账组子页(索引页“去维护”按产品反解通道与模式) */
+  const GROUP_MAINTENANCE_ROUTE: Record<string, string> = {
+    alipay: '/payment/channel/alipay/direct/alloc-group',
+    alipay_isv: '/payment/channel/alipay/isv/alloc-group',
+    douyin_pay: '/payment/channel/douyin/direct/alloc-group',
+    mock_isv: '/payment/channel/mock/direct/alloc-group',
+    mock_pay: '/payment/channel/mock/direct/alloc-group',
+    wechat_isv: '/payment/channel/wechat/isv/alloc-group',
+    wechat_pay: '/payment/channel/wechat/direct/alloc-group',
+  };
+
+  /** 页头生效的通道商户(锁定值优先, 未锁定时取页内筛选) */
+  const contextChannelMchNo = computed(
+    () => lockedChannelMchNo.value || String(queryForm.value.channelMchNo ?? ''),
+  );
+
+  /** 通道商户展示名(候选未加载到时回退通道商户号) */
+  const channelMchName = computed(() => {
+    const option = channelMchOptions.value.find((item) => item.channelMchNo === contextChannelMchNo.value);
+    return option?.channelMerchantName || contextChannelMchNo.value;
+  });
+
+  /**
+   * 返回上级页
+   *
+   * 来源可能是通道商户工作台, 也可能是分账组索引列表; 有历史时回来源页(工作台路由要求通道商户主键 id,
+   * 子页 URL 不带 id, 直接拼工作台路由会报「缺少通道商户编号」); 无历史(直接打开子页)时回通道商户列表兜底。
+   */
+  function handleBack() {
+    if (!props.backPath) {
+      return;
+    }
+    if (window.history.length > 1) {
+      router.back();
+      return;
+    }
+    const query: Record<string, string> = {};
+    if (lockedMchNo.value) {
+      query.mchNo = lockedMchNo.value;
+    }
+    router.push({ path: props.backPath, query });
+  }
+
+  /** 已锁定的筛选器隐藏(通道子页从工作台带参进入时); 无锁定值时保留筛选器供手工选择 */
+  const hideMerchantFilter = computed(() => channelScoped.value && !!lockedMchNo.value);
+  const hideChannelMchFilter = computed(() => channelScoped.value && !!lockedChannelMchNo.value);
 
   /** 通道商户候选是否落在本页固定产品范围内(未传固定产品时全量保留) */
   function matchFixedProduct(option: AllocChannelMchOption): boolean {
@@ -282,80 +381,29 @@
   }
 
   /**
-   * 更多操作菜单(设为默认/取消默认, 删除置底并标红)
+   * 去维护: 跳转到该组所属通道商户的工作台子页
+   *
+   * 索引页只读, 新建/编辑/成员/删除都在子页完成; 产品由通道商户号反解,
+   * 反解失败(通道商户候选超出全局加载上限)时提示从工作台进入。
    */
-  function getActionMenu(row: AllocGroupResult): MenuProps {
-    const items: { danger?: boolean; key: string; label: string }[] = [
-      row.defaultGroup
-        ? { key: 'clear-default', label: $t('payment.allocGroup.action.clearDefault') }
-        : { key: 'set-default', label: $t('payment.allocGroup.action.setDefault') },
-      { danger: true, key: 'delete', label: $t('payment.allocGroup.action.delete') },
-    ];
-    return {
-      items,
-      onClick: ({ key }: { key: string }) => {
-        switch (key) {
-          case 'clear-default': {
-            handleClearDefault(row);
-            break;
-          }
-          case 'delete': {
-            handleDelete(row);
-            break;
-          }
-          case 'set-default': {
-            handleSetDefault(row);
-            break;
-          }
-        }
-      },
-    };
-  }
-
-  /**
-   * 设为默认组(自动分账未指定分账组时使用)
-   */
-  function handleSetDefault(row: AllocGroupResult) {
-    confirm({
-      title: $t('payment.allocGroup.confirm.setDefaultTitle'),
-      content: $t('payment.allocGroup.confirm.setDefaultContent', { name: row.name || row.groupNo }),
-      okText: $t('payment.allocGroup.action.setDefault'),
-      cancelText: $t('payment.allocGroup.action.cancel'),
-      onOk() {
-        return props.adapter.setDefault(row.id!).then(() => {
-          message.success($t('payment.allocGroup.message.setDefaultSuccess'));
-          queryPage();
-        });
-      },
-    });
-  }
-
-  /**
-   * 取消默认组
-   */
-  function handleClearDefault(row: AllocGroupResult) {
-    confirm({
-      title: $t('payment.allocGroup.confirm.clearDefaultTitle'),
-      content: $t('payment.allocGroup.confirm.clearDefaultContent', { name: row.name || row.groupNo }),
-      okText: $t('payment.allocGroup.action.clearDefault'),
-      cancelText: $t('payment.allocGroup.action.cancel'),
-      onOk() {
-        return props.adapter.clearDefault(row.id!).then(() => {
-          message.success($t('payment.allocGroup.message.clearDefaultSuccess'));
-          queryPage();
-        });
-      },
-    });
-  }
-
-  /**
-   * 删除分账组(默认组需先取消默认, 避免自动分账失去默认组)
-   */
-  function handleDelete(row: AllocGroupResult) {
-    if (row.defaultGroup) {
-      message.warning($t('payment.allocGroup.message.defaultCannotDelete'));
+  function handleMaintain(row: AllocGroupResult) {
+    const path = GROUP_MAINTENANCE_ROUTE[rowProduct(row.channelMchNo)];
+    if (!path) {
+      message.warning($t('payment.allocGroup.message.maintainUnavailable'));
       return;
     }
+    const query: Record<string, string> = { channelMchNo: row.channelMchNo ?? '' };
+    // 运营端带上归属商户, 商户端由登录态限定不重复传
+    if (props.showMerchant && row.mchNo) {
+      query.mchNo = row.mchNo;
+    }
+    router.push({ path, query });
+  }
+
+  /**
+   * 删除分账组
+   */
+  function handleDelete(row: AllocGroupResult) {
     confirm({
       title: $t('payment.allocGroup.confirm.deleteTitle'),
       content: $t('payment.allocGroup.confirm.deleteContent', { name: row.name || row.groupNo }),
@@ -381,7 +429,8 @@
 
 <template>
   <div class="list-page-compact">
-    <div v-if="active" class="mb-4">
+    <!-- 公共页: 上下文提示条保持原有形态 -->
+    <div v-if="active && !channelScoped" class="mb-4">
       <ContextScopeAlert
         :action-text="$t('payment.allocGroup.contextScope.showAll')"
         @show-all="scope.exitScope()"
@@ -390,9 +439,10 @@
       </ContextScopeAlert>
     </div>
 
-    <a-card>
+    <!-- 公共页查询卡(子页只有关键词, 并入表格卡顶部, 不再单独占一张空卡) -->
+    <a-card v-if="!channelScoped">
       <a-form layout="inline" class="!mb-0">
-        <a-form-item v-if="showMerchant" :label="$t('payment.allocGroup.query.merchant')">
+        <a-form-item v-if="showMerchant && !hideMerchantFilter" :label="$t('payment.allocGroup.query.merchant')">
           <MerchantSelect
             v-model="queryForm.mchNo"
             :disabled="!!lockedMchNo"
@@ -401,7 +451,7 @@
             style="width: 240px"
           />
         </a-form-item>
-        <a-form-item :label="$t('payment.allocGroup.query.channelMch')">
+        <a-form-item v-if="!hideChannelMchFilter" :label="$t('payment.allocGroup.query.channelMch')">
           <ChannelMerchantSelect
             v-model:value="queryForm.channelMchNo"
             :disabled="!!lockedChannelMchNo || channelMchLoading"
@@ -428,11 +478,33 @@
       </a-form>
     </a-card>
 
-    <div class="mt-4">
+    <div :class="channelScoped ? '' : 'mt-4'">
       <a-card>
+        <!-- 工作台子页页头: 与内容同卡(对齐通道路由等子页), 通道商户名按统一形态灰色括号展示 -->
+        <template v-if="channelScoped" #title>
+          <PageTitleBar back :title="channelPageTitle" :name="channelMchName" @back="handleBack" />
+        </template>
+        <!-- 子页查询行: 上下文已锁定, 只剩组名称/组号关键字 -->
+        <a-form v-if="channelScoped" layout="inline" class="!mb-3">
+          <a-form-item :label="$t('payment.allocGroup.query.keyword')">
+            <a-input
+              v-model:value="queryForm.keyword"
+              allow-clear
+              :placeholder="$t('payment.allocGroup.query.keywordPlaceholder')"
+              style="width: 240px"
+              @press-enter="handleQuery"
+            />
+          </a-form-item>
+          <a-form-item>
+            <a-space>
+              <a-button type="primary" @click="handleQuery">{{ $t('payment.allocGroup.action.query') }}</a-button>
+              <a-button @click="resetQuery">{{ $t('payment.allocGroup.action.reset') }}</a-button>
+            </a-space>
+          </a-form-item>
+        </a-form>
         <vxe-toolbar ref="xToolbar" custom refresh :refresh-options="{ queryMethod: queryPage }">
           <template #buttons>
-            <a-button v-if="!readonly" type="primary" @click="handleCreate">
+            <a-button v-if="!viewOnly" type="primary" @click="handleCreate">
               {{ $t('payment.allocGroup.action.create') }}
             </a-button>
           </template>
@@ -447,24 +519,19 @@
           <vxe-column type="seq" :title="$t('payment.allocGroup.column.seq')" width="60" align="center" />
           <vxe-column field="name" :title="$t('payment.allocGroup.column.name')" :min-width="240" show-overflow>
             <template #default="{ row }">
-              <a v-if="!readonly" class="vben-link" @click="handleEdit(row)">
+              <a v-if="!viewOnly" class="vben-link" @click="handleEdit(row)">
                 <NameNoCell :name="row.name" :no="row.groupNo" />
               </a>
               <NameNoCell v-else :name="row.name" :no="row.groupNo" />
             </template>
           </vxe-column>
-          <vxe-column v-if="showMerchant" field="mchNo" :title="$t('payment.allocGroup.column.mchNo')" :min-width="150" show-overflow>
+          <!-- 所属商户/通道商户在子页里由上下文固定, 不再占列; 公共页照常展示 -->
+          <vxe-column v-if="showMerchant && !channelScoped" field="mchNo" :title="$t('payment.allocGroup.column.mchNo')" :min-width="150" show-overflow>
             <template #default="{ row }">{{ row.mchNo || '-' }}</template>
           </vxe-column>
-          <vxe-column field="channelMchNo" :title="$t('payment.allocGroup.column.channelMchNo')" :min-width="240" show-overflow>
+          <vxe-column v-if="!channelScoped" field="channelMchNo" :title="$t('payment.allocGroup.column.channelMchNo')" :min-width="240" show-overflow>
             <template #default="{ row }">
               <NameNoCell :name="productLabel(rowProduct(row.channelMchNo))" :no="row.channelMchNo" />
-            </template>
-          </vxe-column>
-          <vxe-column field="defaultGroup" :title="$t('payment.allocGroup.column.defaultGroup')" :min-width="90" align="center">
-            <template #default="{ row }">
-              <a-tag v-if="row.defaultGroup" color="blue">{{ $t('payment.allocGroup.tag.defaultGroup') }}</a-tag>
-              <span v-else>-</span>
             </template>
           </vxe-column>
           <vxe-column field="memberCount" :title="$t('payment.allocGroup.column.memberCount')" :min-width="90" align="center">
@@ -487,21 +554,21 @@
                 </template>
                 <a-button type="link" size="small" @click="handleMemberConfig(row)">
                   {{
-                    readonly
+                    viewOnly
                       ? $t('payment.allocGroup.action.memberView')
                       : $t('payment.allocGroup.action.memberConfig')
                   }}
                 </a-button>
-                <template v-if="!readonly">
+                <a-button v-if="indexMode" type="link" size="small" @click="handleMaintain(row)">
+                  {{ $t('payment.allocGroup.action.maintain') }}
+                </a-button>
+                <template v-if="!viewOnly">
                   <a-button type="link" size="small" @click="handleEdit(row)">
                     {{ $t('payment.allocGroup.action.edit') }}
                   </a-button>
-                  <a-dropdown :menu="getActionMenu(row)">
-                    <a-button type="link" size="small">
-                      {{ $t('payment.allocGroup.action.more') }}
-                      <IconifyIcon icon="ant-design:down-outlined" class="inline" />
-                    </a-button>
-                  </a-dropdown>
+                  <a-button danger type="link" size="small" @click="handleDelete(row)">
+                    {{ $t('payment.allocGroup.action.delete') }}
+                  </a-button>
                 </template>
               </a-space>
             </template>
@@ -521,6 +588,7 @@
     <AllocGroupFormDrawer
       ref="formDrawerRef"
       :adapter="adapter"
+      :channel-mch-locked="!!lockedChannelMchNo"
       :fixed-products="fixedProducts"
       @saved="queryPage"
     />
@@ -528,7 +596,7 @@
     <AllocGroupMemberDrawer
       ref="memberDrawerRef"
       :adapter="adapter"
-      :readonly="readonly"
+      :readonly="viewOnly"
       @changed="queryPage"
     />
   </div>

@@ -6,6 +6,13 @@ export type AllocReceiverAppMode = 'alipay' | 'douyin' | 'none' | 'wechat-isv' |
 
 /** 产品级接收方配置(两端仅在端点上不同, 产品差异在此声明) */
 export interface AllocReceiverProductConfig {
+  /**
+   * 是否支持发起分账(服务商产品只做接收方报备与分账组预配置, 为 false)
+   *
+   * 与后端 AllocCapabilityService#supports(ProductEnum) 同口径; 页头能力标签与
+   * 个人 openid 姓名必填规则均以此为准, 避免前端写死产品编码。
+   */
+  allocSupported: boolean;
   /** 应用选择器形态 */
   appMode: AllocReceiverAppMode;
   /** 是否有分账关系类型(微信/抖音) */
@@ -14,6 +21,17 @@ export interface AllocReceiverProductConfig {
   receiverTypes: string[];
   /** 微信服务商是否必须选择服务商应用(商户端由后端按产品默认绑定解析, 为 false) */
   spAppRequired: boolean;
+}
+
+/**
+ * 通道上下文(通道商户工作台子页传入, 公共页不传)
+ *
+ * 仅用于页头身份标识与能力提示; 产品仍以 fixedProduct(s) 或选中通道商户反解为准,
+ * 不在上下文里重复传产品, 避免 mock 直连/服务商共用页时出现“页头产品与列表不一致”。
+ */
+export interface AllocChannelContext {
+  /** 通道编码(wechat/alipay/douyin/mock), 用于页头配色与图标字 */
+  channel: string;
 }
 
 /** 分账接收方结果(各产品字段并集, 通道差异字段按模式为空) */

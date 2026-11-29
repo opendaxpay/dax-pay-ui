@@ -2,7 +2,7 @@
   "title": "Keutamaan",
   "subtitle": "Sesuaikan Keutamaan & Pratonton dalam Masa Nyata",
   "enableStickyPreferencesNavigationBar": "Dayakan bar navigasi pilihan melekit",
-  "disableStickyPreferencesNavigationBar": "Lumpuhkan bar navigasi pilihan melekit",
+  "disableStickyPreferencesNavigationBar": "Nyahaktifkan bar navigasi pilihan melekit",
   "resetTip": "Data telah berubah, klik untuk menetapkan semula",
   "appearance": "Penampilan",
   "layout": "Susun atur",
@@ -59,7 +59,7 @@
     "autoActivateChild": "Auto Aktifkan SubMenu",
     "autoActivateChildTip": "`Didayakan` untuk mengaktifkan submenu secara automatik sambil klik menu.",
     "expandOnHover": "Kembangkan Pada Hover",
-    "expandOnHoverTip": "Apabila tetikus melayang di atas menu, \n `Didayakan` untuk mengembangkan menu kanak-kanak \n `Dilumpuhkan` untuk mengembangkan keseluruhan bar sisi."
+    "expandOnHoverTip": "Apabila tetikus melayang di atas menu, \n `Didayakan` untuk mengembangkan menu kanak-kanak \n `Dinyahaktifkan` untuk mengembangkan keseluruhan bar sisi."
   },
   "tabbar": {
     "title": "Tabbar",
@@ -71,7 +71,7 @@
     "visitHistory": "Lawati Sejarah",
     "visitHistoryTip": "Apabila didayakan, bar tab merekodkan sejarah lawatan tab. \nMenutup tab semasa akan memilih tab yang terakhir dibuka secara automatik.",
     "maxCount": "Bilangan Maks Tab",
-    "maxCountTip": "Apabila bilangan tab melebihi maksimum,\ntab tertua akan ditutup.\n Tetapkan kepada 0 untuk melumpuhkan semakan kiraan.",
+    "maxCountTip": "Apabila bilangan tab melebihi maksimum,\ntab tertua akan ditutup.\n Tetapkan kepada 0 untuk menyahaktifkan semakan kiraan.",
     "draggable": "Dayakan Isih Boleh Seret",
     "wheelable": "Sokong Roda Tetikus",
     "middleClickClose": "Tutup Tab apabila Butang Tengah Tetikus Klik",

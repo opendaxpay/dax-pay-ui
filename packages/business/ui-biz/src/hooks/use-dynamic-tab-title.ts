@@ -1,6 +1,7 @@
 import { useRoute } from 'vue-router';
 
 import { useTabs } from '@vben/hooks';
+import { $t } from '@vben/locales';
 import { getTabKey } from '@vben/stores';
 
 /**
@@ -19,9 +20,16 @@ import { getTabKey } from '@vben/stores';
 export function useDynamicTabTitle(suffix?: string) {
   const route = useRoute();
   const { setTabTitle } = useTabs();
-  const titleSuffix = suffix ?? String(route.meta.title ?? '');
   // 组件 setup 时捕获本实例的页签 key(实例存活期间不变)
   const ownedTabKey = getTabKey(route);
+
+  /**
+   * 解析功能名后缀: 显式传入的已是成品文案; 缺省取菜单标题,
+   * 而菜单标题在 open 侧是 i18n key, 必须翻译后再写入页签(否则页签显示裸 key)
+   */
+  function resolveSuffix() {
+    return suffix ?? $t(String(route.meta.title ?? ''));
+  }
 
   /**
    * 本页签是否处于激活态(非激活时不改标题, 防止写到全局当前页签上)
@@ -37,7 +45,7 @@ export function useDynamicTabTitle(suffix?: string) {
     if (!name || !isOwnTabActive()) {
       return;
     }
-    setTabTitle(`${name} · ${titleSuffix}`);
+    setTabTitle(`${name} · ${resolveSuffix()}`);
   }
 
   /**
@@ -50,7 +58,7 @@ export function useDynamicTabTitle(suffix?: string) {
     if (!isOwnTabActive()) {
       return;
     }
-    setTabTitle(titleSuffix);
+    setTabTitle(resolveSuffix());
   }
 
   return { setTabObjectTitle, resetTabTitle };
