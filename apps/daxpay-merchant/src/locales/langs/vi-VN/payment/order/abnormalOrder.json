@@ -16,5 +16,11 @@
   "handler": "Người xử lý",
   "handleTime": "Thời gian xử lý",
   "handleRemark": "Ghi chú",
-  "notifyInfo": "Bản tin Callback"
+  "notifyInfo": "Bản tin Callback",
+  "listTag": "Bất thường",
+  "pendingTip": "Có đơn hàng bất thường đang chờ xử lý. Vui lòng xác minh và xử lý.",
+  "channelAmount": "Số tiền kênh",
+  "jumpHandle": "Xử lý",
+  "typeAmountMismatch": "Số tiền không khớp",
+  "typeSuccessConflict": "Xung đột trạng thái sau khi thành công"
 }

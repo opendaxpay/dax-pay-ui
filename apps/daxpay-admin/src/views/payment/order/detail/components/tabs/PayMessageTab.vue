@@ -4,6 +4,7 @@
   import type { PayCallbackRecordResult } from '#/api/payment/record/callback-record.api';
 
   import { computed, ref } from 'vue';
+  import { useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
@@ -44,6 +45,48 @@
   const payloadTitle = ref('');
   const payloadText = ref('');
 
+  const router = useRouter();
+
+  // 新增异常类型走 abnormalOrder 词条(旧类型仍复用 detail.dict.abnormalType)
+  const ABNORMAL_TYPE_KEY: Record<string, string> = {
+    amount_mismatch: 'payment.order.abnormalOrder.typeAmountMismatch',
+    success_conflict: 'payment.order.abnormalOrder.typeSuccessConflict',
+  };
+
+  /**
+   * 异常单类型展示名(新增类型查 abnormalOrder 词条, 其余回落实体字典)
+   */
+  function abnormalTypeLabel(code?: string) {
+    const key = code ? ABNORMAL_TYPE_KEY[code] : undefined;
+    return key ? $t(key) : abnormalTypeText(code);
+  }
+
+  /**
+   * 异常单处理状态颜色
+   */
+  function abnormalHandleColor(status?: string): string {
+    if (status === 'pending') return 'orange';
+    if (status === 'confirmed') return 'green';
+    return 'default';
+  }
+
+  /**
+   * 异常单处理状态文案
+   */
+  function abnormalHandleLabel(status?: string): string {
+    if (status === 'pending') return $t('payment.order.abnormalOrder.statusPending');
+    if (status === 'confirmed') return $t('payment.order.abnormalOrder.statusConfirmed');
+    if (status === 'ignored') return $t('payment.order.abnormalOrder.statusIgnored');
+    return status || '-';
+  }
+
+  /**
+   * 跳异常订单列表并按资金交易号预填查询
+   */
+  function goHandleAbnormal(record: AbnormalOrderResult) {
+    router.push({ path: '/trade/abnormal-order', query: record.tradeNo ? { tradeNo: record.tradeNo } : {} });
+  }
+
   /** 回调表格列(语言切换时随 $t 重算) */
   const callbackColumns = computed(() => [
     { dataIndex: 'callbackType', key: 'callbackType', title: $t('payment.order.detail.column.type'), width: 90 },
@@ -72,6 +115,12 @@
     },
     { dataIndex: 'tradeStatus', key: 'tradeStatus', title: $t('payment.order.detail.column.tradeStatus'), width: 100 },
     {
+      dataIndex: 'handleStatus',
+      key: 'handleStatus',
+      title: $t('payment.order.abnormalOrder.handleStatusLabel'),
+      width: 110,
+    },
+    {
       align: 'right' as const,
       dataIndex: 'amount',
       key: 'amount',
@@ -80,6 +129,7 @@
     },
     { dataIndex: 'errorMsg', key: 'errorMsg', title: $t('payment.order.detail.column.remark'), ellipsis: true },
     { key: 'createTime', title: $t('payment.order.field.createTime'), width: 170 },
+    { key: 'operation', title: $t('common.operation'), width: 90 },
   ]);
 
   /**
@@ -195,10 +245,15 @@
       >
         <template #bodyCell="{ column, record }">
           <template v-if="column.key === 'abnormalType'">
-            {{ abnormalTypeText((record as AbnormalOrderResult).abnormalType) }}
+            {{ abnormalTypeLabel((record as AbnormalOrderResult).abnormalType) }}
           </template>
           <template v-else-if="column.key === 'tradeStatus'">
             {{ fundStatusText((record as AbnormalOrderResult).tradeStatus) }}
+          </template>
+          <template v-else-if="column.key === 'handleStatus'">
+            <a-tag :color="abnormalHandleColor((record as AbnormalOrderResult).handleStatus)">
+              {{ abnormalHandleLabel((record as AbnormalOrderResult).handleStatus) }}
+            </a-tag>
           </template>
           <template v-else-if="column.key === 'amount'">
             <span class="font-mono">{{ formatMoney((record as AbnormalOrderResult).amount) }}</span>
@@ -210,6 +265,17 @@
           </template>
           <template v-else-if="column.key === 'createTime'">
             <span class="font-mono text-xs">{{ formatTime((record as AbnormalOrderResult).createTime) }}</span>
+          </template>
+          <template v-else-if="column.key === 'operation'">
+            <!-- 仅待处理异常单提供处置入口 -->
+            <a-button
+              v-if="(record as AbnormalOrderResult).handleStatus === 'pending'"
+              type="link"
+              size="small"
+              @click="goHandleAbnormal(record as AbnormalOrderResult)"
+            >
+              {{ $t('payment.order.abnormalOrder.jumpHandle') }}
+            </a-button>
           </template>
         </template>
       </a-table>

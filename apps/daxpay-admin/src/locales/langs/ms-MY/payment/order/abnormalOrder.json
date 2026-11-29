@@ -24,5 +24,14 @@
   "ignore": "Abaikan",
   "ignoreTitle": "Abaikan Pesanan Tidak Normal",
   "ignoreContent": "Pesanan tidak normal akan ditanda sebagai dikendalikan dan status pesanan kekal tidak berubah. Hanya gunakan apabila disahkan tiada pencatatan diperlukan (cth. saluran telah memulangkan wang). Teruskan?",
-  "ignoreDone": "Diabaikan"
+  "ignoreDone": "Diabaikan",
+  "listTag": "Tidak normal",
+  "pendingTip": "Terdapat pesanan tidak normal yang menunggu pengendalian. Sila sahkan dan kendalikan.",
+  "channelAmount": "Jumlah saluran",
+  "jumpHandle": "Kendalikan",
+  "typeAmountMismatch": "Jumlah tidak sepadan",
+  "typeSuccessConflict": "Konflik status selepas berjaya",
+  "remarkLabel": "Catatan pengendalian",
+  "remarkPlaceholder": "Isi hasil pengesahan dan cara pengendalian perbezaan",
+  "remarkRequired": "Catatan pengendalian wajib diisi untuk pesanan tidak normal dengan jumlah tidak sepadan"
 }

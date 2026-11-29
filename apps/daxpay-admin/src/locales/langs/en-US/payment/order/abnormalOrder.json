@@ -24,5 +24,14 @@
   "ignore": "Ignore",
   "ignoreTitle": "Ignore Abnormal Order",
   "ignoreContent": "The abnormal order will be marked as handled and the order status stays unchanged. Only use this when verified that no booking is needed (e.g. the channel has already refunded). Continue?",
-  "ignoreDone": "Ignored"
+  "ignoreDone": "Ignored",
+  "listTag": "Abnormal",
+  "pendingTip": "There is a pending abnormal order. Please verify and handle it.",
+  "channelAmount": "Channel amount",
+  "jumpHandle": "Handle",
+  "typeAmountMismatch": "Amount mismatch",
+  "typeSuccessConflict": "Status conflict after success",
+  "remarkLabel": "Handling remark",
+  "remarkPlaceholder": "Describe the verification result and how the difference is handled",
+  "remarkRequired": "A handling remark is required for abnormal orders with a mismatched amount"
 }

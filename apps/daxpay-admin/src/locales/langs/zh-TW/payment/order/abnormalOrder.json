@@ -24,5 +24,14 @@
   "ignore": "忽略",
   "ignoreTitle": "忽略異常訂單",
   "ignoreContent": "忽略後該異常單將標記為已處理且訂單狀態保持不變，僅核實確認無需入賬時使用（如通道側已原路退回）。是否繼續？",
-  "ignoreDone": "已忽略"
+  "ignoreDone": "已忽略",
+  "listTag": "異常",
+  "pendingTip": "存在待處理異常訂單，請核實後處置",
+  "channelAmount": "通道金額",
+  "jumpHandle": "去處置",
+  "typeAmountMismatch": "金額不一致",
+  "typeSuccessConflict": "成功後狀態衝突",
+  "remarkLabel": "處置備註",
+  "remarkPlaceholder": "請填寫核實結果與差額處理方式",
+  "remarkRequired": "金額不一致的異常單確認時必須填寫處置備註"
 }

@@ -185,6 +185,19 @@
       .reduce((sum, row) => sum + (toAmount(row.amount) ?? 0), 0),
   );
 
+  // 是否存在待处理异常单(有则顶部警示, 商户端只读仅供跳转查看)
+  const pendingAbnormal = computed(() =>
+    (view.value.abnormalOrders ?? []).some((item) => item.handleStatus === 'pending'),
+  );
+
+  /**
+   * 跳转异常订单列表(携带待处理异常单的交易号预填查询)
+   */
+  function goAbnormalOrder() {
+    const tradeNo = view.value.abnormalOrders?.find((item) => item.handleStatus === 'pending')?.tradeNo;
+    router.push({ path: '/trade/abnormal-order', query: tradeNo ? { tradeNo } : {} });
+  }
+
   // 退款笔数/分账笔数/消息条数(用于 Tab 角标)
   const refundCount = computed(() => view.value.refunds?.length ?? 0);
   const allocCount = computed(() => view.value.allocs?.length ?? 0);
@@ -518,6 +531,17 @@
     @back="goFallback"
   />
   <div v-else class="m-3">
+    <!-- 待处理异常单警示(商户端只读, 处置在运营端; 仅跳转查看) -->
+    <div v-if="pendingAbnormal" class="mb-3">
+      <a-alert type="error" show-icon :message="$t('payment.order.abnormalOrder.pendingTip')">
+        <template #action>
+          <a-button type="link" size="small" @click="goAbnormalOrder">
+            {{ $t('payment.order.abnormalOrder.jumpHandle') }}
+          </a-button>
+        </template>
+      </a-alert>
+    </div>
+
     <PayDetailHeader
       :amount-text="amountText"
       :back-text="$t('payment.order.detail.back')"

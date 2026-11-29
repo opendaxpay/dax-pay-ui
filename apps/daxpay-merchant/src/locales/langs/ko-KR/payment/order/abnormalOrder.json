@@ -16,5 +16,11 @@
   "handler": "처리자",
   "handleTime": "처리 시간",
   "handleRemark": "처리 비고",
-  "notifyInfo": "콜백 메시지"
+  "notifyInfo": "콜백 메시지",
+  "listTag": "비정상",
+  "pendingTip": "처리 대기 중인 비정상 주문이 있습니다. 확인 후 처리하세요.",
+  "channelAmount": "채널 금액",
+  "jumpHandle": "처리하기",
+  "typeAmountMismatch": "금액 불일치",
+  "typeSuccessConflict": "성공 후 상태 충돌"
 }

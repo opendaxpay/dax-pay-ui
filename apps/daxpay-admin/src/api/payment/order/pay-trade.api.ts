@@ -160,6 +160,12 @@ export interface PayTradeResult extends MchEntity {
   containerStatus?: string;
   /** 分账状态(null-非分账订单/none-待分账/unsupported-请求分账但产品不支持已降级/processing-分账中/done-已分账) */
   allocStatus?: string;
+  /** 是否存在待处理异常单 */
+  abnormalFlag?: boolean;
+  /** 异常单类型(存在待处理异常单时有值) */
+  abnormalType?: string;
+  /** 异常单ID(存在待处理异常单时有值) */
+  abnormalId?: string;
 }
 
 /** 支付同步结果 */

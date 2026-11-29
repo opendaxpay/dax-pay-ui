@@ -24,5 +24,14 @@
   "ignore": "Bỏ qua",
   "ignoreTitle": "Bỏ qua đơn hàng bất thường",
   "ignoreContent": "Đơn hàng bất thường sẽ được đánh dấu đã xử lý và trạng thái đơn không thay đổi. Chỉ dùng khi đã xác minh không cần ghi sổ (vd. kênh đã hoàn tiền). Tiếp tục?",
-  "ignoreDone": "Đã bỏ qua"
+  "ignoreDone": "Đã bỏ qua",
+  "listTag": "Bất thường",
+  "pendingTip": "Có đơn hàng bất thường đang chờ xử lý. Vui lòng xác minh và xử lý.",
+  "channelAmount": "Số tiền kênh",
+  "jumpHandle": "Xử lý",
+  "typeAmountMismatch": "Số tiền không khớp",
+  "typeSuccessConflict": "Xung đột trạng thái sau khi thành công",
+  "remarkLabel": "Ghi chú xử lý",
+  "remarkPlaceholder": "Nhập kết quả xác minh và cách xử lý chênh lệch",
+  "remarkRequired": "Bắt buộc nhập ghi chú xử lý cho đơn bất thường có số tiền không khớp"
 }

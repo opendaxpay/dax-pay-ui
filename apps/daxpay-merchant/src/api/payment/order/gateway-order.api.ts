@@ -1,10 +1,10 @@
+import type { OrderGoodsItem } from './normal-order.api';
+
 import type { MchEntity, PageResult, Result } from '#/types/web';
 
 import { downloadExportFile } from '@daxpay/ui-biz/utils/export-download';
 
 import { defHttp, requestClient } from '#/api/request';
-
-import type { OrderGoodsItem } from './normal-order.api';
 
 /**
  * 网关支付业务订单 API（商户端）
@@ -117,6 +117,13 @@ export interface GatewayOrderResult extends MchEntity {
   transOrderNo?: string;
   relationOrderNo?: string;
   errorMsg?: string;
+  // ===== 异常单标识(列表标识待处理异常) =====
+  /** 是否存在待处理异常单 */
+  abnormalFlag?: boolean;
+  /** 异常单类型 */
+  abnormalType?: string;
+  /** 异常单ID */
+  abnormalId?: string;
 }
 
 export interface GatewayPaySyncResult {

@@ -24,5 +24,14 @@
   "ignore": "Abaikan",
   "ignoreTitle": "Abaikan Pesanan Abnormal",
   "ignoreContent": "Pesanan abnormal akan ditandai sebagai ditangani dan status pesanan tidak berubah. Gunakan hanya jika diverifikasi tidak perlu dibukukan (mis. channel telah mengembalikan dana). Lanjutkan?",
-  "ignoreDone": "Diabaikan"
+  "ignoreDone": "Diabaikan",
+  "listTag": "Tidak Normal",
+  "pendingTip": "Ada pesanan abnormal yang menunggu penanganan. Harap verifikasi dan tangani.",
+  "channelAmount": "Jumlah saluran",
+  "jumpHandle": "Tangani",
+  "typeAmountMismatch": "Jumlah tidak cocok",
+  "typeSuccessConflict": "Konflik status setelah berhasil",
+  "remarkLabel": "Catatan penanganan",
+  "remarkPlaceholder": "Isi hasil verifikasi dan cara penanganan selisih",
+  "remarkRequired": "Catatan penanganan wajib diisi untuk pesanan abnormal dengan jumlah tidak cocok"
 }

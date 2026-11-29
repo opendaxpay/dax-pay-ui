@@ -2,13 +2,14 @@
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
   import { computed, onMounted, ref } from 'vue';
+  import { useRoute } from 'vue-router';
 
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
-  import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
+  import { formatFen as formatAmount, toNumber } from '@daxpay/ui-biz/utils/pay-amount';
 
   import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import {
@@ -31,6 +32,7 @@
 
   const loading = ref(false);
   const actionLoading = ref(false);
+  const route = useRoute();
   const xTable = ref<VxeTableInstance>();
   const xToolbar = ref<VxeToolbarInstance>();
   const queryForm = ref<AbnormalOrderQuery>({});
@@ -40,6 +42,12 @@
   const drawerVisible = ref(false);
   const detail = ref<AbnormalOrderResult>({});
 
+  // 金额不一致的异常单确认成功时必须填写处置备注(后端强制校验), 走专用弹窗
+  const remarkVisible = ref(false);
+  const remarkText = ref('');
+  const remarkSubmitting = ref(false);
+  const remarkTarget = ref<AbnormalOrderResult>();
+
   // 异常类型选项(前端枚举, 不依赖后端字典)
   const abnormalTypeOptions = computed(() => [
     // 关单后收款
@@ -48,6 +56,10 @@
     { label: $t('payment.order.abnormalOrder.typeFailPaid'), value: 'fail_paid' },
     // 撤销后收款
     { label: $t('payment.order.abnormalOrder.typeCancelPaid'), value: 'cancel_paid' },
+    // 金额不一致
+    { label: $t('payment.order.abnormalOrder.typeAmountMismatch'), value: 'amount_mismatch' },
+    // 成功后状态冲突
+    { label: $t('payment.order.abnormalOrder.typeSuccessConflict'), value: 'success_conflict' },
   ]);
 
   // 发现来源选项
@@ -192,8 +204,25 @@
     }
   }
 
+  /**
+   * 通道金额与订单金额是否不一致(通道金额缺失视为无差异)
+   */
+  function hasChannelAmountMismatch(row: AbnormalOrderResult): boolean {
+    if (row.channelAmount === null || row.channelAmount === undefined) {
+      return false;
+    }
+    return toNumber(row.channelAmount) !== toNumber(row.amount);
+  }
+
   // 确认成功: 高危资金操作, 强提示先核实通道状态
   function handleConfirmSuccess(row: AbnormalOrderResult) {
+    // 金额不一致: 必须填写处置备注, 走专用弹窗
+    if (hasChannelAmountMismatch(row)) {
+      remarkTarget.value = row;
+      remarkText.value = '';
+      remarkVisible.value = true;
+      return;
+    }
     confirm({
       title: $t('payment.order.abnormalOrder.confirmSuccessTitle'),
       content: $t('payment.order.abnormalOrder.confirmSuccessContent'),
@@ -206,6 +235,31 @@
         queryPage();
       },
     });
+  }
+
+  /**
+   * 金额不一致异常单: 提交带处置备注的确认成功
+   */
+  async function submitRemarkConfirm() {
+    const target = remarkTarget.value;
+    if (!target?.id) {
+      return;
+    }
+    if (!remarkText.value.trim()) {
+      // 金额不一致时后端强制要求备注, 前端先提示
+      message.warning($t('payment.order.abnormalOrder.remarkRequired'));
+      return;
+    }
+    remarkSubmitting.value = true;
+    try {
+      await AbnormalOrderApi.confirmSuccess(target.id, remarkText.value.trim());
+      remarkVisible.value = false;
+      // 确认成功已发起
+      message.success($t('payment.order.abnormalOrder.confirmSuccessDone'));
+      queryPage();
+    } finally {
+      remarkSubmitting.value = false;
+    }
   }
 
   // 忽略
@@ -226,6 +280,11 @@
 
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
+    // 支付详情/异常提示跳转: 按路由携带的资金交易号预填查询
+    const routeTradeNo = route.query.tradeNo;
+    if (typeof routeTradeNo === 'string' && routeTradeNo) {
+      queryForm.value.tradeNo = routeTradeNo;
+    }
     queryPage();
   });
 </script>
@@ -251,6 +310,15 @@
           <vxe-column field="bizOrderNo" :title="$t('payment.order.field.bizOrderNo')" :min-width="170" show-overflow />
           <vxe-column field="amount" :title="$t('payment.order.field.amount')" :min-width="110" align="right">
             <template #default="{ row }">{{ formatAmount(row.amount) }}</template>
+          </vxe-column>
+          <!-- 通道金额(分, 金额不一致异常时由通道回调带出) -->
+          <vxe-column
+            field="channelAmount"
+            :title="$t('payment.order.abnormalOrder.channelAmount')"
+            :min-width="110"
+            align="right"
+          >
+            <template #default="{ row }">{{ formatAmount(row.channelAmount) }}</template>
           </vxe-column>
           <vxe-column field="abnormalType" :title="$t('payment.order.abnormalOrder.abnormalType')" :min-width="120">
             <template #default="{ row }">
@@ -377,5 +445,36 @@
         }}</pre>
       </template>
     </a-drawer>
+
+    <!-- 金额不一致的异常单确认成功: 必须填写处置备注 -->
+    <a-modal
+      v-model:open="remarkVisible"
+      :title="$t('payment.order.abnormalOrder.confirmSuccessTitle')"
+      :width="520"
+      :confirm-loading="remarkSubmitting"
+      :ok-text="$t('payment.order.abnormalOrder.confirmSuccess')"
+      :cancel-text="$t('common.cancel')"
+      @ok="submitRemarkConfirm"
+    >
+      <div class="mb-2 flex items-center justify-between text-sm">
+        <span>{{ $t('payment.order.field.amount') }}</span>
+        <span class="font-mono">{{ formatAmount(remarkTarget?.amount) }}</span>
+      </div>
+      <div class="mb-3 flex items-center justify-between text-sm">
+        <span>{{ $t('payment.order.abnormalOrder.channelAmount') }}</span>
+        <span class="font-mono">{{ formatAmount(remarkTarget?.channelAmount) }}</span>
+      </div>
+      <div class="mb-1 text-sm">{{ $t('payment.order.abnormalOrder.remarkLabel') }}</div>
+      <a-textarea
+        v-model:value="remarkText"
+        :rows="3"
+        :maxlength="200"
+        show-count
+        :placeholder="$t('payment.order.abnormalOrder.remarkPlaceholder')"
+      />
+      <div v-if="!remarkText.trim()" class="mt-1 text-xs text-red-500">
+        {{ $t('payment.order.abnormalOrder.remarkRequired') }}
+      </div>
+    </a-modal>
   </div>
 </template>

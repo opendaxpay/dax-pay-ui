@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "ชำระเงินปกติ",
-    "detail": "รายละเอียดชำระเงินปกติ"
+    "title": "ชำระเงินปกติ"
   },
   "gateway": {
-    "title": "ชำระเงินเกตเวย์",
-    "detail": "รายละเอียดชำระเงินเกตเวย์"
+    "title": "ชำระเงินเกตเวย์"
   },
   "trade": {
     "title": "การซื้อขายกองทุน",
@@ -291,6 +289,8 @@
   "receiverType": {
     "MERCHANT_ID": "เลข merchant",
     "PERSONAL_OPENID": "OpenID ส่วนบุคคล",
+    "USER_ID": "ID ผู้ใช้ Alipay",
+    "LOGIN_NAME": "บัญชีเข้าสู่ระบบ Alipay"
   },
   "complaint": {
     "title": "ตั๋วข้อร้องเรียน",
@@ -365,7 +365,5 @@
     "replySuccess": "ส่งการตอบกลับแล้ว",
     "uploadSuccess": "อัปโหลดรูปภาพสำเร็จ",
     "overdueTag": "เกินกำหนด"
-    "USER_ID": "ID ผู้ใช้ Alipay",
-    "LOGIN_NAME": "บัญชีเข้าสู่ระบบ Alipay"
   }
 }

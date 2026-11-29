@@ -208,6 +208,23 @@
     return resolveTagColor(ALLOC_PROGRESS_TAG_COLOR, status);
   }
 
+  // 异常单类型 → 词条(类型码由后端下发, 文案随语言切换)
+  const ABNORMAL_TYPE_KEY: Record<string, string> = {
+    close_paid: 'payment.order.abnormalOrder.typeClosePaid',
+    fail_paid: 'payment.order.abnormalOrder.typeFailPaid',
+    cancel_paid: 'payment.order.abnormalOrder.typeCancelPaid',
+    amount_mismatch: 'payment.order.abnormalOrder.typeAmountMismatch',
+    success_conflict: 'payment.order.abnormalOrder.typeSuccessConflict',
+  };
+
+  /**
+   * 异常单类型展示名(未知类型原样展示)
+   */
+  function abnormalTypeLabel(code?: string) {
+    const key = code ? ABNORMAL_TYPE_KEY[code] : undefined;
+    return key ? $t(key) : code || '-';
+  }
+
   /**
    * 打开支付详情页(订单容器为锚; 交易与订单 1:1, 缺失容器无法成页)
    */
@@ -316,11 +333,16 @@
           >
             <template #default="{ row }">{{ formatAmount(row.refundableBalance) }}</template>
           </vxe-column>
-          <vxe-column field="status" :title="$t('payment.order.field.fundStatus')" :min-width="100" align="center">
+          <vxe-column field="status" :title="$t('payment.order.field.fundStatus')" :min-width="140" align="center">
             <template #default="{ row }">
-              <a-tag :color="statusColor(row.status)">
-                {{ $t(`payment.order.fundStatus.${row.status}`) }}
-              </a-tag>
+              <span style="display: inline-flex; align-items: center; gap: 4px">
+                <a-tag :color="statusColor(row.status)">
+                  {{ $t(`payment.order.fundStatus.${row.status}`) }}
+                </a-tag>
+                <a-tooltip v-if="row.abnormalFlag" :title="abnormalTypeLabel(row.abnormalType)">
+                  <a-tag color="red">{{ $t('payment.order.abnormalOrder.listTag') }}</a-tag>
+                </a-tooltip>
+              </span>
             </template>
           </vxe-column>
           <!-- 分账状态(仅分账订单有值; unsupported=请求分账但产品不支持已降级) -->

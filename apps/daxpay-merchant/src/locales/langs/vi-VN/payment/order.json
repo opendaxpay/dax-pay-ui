@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "Thanh toán thường",
-    "detail": "Chi tiết thanh toán thường"
+    "title": "Thanh toán thường"
   },
   "gateway": {
-    "title": "Thanh toán cổng",
-    "detail": "Chi tiết thanh toán cổng"
+    "title": "Thanh toán cổng"
   },
   "trade": {
     "title": "Giao dịch quỹ",
@@ -291,6 +289,8 @@
   "receiverType": {
     "MERCHANT_ID": "Mã merchant",
     "PERSONAL_OPENID": "OpenID cá nhân",
+    "USER_ID": "ID người dùng Alipay",
+    "LOGIN_NAME": "Tài khoản đăng nhập Alipay"
   },
   "complaint": {
     "title": "Phiếu khiếu nại",
@@ -365,7 +365,5 @@
     "replySuccess": "Đã gửi trả lời",
     "uploadSuccess": "Đã tải ảnh lên",
     "overdueTag": "Quá hạn"
-    "USER_ID": "ID người dùng Alipay",
-    "LOGIN_NAME": "Tài khoản đăng nhập Alipay"
   }
 }

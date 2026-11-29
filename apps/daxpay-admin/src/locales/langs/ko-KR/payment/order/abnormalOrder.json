@@ -24,5 +24,14 @@
   "ignore": "무시",
   "ignoreTitle": "비정상 주문 무시",
   "ignoreContent": "무시 후 해당 비정상 주문은 처리 완료로 표시되며 주문 상태는 변경되지 않습니다. 입금이 필요 없다고 확인된 경우에만 사용하십시오(예: 채널 측에서 이미 환불됨). 계속하시겠습니까?",
-  "ignoreDone": "무시되었습니다"
+  "ignoreDone": "무시되었습니다",
+  "listTag": "비정상",
+  "pendingTip": "처리 대기 중인 비정상 주문이 있습니다. 확인 후 처리하세요.",
+  "channelAmount": "채널 금액",
+  "jumpHandle": "처리하기",
+  "typeAmountMismatch": "금액 불일치",
+  "typeSuccessConflict": "성공 후 상태 충돌",
+  "remarkLabel": "처리 메모",
+  "remarkPlaceholder": "확인 결과와 차액 처리 방법을 입력하세요",
+  "remarkRequired": "금액이 일치하지 않는 비정상 주문을 확인하려면 처리 메모를 입력해야 합니다"
 }

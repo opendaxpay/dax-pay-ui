@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "Pembayaran Normal",
-    "detail": "Detail Pembayaran Normal"
+    "title": "Pembayaran Normal"
   },
   "gateway": {
-    "title": "Pembayaran Gateway",
-    "detail": "Detail Pembayaran Gateway"
+    "title": "Pembayaran Gateway"
   },
   "trade": {
     "title": "Perdagangan Dana",
@@ -291,6 +289,8 @@
   "receiverType": {
     "MERCHANT_ID": "Nomor Merchant",
     "PERSONAL_OPENID": "OpenID Personal",
+    "USER_ID": "ID Pengguna Alipay",
+    "LOGIN_NAME": "Akun Login Alipay"
   },
   "complaint": {
     "title": "Tiket Keluhan",
@@ -365,7 +365,5 @@
     "replySuccess": "Balasan terkirim",
     "uploadSuccess": "Gambar berhasil diunggah",
     "overdueTag": "Melewati batas"
-    "USER_ID": "ID Pengguna Alipay",
-    "LOGIN_NAME": "Akun Login Alipay"
   }
 }

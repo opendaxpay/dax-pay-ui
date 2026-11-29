@@ -16,5 +16,11 @@
   "handler": "处理人",
   "handleTime": "处置时间",
   "handleRemark": "处置备注",
-  "notifyInfo": "回调报文"
+  "notifyInfo": "回调报文",
+  "listTag": "异常",
+  "pendingTip": "存在待处理异常订单，请核实后处置",
+  "channelAmount": "通道金额",
+  "jumpHandle": "去处置",
+  "typeAmountMismatch": "金额不一致",
+  "typeSuccessConflict": "成功后状态冲突"
 }

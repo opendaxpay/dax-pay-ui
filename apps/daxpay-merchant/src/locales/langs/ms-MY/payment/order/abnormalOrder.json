@@ -16,5 +16,11 @@
   "handler": "Pengendali",
   "handleTime": "Masa Pengendalian",
   "handleRemark": "Catatan",
-  "notifyInfo": "Muatan Callback"
+  "notifyInfo": "Muatan Callback",
+  "listTag": "Tidak normal",
+  "pendingTip": "Terdapat pesanan tidak normal yang menunggu pengendalian. Sila sahkan dan kendalikan.",
+  "channelAmount": "Jumlah saluran",
+  "jumpHandle": "Kendalikan",
+  "typeAmountMismatch": "Jumlah tidak sepadan",
+  "typeSuccessConflict": "Konflik status selepas berjaya"
 }

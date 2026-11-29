@@ -41,6 +41,8 @@ export interface AbnormalOrderResult extends MchEntity {
   tradeType?: string;
   title?: string;
   amount?: number;
+  /** 通道金额(分, 可空; 金额不一致异常时用于对比) */
+  channelAmount?: number;
   currency?: string;
   tradeStatus?: string;
   abnormalType?: string;

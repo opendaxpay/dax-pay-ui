@@ -16,5 +16,11 @@
   "handler": "処理者",
   "handleTime": "処理時間",
   "handleRemark": "処理備考",
-  "notifyInfo": "コールバック報文"
+  "notifyInfo": "コールバック報文",
+  "listTag": "異常",
+  "pendingTip": "未処理の異常注文があります。確認して処理してください。",
+  "channelAmount": "チャネル金額",
+  "jumpHandle": "処理する",
+  "typeAmountMismatch": "金額不一致",
+  "typeSuccessConflict": "成功後の状態矛盾"
 }

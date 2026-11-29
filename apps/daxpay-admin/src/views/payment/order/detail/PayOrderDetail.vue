@@ -1,7 +1,7 @@
 <script lang="ts" setup>
   import type { DetailStepNote, TimelineEvent } from './types';
 
-  import { ref } from 'vue';
+  import { computed, ref } from 'vue';
   import { useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
@@ -74,6 +74,19 @@
   // 退款弹窗 / 分账抽屉
   const refundModalRef = ref();
   const allocDrawerRef = ref();
+
+  /**
+   * 是否存在待处理异常单(存在时正文顶部警示, 引导到异常订单页处置)
+   */
+  const pendingAbnormal = computed(() => abnormalOrders.value.some((item) => item.handleStatus === 'pending'));
+
+  /**
+   * 跳转异常订单列表并按资金交易号预填查询
+   */
+  function goAbnormalOrder() {
+    const tradeNo = abnormalOrders.value.find((item) => item.handleStatus === 'pending')?.tradeNo;
+    router.push({ path: '/trade/abnormal-order', query: tradeNo ? { tradeNo } : {} });
+  }
 
   /**
    * 打开退款详情
@@ -277,6 +290,17 @@
     @back="routeContext.goFallback"
   />
   <div v-else class="m-3">
+    <!-- 待处理异常单警示: 点击跳异常订单页并带资金交易号预填 -->
+    <div v-if="pendingAbnormal" class="mb-3">
+      <a-alert type="error" show-icon :message="$t('payment.order.abnormalOrder.pendingTip')">
+        <template #action>
+          <a-button type="link" size="small" @click="goAbnormalOrder">
+            {{ $t('payment.order.abnormalOrder.jumpHandle') }}
+          </a-button>
+        </template>
+      </a-alert>
+    </div>
+
     <PayDetailHeader
       :amount-text="formatMoney(orderAmount)"
       :back-text="$t('payment.order.detail.action.back')"

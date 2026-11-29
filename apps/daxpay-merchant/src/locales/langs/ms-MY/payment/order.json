@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "Bayaran Biasa",
-    "detail": "Butiran Bayaran Biasa"
+    "title": "Bayaran Biasa"
   },
   "gateway": {
-    "title": "Bayaran Gerbang",
-    "detail": "Butiran Bayaran Gerbang"
+    "title": "Bayaran Gerbang"
   },
   "trade": {
     "title": "Dagangan Dana",
@@ -291,6 +289,8 @@
   "receiverType": {
     "MERCHANT_ID": "No. Pedagang",
     "PERSONAL_OPENID": "OpenID Peribadi",
+    "USER_ID": "ID Pengguna Alipay",
+    "LOGIN_NAME": "Akaun Log Masuk Alipay"
   },
   "complaint": {
     "title": "Tiket Aduan",
@@ -365,7 +365,5 @@
     "replySuccess": "Balasan dihantar",
     "uploadSuccess": "Imej berjaya dimuat naik",
     "overdueTag": "Melebihi had"
-    "USER_ID": "ID Pengguna Alipay",
-    "LOGIN_NAME": "Akaun Log Masuk Alipay"
   }
 }

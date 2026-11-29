@@ -16,5 +16,11 @@
   "handler": "ผู้ดำเนินการ",
   "handleTime": "เวลาดำเนินการ",
   "handleRemark": "หมายเหตุ",
-  "notifyInfo": "ข้อมูล Callback"
+  "notifyInfo": "ข้อมูล Callback",
+  "listTag": "ผิดปกติ",
+  "pendingTip": "มีคำสั่งซื้อผิดปกติที่รอดำเนินการ โปรดตรวจสอบและดำเนินการ",
+  "channelAmount": "จำนวนเงินช่องทาง",
+  "jumpHandle": "ดำเนินการ",
+  "typeAmountMismatch": "จำนวนเงินไม่ตรงกัน",
+  "typeSuccessConflict": "สถานะขัดแย้งหลังสำเร็จ"
 }

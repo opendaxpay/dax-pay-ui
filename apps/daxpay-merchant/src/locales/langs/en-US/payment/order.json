@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "Normal Pay",
-    "detail": "Normal Pay Detail"
+    "title": "Normal Pay"
   },
   "gateway": {
-    "title": "Gateway Pay",
-    "detail": "Gateway Pay Detail"
+    "title": "Gateway Pay"
   },
   "trade": {
     "title": "Fund Trades",
@@ -291,6 +289,8 @@
     "unsupported": "warning",
     "processing": "processing",
     "allocated": "processing",
+    "finished": "green",
+    "done": "green"
   },
   "complaint": {
     "title": "Complaint Tickets",
@@ -365,7 +365,5 @@
     "replySuccess": "Reply submitted",
     "uploadSuccess": "Image uploaded",
     "overdueTag": "Overdue"
-    "finished": "green",
-    "done": "green"
   }
 }

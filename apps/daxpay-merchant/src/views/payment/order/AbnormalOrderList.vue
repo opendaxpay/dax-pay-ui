@@ -2,6 +2,7 @@
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
   import { computed, onMounted, ref } from 'vue';
+  import { useRoute } from 'vue-router';
 
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
@@ -17,6 +18,7 @@
 
   defineOptions({ name: 'AbnormalOrderList' });
 
+  const route = useRoute();
   const loading = ref(false);
   const xTable = ref<VxeTableInstance>();
   const xToolbar = ref<VxeToolbarInstance>();
@@ -35,6 +37,10 @@
     { label: $t('payment.order.abnormalOrder.typeFailPaid'), value: 'fail_paid' },
     // 撤销后收款
     { label: $t('payment.order.abnormalOrder.typeCancelPaid'), value: 'cancel_paid' },
+    // 金额不一致
+    { label: $t('payment.order.abnormalOrder.typeAmountMismatch'), value: 'amount_mismatch' },
+    // 成功后状态冲突
+    { label: $t('payment.order.abnormalOrder.typeSuccessConflict'), value: 'success_conflict' },
   ]);
 
   // 发现来源选项
@@ -175,6 +181,11 @@
 
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
+    // 详情页「去处置」跳转: 按路由携带的交易号预填查询(空则查全部)
+    const routeTradeNo = route.query.tradeNo;
+    if (typeof routeTradeNo === 'string' && routeTradeNo) {
+      queryForm.value.tradeNo = routeTradeNo;
+    }
     queryPage();
   });
 </script>
@@ -194,6 +205,15 @@
           <vxe-column field="bizOrderNo" :title="$t('payment.order.field.bizOrderNo')" :min-width="170" show-overflow />
           <vxe-column field="amount" :title="$t('payment.order.field.amount')" :min-width="110" align="right">
             <template #default="{ row }">{{ formatAmount(row.amount) }}</template>
+          </vxe-column>
+          <!-- 通道金额(分; 金额不一致异常时用于与订单金额对比, 无值显示占位) -->
+          <vxe-column
+            field="channelAmount"
+            :title="$t('payment.order.abnormalOrder.channelAmount')"
+            :min-width="110"
+            align="right"
+          >
+            <template #default="{ row }">{{ formatAmount(row.channelAmount) }}</template>
           </vxe-column>
           <vxe-column field="abnormalType" :title="$t('payment.order.abnormalOrder.abnormalType')" :min-width="120">
             <template #default="{ row }">

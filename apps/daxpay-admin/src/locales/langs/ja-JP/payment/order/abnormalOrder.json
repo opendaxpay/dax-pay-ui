@@ -24,5 +24,14 @@
   "ignore": "無視",
   "ignoreTitle": "異常注文を無視",
   "ignoreContent": "無視後、当該異常注文は処理済みとなり注文状態は変更されません。入金不要と確認した場合のみ使用してください（例：チャネル側で既に返金済み）。続行しますか？",
-  "ignoreDone": "無視しました"
+  "ignoreDone": "無視しました",
+  "listTag": "異常",
+  "pendingTip": "未処理の異常注文があります。確認して処理してください。",
+  "channelAmount": "チャネル金額",
+  "jumpHandle": "処理する",
+  "typeAmountMismatch": "金額不一致",
+  "typeSuccessConflict": "成功後の状態矛盾",
+  "remarkLabel": "処理メモ",
+  "remarkPlaceholder": "確認結果と差額の処理方法を入力してください",
+  "remarkRequired": "金額不一致の異常注文を確認するには処理メモの入力が必要です"
 }

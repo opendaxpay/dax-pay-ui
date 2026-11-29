@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "일반 결제",
-    "detail": "일반 결제 상세"
+    "title": "일반 결제"
   },
   "gateway": {
-    "title": "게이트웨이 결제",
-    "detail": "게이트웨이 결제 상세"
+    "title": "게이트웨이 결제"
   },
   "trade": {
     "title": "펀드거래",
@@ -240,7 +238,37 @@
       "pending": "대기중",
       "success": "성공",
       "fail": "실패"
-    }
+    },
+    "typeLabel": "분배 유형",
+    "typeAlloc": "분배 전표",
+    "typeFinish": "완결 전표",
+    "finishModeLabel": "완결 모드",
+    "finishModeAuto": "분배 시 완결",
+    "finishModeManual": "수동 완결 필요",
+    "ratioLabel": "분배 비율",
+    "groupLabel": "분배 그룹",
+    "detailToggle": "상세",
+    "availableAmount": "분배 가능 금액",
+    "unsupportedProduct": "이 결제 상품은 분배를 지원하지 않습니다",
+    "maxReceivers": "1회 분배 수취인은 최대 {max}명입니다",
+    "modeLabel": "분배 방식",
+    "modeReceivers": "수취인별 금액",
+    "modeGroup": "분배 그룹 지정",
+    "modeHint": "수취인별 금액은 수취인과 금액을 각각 입력합니다. 그룹 지정은 그룹만 선택하면 백엔드가 그룹 내 비율로 금액을 분할하며 차액은 가맹점에 남습니다",
+    "groupRequired": "분배 그룹을 선택하세요",
+    "groupHint": "해당 주문의 채널 가맹점 그룹만 선택할 수 있습니다. 구성원과 비율은 「분배 그룹」 메뉴에서 관리합니다",
+    "groupPreviewTitle": "구성원 미리보기",
+    "groupPreviewEmpty": "이 그룹에는 구성원이 없습니다. 먼저 「분배 그룹」 메뉴에서 비율을 설정하세요",
+    "groupMemberAmount": "예상 금액(위안)",
+    "groupTotal": "예상 분배 합계(차액은 가맹점에 남습니다)",
+    "groupConfirmContent": "분배 그룹 \"{name}\"(으)로 분배를 시작하고 즉시 완결합니다. 예상 분배 {amount} 위안(차액은 가맹점에 남습니다). 남은 동결 자금은 해제됩니다. 계속하시겠습니까?",
+    "selectReportedReceiver": "신고된 수취인 선택",
+    "reportedLockHint": "신고된 수취인을 선택했습니다. 유형과 계정이 잠겼습니다. 위 선택을 지우면 직접 입력할 수 있습니다",
+    "unreportedWarning": "플랫폼에 신고되지 않아 분배가 실패할 수 있습니다",
+    "finishAction": "분배 완결",
+    "finishConfirmTitle": "분배 완결 확인",
+    "finishConfirmContent": "완결 후 남은 동결 자금이 해제되며 추가 분배가 불가능합니다. 계속하시겠습니까?",
+    "finishSuccess": "분배 완결이 접수되었습니다"
   },
   "receiverType": {
     "MERCHANT_ID": "가맹점 번호",
@@ -263,8 +291,6 @@
     "allocated": "processing",
     "finished": "green",
     "done": "green"
-  }
-}
   },
   "complaint": {
     "title": "민원 티켓",
@@ -339,3 +365,5 @@
     "replySuccess": "답변이 제출되었습니다",
     "uploadSuccess": "이미지가 업로드되었습니다",
     "overdueTag": "기한 초과"
+  }
+}

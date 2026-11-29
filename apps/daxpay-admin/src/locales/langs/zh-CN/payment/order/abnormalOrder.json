@@ -24,5 +24,14 @@
   "ignore": "忽略",
   "ignoreTitle": "忽略异常订单",
   "ignoreContent": "忽略后该异常单将标记为已处理且订单状态保持不变，仅核实确认无需入账时使用（如通道侧已原路退回）。是否继续？",
-  "ignoreDone": "已忽略"
+  "ignoreDone": "已忽略",
+  "listTag": "异常",
+  "pendingTip": "存在待处理异常订单，请核实后处置",
+  "channelAmount": "通道金额",
+  "jumpHandle": "去处置",
+  "typeAmountMismatch": "金额不一致",
+  "typeSuccessConflict": "成功后状态冲突",
+  "remarkLabel": "处置备注",
+  "remarkPlaceholder": "请填写核实结果与差额处理方式",
+  "remarkRequired": "金额不一致的异常单确认时必须填写处置备注"
 }

@@ -173,6 +173,12 @@ export interface NormalOrderResult extends MchEntity {
   bankType?: string;
   /** 错误信息 */
   errorMsg?: string;
+  /** 是否存在待处理异常单 */
+  abnormalFlag?: boolean;
+  /** 异常单类型(存在待处理异常单时有值) */
+  abnormalType?: string;
+  /** 异常单ID(存在待处理异常单时有值) */
+  abnormalId?: string;
 }
 
 /** 支付同步结果 */

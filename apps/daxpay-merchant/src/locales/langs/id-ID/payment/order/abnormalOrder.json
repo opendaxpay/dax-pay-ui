@@ -16,5 +16,11 @@
   "handler": "Pemroses",
   "handleTime": "Waktu Penanganan",
   "handleRemark": "Catatan",
-  "notifyInfo": "Payload Callback"
+  "notifyInfo": "Payload Callback",
+  "listTag": "Tidak Normal",
+  "pendingTip": "Ada pesanan abnormal yang menunggu penanganan. Harap verifikasi dan tangani.",
+  "channelAmount": "Jumlah saluran",
+  "jumpHandle": "Tangani",
+  "typeAmountMismatch": "Jumlah tidak cocok",
+  "typeSuccessConflict": "Konflik status setelah berhasil"
 }

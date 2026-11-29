@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "普通支付",
-    "detail": "普通支付详情"
+    "title": "普通支付"
   },
   "gateway": {
-    "title": "网关支付",
-    "detail": "网关支付详情"
+    "title": "网关支付"
   },
   "trade": {
     "title": "资金交易",
@@ -240,7 +238,37 @@
       "pending": "待分账",
       "success": "成功",
       "fail": "失败"
-    }
+    },
+    "typeLabel": "分账类型",
+    "typeAlloc": "分账单",
+    "typeFinish": "完结单",
+    "finishModeLabel": "完结模式",
+    "finishModeAuto": "分账即完结",
+    "finishModeManual": "需显式完结",
+    "ratioLabel": "分账比例",
+    "groupLabel": "分账组",
+    "detailToggle": "明细",
+    "availableAmount": "可分金额",
+    "unsupportedProduct": "该支付产品暂不支持分账",
+    "maxReceivers": "单次分账接收方不超过 {max} 个",
+    "modeLabel": "分账方式",
+    "modeReceivers": "按接收方金额",
+    "modeGroup": "按分账组",
+    "modeHint": "按接收方金额需逐个填写接收方与金额；按分账组只需选组，金额由后端按组内比例拆分，尾差留存商户",
+    "groupRequired": "请选择分账组",
+    "groupHint": "只能选择该订单通道商户下的分账组；组内成员与比例在「分账组」菜单维护",
+    "groupPreviewTitle": "成员预览",
+    "groupPreviewEmpty": "该分账组暂无成员，请先到「分账组」菜单配置成员比例",
+    "groupMemberAmount": "预计金额(元)",
+    "groupTotal": "预计分账合计(尾差留存商户)",
+    "groupConfirmContent": "将按分账组「{name}」发起分账并立即完结，预计分账 {amount} 元(尾差留存商户)，剩余冻结资金将解冻，是否继续？",
+    "selectReportedReceiver": "选择已报备接收方",
+    "reportedLockHint": "已选报备接收方，接收方类型与账号已锁定；清除上方选择可改为手输",
+    "unreportedWarning": "未在平台报备，分账可能失败",
+    "finishAction": "完结分账",
+    "finishConfirmTitle": "确认完结分账",
+    "finishConfirmContent": "完结后剩余冻结资金将解冻，且不可再分账，是否继续？",
+    "finishSuccess": "分账完结发起成功"
   },
   "receiverType": {
     "MERCHANT_ID": "商户号",
@@ -263,8 +291,6 @@
     "allocated": "processing",
     "finished": "green",
     "done": "green"
-  }
-}
   },
   "complaint": {
     "title": "投诉工单",
@@ -339,3 +365,5 @@
     "replySuccess": "回复已提交",
     "uploadSuccess": "图片上传成功",
     "overdueTag": "已超时"
+  }
+}

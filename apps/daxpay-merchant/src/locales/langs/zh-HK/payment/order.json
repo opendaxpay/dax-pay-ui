@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "普通支付",
-    "detail": "普通支付詳情"
+    "title": "普通支付"
   },
   "gateway": {
-    "title": "網關支付",
-    "detail": "網關支付詳情"
+    "title": "網關支付"
   },
   "trade": {
     "title": "資金交易",
@@ -240,7 +238,37 @@
       "pending": "待分帳",
       "success": "成功",
       "fail": "失敗"
-    }
+    },
+    "typeLabel": "分帳類型",
+    "typeAlloc": "分帳單",
+    "typeFinish": "完結單",
+    "finishModeLabel": "完結模式",
+    "finishModeAuto": "分帳即完結",
+    "finishModeManual": "需顯式完結",
+    "ratioLabel": "分帳比例",
+    "groupLabel": "分帳組",
+    "detailToggle": "明細",
+    "availableAmount": "可分金額",
+    "unsupportedProduct": "此支付產品暫不支援分帳",
+    "maxReceivers": "單次分帳收款方不超過 {max} 個",
+    "modeLabel": "分帳方式",
+    "modeReceivers": "按收款方金額",
+    "modeGroup": "按分帳組",
+    "modeHint": "按收款方金額需逐個填寫收款方與金額；按分帳組只需選組，金額由後端按組內比例拆分，尾差留存商戶",
+    "groupRequired": "請選擇分帳組",
+    "groupHint": "只能選擇該訂單通道商戶下的分帳組；組內成員與比例在「分帳組」選單維護",
+    "groupPreviewTitle": "成員預覽",
+    "groupPreviewEmpty": "該分帳組暫無成員，請先到「分帳組」選單設定成員比例",
+    "groupMemberAmount": "預計金額(元)",
+    "groupTotal": "預計分帳合計(尾差留存商戶)",
+    "groupConfirmContent": "將按分帳組「{name}」發起分帳並立即完結，預計分帳 {amount} 元(尾差留存商戶)，剩餘凍結資金將解凍，是否繼續？",
+    "selectReportedReceiver": "選擇已報備收款方",
+    "reportedLockHint": "已選報備收款方，收款方類型與帳號已鎖定；清除上方選擇可改為手輸",
+    "unreportedWarning": "未在平台報備，分帳可能失敗",
+    "finishAction": "完結分帳",
+    "finishConfirmTitle": "確認完結分帳",
+    "finishConfirmContent": "完結後剩餘凍結資金將解凍，且不可再分帳，是否繼續？",
+    "finishSuccess": "分帳完結發起成功"
   },
   "receiverType": {
     "MERCHANT_ID": "商戶號",
@@ -263,8 +291,6 @@
     "allocated": "processing",
     "finished": "green",
     "done": "green"
-  }
-}
   },
   "complaint": {
     "title": "投訴工單",
@@ -339,3 +365,5 @@
     "replySuccess": "回覆已提交",
     "uploadSuccess": "圖片上載成功",
     "overdueTag": "已超時"
+  }
+}

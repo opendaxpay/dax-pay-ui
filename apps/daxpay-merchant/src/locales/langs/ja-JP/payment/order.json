@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "通常支払い",
-    "detail": "通常支払い詳細"
+    "title": "通常支払い"
   },
   "gateway": {
-    "title": "ゲートウェイ支払い",
-    "detail": "ゲートウェイ支払い詳細"
+    "title": "ゲートウェイ支払い"
   },
   "trade": {
     "title": "ファンド取引",
@@ -240,7 +238,37 @@
       "pending": "待機中",
       "success": "成功",
       "fail": "失敗"
-    }
+    },
+    "typeLabel": "分帳タイプ",
+    "typeAlloc": "分帳単",
+    "typeFinish": "完結単",
+    "finishModeLabel": "完結モード",
+    "finishModeAuto": "分帳と同時に完結",
+    "finishModeManual": "明示的に完結が必要",
+    "ratioLabel": "分帳比率",
+    "groupLabel": "分帳グループ",
+    "detailToggle": "明細",
+    "availableAmount": "分帳可能金額",
+    "unsupportedProduct": "この決済商品は分帳に対応していません",
+    "maxReceivers": "1回の分帳の受取人は {max} 人までです",
+    "modeLabel": "分帳方法",
+    "modeReceivers": "受取人ごとの金額",
+    "modeGroup": "分帳グループ指定",
+    "modeHint": "受取人ごとの金額は受取人と金額を個別に入力します。グループ指定はグループを選ぶだけで、金額はバックエンドがグループ内の比率で分割し、端数は加盟店に残ります",
+    "groupRequired": "分帳グループを選択してください",
+    "groupHint": "この注文のチャネル加盟店のグループのみ選択できます。メンバーと比率は「分帳グループ」メニューで管理します",
+    "groupPreviewTitle": "メンバープレビュー",
+    "groupPreviewEmpty": "このグループにはメンバーがいません。先に「分帳グループ」メニューで比率を設定してください",
+    "groupMemberAmount": "予定金額(元)",
+    "groupTotal": "分帳予定合計(端数は加盟店に残ります)",
+    "groupConfirmContent": "分帳グループ「{name}」で分帳を開始し、即時完結します。分帳予定 {amount} 元(端数は加盟店に残ります)。残りの凍結資金は解除されます。続行しますか？",
+    "selectReportedReceiver": "届出済み受取人を選択",
+    "reportedLockHint": "届出済み受取人を選択済みのため、タイプとアカウントは固定されています。上の選択をクリアすると手入力に戻せます",
+    "unreportedWarning": "プラットフォーム未届出のため、分帳が失敗する可能性があります",
+    "finishAction": "分帳を完結",
+    "finishConfirmTitle": "分帳完結の確認",
+    "finishConfirmContent": "完結後、残りの凍結資金は解除され、追加の分帳はできません。続行しますか？",
+    "finishSuccess": "分帳完結を受け付けました"
   },
   "receiverType": {
     "MERCHANT_ID": "マーチャント番号",
@@ -263,8 +291,6 @@
     "allocated": "processing",
     "finished": "green",
     "done": "green"
-  }
-}
   },
   "complaint": {
     "title": "クレームチケット",
@@ -339,3 +365,5 @@
     "replySuccess": "返信を送信しました",
     "uploadSuccess": "画像をアップロードしました",
     "overdueTag": "期限超過"
+  }
+}

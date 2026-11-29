@@ -16,5 +16,11 @@
   "handler": "Handler",
   "handleTime": "Handle Time",
   "handleRemark": "Remark",
-  "notifyInfo": "Callback Payload"
+  "notifyInfo": "Callback Payload",
+  "listTag": "Abnormal",
+  "pendingTip": "There is a pending abnormal order. Please verify and handle it.",
+  "channelAmount": "Channel amount",
+  "jumpHandle": "Handle",
+  "typeAmountMismatch": "Amount mismatch",
+  "typeSuccessConflict": "Status conflict after success"
 }
