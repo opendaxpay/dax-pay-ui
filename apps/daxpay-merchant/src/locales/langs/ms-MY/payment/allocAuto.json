@@ -6,9 +6,15 @@
   "empty": "App ini belum mempunyai peraturan peruntukan automatik",
   "emptyAction": "Tetapkan Peruntukan Automatik",
   "loadFailed": "Gagal memuatkan peraturan peruntukan automatik; sila muat semula halaman dan cuba lagi",
-  "addPlaceholder": "Pilih pedagang saluran untuk ditambah",
   "addEmpty": "Tiada pedagang saluran untuk ditambah",
   "addHint": "Hanya produk yang menyokong peruntukan boleh mengkonfigurasi peruntukan automatik",
+  "picker": {
+    "title": "Tambah Pedagang Saluran",
+    "hint": "Hanya pedagang saluran di bawah pedagang pemilik aplikasi ini yang menyokong peruntukan dipaparkan; pedagang yang sudah ada dalam peraturan tidak boleh dipilih.",
+    "searchPlaceholder": "Cari nama / nombor",
+    "emptyNoMatch": "Tiada pedagang saluran yang sepadan",
+    "selectedCount": "{count} dipilih"
+  },
   "delayPlaceholder": "Biarkan kosong untuk 30 minit",
   "delayTip": "Julat kelewatan 0–10080 minit (7 hari); biarkan kosong untuk 30 minit. Nilai berkesan akan mengambil nilai yang lebih besar antara ini dan selang minimum saluran.",
   "delayValue": "{minutes} minit",

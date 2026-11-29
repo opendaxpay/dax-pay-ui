@@ -25,8 +25,8 @@
    *
    * 规则粒度 = 一个「应用 × 通道商户」: 启用后该应用在该通道商户下的分账订单支付成功,
    * 延迟指定时间自动按所选分账组拆分并完结。规则行由宿主经 v-model 传入并在宿主统一保存
-   * (saveBatch 按应用全量覆盖); 卡片只负责通道商户/分账组候选加载、行内编辑、执行记录抽屉,
-   * 编辑态行内控件需「宿主编辑态 + 分账管理权限」双条件解锁, 只读态展示已配置行。
+   * (saveBatch 按应用全量覆盖); 卡片只负责通道商户/分账组候选加载、弹窗添加、行内编辑、
+   * 执行记录抽屉, 编辑态行内控件需「宿主编辑态 + 分账管理权限」双条件解锁, 只读态展示已配置行。
    * 接口路径全部由 adapter 注入, 运营端与商户端复用。
    */
   const props = withDefaults(defineProps<AllocAutoConfigCardProps>(), {
@@ -77,7 +77,11 @@
   // 可添加的通道商户候选(仅支持分账的产品, 由适配器过滤)
   const channelOptions = ref<AllocAutoChannelOption[]>([]);
   const channelLoading = ref(false);
-  const addingChannelMchNo = ref<string>();
+
+  // 添加入口弹窗(与分账组添加接收方同构: 按钮打开 + 候选勾选 + 批量入表)
+  const pickerVisible = ref(false);
+  const pickerKeyword = ref('');
+  const pickerSelected = ref<string[]>([]);
 
   // 分账组候选按通道商户懒加载(只读态不需要)
   const groupOptionsMap = ref<Record<string, AllocAutoGroupOption[]>>({});
@@ -115,7 +119,7 @@
     })),
   );
 
-  /** 已配置的通道商户号(添加下拉排除) */
+  /** 已配置的通道商户号(添加弹窗候选排除) */
   const usedChannelMchNos = computed(() => new Set(rows.value.map((row) => row.channelMchNo)));
 
   // 只读空态: 加载完成且无规则时用引导块替代空表格(带权限时展示大按钮进入编辑态)
@@ -123,10 +127,19 @@
 
   /** 可添加的通道商户候选(排除已在规则行中的) */
   const addableChannelOptions = computed(() =>
-    channelOptions.value
-      .filter((option) => !usedChannelMchNos.value.has(option.channelMchNo))
-      .map((option) => ({ label: option.label, value: option.channelMchNo })),
+    channelOptions.value.filter((option) => !usedChannelMchNos.value.has(option.channelMchNo)),
   );
+
+  /** 弹窗内按关键词过滤候选(名称/编号/支付产品, 候选已全量返回, 本地过滤即可) */
+  const pickerFilteredOptions = computed(() => {
+    const keyword = pickerKeyword.value.trim().toLowerCase();
+    if (!keyword) {
+      return addableChannelOptions.value;
+    }
+    return addableChannelOptions.value.filter((option) =>
+      `${option.label}${option.channelMchNo}${option.product ?? ''}`.toLowerCase().includes(keyword),
+    );
+  });
 
   /**
    * 接口规则行 → 编辑副本(延迟默认 30 分钟)
@@ -294,16 +307,23 @@
   }
 
   /**
-   * 支付产品展示名(行上没有产品编码时按通道商户候选反解)
+   * 支付产品展示名(编码 → 词条, 未知编码回退原值)
+   */
+  function productName(product?: string): string {
+    if (!product) {
+      return '';
+    }
+    const i18nKey = productI18nMap[product];
+    return i18nKey ? $t(i18nKey) : product;
+  }
+
+  /**
+   * 行内支付产品展示名(行上没有产品编码时按通道商户候选反解)
    */
   function productLabel(row: AllocAutoEditRow): string {
     const product =
       row.product || channelOptions.value.find((option) => option.channelMchNo === row.channelMchNo)?.product;
-    if (!product) {
-      return '-';
-    }
-    const i18nKey = productI18nMap[product];
-    return i18nKey ? $t(i18nKey) : product;
+    return productName(product) || '-';
   }
 
   /**
@@ -362,25 +382,45 @@
   }
 
   /**
-   * 点击「添加」: 把已选通道商户追加为规则行(选中候选不立即入列表)
+   * 打开添加弹窗(每次打开重置关键词与勾选)
    */
-  function handleAddSelected() {
-    void handleAddChannel(addingChannelMchNo.value);
+  function openAddPicker() {
+    if (addableChannelOptions.value.length === 0) {
+      return;
+    }
+    pickerKeyword.value = '';
+    pickerSelected.value = [];
+    pickerVisible.value = true;
   }
 
   /**
-   * 追加通道商户行(默认启用 + 延迟 30 分钟; 只有唯一分账组时自动选中, 多个时留空由保存前必填校验兜底)
+   * 关闭添加弹窗并清空勾选
    */
-  async function handleAddChannel(value?: string) {
-    if (!value || usedChannelMchNos.value.has(value)) {
+  function handlePickerClose() {
+    pickerVisible.value = false;
+    pickerKeyword.value = '';
+    pickerSelected.value = [];
+  }
+
+  /**
+   * 勾选/取消候选(仅维护勾选集合, 确认时才入表)
+   */
+  function togglePickerItem(channelMchNo: string, checked: boolean) {
+    if (checked) {
+      if (!pickerSelected.value.includes(channelMchNo)) {
+        pickerSelected.value = [...pickerSelected.value, channelMchNo];
+      }
       return;
     }
-    const option = channelOptions.value.find((item) => item.channelMchNo === value);
-    if (!option) {
-      return;
-    }
+    pickerSelected.value = pickerSelected.value.filter((value) => value !== channelMchNo);
+  }
+
+  /**
+   * 追加一行规则(默认启用 + 延迟 30 分钟; 分账组等候选就绪后回填)
+   */
+  function appendRow(option: AllocAutoChannelOption) {
     rows.value.push({
-      channelMchNo: value,
+      channelMchNo: option.channelMchNo,
       channelMerchantName: option.label,
       delayMinutes: DEFAULT_DELAY_SECONDS / 60,
       delaySeconds: DEFAULT_DELAY_SECONDS,
@@ -388,16 +428,36 @@
       mchNo: option.mchNo,
       product: option.product,
     });
-    addingChannelMchNo.value = undefined;
-    // 等分组候选就绪后再回填: 只有唯一分账组时自动选中, 多个时留空由用户选择
-    const options = await ensureGroupOptions(value);
-    const candidates = options.filter((item) => !!item.id);
-    const onlyGroup = candidates.length === 1 ? candidates[0] : undefined;
-    const row = rows.value.find((item) => item.channelMchNo === value);
-    if (row && onlyGroup?.id) {
-      row.groupId = onlyGroup.id;
-      row.groupName = onlyGroup.name;
+  }
+
+  /**
+   * 确认添加: 勾选的通道商户批量入表
+   *
+   * 只有唯一分账组时自动选中, 多个时留空由保存前必填校验兜底;
+   * 分组候选就绪后再回填, 避免首次进入编辑态时取不到候选。
+   */
+  async function handlePickerConfirm() {
+    const selected = new Set(pickerSelected.value);
+    const picked = addableChannelOptions.value.filter((option) => selected.has(option.channelMchNo));
+    if (picked.length === 0) {
+      return;
     }
+    for (const option of picked) {
+      appendRow(option);
+    }
+    handlePickerClose();
+    await Promise.all(
+      picked.map(async (option) => {
+        const options = await ensureGroupOptions(option.channelMchNo);
+        const candidates = options.filter((item) => !!item.id);
+        const onlyGroup = candidates.length === 1 ? candidates[0] : undefined;
+        const row = rows.value.find((item) => item.channelMchNo === option.channelMchNo);
+        if (row && onlyGroup?.id) {
+          row.groupId = onlyGroup.id;
+          row.groupName = onlyGroup.name;
+        }
+      }),
+    );
     commit();
   }
 
@@ -623,24 +683,16 @@
         </vxe-column>
       </vxe-table>
 
-      <!-- 编辑态才可添加通道商户; 选中候选后需点「添加」才入列表, 避免误触即增行; 只读态仅展示已配置行 -->
-      <div v-if="editable" class="mt-3 flex flex-wrap items-center gap-2">
-        <a-select
-          v-model:value="addingChannelMchNo"
-          :options="addableChannelOptions"
+      <!-- 编辑态添加入口: 弹窗勾选候选后批量入表(与分账组添加接收方同构); 只读态仅展示已配置行 -->
+      <div v-if="editable" class="mt-3 flex flex-wrap items-center gap-3">
+        <a-button
+          type="primary"
+          ghost
           :loading="channelLoading"
-          :placeholder="
-            addableChannelOptions.length > 0
-              ? $t('payment.allocAuto.addPlaceholder')
-              : $t('payment.allocAuto.addEmpty')
-          "
           :disabled="addableChannelOptions.length === 0"
-          show-search
-          option-filter-prop="label"
-          style="width: 320px"
-        />
-        <a-button type="primary" :disabled="!addingChannelMchNo" @click="handleAddSelected">
-          {{ $t('payment.allocAuto.action.add') }}
+          @click="openAddPicker"
+        >
+          {{ $t('payment.allocAuto.picker.title') }}
         </a-button>
         <span class="text-xs text-muted-foreground">{{ $t('payment.allocAuto.addHint') }}</span>
       </div>
@@ -653,6 +705,65 @@
         {{ editing && !canManage ? $t('payment.allocAuto.readonlyHint') : $t('payment.allocAuto.desc') }}
       </div>
     </component>
+
+    <!-- 添加通道商户: 候选为应用归属商户下支持分账的通道商户, 已在规则中的不出现; 确认后批量入表 -->
+    <a-modal
+      v-model:open="pickerVisible"
+      :width="560"
+      destroy-on-hidden
+      :title="$t('payment.allocAuto.picker.title')"
+      @cancel="handlePickerClose"
+    >
+      <div class="text-xs leading-5 text-muted-foreground">{{ $t('payment.allocAuto.picker.hint') }}</div>
+      <div class="mt-3">
+        <a-input
+          v-model:value="pickerKeyword"
+          allow-clear
+          :placeholder="$t('payment.allocAuto.picker.searchPlaceholder')"
+        />
+      </div>
+      <div class="mt-3 max-h-[360px] overflow-y-auto rounded-md border">
+        <template v-if="pickerFilteredOptions.length > 0">
+          <label
+            v-for="item in pickerFilteredOptions"
+            :key="item.channelMchNo"
+            class="flex cursor-pointer items-start gap-3 border-b px-3 py-2.5 last:border-b-0 hover:bg-muted/60"
+          >
+            <a-checkbox
+              :checked="pickerSelected.includes(item.channelMchNo)"
+              @change="togglePickerItem(item.channelMchNo, $event.target.checked)"
+            />
+            <div class="min-w-0 flex-1">
+              <div class="text-sm font-medium">
+                {{ item.label
+                }}<span class="text-muted-foreground ml-0.5 text-xs">({{ item.channelMchNo }})</span>
+              </div>
+              <div class="mt-1 text-xs text-muted-foreground">{{ productName(item.product) || '-' }}</div>
+            </div>
+          </label>
+        </template>
+        <div v-else class="py-8">
+          <a-empty
+            :description="
+              pickerKeyword.trim() ? $t('payment.allocAuto.picker.emptyNoMatch') : $t('payment.allocAuto.addEmpty')
+            "
+          />
+        </div>
+      </div>
+      <template #footer>
+        <div class="flex items-center justify-between gap-3">
+          <div class="text-xs text-muted-foreground">
+            {{ $t('payment.allocAuto.picker.selectedCount', { count: pickerSelected.length }) }}
+          </div>
+          <a-space>
+            <a-button @click="handlePickerClose">{{ $t('common.cancel') }}</a-button>
+            <a-button type="primary" :disabled="pickerSelected.length === 0" @click="handlePickerConfirm">
+              {{ $t('payment.allocAuto.action.add') }}
+            </a-button>
+          </a-space>
+        </div>
+      </template>
+    </a-modal>
 
     <!-- 自动分账执行记录: 排查未自动分账, 跳过/失败任务可重新执行 -->
     <a-drawer

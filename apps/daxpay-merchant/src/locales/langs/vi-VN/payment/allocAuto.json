@@ -6,9 +6,15 @@
   "empty": "App này chưa cấu hình quy tắc phân bổ tự động",
   "emptyAction": "Cấu hình phân bổ tự động",
   "loadFailed": "Không tải được quy tắc phân bổ tự động; vui lòng làm mới trang và thử lại",
-  "addPlaceholder": "Chọn merchant kênh để thêm",
   "addEmpty": "Không có merchant kênh nào để thêm",
   "addHint": "Chỉ sản phẩm hỗ trợ phân bổ mới cấu hình được phân bổ tự động",
+  "picker": {
+    "title": "Thêm merchant kênh",
+    "hint": "Chỉ hiển thị merchant kênh thuộc merchant sở hữu ứng dụng này và hỗ trợ phân bổ; merchant đã có trong quy tắc không thể chọn.",
+    "searchPlaceholder": "Tìm tên / số",
+    "emptyNoMatch": "Không có merchant kênh phù hợp",
+    "selectedCount": "Đã chọn {count}"
+  },
   "delayPlaceholder": "Để trống để dùng 30 phút",
   "delayTip": "Phạm vi trì hoãn 0–10080 phút (7 ngày); để trống để dùng 30 phút. Giá trị hiệu lực sẽ lấy giá trị lớn hơn giữa giá trị này và khoảng tối thiểu của kênh.",
   "delayValue": "{minutes} phút",

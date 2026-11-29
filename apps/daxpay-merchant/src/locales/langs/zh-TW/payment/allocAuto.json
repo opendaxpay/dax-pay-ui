@@ -6,9 +6,15 @@
   "empty": "該應用尚未設定自動分帳規則",
   "emptyAction": "設定自動分帳",
   "loadFailed": "自動分帳規則載入失敗，請重新整理頁面後重試",
-  "addPlaceholder": "選擇要新增的通道商戶",
   "addEmpty": "暫無可新增的通道商戶",
   "addHint": "僅支援分帳的產品可設定自動分帳",
+  "picker": {
+    "title": "新增通道商戶",
+    "hint": "僅顯示該應用歸屬商戶下、支援分帳的通道商戶；已在規則中的不可選。",
+    "searchPlaceholder": "搜尋名稱 / 編號",
+    "emptyNoMatch": "沒有符合的通道商戶",
+    "selectedCount": "已選 {count} 個"
+  },
   "delayPlaceholder": "留空按 30 分鐘",
   "delayTip": "延遲範圍 0 ~ 10080 分鐘（7 天），留空按 30 分鐘處理；實際生效值還會與通道允許的最小間隔取大。",
   "delayValue": "{minutes} 分鐘",

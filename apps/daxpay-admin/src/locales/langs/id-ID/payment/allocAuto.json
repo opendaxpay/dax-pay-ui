@@ -6,9 +6,15 @@
   "empty": "App ini belum memiliki aturan alokasi otomatis",
   "emptyAction": "Atur Alokasi Otomatis",
   "loadFailed": "Gagal memuat aturan alokasi otomatis; silakan muat ulang halaman dan coba lagi",
-  "addPlaceholder": "Pilih merchant saluran untuk ditambahkan",
   "addEmpty": "Tidak ada merchant saluran yang dapat ditambahkan",
   "addHint": "Hanya produk yang mendukung alokasi dapat mengonfigurasi alokasi otomatis",
+  "picker": {
+    "title": "Tambah Merchant Saluran",
+    "hint": "Hanya merchant saluran milik merchant pemilik aplikasi ini yang mendukung alokasi yang ditampilkan; merchant yang sudah ada di aturan tidak dapat dipilih.",
+    "searchPlaceholder": "Cari nama / nomor",
+    "emptyNoMatch": "Tidak ada merchant saluran yang cocok",
+    "selectedCount": "{count} dipilih"
+  },
   "delayPlaceholder": "Kosongkan untuk 30 menit",
   "delayTip": "Rentang penundaan 0–10080 menit (7 hari); kosongkan untuk 30 menit. Nilai efektif akan memakai yang lebih besar antara nilai ini dan interval minimum saluran.",
   "delayValue": "{minutes} menit",

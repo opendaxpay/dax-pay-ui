@@ -7,9 +7,15 @@
   "empty": "该应用暂未配置自动分账规则",
   "emptyAction": "配置自动分账",
   "loadFailed": "自动分账规则加载失败，请刷新页面后重试",
-  "addPlaceholder": "选择要添加的通道商户",
   "addEmpty": "暂无可添加的通道商户",
   "addHint": "仅支持分账的产品可配置自动分账",
+  "picker": {
+    "title": "添加通道商户",
+    "hint": "仅显示该应用归属商户下、支持分账的通道商户；已在规则中的不可选。",
+    "searchPlaceholder": "搜索名称 / 编号",
+    "emptyNoMatch": "没有匹配的通道商户",
+    "selectedCount": "已选 {count} 个"
+  },
   "delayPlaceholder": "留空按 30 分钟",
   "delayTip": "延迟范围 0 ~ 10080 分钟（7 天），留空按 30 分钟处理；实际生效值还会与通道允许的最小间隔取大。",
   "delayValue": "{minutes} 分钟",
