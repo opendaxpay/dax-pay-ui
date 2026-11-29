@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "Pembayaran Normal",
-    "detail": "Detail Pembayaran Normal"
+    "title": "Pembayaran Normal"
   },
   "gateway": {
-    "title": "Pembayaran Gateway",
-    "detail": "Detail Pembayaran Gateway"
+    "title": "Pembayaran Gateway"
   },
   "trade": {
     "title": "Perdagangan Dana",
@@ -305,6 +303,8 @@
   "receiverType": {
     "MERCHANT_ID": "ID Merchant",
     "PERSONAL_OPENID": "OpenID Pribadi",
+    "USER_ID": "ID Pengguna Alipay",
+    "LOGIN_NAME": "Akun Login Alipay"
   },
   "complaint": {
     "title": "Tiket Keluhan",
@@ -322,6 +322,7 @@
       "complaintType": "Jenis Masalah",
       "complaintReason": "Alasan Keluhan",
       "complaintContent": "Isi Keluhan",
+      "complaintTime": "Waktu Keluhan",
       "payerName": "Pengadu",
       "payerContact": "Kontak",
       "status": "Status",
@@ -351,6 +352,7 @@
     },
     "action": {
       "syncNow": "Sinkronkan Sekarang",
+      "syncRecord": "Riwayat Sinkronisasi",
       "finish": "Tandai Selesai",
       "reply": "Balas",
       "upload": "Unggah Gambar Bukti"
@@ -364,6 +366,57 @@
       "finishContent": "Konfirmasi keluhan ini sudah ditangani dan laporkan selesai ke channel?",
       "finishOk": "Tandai Selesai",
       "finishSuccess": "Dilaporkan selesai"
+    },
+    "sync": {
+      "title": "Sinkronisasi Keluhan",
+      "scope": "Cakupan Sinkronisasi",
+      "scopeAll": "Semua merchant channel yang aktif",
+      "scopeOne": "Merchant channel tertentu",
+      "channelMerchant": "Merchant Channel",
+      "channelMerchantPlaceholder": "Pilih merchant channel",
+      "timeRange": "Rentang Waktu",
+      "timeRangeFixed": "7 hari terakhir",
+      "timeRangeHint": "API channel mengambil data berdasarkan rentang waktu; saat ini tetap 7 hari terakhir.",
+      "notice": "Sinkronisasi dijalankan secara asinkron. Setelah dikirim, lihat hasil setiap merchant channel di \"Riwayat Sinkronisasi\"; item yang gagal dapat dicoba ulang per merchant. Sinkronisasi ulang tidak membuat data ganda (diperbarui secara idempoten berdasarkan nomor keluhan channel).",
+      "start": "Mulai Sinkronisasi",
+      "triggered": "Tugas sinkronisasi telah masuk antrean",
+      "retryTriggered": "Tugas coba ulang telah masuk antrean",
+      "status": {
+        "running": "Berjalan",
+        "success": "Berhasil",
+        "partial": "Sebagian Gagal",
+        "failed": "Gagal",
+        "skipped": "Dilewati"
+      },
+      "record": {
+        "title": "Riwayat Sinkronisasi",
+        "tip": "Setiap pemicu terjadwal atau manual menghasilkan satu riwayat; buka \"Detail\" untuk melihat hasil setiap merchant channel pada putaran tersebut. Sinkronisasi terjadwal berjalan setiap 30 menit.",
+        "triggerType": "Pemicu",
+        "triggerAuto": "Terjadwal",
+        "triggerManual": "Manual",
+        "operator": "Dipicu Oleh",
+        "scope": "Cakupan",
+        "startTime": "Waktu Mulai",
+        "cost": "Durasi",
+        "status": "Status",
+        "mchCount": "Merchant (Berhasil/Gagal)",
+        "fetched": "Diambil",
+        "saved": "Disimpan",
+        "detail": "Detail",
+        "back": "Kembali ke daftar putaran",
+        "empty": "Tidak ada detail merchant channel pada putaran ini",
+        "retry": "Coba Ulang",
+        "retryConfirm": "Hanya keluhan 7 hari terakhir dari merchant channel ini yang akan disinkronkan ulang. Lanjutkan?",
+        "failReason": "Alasan Gagal",
+        "window": "Rentang Waktu",
+        "result": "Hasil",
+        "skipReason": "Alasan Dilewati"
+      },
+      "rowSync": {
+        "title": "Sinkronisasi Keluhan",
+        "confirm": "Keluhan 7 hari terakhir dari merchant channel \"{name}\" akan disinkronkan. Lanjutkan?",
+        "goRecord": "Lihat Riwayat Sinkronisasi"
+      }
     },
     "imageExpired": "Gambar sudah kedaluwarsa. Sinkronkan ulang lalu coba lagi.",
     "imageEmpty": "Belum ada gambar keluhan",
@@ -379,7 +432,5 @@
     "replySuccess": "Balasan terkirim",
     "uploadSuccess": "Gambar berhasil diunggah",
     "overdueTag": "Melewati batas"
-    "USER_ID": "ID Pengguna Alipay",
-    "LOGIN_NAME": "Akun Login Alipay"
   }
 }

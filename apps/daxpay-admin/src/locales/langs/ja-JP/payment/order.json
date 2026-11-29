@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "通常支払い",
-    "detail": "通常支払い詳細"
+    "title": "通常支払い"
   },
   "gateway": {
-    "title": "ゲートウェイ支払い",
-    "detail": "ゲートウェイ支払い詳細"
+    "title": "ゲートウェイ支払い"
   },
   "trade": {
     "title": "ファンド取引",
@@ -305,6 +303,8 @@
     "unsupported": "warning",
     "processing": "processing",
     "done": "green",
+    "allocated": "orange",
+    "finished": "green"
   },
   "complaint": {
     "title": "クレームチケット",
@@ -322,6 +322,7 @@
       "complaintType": "問題タイプ",
       "complaintReason": "クレーム理由",
       "complaintContent": "クレーム内容",
+      "complaintTime": "クレーム日時",
       "payerName": "申立人",
       "payerContact": "連絡先",
       "status": "ステータス",
@@ -351,6 +352,7 @@
     },
     "action": {
       "syncNow": "今すぐ同期",
+      "syncRecord": "同期履歴",
       "finish": "完了報告",
       "reply": "返信",
       "upload": "証憑画像をアップロード"
@@ -364,6 +366,57 @@
       "finishContent": "このクレームが解決済みであり、チャネルへ完了報告してよいですか？",
       "finishOk": "完了報告",
       "finishSuccess": "完了報告しました"
+    },
+    "sync": {
+      "title": "クレーム同期",
+      "scope": "同期範囲",
+      "scopeAll": "有効な全チャネル加盟店",
+      "scopeOne": "チャネル加盟店を指定",
+      "channelMerchant": "チャネル加盟店",
+      "channelMerchantPlaceholder": "チャネル加盟店を選択",
+      "timeRange": "対象期間",
+      "timeRangeFixed": "直近 7 日間",
+      "timeRangeHint": "チャネル API は期間指定で取得します。現在は直近 7 日間に固定されています。",
+      "notice": "同期は非同期で実行されます。送信後、「同期履歴」で各チャネル加盟店の取得結果を確認できます。失敗した項目は加盟店単位で再試行できます。再同期しても重複データは作成されません（チャネルのクレーム番号による冪等更新）。",
+      "start": "同期開始",
+      "triggered": "同期タスクをキューに追加しました",
+      "retryTriggered": "再試行タスクをキューに追加しました",
+      "status": {
+        "running": "実行中",
+        "success": "成功",
+        "partial": "一部失敗",
+        "failed": "失敗",
+        "skipped": "スキップ"
+      },
+      "record": {
+        "title": "同期履歴",
+        "tip": "定時または手動の実行ごとに 1 件の履歴が作成されます。「詳細」で各チャネル加盟店の取得結果を確認できます。定時同期は 30 分ごとに実行されます。",
+        "triggerType": "実行方法",
+        "triggerAuto": "定時",
+        "triggerManual": "手動",
+        "operator": "実行者",
+        "scope": "同期範囲",
+        "startTime": "開始日時",
+        "cost": "所要時間",
+        "status": "ステータス",
+        "mchCount": "加盟店 (成功/失敗)",
+        "fetched": "取得",
+        "saved": "保存",
+        "detail": "詳細",
+        "back": "実行一覧に戻る",
+        "empty": "この実行のチャネル加盟店明細はありません",
+        "retry": "再試行",
+        "retryConfirm": "このチャネル加盟店の直近 7 日間のクレームのみを再同期します。よろしいですか？",
+        "failReason": "失敗理由",
+        "window": "対象期間",
+        "result": "結果",
+        "skipReason": "スキップ理由"
+      },
+      "rowSync": {
+        "title": "クレーム同期",
+        "confirm": "チャネル加盟店「{name}」の直近 7 日間のクレームを同期します。よろしいですか？",
+        "goRecord": "同期履歴を表示"
+      }
     },
     "imageExpired": "画像の有効期限が切れました。再同期してから再試行してください",
     "imageEmpty": "クレーム画像はありません",
@@ -379,7 +432,5 @@
     "replySuccess": "返信を送信しました",
     "uploadSuccess": "画像をアップロードしました",
     "overdueTag": "期限超過"
-    "allocated": "orange",
-    "finished": "green"
   }
 }

@@ -7,7 +7,7 @@
   } from '#/api/payment/global/channel-merchant/channel-merchant.api';
 
   import { computed, h, onMounted, ref } from 'vue';
-  import { useRouter } from 'vue-router';
+  import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
@@ -17,9 +17,10 @@
   import { Modal } from 'antdv-next';
 
   import { ChannelMerchantGlobalApi } from '#/api/payment/global/channel-merchant-global/channel-merchant-global.api';
+  import { PayProductApi } from '#/api/payment/masterdata/product.api';
   import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import ChannelLogo from '#/components/channel/ChannelLogo.vue';
-  import { BQuery, type QueryField } from '#/components/query';
+  import { BQuery, type QueryField, type SelectOption } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { productChannelMap, productI18nMap, productNameMap } from '#/enums/payment';
   import { useMessage } from '#/hooks/useMessage';
@@ -32,6 +33,7 @@
   defineOptions({ name: 'ChannelMerchantGlobalList' });
 
   const router = useRouter();
+  const route = useRoute();
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
 
@@ -55,6 +57,27 @@
 
   const queryForm = ref<Record<string, any>>({});
 
+  // 支付产品下拉候选(产品配置页跳转时按 product 预筛; 仅列已实连产品)
+  const productOptions = ref<SelectOption[]>([]);
+
+  /** 加载支付产品下拉候选 */
+  function loadProductOptions() {
+    PayProductApi.listAll()
+      .then(({ data }) => {
+        productOptions.value = (data || [])
+          .filter((item) => item.online !== false && item.code)
+          .map((item) => {
+            const code = item.code!;
+            const i18nKey = productI18nMap[code];
+            const label = i18nKey ? $t(i18nKey) : productNameMap[code] || item.name || code;
+            return { label, value: code };
+          });
+      })
+      .catch(() => {
+        productOptions.value = [];
+      });
+  }
+
   const queryFields = computed<QueryField[]>(() => [
     {
       type: 'string',
@@ -74,6 +97,14 @@
       field: 'mchNo',
       name: $t('payment.merchant.channelMerchant.belongMch'),
       placeholder: $t('payment.merchant.channelMerchant.belongMch'),
+    },
+    {
+      // 按支付产品筛选(产品配置页「查看通道商户」入口携带 product 预置)
+      type: 'list',
+      field: 'product',
+      name: $t('payment.merchant.channelMerchant.product'),
+      placeholder: $t('payment.merchant.channelMerchant.product'),
+      selectList: productOptions.value,
     },
   ]);
 
@@ -320,6 +351,12 @@
 
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
+    // 产品配置页「查看通道商户」入口: 按路由携带的产品预筛
+    const queryProduct = route.query.product ? String(route.query.product) : '';
+    if (queryProduct) {
+      queryForm.value.product = queryProduct;
+    }
+    loadProductOptions();
     queryPage();
   });
 </script>
@@ -436,6 +473,7 @@
             </template>
           </vxe-column>
 
+          <!-- 操作列: 文字按钮 -->
           <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">

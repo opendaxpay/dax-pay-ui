@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "Thanh toán thường",
-    "detail": "Chi tiết thanh toán thường"
+    "title": "Thanh toán thường"
   },
   "gateway": {
-    "title": "Thanh toán cổng",
-    "detail": "Chi tiết thanh toán cổng"
+    "title": "Thanh toán cổng"
   },
   "trade": {
     "title": "Giao dịch quỹ",
@@ -305,6 +303,8 @@
   "receiverType": {
     "MERCHANT_ID": "ID merchant",
     "PERSONAL_OPENID": "OpenID cá nhân",
+    "USER_ID": "ID người dùng Alipay",
+    "LOGIN_NAME": "Tài khoản đăng nhập Alipay"
   },
   "complaint": {
     "title": "Phiếu khiếu nại",
@@ -322,6 +322,7 @@
       "complaintType": "Loại vấn đề",
       "complaintReason": "Lý do khiếu nại",
       "complaintContent": "Nội dung khiếu nại",
+      "complaintTime": "Thời gian khiếu nại",
       "payerName": "Người khiếu nại",
       "payerContact": "Liên hệ",
       "status": "Trạng thái",
@@ -351,6 +352,7 @@
     },
     "action": {
       "syncNow": "Đồng bộ ngay",
+      "syncRecord": "Lịch sử đồng bộ",
       "finish": "Báo hoàn tất",
       "reply": "Trả lời",
       "upload": "Tải ảnh chứng từ"
@@ -364,6 +366,57 @@
       "finishContent": "Xác nhận khiếu nại đã được xử lý và báo hoàn tất cho kênh?",
       "finishOk": "Báo hoàn tất",
       "finishSuccess": "Đã báo hoàn tất"
+    },
+    "sync": {
+      "title": "Đồng bộ khiếu nại",
+      "scope": "Phạm vi đồng bộ",
+      "scopeAll": "Tất cả merchant kênh đang hoạt động",
+      "scopeOne": "Merchant kênh chỉ định",
+      "channelMerchant": "Merchant kênh",
+      "channelMerchantPlaceholder": "Chọn merchant kênh",
+      "timeRange": "Khoảng thời gian",
+      "timeRangeFixed": "7 ngày gần nhất",
+      "timeRangeHint": "API kênh lấy dữ liệu theo khoảng thời gian; hiện cố định 7 ngày gần nhất.",
+      "notice": "Đồng bộ chạy bất đồng bộ. Sau khi gửi, xem kết quả của từng merchant kênh trong \"Lịch sử đồng bộ\"; mục thất bại có thể thử lại theo từng merchant. Đồng bộ lại không tạo dữ liệu trùng (cập nhật idempotent theo mã khiếu nại kênh).",
+      "start": "Bắt đầu đồng bộ",
+      "triggered": "Tác vụ đồng bộ đã vào hàng đợi",
+      "retryTriggered": "Tác vụ thử lại đã vào hàng đợi",
+      "status": {
+        "running": "Đang chạy",
+        "success": "Thành công",
+        "partial": "Thất bại một phần",
+        "failed": "Thất bại",
+        "skipped": "Bỏ qua"
+      },
+      "record": {
+        "title": "Lịch sử đồng bộ",
+        "tip": "Mỗi lần chạy định kỳ hoặc thủ công tạo một bản ghi; mở \"Chi tiết\" để xem kết quả của từng merchant kênh trong lần đó. Đồng bộ định kỳ chạy mỗi 30 phút.",
+        "triggerType": "Hình thức",
+        "triggerAuto": "Định kỳ",
+        "triggerManual": "Thủ công",
+        "operator": "Người thực hiện",
+        "scope": "Phạm vi",
+        "startTime": "Thời gian bắt đầu",
+        "cost": "Thời gian chạy",
+        "status": "Trạng thái",
+        "mchCount": "Merchant (Thành công/Thất bại)",
+        "fetched": "Đã lấy",
+        "saved": "Đã lưu",
+        "detail": "Chi tiết",
+        "back": "Quay lại danh sách",
+        "empty": "Lần chạy này không có chi tiết merchant kênh",
+        "retry": "Thử lại",
+        "retryConfirm": "Chỉ đồng bộ lại khiếu nại 7 ngày gần nhất của merchant kênh này. Tiếp tục?",
+        "failReason": "Lý do thất bại",
+        "window": "Khoảng thời gian",
+        "result": "Kết quả",
+        "skipReason": "Lý do bỏ qua"
+      },
+      "rowSync": {
+        "title": "Đồng bộ khiếu nại",
+        "confirm": "Sẽ đồng bộ khiếu nại 7 ngày gần nhất của merchant kênh \"{name}\". Tiếp tục?",
+        "goRecord": "Xem lịch sử đồng bộ"
+      }
     },
     "imageExpired": "Ảnh đã hết hạn. Vui lòng đồng bộ lại rồi thử lại.",
     "imageEmpty": "Chưa có ảnh khiếu nại",
@@ -379,7 +432,5 @@
     "replySuccess": "Đã gửi trả lời",
     "uploadSuccess": "Đã tải ảnh lên",
     "overdueTag": "Quá hạn"
-    "USER_ID": "ID người dùng Alipay",
-    "LOGIN_NAME": "Tài khoản đăng nhập Alipay"
   }
 }

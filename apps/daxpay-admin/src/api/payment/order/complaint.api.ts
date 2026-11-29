@@ -57,9 +57,40 @@ export const ComplaintApi = {
     return response.data;
   },
 
-  /** 手动触发投诉同步(异步执行立即返回, 稍后刷新列表查看结果) */
-  syncNow(): Promise<Result<void>> {
-    return defHttp.post({ url: '/admin/complaint/sync-now' });
+  /**
+   * 手动触发投诉同步(异步执行, 立即返回任务ID)
+   *
+   * 不传参数为全量同步(全部启用通道商户), 传参则只同步指定通道商户。
+   */
+  syncNow(data?: ComplaintSyncParam): Promise<Result<string>> {
+    return defHttp.post({ url: '/admin/complaint/sync-now', data });
+  },
+
+  /** 同步轮次分页 */
+  syncTaskPage(
+    params: ComplaintSyncTaskQuery & { current?: number; size?: number },
+  ): Promise<Result<PageResult<ComplaintSyncTask>>> {
+    return defHttp.get({ url: '/admin/complaint/sync-task/page', params });
+  },
+
+  /** 同步轮次详情(轮询单条状态) */
+  getSyncTask(id: string): Promise<Result<ComplaintSyncTask>> {
+    return defHttp.get({ url: '/admin/complaint/sync-task/get', params: { id } });
+  },
+
+  /** 某轮同步的通道商户明细 */
+  syncRecordList(taskId: string): Promise<Result<ComplaintSyncRecord[]>> {
+    return defHttp.get({ url: '/admin/complaint/sync-record/list', params: { taskId } });
+  },
+
+  /** 重试单个通道商户(异步执行, 返回新任务ID) */
+  retrySyncRecord(recordId: string): Promise<Result<string>> {
+    return defHttp.post({ url: '/admin/complaint/sync-record/retry', params: { recordId } });
+  },
+
+  /** 启用中的通道商户候选(手动同步指定范围的下拉数据源) */
+  syncCandidates(): Promise<Result<ComplaintSyncCandidate[]>> {
+    return defHttp.get({ url: '/admin/complaint/sync-candidates' });
   },
 };
 
@@ -109,6 +140,8 @@ export interface ComplaintResult extends MchEntity {
   complaintReason?: string;
   /** 投诉内容全文 */
   complaintContent?: string;
+  /** 投诉时间(通道侧投诉发生时间) */
+  complaintTime?: string;
   /** 投诉人名称 */
   payerName?: string;
   /** 投诉人联系方式(脱敏) */
@@ -163,4 +196,114 @@ export interface ComplaintUploadImageParam {
   complaintId: string;
   fileName: string;
   fileBase64: string;
+}
+
+/**
+ * 投诉同步参数
+ *
+ * 全部为空时同步全部启用通道商户; 传 channelMchNo 时只同步该通道商户。
+ */
+export interface ComplaintSyncParam {
+  /** 商户号 */
+  mchNo?: string;
+  /** 通道商户号 */
+  channelMchNo?: string;
+  /** 支付通道 */
+  channel?: string;
+  /** 支付产品形态码 */
+  product?: string;
+}
+
+/** 投诉同步轮次查询 */
+export interface ComplaintSyncTaskQuery {
+  /** 触发方式: AUTO/MANUAL */
+  triggerType?: string;
+  /** 轮次状态: RUNNING/SUCCESS/PARTIAL/FAILED/SKIPPED */
+  status?: string;
+}
+
+/** 投诉同步轮次 */
+export interface ComplaintSyncTask {
+  /** 轮次ID */
+  id: string;
+  /** 触发方式: AUTO(定时)/MANUAL(手动) */
+  triggerType: 'auto' | 'manual';
+  /** 触发人(手动触发时的操作人) */
+  operator?: string;
+  /** 同步范围-商户号 */
+  mchNo?: string;
+  /** 同步范围-通道商户号 */
+  channelMchNo?: string;
+  /** 同步范围-支付通道 */
+  channel?: string;
+  /** 同步范围-支付产品形态码 */
+  product?: string;
+  /** 拉取时间窗开始 */
+  windowStart: string;
+  /** 拉取时间窗结束 */
+  windowEnd: string;
+  /** 开始时间 */
+  startTime: string;
+  /** 结束时间 */
+  endTime?: string;
+  /** 轮次状态 */
+  status: 'failed' | 'partial' | 'running' | 'skipped' | 'success';
+  /** 通道商户总数 */
+  totalCount: number;
+  /** 成功商户数 */
+  successCount: number;
+  /** 失败商户数 */
+  failCount: number;
+  /** 跳过商户数 */
+  skipCount: number;
+  /** 通道侧拉取条数 */
+  fetchedCount: number;
+  /** 本地落库条数 */
+  savedCount: number;
+  /** 总耗时(毫秒) */
+  costMs?: number;
+  /** 失败/跳过原因 */
+  errorMsg?: string;
+  /** 创建时间 */
+  createTime?: string;
+}
+
+/** 投诉同步明细(单个通道商户) */
+export interface ComplaintSyncRecord {
+  /** 明细ID */
+  id: string;
+  /** 所属轮次ID */
+  taskId: string;
+  /** 商户号 */
+  mchNo: string;
+  /** 通道商户号 */
+  channelMchNo: string;
+  /** 支付通道 */
+  channel: string;
+  /** 支付产品形态码 */
+  product: string;
+  /** 明细状态 */
+  status: 'failed' | 'skipped' | 'success';
+  /** 通道侧拉取条数 */
+  fetchedCount: number;
+  /** 本地落库条数 */
+  savedCount: number;
+  /** 耗时(毫秒) */
+  costMs?: number;
+  /** 失败/跳过原因 */
+  errorMsg?: string;
+}
+
+/** 投诉同步候选通道商户 */
+export interface ComplaintSyncCandidate {
+  /** 商户号 */
+  mchNo: string;
+  /** 通道商户号 */
+  channelMchNo: string;
+  /** 通道商户名称 */
+  channelMerchantName?: string;
+  /** 支付通道 */
+  channel?: string;
+  /** 支付产品形态码 */
+  product?: string;
 }

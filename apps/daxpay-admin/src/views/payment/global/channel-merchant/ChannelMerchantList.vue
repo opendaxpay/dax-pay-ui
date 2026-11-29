@@ -21,6 +21,7 @@
 
   import { ChannelMerchantApi } from '#/api/payment/global/channel-merchant/channel-merchant.api';
   import { MerchantApi, type MerchantInfo } from '#/api/payment/merchant/merchant.api';
+  import { ComplaintApi } from '#/api/payment/order/complaint.api';
   import ChannelLogo from '#/components/channel/ChannelLogo.vue';
   import RouteQueryMissingState from '#/components/route/RouteQueryMissingState.vue';
   import { PermCodes } from '#/constants/perm-codes';
@@ -47,7 +48,7 @@
   const { hasPermission } = usePermission();
 
   // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
-  const actionColumnWidth = useActionColumnWidth(160);
+  const actionColumnWidth = useActionColumnWidth(220);
 
   // 通道商户新增权限
   const loading = ref(false);
@@ -204,6 +205,31 @@
   function handleReference(record: ChannelMerchantResult) {
     referenceRecord.value = record;
     referenceDrawerOpen.value = true;
+  }
+
+  /**
+   * 同步该通道商户近 7 天投诉
+   *
+   * 异步执行, 提交后跳转投诉列表页并带上轮次ID, 由投诉页自动打开同步记录定位本轮结果。
+   */
+  function handleSyncComplaint(record: ChannelMerchantResult) {
+    const channelMerchantName = record.channelMerchantName || record.channelMchNo || '';
+    confirm({
+      title: $t('payment.order.complaint.sync.rowSync.title'),
+      content: $t('payment.order.complaint.sync.rowSync.confirm', { name: channelMerchantName }),
+      okText: $t('payment.order.complaint.sync.start'),
+      cancelText: $t('common.cancelText'),
+      onOk: async () => {
+        const { data } = await ComplaintApi.syncNow({
+          mchNo: mchNo.value,
+          channelMchNo: record.channelMchNo!,
+        });
+        message.success($t('payment.order.complaint.sync.triggered'));
+        if (data) {
+          router.push({ path: '/trade/complaint', query: { syncTaskId: String(data) } });
+        }
+      },
+    });
   }
 
   /**
@@ -478,7 +504,7 @@
           :show-overflow="true"
         />
 
-        <!-- 操作列: 删除入口已移至通道商户详情页的危险操作卡片 -->
+        <!-- 操作列: 文字按钮, 删除入口已移至通道商户详情页的危险操作卡片 -->
         <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
           <template #default="{ row }">
             <a-space :size="2">
@@ -492,6 +518,15 @@
               <!-- 引用明细 -->
               <a-button type="link" size="small" @click="handleReference(row)">
                 {{ $t('payment.merchant.channelMerchant.reference') }}
+              </a-button>
+              <!-- 同步投诉: 同步该通道商户近 7 天投诉, 完成后跳转投诉页同步记录 -->
+              <a-button
+                v-if="hasPermission(PermCodes.Trade.Complaint.MANAGE)"
+                type="link"
+                size="small"
+                @click="handleSyncComplaint(row)"
+              >
+                {{ $t('payment.order.complaint.sync.rowSync.title') }}
               </a-button>
             </a-space>
           </template>

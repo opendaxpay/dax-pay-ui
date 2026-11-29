@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "일반 결제",
-    "detail": "일반 결제 상세"
+    "title": "일반 결제"
   },
   "gateway": {
-    "title": "게이트웨이 결제",
-    "detail": "게이트웨이 결제 상세"
+    "title": "게이트웨이 결제"
   },
   "trade": {
     "title": "펀드거래",
@@ -305,6 +303,8 @@
     "unsupported": "warning",
     "processing": "processing",
     "done": "green",
+    "allocated": "orange",
+    "finished": "green"
   },
   "complaint": {
     "title": "민원 티켓",
@@ -322,6 +322,7 @@
       "complaintType": "문제 유형",
       "complaintReason": "민원 사유",
       "complaintContent": "민원 내용",
+      "complaintTime": "민원 시간",
       "payerName": "신고자",
       "payerContact": "연락처",
       "status": "상태",
@@ -351,6 +352,7 @@
     },
     "action": {
       "syncNow": "즉시 동기화",
+      "syncRecord": "동기화 기록",
       "finish": "완료 보고",
       "reply": "답변",
       "upload": "증빙 이미지 업로드"
@@ -364,6 +366,57 @@
       "finishContent": "해당 민원이 처리 완료되어 채널에 완료 보고하시겠습니까?",
       "finishOk": "완료 보고",
       "finishSuccess": "완료 보고되었습니다"
+    },
+    "sync": {
+      "title": "민원 동기화",
+      "scope": "동기화 범위",
+      "scopeAll": "활성화된 전체 채널 가맹점",
+      "scopeOne": "채널 가맹점 지정",
+      "channelMerchant": "채널 가맹점",
+      "channelMerchantPlaceholder": "채널 가맹점을 선택하세요",
+      "timeRange": "기간",
+      "timeRangeFixed": "최근 7일",
+      "timeRangeHint": "채널 API는 기간을 기준으로 조회하며, 현재 최근 7일로 고정되어 있습니다.",
+      "notice": "동기화는 비동기로 실행됩니다. 제출 후 \"동기화 기록\"에서 채널 가맹점별 조회 결과를 확인할 수 있으며, 실패한 항목은 가맹점 단위로 재시도할 수 있습니다. 다시 동기화해도 중복 데이터가 생성되지 않습니다(채널 민원 번호 기준 멱등 업데이트).",
+      "start": "동기화 시작",
+      "triggered": "동기화 작업이 대기열에 추가되었습니다",
+      "retryTriggered": "재시도 작업이 대기열에 추가되었습니다",
+      "status": {
+        "running": "실행 중",
+        "success": "성공",
+        "partial": "일부 실패",
+        "failed": "실패",
+        "skipped": "건너뜀"
+      },
+      "record": {
+        "title": "동기화 기록",
+        "tip": "정기 또는 수동 실행 1회당 기록 1건이 생성됩니다. \"상세\"에서 해당 회차의 채널 가맹점별 조회 결과를 확인할 수 있습니다. 정기 동기화는 30분마다 실행됩니다.",
+        "triggerType": "실행 방식",
+        "triggerAuto": "정기",
+        "triggerManual": "수동",
+        "operator": "실행자",
+        "scope": "동기화 범위",
+        "startTime": "시작 시간",
+        "cost": "소요 시간",
+        "status": "상태",
+        "mchCount": "가맹점 (성공/실패)",
+        "fetched": "조회",
+        "saved": "저장",
+        "detail": "상세",
+        "back": "회차 목록으로",
+        "empty": "이번 회차의 채널 가맹점 상세가 없습니다",
+        "retry": "재시도",
+        "retryConfirm": "이 채널 가맹점의 최근 7일 민원만 다시 동기화합니다. 계속하시겠습니까?",
+        "failReason": "실패 사유",
+        "window": "조회 기간",
+        "result": "결과",
+        "skipReason": "건너뜀 사유"
+      },
+      "rowSync": {
+        "title": "민원 동기화",
+        "confirm": "채널 가맹점 \"{name}\"의 최근 7일 민원을 동기화합니다. 계속하시겠습니까?",
+        "goRecord": "동기화 기록 보기"
+      }
     },
     "imageExpired": "이미지가 만료되었습니다. 다시 동기화한 후 재시도하세요",
     "imageEmpty": "민원 이미지가 없습니다",
@@ -379,7 +432,5 @@
     "replySuccess": "답변이 제출되었습니다",
     "uploadSuccess": "이미지가 업로드되었습니다",
     "overdueTag": "기한 초과"
-    "allocated": "orange",
-    "finished": "green"
   }
 }

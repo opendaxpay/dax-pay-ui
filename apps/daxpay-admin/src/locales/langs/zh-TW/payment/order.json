@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "普通支付",
-    "detail": "普通支付詳情"
+    "title": "普通支付"
   },
   "gateway": {
-    "title": "網關支付",
-    "detail": "網關支付詳情"
+    "title": "網關支付"
   },
   "trade": {
     "title": "資金交易",
@@ -305,6 +303,8 @@
     "unsupported": "warning",
     "processing": "processing",
     "done": "green",
+    "allocated": "orange",
+    "finished": "green"
   },
   "complaint": {
     "title": "投訴工單",
@@ -322,6 +322,7 @@
       "complaintType": "問題類型",
       "complaintReason": "投訴原因",
       "complaintContent": "投訴內容",
+      "complaintTime": "投訴時間",
       "payerName": "投訴人",
       "payerContact": "聯絡方式",
       "status": "狀態",
@@ -351,6 +352,7 @@
     },
     "action": {
       "syncNow": "立即同步",
+      "syncRecord": "同步記錄",
       "finish": "回饋完結",
       "reply": "回覆",
       "upload": "上傳憑證圖片"
@@ -364,6 +366,57 @@
       "finishContent": "確認該投訴已處理完成並回饋通道完結？",
       "finishOk": "回饋完結",
       "finishSuccess": "已回饋完結"
+    },
+    "sync": {
+      "title": "同步投訴",
+      "scope": "同步範圍",
+      "scopeAll": "全部啟用通道商戶",
+      "scopeOne": "指定通道商戶",
+      "channelMerchant": "選擇通道商戶",
+      "channelMerchantPlaceholder": "請選擇通道商戶",
+      "timeRange": "時間範圍",
+      "timeRangeFixed": "近 7 天",
+      "timeRangeHint": "通道介面按時間窗拉取，目前固定近 7 天",
+      "notice": "同步為非同步執行：提交後可在「同步記錄」中查看每個通道商戶的拉取結果，失敗項支援單商戶重試。重複同步不會產生重複資料（按通道投訴單號冪等更新）。",
+      "start": "開始同步",
+      "triggered": "同步任務已加入執行佇列",
+      "retryTriggered": "重試任務已加入執行佇列",
+      "status": {
+        "running": "執行中",
+        "success": "成功",
+        "partial": "部分失敗",
+        "failed": "失敗",
+        "skipped": "跳過"
+      },
+      "record": {
+        "title": "同步記錄",
+        "tip": "每次定時/手動觸發為一輪記錄；「明細」查看該輪每個通道商戶的拉取結果。定時任務每 30 分鐘執行一次。",
+        "triggerType": "觸發方式",
+        "triggerAuto": "定時",
+        "triggerManual": "手動",
+        "operator": "觸發人",
+        "scope": "同步範圍",
+        "startTime": "開始時間",
+        "cost": "耗時",
+        "status": "狀態",
+        "mchCount": "商戶 (成功/失敗)",
+        "fetched": "拉取",
+        "saved": "落庫",
+        "detail": "明細",
+        "back": "返回輪次列表",
+        "empty": "本輪無通道商戶明細",
+        "retry": "重試",
+        "retryConfirm": "將僅重新同步該通道商戶近 7 天的投訴資料，是否繼續？",
+        "failReason": "失敗原因",
+        "window": "時間視窗",
+        "result": "結果",
+        "skipReason": "跳過原因"
+      },
+      "rowSync": {
+        "title": "同步投訴",
+        "confirm": "將同步通道商戶「{name}」近 7 天的投訴資料，是否繼續？",
+        "goRecord": "查看同步記錄"
+      }
     },
     "imageExpired": "圖片已過期，請重新同步後重試",
     "imageEmpty": "暫無投訴圖片",
@@ -379,7 +432,5 @@
     "replySuccess": "回覆已提交",
     "uploadSuccess": "圖片上傳成功",
     "overdueTag": "已逾時"
-    "allocated": "orange",
-    "finished": "green"
   }
 }

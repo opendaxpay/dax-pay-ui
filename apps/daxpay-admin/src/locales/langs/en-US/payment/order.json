@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "Normal Pay",
-    "detail": "Normal Pay Detail"
+    "title": "Normal Pay"
   },
   "gateway": {
-    "title": "Gateway Pay",
-    "detail": "Gateway Pay Detail"
+    "title": "Gateway Pay"
   },
   "trade": {
     "title": "Fund Trades",
@@ -305,6 +303,8 @@
     "unsupported": "warning",
     "processing": "processing",
     "done": "green",
+    "allocated": "orange",
+    "finished": "green"
   },
   "complaint": {
     "title": "Complaint Tickets",
@@ -322,6 +322,7 @@
       "complaintType": "Issue Type",
       "complaintReason": "Complaint Reason",
       "complaintContent": "Complaint Content",
+      "complaintTime": "Complaint Time",
       "payerName": "Complainant",
       "payerContact": "Contact",
       "status": "Status",
@@ -351,6 +352,7 @@
     },
     "action": {
       "syncNow": "Sync Now",
+      "syncRecord": "Sync Records",
       "finish": "Mark Finished",
       "reply": "Reply",
       "upload": "Upload Image"
@@ -364,6 +366,57 @@
       "finishContent": "Confirm this complaint has been resolved and report it as finished to the channel?",
       "finishOk": "Mark Finished",
       "finishSuccess": "Reported as finished"
+    },
+    "sync": {
+      "title": "Sync Complaints",
+      "scope": "Sync Scope",
+      "scopeAll": "All enabled channel merchants",
+      "scopeOne": "Selected channel merchant",
+      "channelMerchant": "Channel Merchant",
+      "channelMerchantPlaceholder": "Select a channel merchant",
+      "timeRange": "Time Range",
+      "timeRangeFixed": "Last 7 days",
+      "timeRangeHint": "Complaints are pulled by time window; currently fixed to the last 7 days.",
+      "notice": "Sync runs asynchronously. After submitting, check each channel merchant result under \"Sync Records\"; failed items can be retried individually. Re-syncing never creates duplicates (updated idempotently by channel complaint ID).",
+      "start": "Start Sync",
+      "triggered": "Sync task queued",
+      "retryTriggered": "Retry task queued",
+      "status": {
+        "running": "Running",
+        "success": "Success",
+        "partial": "Partially Failed",
+        "failed": "Failed",
+        "skipped": "Skipped"
+      },
+      "record": {
+        "title": "Sync Records",
+        "tip": "Each scheduled or manual trigger creates one round; open \"Detail\" to see each channel merchant result for that round. Scheduled syncs run every 30 minutes.",
+        "triggerType": "Trigger",
+        "triggerAuto": "Scheduled",
+        "triggerManual": "Manual",
+        "operator": "Triggered By",
+        "scope": "Scope",
+        "startTime": "Started At",
+        "cost": "Duration",
+        "status": "Status",
+        "mchCount": "Merchants (OK/Fail)",
+        "fetched": "Fetched",
+        "saved": "Saved",
+        "detail": "Detail",
+        "back": "Back to rounds",
+        "empty": "No channel merchant details for this round",
+        "retry": "Retry",
+        "retryConfirm": "Only this channel merchant complaints from the last 7 days will be synced again. Continue?",
+        "failReason": "Failure Reason",
+        "window": "Time Window",
+        "result": "Result",
+        "skipReason": "Skip Reason"
+      },
+      "rowSync": {
+        "title": "Sync Complaints",
+        "confirm": "This will sync complaints from the last 7 days for channel merchant \"{name}\". Continue?",
+        "goRecord": "View Sync Records"
+      }
     },
     "imageExpired": "Image expired. Please sync again and retry.",
     "imageEmpty": "No complaint images",
@@ -379,7 +432,5 @@
     "replySuccess": "Reply submitted",
     "uploadSuccess": "Image uploaded",
     "overdueTag": "Overdue"
-    "allocated": "orange",
-    "finished": "green"
   }
 }

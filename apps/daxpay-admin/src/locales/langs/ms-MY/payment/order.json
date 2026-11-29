@@ -1,11 +1,9 @@
 {
   "normal": {
-    "title": "Bayaran Biasa",
-    "detail": "Butiran Bayaran Biasa"
+    "title": "Bayaran Biasa"
   },
   "gateway": {
-    "title": "Bayaran Gerbang",
-    "detail": "Butiran Bayaran Gerbang"
+    "title": "Bayaran Gerbang"
   },
   "trade": {
     "title": "Dagangan Dana",
@@ -305,6 +303,8 @@
   "receiverType": {
     "MERCHANT_ID": "ID Peniaga",
     "PERSONAL_OPENID": "OpenID Peribadi",
+    "USER_ID": "ID Pengguna Alipay",
+    "LOGIN_NAME": "Akaun Log Masuk Alipay"
   },
   "complaint": {
     "title": "Tiket Aduan",
@@ -322,6 +322,7 @@
       "complaintType": "Jenis Isu",
       "complaintReason": "Sebab Aduan",
       "complaintContent": "Kandungan Aduan",
+      "complaintTime": "Masa Aduan",
       "payerName": "Pengadu",
       "payerContact": "Hubungan",
       "status": "Status",
@@ -351,6 +352,7 @@
     },
     "action": {
       "syncNow": "Segerak Sekarang",
+      "syncRecord": "Sejarah Segerak",
       "finish": "Tanda Selesai",
       "reply": "Balas",
       "upload": "Muat Naik Imej Bukti"
@@ -364,6 +366,57 @@
       "finishContent": "Sahkan aduan ini telah diselesaikan dan laporkan selesai kepada saluran?",
       "finishOk": "Tanda Selesai",
       "finishSuccess": "Dilaporkan selesai"
+    },
+    "sync": {
+      "title": "Segerak Aduan",
+      "scope": "Skop Segerak",
+      "scopeAll": "Semua pedagang saluran yang aktif",
+      "scopeOne": "Pedagang saluran tertentu",
+      "channelMerchant": "Pedagang Saluran",
+      "channelMerchantPlaceholder": "Pilih pedagang saluran",
+      "timeRange": "Julat Masa",
+      "timeRangeFixed": "7 hari lepas",
+      "timeRangeHint": "API saluran mengambil data mengikut julat masa; kini ditetapkan kepada 7 hari lepas.",
+      "notice": "Segerak dijalankan secara tak segerak. Selepas dihantar, lihat hasil setiap pedagang saluran dalam \"Sejarah Segerak\"; item yang gagal boleh dicuba semula mengikut pedagang. Segerak semula tidak mencipta data pendua (dikemas kini secara idempoten mengikut nombor aduan saluran).",
+      "start": "Mula Segerak",
+      "triggered": "Tugas segerak telah dimasukkan ke dalam baris gilir",
+      "retryTriggered": "Tugas cuba semula telah dimasukkan ke dalam baris gilir",
+      "status": {
+        "running": "Sedang Berjalan",
+        "success": "Berjaya",
+        "partial": "Gagal Sebahagian",
+        "failed": "Gagal",
+        "skipped": "Dilangkau"
+      },
+      "record": {
+        "title": "Sejarah Segerak",
+        "tip": "Setiap pencetus berjadual atau manual menghasilkan satu rekod; buka \"Butiran\" untuk melihat hasil setiap pedagang saluran bagi pusingan tersebut. Segerak berjadual berjalan setiap 30 minit.",
+        "triggerType": "Pencetus",
+        "triggerAuto": "Berjadual",
+        "triggerManual": "Manual",
+        "operator": "Dicetus Oleh",
+        "scope": "Skop",
+        "startTime": "Masa Mula",
+        "cost": "Tempoh",
+        "status": "Status",
+        "mchCount": "Pedagang (Berjaya/Gagal)",
+        "fetched": "Diambil",
+        "saved": "Disimpan",
+        "detail": "Butiran",
+        "back": "Kembali ke senarai pusingan",
+        "empty": "Tiada butiran pedagang saluran untuk pusingan ini",
+        "retry": "Cuba Semula",
+        "retryConfirm": "Hanya aduan 7 hari lepas bagi pedagang saluran ini akan disegerakkan semula. Teruskan?",
+        "failReason": "Sebab Gagal",
+        "window": "Julat Masa",
+        "result": "Hasil",
+        "skipReason": "Sebab Dilangkau"
+      },
+      "rowSync": {
+        "title": "Segerak Aduan",
+        "confirm": "Aduan 7 hari lepas bagi pedagang saluran \"{name}\" akan disegerakkan. Teruskan?",
+        "goRecord": "Lihat Sejarah Segerak"
+      }
     },
     "imageExpired": "Imej telah tamat tempoh. Sila segerak semula dan cuba lagi.",
     "imageEmpty": "Tiada imej aduan",
@@ -379,7 +432,5 @@
     "replySuccess": "Balasan dihantar",
     "uploadSuccess": "Imej berjaya dimuat naik",
     "overdueTag": "Melebihi had"
-    "USER_ID": "ID Pengguna Alipay",
-    "LOGIN_NAME": "Akaun Log Masuk Alipay"
   }
 }
