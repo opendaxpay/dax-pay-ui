@@ -410,7 +410,10 @@
         "failReason": "Sebab Gagal",
         "window": "Julat Masa",
         "result": "Hasil",
-        "skipReason": "Sebab Dilangkau"
+        "skipReason": "Sebab Dilangkau",
+        "remark": "Catatan",
+        "hideSkipped": "Sembunyikan rekod dilangkau",
+        "filterAll": "Semua"
       },
       "rowSync": {
         "title": "Segerak Aduan",

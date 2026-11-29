@@ -410,7 +410,10 @@
         "failReason": "Alasan Gagal",
         "window": "Rentang Waktu",
         "result": "Hasil",
-        "skipReason": "Alasan Dilewati"
+        "skipReason": "Alasan Dilewati",
+        "remark": "Catatan",
+        "hideSkipped": "Sembunyikan catatan dilewati",
+        "filterAll": "Semua"
       },
       "rowSync": {
         "title": "Sinkronisasi Keluhan",

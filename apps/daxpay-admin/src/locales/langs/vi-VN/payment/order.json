@@ -410,7 +410,10 @@
         "failReason": "Lý do thất bại",
         "window": "Khoảng thời gian",
         "result": "Kết quả",
-        "skipReason": "Lý do bỏ qua"
+        "skipReason": "Lý do bỏ qua",
+        "remark": "Ghi chú",
+        "hideSkipped": "Ẩn bản ghi bị bỏ qua",
+        "filterAll": "Tất cả"
       },
       "rowSync": {
         "title": "Đồng bộ khiếu nại",

@@ -410,7 +410,10 @@
         "failReason": "Failure Reason",
         "window": "Time Window",
         "result": "Result",
-        "skipReason": "Skip Reason"
+        "skipReason": "Skip Reason",
+        "remark": "Remark",
+        "hideSkipped": "Hide skipped records",
+        "filterAll": "All"
       },
       "rowSync": {
         "title": "Sync Complaints",

@@ -410,7 +410,10 @@
         "failReason": "失敗理由",
         "window": "対象期間",
         "result": "結果",
-        "skipReason": "スキップ理由"
+        "skipReason": "スキップ理由",
+        "remark": "備考",
+        "hideSkipped": "スキップした記録を非表示",
+        "filterAll": "すべて"
       },
       "rowSync": {
         "title": "クレーム同期",

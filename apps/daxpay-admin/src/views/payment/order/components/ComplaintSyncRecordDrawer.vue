@@ -23,8 +23,8 @@
   const open = defineModel<boolean>('open', { default: false });
 
   const { confirm, message } = useMessage();
-  // 支付通道展示名(通道编码 → 10 语种名称, 缺失映射回退原编码)
-  const { channelLabel } = useOrderLabels();
+  // 支付通道/产品展示名(编码 → 10 语种名称, 缺失映射回退原编码)
+  const { channelLabel, productLabel } = useOrderLabels();
 
   // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
   const actionColumnWidth = useActionColumnWidth(90);
@@ -36,6 +36,21 @@
   const loading = ref(false);
   const tasks = ref<ComplaintSyncTask[]>([]);
   const pageConfig = ref({ currentPage: 1, pageSize: 10, total: 0 });
+  // 轮次筛选(触发方式/状态, 空串表示全部)
+  const taskFilter = ref<{ status?: string; triggerType?: string }>({});
+  const triggerOptions = computed(() => [
+    { label: $t('payment.order.complaint.sync.record.filterAll'), value: '' },
+    { label: $t('payment.order.complaint.sync.record.triggerAuto'), value: 'auto' },
+    { label: $t('payment.order.complaint.sync.record.triggerManual'), value: 'manual' },
+  ]);
+  const statusOptions = computed(() => [
+    { label: $t('payment.order.complaint.sync.record.filterAll'), value: '' },
+    { label: $t('payment.order.complaint.sync.status.running'), value: 'running' },
+    { label: $t('payment.order.complaint.sync.status.success'), value: 'success' },
+    { label: $t('payment.order.complaint.sync.status.partial'), value: 'partial' },
+    { label: $t('payment.order.complaint.sync.status.failed'), value: 'failed' },
+    { label: $t('payment.order.complaint.sync.status.skipped'), value: 'skipped' },
+  ]);
 
   // 当前轮次明细
   const currentTask = ref<ComplaintSyncTask>();
@@ -73,29 +88,62 @@
     return triggerType || '-';
   }
 
-  // 耗时统一按秒展示(保留一位小数), 执行中显示占位
+  // 耗时统一按秒展示(保留一位小数), 执行中/跳过显示占位
   function costText(costMs?: number, status?: string): string {
     if (status === 'running') return '—';
+    if (status === 'skipped') return '-';
     if (costMs === undefined || costMs === null) return '-';
     return `${(costMs / 1000).toFixed(1)}s`;
   }
 
-  // 同步范围: 未限定商户即全部启用通道商户, 否则按产品 + 通道商户号展示
-  function scopeText(task?: ComplaintSyncTask): string {
-    if (!task) return '-';
-    if (!task.mchNo && !task.channelMchNo) return $t('payment.order.complaint.sync.scopeAll');
-    if (task.product) return `${task.product} · ${task.channelMchNo}`;
-    return task.channelMchNo || '-';
+  // 通道商户号缩写(保留后 8 位, 完整号放 tooltip)
+  function briefChannelMchNo(channelMchNo?: string): string {
+    if (!channelMchNo) return '-';
+    return channelMchNo.length > 10 ? `…${channelMchNo.slice(-8)}` : channelMchNo;
   }
 
-  // 商户列: 成功/失败数; 整轮跳过时展示跳过数; 执行中/未加载显示占位
+  // 同步范围主文案: 全量 / 通道商户名称(名称缺失或商户已删除时回退号尾)
+  function scopeName(task?: ComplaintSyncTask): string {
+    if (!task) return '-';
+    if (!task.mchNo && !task.channelMchNo) return $t('payment.order.complaint.sync.scopeAll');
+    return task.channelMerchantName || briefChannelMchNo(task.channelMchNo);
+  }
+
+  // 同步范围副文案: 产品本地化名 + 通道商户号缩写
+  function scopeSubText(task?: ComplaintSyncTask): string {
+    if (!task || (!task.mchNo && !task.channelMchNo)) return '';
+    const parts: string[] = [];
+    if (task.product) parts.push(productLabel(task.product));
+    if (task.channelMchNo) parts.push(briefChannelMchNo(task.channelMchNo));
+    return parts.join(' · ');
+  }
+
+  // 商户列: 成功/失败/跳过三段计数(跳过也展示, 避免把 22 个商户误解为 3 个)
   function mchCountText(task?: ComplaintSyncTask): string {
     if (!task) return '—';
     if (task.status === 'running') return '—';
+    const success = $t('payment.order.complaint.sync.status.success');
+    const failed = $t('payment.order.complaint.sync.status.failed');
+    const skipped = $t('payment.order.complaint.sync.status.skipped');
     if (task.status === 'skipped') {
-      return `${task.skipCount ?? 0} ${$t('payment.order.complaint.sync.status.skipped')}`;
+      return `${skipped} ${task.skipCount ?? 0}`;
     }
-    return `${task.successCount ?? 0}/${task.failCount ?? 0}`;
+    return `${success} ${task.successCount ?? 0} · ${failed} ${task.failCount ?? 0} · ${skipped} ${task.skipCount ?? 0}`;
+  }
+
+  // 明细列表: 跳过记录(通道未接入投诉能力等)默认可见, 可勾选隐藏
+  const hideSkipped = ref(false);
+  const skippedRecordCount = computed(() => records.value.filter((record) => record.status === 'skipped').length);
+  const visibleRecords = computed(() =>
+    hideSkipped.value ? records.value.filter((record) => record.status !== 'skipped') : records.value,
+  );
+
+  // 筛选变化后回到第一页重新查询(轮次状态可能在途, 重新评估轮询)
+  function handleFilterChange() {
+    pageConfig.value.currentPage = 1;
+    refreshTasks().then(() => {
+      syncPolling();
+    });
   }
 
   async function refreshTasks() {
@@ -104,6 +152,8 @@
       const { data } = await ComplaintApi.syncTaskPage({
         current: pageConfig.value.currentPage,
         size: pageConfig.value.pageSize,
+        status: taskFilter.value.status || undefined,
+        triggerType: taskFilter.value.triggerType || undefined,
       });
       tasks.value = data?.records || [];
       pageConfig.value.total = Number(data?.total || 0);
@@ -137,6 +187,8 @@
     const { data } = await ComplaintApi.syncTaskPage({
       current: pageConfig.value.currentPage,
       size: pageConfig.value.pageSize,
+      status: taskFilter.value.status || undefined,
+      triggerType: taskFilter.value.triggerType || undefined,
     });
     tasks.value = data?.records || [];
     pageConfig.value.total = Number(data?.total || 0);
@@ -190,9 +242,11 @@
   async function handleOpen(taskId?: string) {
     view.value = 'list';
     pageConfig.value.currentPage = 1;
+    taskFilter.value = {};
     tasks.value = [];
     currentTask.value = undefined;
     records.value = [];
+    hideSkipped.value = false;
     await refreshTasks().catch(() => {
       // 列表加载失败由全局拦截器提示, 不阻塞抽屉打开
     });
@@ -209,6 +263,7 @@
     currentTask.value = row;
     view.value = 'detail';
     records.value = [];
+    hideSkipped.value = false;
     refreshRecords().then(() => {
       syncPolling();
     });
@@ -271,8 +326,25 @@
   >
     <!-- 轮次列表视图 -->
     <template v-if="view === 'list'">
-      <div class="mb-3 text-xs text-muted-foreground">
-        {{ $t('payment.order.complaint.sync.record.tip') }}
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="text-xs text-muted-foreground">
+          {{ $t('payment.order.complaint.sync.record.tip') }}
+        </div>
+        <!-- 轮次筛选: 触发方式 / 状态 -->
+        <div class="flex items-center gap-2">
+          <a-select
+            v-model:value="taskFilter.triggerType"
+            :options="triggerOptions"
+            class="w-[120px]"
+            @change="handleFilterChange"
+          />
+          <a-select
+            v-model:value="taskFilter.status"
+            :options="statusOptions"
+            class="w-[130px]"
+            @change="handleFilterChange"
+          />
+        </div>
       </div>
       <vxe-table :data="tasks" :loading="loading" :row-config="{ keyField: 'id' }">
         <vxe-column
@@ -298,18 +370,14 @@
         <vxe-column
           field="scope"
           :title="$t('payment.order.complaint.sync.record.scope')"
-          :min-width="220"
+          :min-width="200"
           :show-overflow="false"
         >
           <template #default="{ row }">
-            <div>{{ scopeText(row) }}</div>
-            <!-- 整轮跳过的原因(如通道未开通投诉能力)在下方灰字展示 -->
-            <div
-              v-if="row.status === 'skipped' && row.errorMsg"
-              class="text-xs text-muted-foreground"
-              :title="row.errorMsg"
-            >
-              {{ $t('payment.order.complaint.sync.record.skipReason') }}: {{ row.errorMsg }}
+            <!-- 主行商户名称(名称缺失回退号尾), 副行产品名 + 号尾, 完整号放 tooltip -->
+            <div :title="row.channelMchNo || ''">{{ scopeName(row) }}</div>
+            <div v-if="scopeSubText(row)" class="text-xs text-muted-foreground" :title="row.channelMchNo || ''">
+              {{ scopeSubText(row) }}
             </div>
           </template>
         </vxe-column>
@@ -340,10 +408,12 @@
         <vxe-column
           field="successCount"
           :title="$t('payment.order.complaint.sync.record.mchCount')"
-          :min-width="140"
+          :min-width="190"
           align="center"
         >
-          <template #default="{ row }">{{ mchCountText(row) }}</template>
+          <template #default="{ row }">
+            <span class="text-xs">{{ mchCountText(row) }}</span>
+          </template>
         </vxe-column>
         <vxe-column
           field="fetchedCount"
@@ -357,6 +427,17 @@
           :min-width="80"
           align="center"
         />
+        <vxe-column
+          field="errorMsg"
+          :title="$t('payment.order.complaint.sync.record.remark')"
+          :min-width="180"
+          show-overflow
+        >
+          <template #default="{ row }">
+            <span v-if="row.errorMsg" class="text-muted-foreground">{{ row.errorMsg }}</span>
+            <span v-else>-</span>
+          </template>
+        </vxe-column>
         <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
           <template #default="{ row }">
             <span v-if="row.status === 'running'">—</span>
@@ -397,7 +478,10 @@
           </div>
           <div class="flex min-w-0 gap-2">
             <span class="shrink-0 text-muted-foreground">{{ $t('payment.order.complaint.sync.record.scope') }}</span>
-            <span class="min-w-0 break-all">{{ scopeText(currentTask) }}</span>
+            <span class="min-w-0 break-all">
+              {{ scopeName(currentTask) }}
+              <template v-if="scopeSubText(currentTask)"> · {{ scopeSubText(currentTask) }}</template>
+            </span>
           </div>
           <div class="flex min-w-0 gap-2">
             <span class="shrink-0 text-muted-foreground">
@@ -423,23 +507,41 @@
           </div>
         </div>
       </div>
-      <vxe-table :data="records" :loading="recordLoading" :row-config="{ keyField: 'id' }">
+      <!-- 明细筛选: 历史轮次含大量「通道未接入投诉能力」跳过记录, 可一键隐藏 -->
+      <div class="mb-2">
+        <a-checkbox v-model:checked="hideSkipped">
+          {{ $t('payment.order.complaint.sync.record.hideSkipped') }}
+        </a-checkbox>
+        <span v-if="hideSkipped && skippedRecordCount > 0" class="ml-2 text-xs text-muted-foreground">
+          {{ $t('payment.order.complaint.sync.status.skipped') }} {{ skippedRecordCount }}
+        </span>
+      </div>
+      <vxe-table :data="visibleRecords" :loading="recordLoading" :row-config="{ keyField: 'id' }">
         <vxe-column field="channel" :title="$t('payment.order.field.channel')" :min-width="90">
           <template #default="{ row }">{{ channelLabel(row.channel) }}</template>
         </vxe-column>
         <vxe-column
           field="product"
           :title="$t('payment.merchant.channelMerchant.product')"
-          :min-width="100"
+          :min-width="110"
           show-overflow
-        />
+        >
+          <template #default="{ row }">{{ productLabel(row.product) }}</template>
+        </vxe-column>
         <vxe-column field="mchNo" :title="$t('payment.order.field.mchNo')" :min-width="130" show-overflow />
         <vxe-column
           field="channelMchNo"
           :title="$t('payment.order.field.channelMchNo')"
-          :min-width="130"
-          show-overflow
-        />
+          :min-width="190"
+          :show-overflow="false"
+        >
+          <template #default="{ row }">
+            <div :title="row.channelMchNo">{{ row.channelMerchantName || briefChannelMchNo(row.channelMchNo) }}</div>
+            <div v-if="row.channelMerchantName" class="text-xs text-muted-foreground">
+              {{ row.channelMchNo }}
+            </div>
+          </template>
+        </vxe-column>
         <vxe-column
           field="status"
           :title="$t('payment.order.complaint.sync.record.status')"
@@ -477,7 +579,10 @@
           show-overflow
         >
           <template #default="{ row }">
-            <span :class="row.status === 'failed' ? 'text-red-500' : ''">{{ row.errorMsg || '-' }}</span>
+            <!-- 跳过行的原因固定为「通道未接入投诉能力」, 与状态标签重复, 统一显示占位 -->
+            <span :class="row.status === 'failed' ? 'text-red-500' : ''">
+              {{ row.status === 'skipped' ? '-' : row.errorMsg || '-' }}
+            </span>
           </template>
         </vxe-column>
         <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">

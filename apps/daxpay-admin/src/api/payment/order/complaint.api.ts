@@ -234,6 +234,8 @@ export interface ComplaintSyncTask {
   mchNo?: string;
   /** 同步范围-通道商户号 */
   channelMchNo?: string;
+  /** 同步范围-通道商户名称(商户已删除时为空) */
+  channelMerchantName?: string;
   /** 同步范围-支付通道 */
   channel?: string;
   /** 同步范围-支付产品形态码 */
@@ -278,6 +280,8 @@ export interface ComplaintSyncRecord {
   mchNo: string;
   /** 通道商户号 */
   channelMchNo: string;
+  /** 通道商户名称(商户已删除时为空) */
+  channelMerchantName?: string;
   /** 支付通道 */
   channel: string;
   /** 支付产品形态码 */

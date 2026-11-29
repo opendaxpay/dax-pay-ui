@@ -410,7 +410,10 @@
         "failReason": "失败原因",
         "window": "时间窗口",
         "result": "结果",
-        "skipReason": "跳过原因"
+        "skipReason": "跳过原因",
+        "remark": "备注",
+        "hideSkipped": "隐藏跳过记录",
+        "filterAll": "全部"
       },
       "rowSync": {
         "title": "同步投诉",

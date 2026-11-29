@@ -410,7 +410,10 @@
         "failReason": "실패 사유",
         "window": "조회 기간",
         "result": "결과",
-        "skipReason": "건너뜀 사유"
+        "skipReason": "건너뜀 사유",
+        "remark": "비고",
+        "hideSkipped": "건너뛴 기록 숨기기",
+        "filterAll": "전체"
       },
       "rowSync": {
         "title": "민원 동기화",

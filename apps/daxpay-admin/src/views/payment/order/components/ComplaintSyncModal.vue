@@ -6,6 +6,8 @@
   import { ComplaintApi, type ComplaintSyncCandidate } from '#/api/payment/order/complaint.api';
   import { useMessage } from '#/hooks/useMessage';
 
+  import { useOrderLabels } from '../composables/useOrderLabels';
+
   defineOptions({ name: 'ComplaintSyncModal' });
 
   const emit = defineEmits<{ synced: [taskId: string] }>();
@@ -13,6 +15,7 @@
   const open = defineModel<boolean>('open', { default: false });
 
   const { message } = useMessage();
+  const { productLabel } = useOrderLabels();
 
   // 同步范围: all 全部启用通道商户 / one 指定通道商户
   const mode = ref<'all' | 'one'>('all');
@@ -22,10 +25,10 @@
   const candidateLoading = ref(false);
   const submitting = ref(false);
 
-  // 下拉选项: 产品 · 通道商户名 (通道商户号), value 用通道商户号
+  // 下拉选项: 通道商户名 (产品名 · 通道商户号), 产品名走本地化字典而非原始编码
   const candidateOptions = computed(() =>
     candidates.value.map((item) => ({
-      label: `${item.product || '-'} · ${item.channelMerchantName || item.channelMchNo} (${item.channelMchNo})`,
+      label: `${item.channelMerchantName || item.channelMchNo} (${productLabel(item.product)} · ${item.channelMchNo})`,
       value: item.channelMchNo,
     })),
   );
