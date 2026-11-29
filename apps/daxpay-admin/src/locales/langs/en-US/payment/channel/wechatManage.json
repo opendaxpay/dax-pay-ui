@@ -10,5 +10,21 @@
   "cardDirectKeyConfig": "Direct Key Config",
   "cardDirectKeyConfigDesc": "Configure direct merchant API V3 key, public key and certificates",
   "cardCapabilityBinding": "Payment App Setup",
-  "cardCapabilityBindingDesc": "Decide which WeChat app each payment capability uses to initiate payment"
+  "cardCapabilityBindingDesc": "Decide which WeChat app each payment capability uses to initiate payment",
+  "cardComplaintNotify": "Complaint Callback",
+  "cardComplaintNotifyDesc": "Notify the platform of new WeChat complaints and status changes in real time",
+  "complaintNotifyTitle": "Complaint Callback Config",
+  "complaintNotifySwitch": "Enable Complaint Callback",
+  "complaintNotifySwitchDesc": "When enabled, new WeChat complaints and status changes are pushed in real time; when disabled, only scheduled polling is used",
+  "complaintNotifyGlobalDisabled": "Complaint callback is disabled platform-wide",
+  "complaintNotifyHttpsRequired": "Backend address is not configured or is not HTTPS, registration is unavailable",
+  "complaintNotifyEnabled": "Merchant Switch",
+  "complaintNotifyPlatformUrl": "Platform Callback URL",
+  "complaintNotifyChannelUrl": "Registered URL on Channel",
+  "complaintNotifyRegisterStatus": "Registration Status",
+  "complaintNotifyLastRegisterTime": "Last Registration Time",
+  "complaintNotifyLastError": "Failure Reason",
+  "complaintNotifyRiskTip": "A WeChat merchant ID supports only one callback URL. Enabling overwrites any externally configured URL; disabling removes it",
+  "complaintNotifyReregister": "Re-register",
+  "complaintNotifyLoadFailed": "Failed to load complaint callback config"
 }

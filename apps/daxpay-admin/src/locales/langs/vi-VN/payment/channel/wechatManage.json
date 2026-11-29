@@ -10,5 +10,21 @@
   "cardDirectKeyConfig": "Cấu hình khóa trực tiếp",
   "cardDirectKeyConfigDesc": "Định cấu hình khóa API V3 của người bán trực tiếp, khóa chung và chứng chỉ",
   "cardCapabilityBinding": "Thiết lập ứng dụng thanh toán",
-  "cardCapabilityBindingDesc": "Chỉ định ứng dụng WeChat cho từng khả năng thanh toán"
+  "cardCapabilityBindingDesc": "Chỉ định ứng dụng WeChat cho từng khả năng thanh toán",
+  "cardComplaintNotify": "Callback khiếu nại",
+  "cardComplaintNotifyDesc": "Thông báo cho nền tảng theo thời gian thực về khiếu nại mới và thay đổi trạng thái của WeChat",
+  "complaintNotifyTitle": "Cấu hình callback khiếu nại",
+  "complaintNotifySwitch": "Bật callback khiếu nại",
+  "complaintNotifySwitchDesc": "Khi bật, khiếu nại mới và thay đổi trạng thái của WeChat sẽ được thông báo theo thời gian thực; khi tắt chỉ dựa vào thăm dò định kỳ",
+  "complaintNotifyGlobalDisabled": "Nền tảng chưa bật tính năng callback khiếu nại",
+  "complaintNotifyHttpsRequired": "Địa chỉ backend chưa được cấu hình hoặc không phải HTTPS, không thể đăng ký",
+  "complaintNotifyEnabled": "Công tắc người bán",
+  "complaintNotifyPlatformUrl": "Địa chỉ callback phía nền tảng",
+  "complaintNotifyChannelUrl": "Địa chỉ đã đăng ký phía kênh",
+  "complaintNotifyRegisterStatus": "Trạng thái đăng ký",
+  "complaintNotifyLastRegisterTime": "Thời gian đăng ký gần nhất",
+  "complaintNotifyLastError": "Lý do thất bại",
+  "complaintNotifyRiskTip": "Một mã người bán WeChat chỉ có thể cấu hình một địa chỉ callback; bật sẽ ghi đè cấu hình bên ngoài nền tảng, tắt sẽ xóa",
+  "complaintNotifyReregister": "Đăng ký lại",
+  "complaintNotifyLoadFailed": "Tải cấu hình callback khiếu nại thất bại"
 }

@@ -10,5 +10,21 @@
   "cardDirectKeyConfig": "直连密钥配置",
   "cardDirectKeyConfigDesc": "配置直连商户API V3密钥、平台公钥及证书",
   "cardCapabilityBinding": "支付应用配置",
-  "cardCapabilityBindingDesc": "决定每种支付能力用哪个微信应用发起支付"
+  "cardCapabilityBindingDesc": "决定每种支付能力用哪个微信应用发起支付",
+  "cardComplaintNotify": "投诉回调",
+  "cardComplaintNotifyDesc": "开启后微信新投诉与状态变更实时通知平台",
+  "complaintNotifyTitle": "投诉回调配置",
+  "complaintNotifySwitch": "启用投诉回调",
+  "complaintNotifySwitchDesc": "开启后微信新投诉与状态变更将实时通知，关闭后仅靠定时轮询",
+  "complaintNotifyGlobalDisabled": "平台未开启投诉回调功能",
+  "complaintNotifyHttpsRequired": "后端地址未配置或不是 HTTPS，无法注册",
+  "complaintNotifyEnabled": "商户开关",
+  "complaintNotifyPlatformUrl": "平台侧回调地址",
+  "complaintNotifyChannelUrl": "通道侧已注册地址",
+  "complaintNotifyRegisterStatus": "注册状态",
+  "complaintNotifyLastRegisterTime": "最近注册时间",
+  "complaintNotifyLastError": "失败原因",
+  "complaintNotifyRiskTip": "一个微信商户号只能配置一个回调地址，开启会覆盖平台外配置，关闭会删除",
+  "complaintNotifyReregister": "重新注册",
+  "complaintNotifyLoadFailed": "投诉回调配置加载失败"
 }

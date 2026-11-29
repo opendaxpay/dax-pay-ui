@@ -10,5 +10,21 @@
   "cardDirectKeyConfig": "การกำหนดค่าคีย์โดยตรง",
   "cardDirectKeyConfigDesc": "กำหนดค่าคีย์ API V3 ของผู้ค้าโดยตรง คีย์สาธารณะ และใบรับรอง",
   "cardCapabilityBinding": "ตั้งค่าแอปชำระเงิน",
-  "cardCapabilityBindingDesc": "ระบุแอป WeChat สำหรับแต่ละความสามารถในการชำระเงิน"
+  "cardCapabilityBindingDesc": "ระบุแอป WeChat สำหรับแต่ละความสามารถในการชำระเงิน",
+  "cardComplaintNotify": "คอลแบ็กข้อร้องเรียน",
+  "cardComplaintNotifyDesc": "แจ้งเตือนแพลตฟอร์มแบบเรียลไทม์เมื่อมีข้อร้องเรียนใหม่และการเปลี่ยนแปลงสถานะของ WeChat",
+  "complaintNotifyTitle": "การกำหนดค่าคอลแบ็กข้อร้องเรียน",
+  "complaintNotifySwitch": "เปิดใช้คอลแบ็กข้อร้องเรียน",
+  "complaintNotifySwitchDesc": "เมื่อเปิดใช้ ข้อร้องเรียนใหม่และการเปลี่ยนแปลงสถานะของ WeChat จะถูกแจ้งเตือนแบบเรียลไทม์ เมื่อปิดจะใช้การตรวจสอบตามรอบเท่านั้น",
+  "complaintNotifyGlobalDisabled": "แพลตฟอร์มยังไม่ได้เปิดใช้ฟังก์ชันคอลแบ็กข้อร้องเรียน",
+  "complaintNotifyHttpsRequired": "ที่อยู่แบ็กเอนด์ยังไม่ได้กำหนดค่าหรือไม่ใช่ HTTPS จึงไม่สามารถลงทะเบียนได้",
+  "complaintNotifyEnabled": "สวิตช์ผู้ขาย",
+  "complaintNotifyPlatformUrl": "URL คอลแบ็กฝั่งแพลตฟอร์ม",
+  "complaintNotifyChannelUrl": "URL ที่ลงทะเบียนแล้วฝั่งช่องทาง",
+  "complaintNotifyRegisterStatus": "สถานะการลงทะเบียน",
+  "complaintNotifyLastRegisterTime": "เวลาลงทะเบียนล่าสุด",
+  "complaintNotifyLastError": "สาเหตุที่ล้มเหลว",
+  "complaintNotifyRiskTip": "หมายเลขผู้ขาย WeChat หนึ่งหมายเลขกำหนด URL คอลแบ็กได้เพียงหนึ่งรายการ การเปิดใช้จะเขียนทับการกำหนดค่าภายนอกแพลตฟอร์ม และการปิดใช้จะลบออก",
+  "complaintNotifyReregister": "ลงทะเบียนใหม่",
+  "complaintNotifyLoadFailed": "โหลดการกำหนดค่าคอลแบ็กข้อร้องเรียนไม่สำเร็จ"
 }

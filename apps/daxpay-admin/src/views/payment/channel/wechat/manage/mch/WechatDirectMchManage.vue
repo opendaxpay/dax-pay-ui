@@ -17,6 +17,7 @@
   import { channelConfigBadgeMap } from '#/views/payment/shared/channel-config-badge';
   import WxChannelAppCapability from '#/views/payment/wx/channel/WxChannelAppCapability.vue';
 
+  import WechatComplaintNotifyConfig from './WechatComplaintNotifyConfig.vue';
   import WechatDirectChannelMerchantBasicInfo from './WechatDirectChannelMerchantBasicInfo.vue';
   import WechatDirectKeyConfigEdit from './WechatDirectKeyConfigEdit.vue';
   // 转账场景配置抽屉
@@ -51,6 +52,8 @@
   const editNameRef = ref<InstanceType<typeof ChannelMerchantNameEditModal>>();
   // 转账场景配置抽屉
   const transferSceneRef = ref<InstanceType<typeof WechatTransferSceneConfig>>();
+  // 投诉回调配置抽屉
+  const complaintNotifyRef = ref<InstanceType<typeof WechatComplaintNotifyConfig>>();
 
   /** 功能卡片配置（直连通道商户：基础管理 + 交易配置 + 应用管理） */
   const functionCards = computed<ChannelWorkbenchGroup[]>(() => [
@@ -103,6 +106,13 @@
           title: $t('payment.merchant.channelMerchant.cardTransferConfig'),
           icon: 'ant-design:transaction-outlined',
           description: $t('payment.channel.wechatPay.cardTransferConfigDesc'),
+        },
+        {
+          // 投诉回调: 按通道商户开关微信投诉通知地址注册
+          key: 'complaintNotify',
+          title: $t('payment.channel.wechatManage.cardComplaintNotify'),
+          icon: 'ant-design:notification-outlined',
+          description: $t('payment.channel.wechatManage.cardComplaintNotifyDesc'),
         },
       ],
     },
@@ -167,6 +177,9 @@
     }
     if (card.key === 'transferScene') {
       transferSceneRef.value?.open(mchNo.value, channelMchNo.value);
+    }
+    if (card.key === 'complaintNotify') {
+      complaintNotifyRef.value?.open(mchNo.value, channelMchNo.value);
     }
     if (card.key === 'allocReceiver') {
       // 跳分账接收方页(微信直连子页)并按当前通道商户锁定作用域
@@ -247,6 +260,8 @@
     <WechatDirectKeyConfigEdit ref="keyConfigRef" :channel-mch-no="channelMchNo" />
 
     <WechatTransferSceneConfig ref="transferSceneRef" />
+
+    <WechatComplaintNotifyConfig ref="complaintNotifyRef" />
 
     <WxChannelAppCapability ref="capabilityRef" />
   </div>

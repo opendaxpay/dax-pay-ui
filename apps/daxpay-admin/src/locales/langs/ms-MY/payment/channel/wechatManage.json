@@ -10,5 +10,21 @@
   "cardDirectKeyConfig": "Konfigurasi Kunci Langsung",
   "cardDirectKeyConfigDesc": "Konfigurasikan kunci API V3 pedagang langsung, kunci awam dan sijil",
   "cardCapabilityBinding": "Persediaan Apl Pembayaran",
-  "cardCapabilityBindingDesc": "Tentukan apl WeChat untuk setiap keupayaan pembayaran"
+  "cardCapabilityBindingDesc": "Tentukan apl WeChat untuk setiap keupayaan pembayaran",
+  "cardComplaintNotify": "Panggilan Balik Aduan",
+  "cardComplaintNotifyDesc": "Maklumkan platform secara masa nyata tentang aduan baharu dan perubahan status WeChat",
+  "complaintNotifyTitle": "Konfigurasi Panggilan Balik Aduan",
+  "complaintNotifySwitch": "Dayakan Panggilan Balik Aduan",
+  "complaintNotifySwitchDesc": "Apabila didayakan, aduan baharu dan perubahan status WeChat dimaklumkan secara masa nyata; apabila dinyahdayakan, hanya tinjauan berkala digunakan",
+  "complaintNotifyGlobalDisabled": "Ciri panggilan balik aduan tidak didayakan pada platform",
+  "complaintNotifyHttpsRequired": "Alamat backend belum dikonfigurasikan atau bukan HTTPS, tidak boleh mendaftar",
+  "complaintNotifyEnabled": "Suis Pedagang",
+  "complaintNotifyPlatformUrl": "URL Panggilan Balik Platform",
+  "complaintNotifyChannelUrl": "URL Berdaftar di Saluran",
+  "complaintNotifyRegisterStatus": "Status Pendaftaran",
+  "complaintNotifyLastRegisterTime": "Masa Pendaftaran Terakhir",
+  "complaintNotifyLastError": "Sebab Gagal",
+  "complaintNotifyRiskTip": "Satu ID pedagang WeChat hanya menyokong satu URL panggilan balik. Mendayakan akan menimpa konfigurasi di luar platform; menyahdayakan akan memadamkannya",
+  "complaintNotifyReregister": "Daftar Semula",
+  "complaintNotifyLoadFailed": "Gagal memuatkan konfigurasi panggilan balik aduan"
 }

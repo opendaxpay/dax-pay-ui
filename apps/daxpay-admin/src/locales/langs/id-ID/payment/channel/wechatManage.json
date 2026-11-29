@@ -10,5 +10,21 @@
   "cardDirectKeyConfig": "Konfigurasi Kunci Langsung",
   "cardDirectKeyConfigDesc": "Konfigurasikan kunci API V3 pedagang langsung, kunci publik, dan sertifikat",
   "cardCapabilityBinding": "Pengaturan Aplikasi Pembayaran",
-  "cardCapabilityBindingDesc": "Tentukan aplikasi WeChat untuk setiap kemampuan pembayaran"
+  "cardCapabilityBindingDesc": "Tentukan aplikasi WeChat untuk setiap kemampuan pembayaran",
+  "cardComplaintNotify": "Callback Keluhan",
+  "cardComplaintNotifyDesc": "Beri tahu platform secara real-time tentang keluhan baru dan perubahan status WeChat",
+  "complaintNotifyTitle": "Konfigurasi Callback Keluhan",
+  "complaintNotifySwitch": "Aktifkan Callback Keluhan",
+  "complaintNotifySwitchDesc": "Jika diaktifkan, keluhan baru dan perubahan status WeChat diberitahukan secara real-time; jika dinonaktifkan, hanya mengandalkan polling berkala",
+  "complaintNotifyGlobalDisabled": "Fitur callback keluhan belum diaktifkan di platform",
+  "complaintNotifyHttpsRequired": "Alamat backend belum dikonfigurasi atau bukan HTTPS, tidak dapat mendaftar",
+  "complaintNotifyEnabled": "Sakelar Pedagang",
+  "complaintNotifyPlatformUrl": "URL Callback Platform",
+  "complaintNotifyChannelUrl": "URL Terdaftar di Saluran",
+  "complaintNotifyRegisterStatus": "Status Pendaftaran",
+  "complaintNotifyLastRegisterTime": "Waktu Pendaftaran Terakhir",
+  "complaintNotifyLastError": "Alasan Gagal",
+  "complaintNotifyRiskTip": "Satu ID pedagang WeChat hanya mendukung satu URL callback. Mengaktifkan akan menimpa konfigurasi di luar platform; menonaktifkan akan menghapusnya",
+  "complaintNotifyReregister": "Daftar Ulang",
+  "complaintNotifyLoadFailed": "Gagal memuat konfigurasi callback keluhan"
 }
