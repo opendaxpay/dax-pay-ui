@@ -59,6 +59,7 @@
   "claimTip": "扫描码牌二维码或输入编号，绑定后即可用于收款",
   "claimRequired": "请输入码牌编号",
   "claimSuccess": "绑定成功",
+  "claimBindTip": "应用/门店为可选归属，留空则支付时使用默认应用/默认门店",
   "batchActions": "批量操作",
   "batchSelected": "已选 {count} 项",
   "bindApp": "绑定应用",

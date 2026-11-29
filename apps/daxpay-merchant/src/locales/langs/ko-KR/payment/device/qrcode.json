@@ -16,7 +16,7 @@
   },
   "status": {
     "enabled": "활성화됨",
-    "disabled": "장애가 있는"
+    "disabled": "비활성화됨"
   },
   "amountType": {
     "random": "맞춤 금액",
@@ -27,7 +27,7 @@
   "validateFixedAmount": "정해진 금액을 입력해주세요",
   "pleaseSelectApp": "앱 선택(비우면 기본 앱)",
   "enable": "할 수 있게 하다",
-  "disable": "장애를 입히다",
+  "disable": "비활성화",
   "confirmEnable": "이 QR 코드 보드를 활성화하시겠습니까?",
   "confirmDisable": "이 QR 코드 보드를 비활성화하시겠습니까? 스캔을 통한 결제는 불가능합니다.",
   "qrCodeTitle": "QR코드",
@@ -59,6 +59,7 @@
   "claimTip": "QR 코드를 스캔하거나 번호를 입력하면 연결 후 바로 결제에 사용할 수 있습니다",
   "claimRequired": "코드를 입력해 주세요",
   "claimSuccess": "연결되었습니다",
+  "claimBindTip": "앱/매장은 선택 사항입니다. 비워두면 결제 시 기본 앱/매장이 사용됩니다",
   "batchActions": "일괄 작업",
   "batchSelected": "{count}건 선택됨",
   "bindApp": "앱 연결",

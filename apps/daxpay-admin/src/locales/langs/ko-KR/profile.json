@@ -38,7 +38,7 @@
     "unboundDesc": "OTP 앱을 사용하여 계정 보안 강화",
     "bound": "활성화됨",
     "bindNow": "지금 바인딩",
-    "disable": "장애를 입히다",
+    "disable": "비활성화",
     "regenerate": "백업 코드 재생성",
     "remaining": "남은 백업 코드",
     "bindTitle": "이중 인증 바인딩",

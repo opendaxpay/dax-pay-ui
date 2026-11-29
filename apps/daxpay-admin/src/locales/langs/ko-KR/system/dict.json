@@ -10,7 +10,7 @@
   "inputNameEn": "영문 이름을 입력해주세요",
   "enable": "활성화 상태",
   "enabled": "활성화됨",
-  "disabled": "장애가 있는",
+  "disabled": "비활성화됨",
   "dictType": "사전 유형",
   "inputDictType": "사전 유형을 입력하세요.",
   "internal": "내부",

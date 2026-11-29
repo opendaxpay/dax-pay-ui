@@ -16,7 +16,7 @@
   },
   "status": {
     "enabled": "Diaktifkan",
-    "disabled": "Dengan disabilitas"
+    "disabled": "Dinonaktifkan"
   },
   "amountType": {
     "random": "Jumlah Khusus",
@@ -27,7 +27,7 @@
   "validateFixedAmount": "Silakan masukkan jumlah tetap",
   "pleaseSelectApp": "Pilih aplikasi (kosong = default)",
   "enable": "Memungkinkan",
-  "disable": "Cacat",
+  "disable": "Nonaktifkan",
   "confirmEnable": "Apakah Anda yakin untuk mengaktifkan papan kode QR ini?",
   "confirmDisable": "Apakah Anda yakin untuk menonaktifkan papan kode QR ini? Pembayaran melalui pemindaian tidak akan tersedia.",
   "qrCodeTitle": "Kode QR",
@@ -59,6 +59,7 @@
   "claimTip": "Scan the QR code board or enter its number to bind it for payment",
   "claimRequired": "Please enter the QR code",
   "claimSuccess": "Bound successfully",
+  "claimBindTip": "Aplikasi/toko bersifat opsional. Jika dikosongkan, aplikasi/toko default akan digunakan saat pembayaran",
   "batchActions": "Operasi Massal",
   "batchSelected": "{count} dipilih",
   "bindApp": "Ikat Aplikasi",

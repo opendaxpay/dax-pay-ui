@@ -14,8 +14,8 @@
     "runStatus": "Status Operasi",
     "lastOnline": "Kali Terakhir Dalam Talian"
   },
-  "allApps": "Semua Aplikasi",
   "unassigned": "Belum Ditetapkan",
+  "unassignedSilent": "Disimpan. Aplikasi atau cawangan belum ditetapkan, peranti tidak akan menyiarkan",
   "runStatus": {
     "notActivated": "Belum Diaktifkan",
     "online": "Atas Talian",
@@ -31,8 +31,8 @@
   "confirmDisable": "Nyahaktifkan peranti \"{name}\"? Peranti tidak lagi menyiarkan atau mencetak.",
   "config": {
     "title": "Konfigurasi Peranti",
-    "appHint": "Kosongkan untuk semua aplikasi",
-    "storeHint": "Peranti yang belum ditetapkan tidak melakukan siaran/cetakan"
+    "appHint": "Biarkan kosong bermaksud belum ditetapkan; peranti tidak akan menyiarkan",
+    "storeHint": "Biarkan kosong bermaksud belum ditetapkan; peranti tidak akan menerima pesanan cawangan"
   },
   "qr": {
     "title": "Kod QR Pengaktifan",
@@ -45,9 +45,6 @@
     "broadcastHint": "Siarkan jumlah diterima melalui pembesar suara kedai selepas pembayaran",
     "print": "Cetakan Resit",
     "printHint": "Cetak resit secara automatik selepas pembayaran",
-    "storeStrict": "Padanan ketat pesanan cawangan",
-    "storeStrictHint": "Hantar hanya kepada peranti yang terikat pada cawangan",
-    "storeStrictHintFull": "Apabila dihidupkan, pesanan cawangan hanya dihantar kepada peranti yang terikat pada cawangan tersebut; peranti tanpa cawangan terikat tidak lagi terlibat. Apabila dimatikan, peranti tanpa cawangan terikat dianggap umum untuk pedagang dan menerima semua pesanan cawangan.",
     "template": "Templat Resit",
     "templateStandard": "Resit Standard"
   },
@@ -61,6 +58,12 @@
   "bindStore": "Ikat Kedai",
   "unbindStore": "Nyahikat Kedai",
   "confirmUnbindStore": "Nyahikat kedai daripada peranti yang dipilih?",
+  "claim": "Pautkan peranti",
+  "claimTitle": "Pautkan peranti",
+  "claimDeviceNoPlaceholder": "Masukkan nombor peranti",
+  "claimTip": "Masukkan nombor peranti yang dipaparkan dalam aplikasi peranti, atau tampal kandungan QR pengaktifan. Selepas dipautkan, peranti boleh digunakan untuk pemberitahuan pembayaran/cetakan",
+  "claimRequired": "Sila masukkan nombor peranti",
+  "claimSuccess": "Berjaya dipautkan",
   "export": "Eksport",
   "exportFileName": "Senarai Peranti Maya",
   "exportFailed": "Eksport gagal. Sila cuba lagi kemudian.",

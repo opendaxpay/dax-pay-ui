@@ -38,7 +38,7 @@
   },
   "ipv6MatchEnabled": {
     "label": "Pemadanan Rantau IPv6",
-    "desc": "Lalai dimatikan. Apabila diaktifkan, tiga semakan rantau (wilayah, bandar, IP luar negara) akan dipadankan terhadap alamat IPv6. Disebabkan ketepatan data luar talian IPv6 sumber terbuka terhad, ia dilumpuhkan secara lalai; untuk kebolehpercayaan yang lebih tinggi, pertimbangkan pangkalan data IP komersial.",
+    "desc": "Lalai dimatikan. Apabila diaktifkan, tiga semakan rantau (wilayah, bandar, IP luar negara) akan dipadankan terhadap alamat IPv6. Disebabkan ketepatan data luar talian IPv6 sumber terbuka terhad, ia dinyahaktifkan secara lalai; untuk kebolehpercayaan yang lebih tinggi, pertimbangkan pangkalan data IP komersial.",
     "precisionHint": "Data luar talian IPv6 mempunyai ketepatan terhad; beberapa julat alamat mungkin mempunyai sisihan penyetempatan yang ketara. Untuk kebolehpercayaan tinggi, disyorkan membeli pangkalan data IP komersial (cth. ip2region Pro, CZ88, dll.) untuk menggantikan sumber data lalai."
   }
 }

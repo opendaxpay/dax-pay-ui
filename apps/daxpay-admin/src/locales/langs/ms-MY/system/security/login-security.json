@@ -3,12 +3,12 @@
   "description": "Urus kunci keluar log masuk yang gagal dan tetapkan semula tetapan tetingkap",
   "summary": {
     "enabled": "Perlindungan didayakan",
-    "disabled": "Perlindungan dilumpuhkan",
+    "disabled": "Perlindungan dinyahaktifkan",
     "failedThreshold": "Ambang gagal {count} kali",
     "locked": "Dikunci {minutes} minit",
     "resetWindow": "Tetapkan semula tetingkap {minutes} minit",
     "captchaEnabled": "Pencetusan Captcha {count} kali",
-    "captchaDisabled": "Captcha dilumpuhkan"
+    "captchaDisabled": "Captcha dinyahaktifkan"
   },
   "section": {
     "protection": "Perlindungan Log Masuk",

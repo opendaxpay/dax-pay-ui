@@ -19,7 +19,7 @@
   },
   "status": {
     "enabled": "Diaktifkan",
-    "disabled": "Dengan disabilitas",
+    "disabled": "Dinonaktifkan",
     "unconfigured": "Tidak Dikonfigurasi"
   },
   "badge": {

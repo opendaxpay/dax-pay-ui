@@ -16,7 +16,7 @@
   },
   "status": {
     "enabled": "Đã bật",
-    "disabled": "Tàn tật"
+    "disabled": "Đã tắt"
   },
   "amountType": {
     "random": "Số tiền tùy chỉnh",
@@ -59,6 +59,7 @@
   "claimTip": "Scan the QR code board or enter its number to bind it for payment",
   "claimRequired": "Please enter the QR code",
   "claimSuccess": "Bound successfully",
+  "claimBindTip": "Ứng dụng/cửa hàng là tùy chọn. Nếu để trống, ứng dụng/cửa hàng mặc định sẽ được dùng khi thanh toán",
   "batchActions": "Thao tác hàng loạt",
   "batchSelected": "Đã chọn {count} mục",
   "bindApp": "Liên kết ứng dụng",

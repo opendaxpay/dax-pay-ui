@@ -14,7 +14,7 @@
     },
     "status": {
       "enable": "เปิดใช้งานแล้ว",
-      "disabled": "พิการ"
+      "disabled": "ปิดใช้งานแล้ว"
     },
     "regionPlaceholder": "กรุณาเลือกจังหวัด/เมือง/อำเภอ",
     "confirmDelete": "ลบร้านค้านี้ใช่ไหม",
@@ -48,7 +48,7 @@
     "columnTerminalNo": "หมายเลขเทอร์มินัล",
     "columnName": "ชื่อ",
     "columnApp": "แอปที่เกี่ยวข้อง",
-    "allApps": "ทุกแอป",
+    "unassigned": "ยังไม่กำหนด",
     "ok": "ผูก",
     "okWithCount": "ผูก ({count})",
     "selectFirstDevice": "กรุณาเลือกอุปกรณ์ก่อน",

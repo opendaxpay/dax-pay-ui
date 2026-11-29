@@ -20,7 +20,7 @@
   },
   "status": {
     "enabled": "Didayakan",
-    "disabled": "Dilumpuhkan"
+    "disabled": "Dinyahaktifkan"
   },
   "amountType": {
     "random": "Amaun Tersuai",
@@ -46,10 +46,10 @@
   "pleaseSelectMch": "Sila pilih peniaga",
   "pleaseSelectApp": "Pilih aplikasi (kosong = lalai)",
   "enable": "Dayakan",
-  "disable": "Lumpuhkan",
+  "disable": "Nyahaktifkan",
   "confirmDelete": "Adakah anda pasti akan memadamkan papan kod QR ini?",
   "confirmEnable": "Adakah anda pasti mendayakan papan kod QR ini?",
-  "confirmDisable": "Adakah anda pasti untuk melumpuhkan papan kod QR ini? Pembayaran melalui imbasan tidak akan tersedia.",
+  "confirmDisable": "Adakah anda pasti untuk menyahaktifkan papan kod QR ini? Pembayaran melalui imbasan tidak akan tersedia.",
   "confirmUnbind": "Tanggalkan ikatan papan yang dipilih daripada pedagang? Mereka akan kembali ke inventori kosong.",
   "qrCodeTitle": "Kod QR",
   "qrCodeTip": "Imbas untuk masuk ke halaman pembayaran",

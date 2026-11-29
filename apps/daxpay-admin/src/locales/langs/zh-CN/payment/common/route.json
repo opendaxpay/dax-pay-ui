@@ -1,9 +1,5 @@
 {
   "missingMchNo": "缺少商户编号，请从商户列表进入",
   "missingAppContext": "请从应用管理进入通道路由配置",
-  "productDetail": {
-    "notSupported": "该产品无平台侧配置项",
-    "notSupportedDesc": "通道参数在各通道商户配置中维护"
-  },
   "missingStoreContext": "缺少门店参数，请从门店列表进入"
 }

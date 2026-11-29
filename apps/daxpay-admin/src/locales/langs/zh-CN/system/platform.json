@@ -88,7 +88,7 @@
     "companyWechatMax": "微信号长度不能超过50个字符",
     "copyrightMax": "版权信息长度不能超过200个字符",
     "section": {
-      "basic": "基础信息",
+      "basic": "基本信息",
       "logo": "Logo",
       "filing": "备案信息",
       "copyright": "版权信息"

@@ -19,7 +19,7 @@
   },
   "status": {
     "enabled": "เปิดใช้งานแล้ว",
-    "disabled": "พิการ",
+    "disabled": "ปิดใช้งานแล้ว",
     "unconfigured": "ไม่ได้กำหนดค่า"
   },
   "badge": {

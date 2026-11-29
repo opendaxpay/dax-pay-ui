@@ -14,7 +14,7 @@
     },
     "status": {
       "enable": "Đã bật",
-      "disabled": "Tàn tật"
+      "disabled": "Đã tắt"
     },
     "regionPlaceholder": "Vui lòng chọn tỉnh/thành phố/quận",
     "confirmDelete": "Xóa cửa hàng này?",
@@ -48,7 +48,7 @@
     "columnTerminalNo": "Số terminal",
     "columnName": "Tên",
     "columnApp": "Ứng dụng liên quan",
-    "allApps": "Tất cả ứng dụng",
+    "unassigned": "Chưa gán",
     "ok": "Gán",
     "okWithCount": "Gán ({count})",
     "selectFirstDevice": "Vui lòng chọn thiết bị trước",

@@ -14,8 +14,8 @@
     "runStatus": "Trạng thái chạy",
     "lastOnline": "Lần trực tuyến cuối"
   },
-  "allApps": "Tất cả ứng dụng",
   "unassigned": "Chưa gán",
+  "unassignedSilent": "Đã lưu. Ứng dụng hoặc cửa hàng chưa được gán nên thiết bị sẽ không phát thông báo",
   "runStatus": {
     "notActivated": "Chưa kích hoạt",
     "online": "Trực tuyến",
@@ -31,8 +31,8 @@
   "confirmDisable": "Tắt thiết bị \"{name}\"? Thiết bị sẽ không còn phát thông báo và in nữa.",
   "config": {
     "title": "Cấu hình thiết bị",
-    "appHint": "Để trống cho tất cả ứng dụng",
-    "storeHint": "Thiết bị chưa gán sẽ không phát thông báo/in"
+    "appHint": "Để trống sẽ là chưa gán; thiết bị sẽ không phát thông báo",
+    "storeHint": "Để trống sẽ là chưa gán; thiết bị sẽ không nhận đơn hàng của cửa hàng nào"
   },
   "qr": {
     "title": "Mã QR kích hoạt",
@@ -45,9 +45,6 @@
     "broadcastHint": "Phát số tiền nhận được qua loa cửa hàng sau khi thanh toán",
     "print": "In hóa đơn",
     "printHint": "Tự động in hóa đơn sau khi thanh toán",
-    "storeStrict": "Khớp nghiêm ngặt đơn hàng cửa hàng",
-    "storeStrictHint": "Chỉ gửi tới thiết bị đã liên kết cửa hàng",
-    "storeStrictHintFull": "Khi bật, đơn hàng của cửa hàng chỉ được đẩy tới thiết bị đã liên kết với cửa hàng đó; thiết bị chưa liên kết cửa hàng sẽ không tham gia. Khi tắt, thiết bị chưa liên kết cửa hàng được coi là dùng chung cho toàn bộ merchant và nhận tất cả đơn hàng cửa hàng.",
     "template": "Mẫu hóa đơn",
     "templateStandard": "Hóa đơn tiêu chuẩn"
   },
@@ -61,6 +58,12 @@
   "bindStore": "Liên kết cửa hàng",
   "unbindStore": "Bỏ liên kết cửa hàng",
   "confirmUnbindStore": "Bỏ liên kết cửa hàng khỏi các thiết bị đã chọn?",
+  "claim": "Liên kết thiết bị",
+  "claimTitle": "Liên kết thiết bị",
+  "claimDeviceNoPlaceholder": "Nhập số thiết bị",
+  "claimTip": "Nhập số thiết bị hiển thị trên ứng dụng thiết bị hoặc dán nội dung mã QR kích hoạt. Sau khi liên kết, thiết bị có thể dùng để thông báo thanh toán/in ấn",
+  "claimRequired": "Vui lòng nhập số thiết bị",
+  "claimSuccess": "Liên kết thành công",
   "export": "Xuất",
   "exportFileName": "Danh sách thiết bị ảo",
   "exportFailed": "Xuất thất bại. Vui lòng thử lại sau.",

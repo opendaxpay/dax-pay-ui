@@ -14,8 +14,8 @@
     "runStatus": "실행 상태",
     "lastOnline": "최근 온라인"
   },
-  "allApps": "전체 앱",
   "unassigned": "미할당",
+  "unassignedSilent": "저장되었습니다. 앱 또는 매장이 미할당되어 이 기기는 알림을 재생하지 않습니다",
   "runStatus": {
     "notActivated": "미활성화",
     "online": "온라인",
@@ -31,8 +31,8 @@
   "confirmDisable": "디바이스 \"{name}\"을(를) 비활성화하시겠습니까? 이 디바이스는 더 이상 방송 및 인쇄를 수행하지 않습니다.",
   "config": {
     "title": "디바이스 설정",
-    "appHint": "비워 두면 전체 앱이 적용됩니다",
-    "storeHint": "미할당 시 방송/인쇄 대상에서 제외됩니다"
+    "appHint": "선택하지 않으면 미할당 상태가 되며 이 기기는 알림을 재생하지 않습니다",
+    "storeHint": "선택하지 않으면 미할당 상태가 되며 매장 주문을 수신하지 않습니다"
   },
   "qr": {
     "title": "활성화 QR코드",
@@ -45,9 +45,6 @@
     "broadcastHint": "결제 완료 후 매장 스피커로 수령 금액을 안내합니다",
     "print": "영수증 인쇄",
     "printHint": "결제 완료 후 프린터가 자동으로 영수증을 인쇄합니다",
-    "storeStrict": "매장 주문 엄격 매칭",
-    "storeStrictHint": "매장에 연결된 기기에만 푸시",
-    "storeStrictHintFull": "사용하면 매장 주문은 해당 매장에 바인딩된 기기로만 전송되며, 매장 미바인딩 기기는 제외됩니다. 사용하지 않으면 매장 미바인딩 기기는 매장 공용으로 간주되어 모든 매장 주문이 전송됩니다.",
     "template": "영수증 서식",
     "templateStandard": "표준 영수증"
   },
@@ -61,6 +58,12 @@
   "bindStore": "매장 연결",
   "unbindStore": "매장 연결 해제",
   "confirmUnbindStore": "선택한 기기의 매장 연결을 해제하시겠습니까?",
+  "claim": "기기 바인딩",
+  "claimTitle": "기기 바인딩",
+  "claimDeviceNoPlaceholder": "기기 번호를 입력하세요",
+  "claimTip": "기기 APP에 표시된 기기 번호를 입력하거나 활성화 QR 내용을 붙여넣으세요. 바인딩 후 결제 알림/출력에 사용할 수 있습니다",
+  "claimRequired": "기기 번호를 입력하세요",
+  "claimSuccess": "바인딩되었습니다",
   "export": "내보내기",
   "exportFileName": "가상 디바이스 목록",
   "exportFailed": "내보내기에 실패했습니다. 잠시 후 다시 시도해 주세요",

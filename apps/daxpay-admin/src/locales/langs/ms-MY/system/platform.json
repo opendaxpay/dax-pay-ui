@@ -135,7 +135,7 @@
     "secretKeyDesc": "Kandungan kunci peribadi untuk pengesahan",
     "pathStyleAccessDesc": "Menentukan kedudukan nama bucket dalam URL akses; wajib diaktifkan untuk storan hos sendiri seperti MinIO",
     "pathStyleAccessTipOn": "Dayakan (gaya laluan): https://titik akhir/bucket/objek, sesuai untuk storan hos sendiri seperti MinIO",
-    "pathStyleAccessTipOff": "Lumpuhkan (gaya hos maya): https://bucket.titik akhir/objek, gaya asli storan pembekal awan",
+    "pathStyleAccessTipOff": "Dinyahaktifkan (gaya hos maya): https://bucket.titik akhir/objek, gaya asli storan pembekal awan",
     "pathStyleAccessTipCompat": "Kebanyakan pembekal awan menyokong kedua-duanya; rujuk dokumentasi keserasian S3 rasmi setiap pembekal",
     "pathStyleAccessTipRisk": "Pilihan yang salah menyebabkan muat naik fail gagal atau pautan tidak boleh dibuka; selepas menukar, sahkan dengan \"Sambungan Ujian\"",
     "uploadExpireMinutes": "Muat naik URL yang Ditetapkan Tamat Tempoh",
@@ -250,7 +250,7 @@
       "sender": "Identiti penghantar"
     },
     "enabled": "Aktifkan saluran e-mel",
-    "enabledDesc": "Apabila dilumpuhkan, semua e-mel perniagaan dilangkau; hantar uji tidak terjejas",
+    "enabledDesc": "Apabila dinyahaktifkan, semua e-mel perniagaan dilangkau; hantar uji tidak terjejas",
     "host": "Alamat pelayan SMTP",
     "hostDesc": "Alamat pelayan SMTP pembekal, cth. smtp.example.com",
     "inputHost": "Masukkan alamat pelayan SMTP",

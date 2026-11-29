@@ -48,7 +48,7 @@
     "columnTerminalNo": "Terminal No.",
     "columnName": "Name",
     "columnApp": "App",
-    "allApps": "All apps",
+    "unassigned": "Unassigned",
     "ok": "Bind",
     "okWithCount": "Bind ({count})",
     "selectFirstDevice": "Please select devices first",

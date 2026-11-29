@@ -48,7 +48,7 @@
     "columnTerminalNo": "端末番号",
     "columnName": "名称",
     "columnApp": "紐づくアプリ",
-    "allApps": "すべてのアプリ",
+    "unassigned": "未割り当て",
     "ok": "バインド",
     "okWithCount": "バインド({count})",
     "selectFirstDevice": "先にデバイスを選択してください",

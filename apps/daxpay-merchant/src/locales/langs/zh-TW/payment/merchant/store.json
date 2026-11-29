@@ -48,7 +48,7 @@
     "columnTerminalNo": "終端號",
     "columnName": "名稱",
     "columnApp": "關聯應用",
-    "allApps": "全部應用",
+    "unassigned": "未分配",
     "ok": "綁定",
     "okWithCount": "綁定({count})",
     "selectFirstDevice": "請先勾選設備",

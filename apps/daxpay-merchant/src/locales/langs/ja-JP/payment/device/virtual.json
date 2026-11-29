@@ -14,8 +14,8 @@
     "runStatus": "稼働状態",
     "lastOnline": "最終オンライン"
   },
-  "allApps": "すべてのアプリ",
   "unassigned": "未割り当て",
+  "unassignedSilent": "保存しました。アプリまたは店舗が未割り当てのため、この端末は通知しません",
   "runStatus": {
     "notActivated": "未アクティブ",
     "online": "オンライン",
@@ -31,8 +31,8 @@
   "confirmDisable": "デバイス「{name}」を無効化しますか？このデバイスは読み上げも印刷も行われなくなります。",
   "config": {
     "title": "デバイス設定",
-    "appHint": "空欄はすべてのアプリが対象です",
-    "storeHint": "未割り当ての場合は読み上げ・印刷の対象外です"
+    "appHint": "未選択の場合は未割り当てとなり、この端末は通知しません",
+    "storeHint": "未選択の場合は未割り当てとなり、店舗の注文を受信しません"
   },
   "qr": {
     "title": "アクティベートQRコード",
@@ -45,9 +45,6 @@
     "broadcastHint": "入金後、店内スピーカーで入金額を読み上げます",
     "print": "レシート印刷",
     "printHint": "入金後、プリンターが自動でレシートを印刷します",
-    "storeStrict": "店舗注文の厳格一致",
-    "storeStrictHint": "店舗に紐付けられた端末にのみ送信",
-    "storeStrictHintFull": "有効にすると、店舗注文はその店舗に紐付いたデバイスにのみ配信され、店舗未紐付けのデバイスは対象外になります。無効にすると、店舗未紐付けのデバイスは店舗共通として扱われ、すべての店舗注文が配信されます。",
     "template": "レシートフォーマット",
     "templateStandard": "標準レシート"
   },
@@ -61,6 +58,12 @@
   "bindStore": "店舗を紐付け",
   "unbindStore": "店舗の紐付け解除",
   "confirmUnbindStore": "選択したデバイスの店舗の紐付けを解除しますか？",
+  "claim": "デバイスをバインド",
+  "claimTitle": "デバイスをバインド",
+  "claimDeviceNoPlaceholder": "デバイス番号を入力してください",
+  "claimTip": "デバイス APP に表示されるデバイス番号を入力するか、アクティベーション QR の内容を貼り付けてください。バインド後は入金通知・印刷に使用できます",
+  "claimRequired": "デバイス番号を入力してください",
+  "claimSuccess": "バインドしました",
   "export": "エクスポート",
   "exportFileName": "仮想デバイス一覧",
   "exportFailed": "エクスポートに失敗しました。しばらくしてから再試行してください",

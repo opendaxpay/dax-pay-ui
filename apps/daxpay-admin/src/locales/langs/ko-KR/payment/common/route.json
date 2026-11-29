@@ -1,9 +1,5 @@
 {
   "missingMchNo": "판매자 번호가 누락되었습니다. 판매자 목록에서 열기",
   "missingAppContext": "앱 관리에서 채널 라우팅 열기",
-  "productDetail": {
-    "notSupported": "이 상품에는 플랫폼 측 구성 항목이 없습니다",
-    "notSupportedDesc": "채널 파라미터는 각 채널 가맹점 설정에서 관리됩니다"
-  },
   "missingStoreContext": "매장 파라미터가 없습니다. 매장 목록에서 진입해 주세요"
 }

@@ -12,5 +12,5 @@
   "lastFailureTime": "Masa Kegagalan Terakhir",
   "unlock": "Buka Kunci",
   "confirmUnlock": "Buka kunci log masuk pengguna ini? Bilangan kegagalan juga akan dikosongkan.",
-  "lockoutDisabled": "Ciri kunci log masuk dilumpuhkan, senarai di bawah ialah data sejarah."
+  "lockoutDisabled": "Ciri kunci log masuk dinyahaktifkan, senarai di bawah ialah data sejarah."
 }

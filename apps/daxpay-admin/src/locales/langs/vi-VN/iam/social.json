@@ -19,7 +19,7 @@
   },
   "status": {
     "enabled": "Đã bật",
-    "disabled": "Tàn tật",
+    "disabled": "Đã tắt",
     "unconfigured": "Chưa được định cấu hình"
   },
   "badge": {

@@ -38,7 +38,7 @@
   "enable": "启用",
   "disable": "停用",
   "enableConfirm": "启用确认",
-  "disableConfirm": "禁用确认",
+  "disableConfirm": "停用确认",
   "productEnableContent": "启用后，该支付产品将可在支付下单、路由配置等场景中使用。请确认是否启用？",
   "productDisableContent": "停用后，该支付产品将无法在任何业务场景中使用，包括支付下单、路由配置等。请确认是否停用？",
   "confirmSaveContent": "确定要保存当前修改吗？",

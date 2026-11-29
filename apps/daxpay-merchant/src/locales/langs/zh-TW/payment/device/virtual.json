@@ -14,8 +14,8 @@
     "runStatus": "運行狀態",
     "lastOnline": "最後在線"
   },
-  "allApps": "全部應用",
   "unassigned": "未分配",
+  "unassignedSilent": "已儲存：應用或門店未分配，該裝置目前不會播報",
   "runStatus": {
     "notActivated": "未激活",
     "online": "線上",
@@ -31,8 +31,8 @@
   "confirmDisable": "確定停用設備「{name}」嗎？停用後該設備將不再播報與列印。",
   "config": {
     "title": "設備配置",
-    "appHint": "留空表示全部應用",
-    "storeHint": "未分配將不參與播報/列印"
+    "appHint": "未選擇應用即未分配，該裝置不參與任何播報",
+    "storeHint": "未選擇門店即未分配，該裝置不接收任何門店訂單"
   },
   "qr": {
     "title": "激活二維碼",
@@ -45,9 +45,6 @@
     "broadcastHint": "收款到帳後, 店內音箱播送到帳金額",
     "print": "小票列印",
     "printHint": "收款到帳後, 印表機自動列印小票",
-    "storeStrict": "門店訂單嚴格匹配",
-    "storeStrictHint": "僅推送已綁定該門店的設備",
-    "storeStrictHintFull": "開啟後, 門店訂單僅推送給綁定了該門店的設備, 未綁定門店的設備不再參與; 關閉則未綁門店的設備視為商戶通用, 所有門店訂單都會推送。",
     "template": "小票版式",
     "templateStandard": "標準小票"
   },
@@ -61,6 +58,12 @@
   "bindStore": "綁定門店",
   "unbindStore": "解綁門店",
   "confirmUnbindStore": "確定要解綁所選設備的門店嗎？",
+  "claim": "綁定裝置",
+  "claimTitle": "綁定裝置",
+  "claimDeviceNoPlaceholder": "請輸入裝置號",
+  "claimTip": "輸入裝置 APP 上顯示的裝置號，或貼上啟用二維碼內容；綁定後即可用於收款播報/列印",
+  "claimRequired": "請輸入裝置號",
+  "claimSuccess": "綁定成功",
   "export": "匯出",
   "exportFileName": "虛擬設備清單",
   "exportFailed": "匯出失敗",

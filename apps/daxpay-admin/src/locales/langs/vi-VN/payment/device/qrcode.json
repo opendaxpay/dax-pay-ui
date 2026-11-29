@@ -20,7 +20,7 @@
   },
   "status": {
     "enabled": "Đã bật",
-    "disabled": "Tàn tật"
+    "disabled": "Đã tắt"
   },
   "amountType": {
     "random": "Số tiền tùy chỉnh",

@@ -16,7 +16,7 @@
   },
   "status": {
     "enabled": "Didayakan",
-    "disabled": "Dilumpuhkan"
+    "disabled": "Dinyahaktifkan"
   },
   "amountType": {
     "random": "Amaun Tersuai",
@@ -27,9 +27,9 @@
   "validateFixedAmount": "Sila masukkan jumlah tetap",
   "pleaseSelectApp": "Pilih aplikasi (kosong = lalai)",
   "enable": "Dayakan",
-  "disable": "Lumpuhkan",
+  "disable": "Nyahaktifkan",
   "confirmEnable": "Adakah anda pasti mendayakan papan kod QR ini?",
-  "confirmDisable": "Adakah anda pasti untuk melumpuhkan papan kod QR ini? Pembayaran melalui imbasan tidak akan tersedia.",
+  "confirmDisable": "Adakah anda pasti untuk menyahaktifkan papan kod QR ini? Pembayaran melalui imbasan tidak akan tersedia.",
   "qrCodeTitle": "Kod QR",
   "qrCodeTip": "Imbas untuk masuk ke halaman pembayaran",
   "copyLink": "Salin Pautan",
@@ -59,6 +59,7 @@
   "claimTip": "Scan the QR code board or enter its number to bind it for payment",
   "claimRequired": "Please enter the QR code",
   "claimSuccess": "Bound successfully",
+  "claimBindTip": "Aplikasi/kedai adalah pilihan. Jika dibiarkan kosong, aplikasi/kedai lalai akan digunakan semasa pembayaran",
   "batchActions": "Tindakan Pukal",
   "batchSelected": "{count} dipilih",
   "bindApp": "Ikat Aplikasi",

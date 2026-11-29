@@ -20,7 +20,7 @@
   },
   "status": {
     "enabled": "Diaktifkan",
-    "disabled": "Dengan disabilitas"
+    "disabled": "Dinonaktifkan"
   },
   "amountType": {
     "random": "Jumlah Khusus",
@@ -46,7 +46,7 @@
   "pleaseSelectMch": "Silakan pilih pedagang",
   "pleaseSelectApp": "Pilih aplikasi (kosong = default)",
   "enable": "Memungkinkan",
-  "disable": "Cacat",
+  "disable": "Nonaktifkan",
   "confirmDelete": "Apakah Anda yakin akan menghapus papan kode QR ini?",
   "confirmEnable": "Apakah Anda yakin untuk mengaktifkan papan kode QR ini?",
   "confirmDisable": "Apakah Anda yakin untuk menonaktifkan papan kode QR ini? Pembayaran melalui pemindaian tidak akan tersedia.",

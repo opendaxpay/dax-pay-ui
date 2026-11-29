@@ -3,7 +3,7 @@
   "description": "Uruskan pengesahan TOTP dan konfigurasi kod sandaran",
   "summary": {
     "enabled": "Pengesahan dua faktor didayakan",
-    "disabled": "Pengesahan dua faktor dilumpuhkan"
+    "disabled": "Pengesahan dua faktor dinyahaktifkan"
   },
   "section": {
     "basic": "Tetapan Asas",

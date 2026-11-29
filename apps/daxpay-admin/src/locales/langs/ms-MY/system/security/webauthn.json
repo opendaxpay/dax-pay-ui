@@ -3,7 +3,7 @@
   "description": "Konfigurasikan domain tapak dan alamat akses yang dibenarkan untuk log masuk passkey",
   "summary": {
     "enabled": "Passkey diaktifkan",
-    "disabled": "Passkey dilumpuhkan",
+    "disabled": "Passkey dinyahaktifkan",
     "unconfigured": "Domain tapak belum dikonfigurasi"
   },
   "section": {

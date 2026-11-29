@@ -14,8 +14,8 @@
     "runStatus": "Status Operasional",
     "lastOnline": "Terakhir Online"
   },
-  "allApps": "Semua Aplikasi",
   "unassigned": "Belum Ditetapkan",
+  "unassignedSilent": "Tersimpan. Aplikasi atau cabang belum ditetapkan, perangkat tidak akan menyiarkan",
   "runStatus": {
     "notActivated": "Belum Diaktifkan",
     "online": "Online",
@@ -31,8 +31,8 @@
   "confirmDisable": "Nonaktifkan perangkat \"{name}\"? Perangkat tidak akan lagi menyiarkan atau mencetak.",
   "config": {
     "title": "Konfigurasi Perangkat",
-    "appHint": "Kosongkan untuk semua aplikasi",
-    "storeHint": "Perangkat yang belum ditetapkan tidak melakukan siaran/pencetakan"
+    "appHint": "Biarkan kosong berarti belum ditetapkan; perangkat tidak akan menyiarkan",
+    "storeHint": "Biarkan kosong berarti belum ditetapkan; perangkat tidak akan menerima pesanan cabang"
   },
   "qr": {
     "title": "Kode QR Aktivasi",
@@ -45,9 +45,6 @@
     "broadcastHint": "Siarkan jumlah yang diterima melalui speaker toko setelah pembayaran",
     "print": "Pencetakan Struk",
     "printHint": "Cetak struk secara otomatis setelah pembayaran",
-    "storeStrict": "Pencocokan ketat pesanan toko",
-    "storeStrictHint": "Hanya kirim ke perangkat yang terhubung ke toko",
-    "storeStrictHintFull": "Saat diaktifkan, pesanan toko hanya dikirim ke perangkat yang terikat ke toko tersebut; perangkat tanpa toko terikat tidak lagi ikut serta. Saat dinonaktifkan, perangkat tanpa toko terikat dianggap umum untuk merchant dan menerima semua pesanan toko.",
     "template": "Templat Struk",
     "templateStandard": "Struk Standar"
   },
@@ -61,6 +58,12 @@
   "bindStore": "Ikat Toko",
   "unbindStore": "Lepas Ikat Toko",
   "confirmUnbindStore": "Lepas ikatan toko dari perangkat yang dipilih?",
+  "claim": "Ikat perangkat",
+  "claimTitle": "Ikat perangkat",
+  "claimDeviceNoPlaceholder": "Masukkan nomor perangkat",
+  "claimTip": "Masukkan nomor perangkat yang ditampilkan di aplikasi perangkat, atau tempel konten QR aktivasi. Setelah diikat, perangkat dapat digunakan untuk notifikasi pembayaran/pencetakan",
+  "claimRequired": "Masukkan nomor perangkat",
+  "claimSuccess": "Berhasil diikat",
   "export": "Ekspor",
   "exportFileName": "Daftar Perangkat Virtual",
   "exportFailed": "Ekspor gagal. Silakan coba lagi nanti.",

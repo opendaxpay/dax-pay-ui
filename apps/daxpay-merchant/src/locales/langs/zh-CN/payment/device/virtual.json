@@ -14,8 +14,8 @@
     "runStatus": "运行状态",
     "lastOnline": "最后在线"
   },
-  "allApps": "全部应用",
   "unassigned": "未分配",
+  "unassignedSilent": "已保存：应用或门店未分配，该设备当前不会播报",
   "runStatus": {
     "notActivated": "未激活",
     "online": "在线",
@@ -31,8 +31,8 @@
   "confirmDisable": "确定停用设备「{name}」吗？停用后该设备将不再播报和打印。",
   "config": {
     "title": "设备配置",
-    "appHint": "留空表示全部应用",
-    "storeHint": "未分配将不参与播报/打印"
+    "appHint": "未选择应用即未分配，该设备不参与任何播报",
+    "storeHint": "未选择门店即未分配，该设备不接收任何门店订单"
   },
   "qr": {
     "title": "激活二维码",
@@ -45,9 +45,6 @@
     "broadcastHint": "收款到账后, 店内音箱播报到账金额",
     "print": "小票打印",
     "printHint": "收款到账后, 打印机自动打印小票",
-    "storeStrict": "门店订单严格匹配",
-    "storeStrictHint": "仅推送已绑定该门店的设备",
-    "storeStrictHintFull": "开启后, 门店订单仅推送给绑定了该门店的设备, 未绑定门店的设备不再参与; 关闭则未绑门店的设备视为商户通用, 所有门店订单都会推送。",
     "template": "小票版式",
     "templateStandard": "标准小票"
   },
@@ -61,6 +58,12 @@
   "bindStore": "绑定门店",
   "unbindStore": "解绑门店",
   "confirmUnbindStore": "确定要解绑所选设备的门店吗？",
+  "claim": "绑定设备",
+  "claimTitle": "绑定设备",
+  "claimDeviceNoPlaceholder": "请输入设备号",
+  "claimTip": "输入设备 APP 上显示的设备号，或粘贴激活二维码内容；绑定后即可用于收款播报/打印",
+  "claimRequired": "请输入设备号",
+  "claimSuccess": "绑定成功",
   "export": "导出",
   "exportFileName": "虚拟设备清单",
   "exportFailed": "导出失败",

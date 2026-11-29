@@ -1,9 +1,5 @@
 {
   "missingMchNo": "Nomor pedagang tidak ada. Buka dari daftar pedagang",
   "missingAppContext": "Buka perutean saluran dari Manajemen Aplikasi",
-  "productDetail": {
-    "notSupported": "Produk ini tidak memiliki item konfigurasi sisi platform",
-    "notSupportedDesc": "Parameter channel dikelola di konfigurasi masing-masing merchant channel"
-  },
   "missingStoreContext": "Parameter toko tidak ada. Masuk dari daftar toko"
 }

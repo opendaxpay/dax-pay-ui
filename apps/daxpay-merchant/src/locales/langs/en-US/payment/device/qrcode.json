@@ -59,6 +59,7 @@
   "claimTip": "Scan the QR code board or enter its number to bind it for payment",
   "claimRequired": "Please enter the QR code",
   "claimSuccess": "Bound successfully",
+  "claimBindTip": "App/store are optional. If left blank, the default app/store will be used for payment.",
   "batchActions": "Batch Actions",
   "batchSelected": "{count} selected",
   "bindApp": "Bind App",

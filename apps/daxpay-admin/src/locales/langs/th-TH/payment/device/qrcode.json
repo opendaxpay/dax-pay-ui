@@ -20,7 +20,7 @@
   },
   "status": {
     "enabled": "เปิดใช้งานแล้ว",
-    "disabled": "พิการ"
+    "disabled": "ปิดใช้งานแล้ว"
   },
   "amountType": {
     "random": "จำนวนเงินที่กำหนดเอง",

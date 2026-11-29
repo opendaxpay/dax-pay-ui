@@ -14,7 +14,7 @@
     },
     "status": {
       "enable": "Didayakan",
-      "disabled": "Dilumpuhkan"
+      "disabled": "Dinyahaktifkan"
     },
     "regionPlaceholder": "Sila pilih wilayah / bandar / daerah",
     "confirmDelete": "Padamkan kedai ini?",
@@ -48,7 +48,7 @@
     "columnTerminalNo": "No. Terminal",
     "columnName": "Nama",
     "columnApp": "App Berkaitan",
-    "allApps": "Semua App",
+    "unassigned": "Belum ditetapkan",
     "ok": "Ikat",
     "okWithCount": "Ikat ({count})",
     "selectFirstDevice": "Sila pilih peranti dahulu",
@@ -84,7 +84,7 @@
     "tileDefaultAppNone": "Belum ada app lalai, klik untuk menetapkan",
     "tileDefaultTerminal": "Terminal Lalai",
     "tileDefaultTerminalSet": "{name} ({no})",
-    "tileDefaultTerminalDisabledSuffix": " Dilumpuhkan",
+    "tileDefaultTerminalDisabledSuffix": " Dinyahaktifkan",
     "tileDefaultTerminalNone": "Belum ditetapkan, klik untuk memilih",
     "tileStoreInfo": "Maklumat Kedai",
     "tileStoreInfoDesc": "Urus nama, alamat, telefon kedai dan maklumat asas lain",

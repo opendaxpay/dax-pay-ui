@@ -59,6 +59,7 @@
   "claimTip": "QRコードをスキャンするか番号を入力すると、紐付け後すぐに決済に利用できます",
   "claimRequired": "コードを入力してください",
   "claimSuccess": "紐付けました",
+  "claimBindTip": "アプリ/店舗は任意です。未選択の場合、決済時はデフォルトのアプリ/店舗が使用されます",
   "batchActions": "一括操作",
   "batchSelected": "{count} 件選択中",
   "bindApp": "アプリを紐付け",

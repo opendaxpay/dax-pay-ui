@@ -59,6 +59,7 @@
   "claimTip": "掃描碼牌二維碼或輸入編號，綁定後即可用於收款",
   "claimRequired": "請輸入碼牌編號",
   "claimSuccess": "綁定成功",
+  "claimBindTip": "應用/門店為可選歸屬，留空則支付時使用預設應用/預設門店",
   "batchActions": "批量操作",
   "batchSelected": "已選 {count} 項",
   "bindApp": "綁定應用",

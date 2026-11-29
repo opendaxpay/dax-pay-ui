@@ -20,7 +20,7 @@
   },
   "status": {
     "enabled": "활성화됨",
-    "disabled": "장애가 있는"
+    "disabled": "비활성화됨"
   },
   "amountType": {
     "random": "맞춤 금액",
@@ -46,7 +46,7 @@
   "pleaseSelectMch": "판매자를 선택해주세요.",
   "pleaseSelectApp": "앱 선택(비우면 기본 앱)",
   "enable": "할 수 있게 하다",
-  "disable": "장애를 입히다",
+  "disable": "비활성화",
   "confirmDelete": "이 QR 코드 보드를 삭제하시겠습니까?",
   "confirmEnable": "이 QR 코드 보드를 활성화하시겠습니까?",
   "confirmDisable": "이 QR 코드 보드를 비활성화하시겠습니까? 스캔을 통한 결제는 불가능합니다.",

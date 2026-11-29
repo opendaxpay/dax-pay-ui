@@ -37,7 +37,7 @@
   "aliAppIdPrefix": "AppId：{appId}",
   "appTypePrefix": "類型：{type}",
   "detailTitle": "{name} - 應用管理",
-  "tabBasicInfo": "基礎信息",
+  "tabBasicInfo": "基本信息",
   "cardCapabilityBinding": "支付應用配置",
   "cardCapabilityBindingDesc": "決定每種支付能力用哪個支付寶應用發起支付",
   "capabilityDesc": "為每種支付能力指定發起支付時使用的支付寶應用；留空則按應用類型自動匹配。",

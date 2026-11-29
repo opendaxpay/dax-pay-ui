@@ -14,8 +14,8 @@
     "runStatus": "Run Status",
     "lastOnline": "Last Online"
   },
-  "allApps": "All Apps",
   "unassigned": "Unassigned",
+  "unassignedSilent": "Saved. App or store is unassigned, so the device will not broadcast.",
   "runStatus": {
     "notActivated": "Not Activated",
     "online": "Online",
@@ -31,8 +31,8 @@
   "confirmDisable": "Disable device \"{name}\"? The device will no longer broadcast or print.",
   "config": {
     "title": "Device Config",
-    "appHint": "Leave empty for all apps",
-    "storeHint": "Unassigned devices will not broadcast or print"
+    "appHint": "Leave empty to keep it unassigned; the device will not broadcast.",
+    "storeHint": "Leave empty to keep it unassigned; the device will not receive any store orders."
   },
   "qr": {
     "title": "Activation QR Code",
@@ -45,9 +45,6 @@
     "broadcastHint": "Broadcast the received amount on the store speaker after payment",
     "print": "Receipt Printing",
     "printHint": "Print a receipt automatically after payment",
-    "storeStrict": "Strict store order matching",
-    "storeStrictHint": "Push only to devices bound to the store",
-    "storeStrictHintFull": "When enabled, store orders are pushed only to devices bound to that store; devices without a bound store no longer participate. When disabled, devices without a bound store are treated as merchant-wide and receive all store orders.",
     "template": "Receipt Template",
     "templateStandard": "Standard Receipt"
   },
@@ -61,6 +58,12 @@
   "bindStore": "Bind Store",
   "unbindStore": "Unbind Store",
   "confirmUnbindStore": "Unbind the store from the selected devices?",
+  "claim": "Bind device",
+  "claimTitle": "Bind device",
+  "claimDeviceNoPlaceholder": "Enter device number",
+  "claimTip": "Enter the device number shown in the device app, or paste the activation QR content. Once bound, the device can be used for payment broadcast/printing.",
+  "claimRequired": "Please enter the device number",
+  "claimSuccess": "Bound successfully",
   "export": "Export",
   "exportFileName": "Virtual Device List",
   "exportFailed": "Export failed. Please try again later.",
