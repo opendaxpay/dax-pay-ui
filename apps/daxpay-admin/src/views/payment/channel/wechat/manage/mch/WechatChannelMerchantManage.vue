@@ -161,8 +161,11 @@
       return;
     }
     if (card.key === 'allocGroup') {
-      // 跳分账组页并按当前通道商户锁定作用域
-      router.push({ path: '/alloc/group', query: { channelMchNo: channelMchNo.value } });
+      // 跳分账组子页并按当前通道商户锁定作用域
+      router.push({
+        path: '/payment/channel/wechat/isv/alloc-group',
+        query: { channelMchNo: channelMchNo.value, mchNo: mchNo.value },
+      });
       return;
     }
     if (card.key === 'app') {

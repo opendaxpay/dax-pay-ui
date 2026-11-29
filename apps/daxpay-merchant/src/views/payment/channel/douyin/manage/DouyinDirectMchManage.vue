@@ -138,9 +138,12 @@
       });
       return;
     }
-    // 分账组(跳转分账组管理页, 按当前通道商户锁定筛选)
+    // 分账组(跳转分账组子页, 按当前通道商户锁定筛选; 商户端登录态已限定商户, 不传 mchNo)
     if (card.key === 'allocGroup') {
-      router.push({ path: '/alloc/group', query: { channelMchNo: channelMchNo.value } });
+      router.push({
+        path: '/payment/channel/douyin/direct/alloc-group',
+        query: { channelMchNo: channelMchNo.value },
+      });
       return;
     }
     if (card.key === 'basicInfo') {

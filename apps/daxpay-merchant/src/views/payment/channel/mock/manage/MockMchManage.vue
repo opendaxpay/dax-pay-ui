@@ -4,6 +4,7 @@
   import type { ChannelMerchantResult } from '#/api/payment/global/channel-merchant/channel-merchant.api';
 
   import { computed, ref } from 'vue';
+  import { useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
@@ -31,6 +32,7 @@
   const basicInfoRef = ref<InstanceType<typeof CommonChannelMerchantBasicInfo>>();
   const editNameRef = ref<InstanceType<typeof ChannelMerchantNameEditModal>>();
   const terminalPanelRef = ref<InstanceType<typeof ChannelTerminalPanel>>();
+  const router = useRouter();
 
   /** 功能磁贴分组 */
   const functionCards = computed<WorkbenchTileGroup[]>(() => [
@@ -61,6 +63,20 @@
       color: 'purple',
       cards: [
         {
+          key: 'allocReceiver',
+          // 国际化: 分账接收方
+          title: $t('payment.channel.allocReceiver.cardTitle'),
+          icon: 'ant-design:group-outlined',
+          description: $t('payment.channel.allocReceiver.cardDesc'),
+        },
+        {
+          key: 'allocGroup',
+          // 国际化: 分账组
+          title: $t('payment.merchant.channelMerchant.cardAllocGroup'),
+          icon: 'lucide:pie-chart',
+          description: $t('payment.merchant.channelMerchant.cardAllocGroupDesc'),
+        },
+        {
           key: 'channelTerminal',
           // 国际化: 终端管理
           title: $t('payment.channel.mock.manage.cardTerminal'),
@@ -89,6 +105,22 @@
     }
     if (key === 'channelTerminal') {
       terminalPanelRef.value?.open();
+      return;
+    }
+    if (key === 'allocReceiver') {
+      // 跳模拟通道分账接收方子页, 按当前通道商户锁定筛选(商户号由登录态强制)
+      router.push({
+        path: '/payment/channel/mock/alloc-receiver',
+        query: { channelMchNo: channelMchNo.value },
+      });
+      return;
+    }
+    if (key === 'allocGroup') {
+      // 跳模拟通道分账组子页, 按当前通道商户锁定筛选(商户号由登录态强制)
+      router.push({
+        path: '/payment/channel/mock/direct/alloc-group',
+        query: { channelMchNo: channelMchNo.value },
+      });
     }
   }
 
