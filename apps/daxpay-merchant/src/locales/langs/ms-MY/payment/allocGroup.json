@@ -30,7 +30,8 @@
     "saveMembers": "Simpan Ahli",
     "addReceiver": "Tambah Penerima",
     "add": "Tambah",
-    "remove": "Buang"
+    "remove": "Buang",
+    "next": "Seterusnya"
   },
   "column": {
     "seq": "No.",
@@ -74,7 +75,6 @@
     "createSuccess": "Kumpulan peruntukan dicipta",
     "saveSuccess": "Kumpulan peruntukan disimpan",
     "membersSaveSuccess": "Ahli kumpulan disimpan",
-    "channelChanged": "Pedagang saluran ditukar; ahli kumpulan dikosongkan, sila tambah semula",
     "maxMembers": "Maksimum {max} ahli setiap kumpulan",
     "maxMembersPartial": "Maksimum {max} ahli setiap kumpulan; hanya {count} ditambah kali ini",
     "totalExceed": "Jumlah nisbah semua ahli tidak boleh melebihi 100%",
@@ -92,18 +92,14 @@
     "memberEmpty": "Kekalkan sekurang-kurangnya seorang ahli; padam kumpulan untuk mengosongkannya"
   },
   "form": {
+    "pickTitle": "Pilih pedagang saluran",
+    "pickHint": "Kumpulan pembahagian terikat pada pedagang saluran; satu pedagang saluran boleh mempunyai beberapa kumpulan. Hanya produk yang menyokong pembahagian dipaparkan.",
     "createTitle": "Kumpulan Peruntukan Baharu",
     "editTitle": "Sunting Kumpulan Peruntukan",
-    "sectionBasic": "Pemilikan & Nama",
-    "sectionBasicHint": "Kumpulan dimiliki pedagang saluran; beberapa kumpulan dibenarkan",
     "channelMch": "Pedagang Saluran",
     "channelMchPlaceholder": "Pilih pedagang saluran",
-    "channelMchHint": "Hanya produk yang menyokong peruntukan boleh mencipta kumpulan",
-    "channelMchLocked": "Pemilikan tidak boleh diubah selepas dicipta",
     "name": "Nama Kumpulan",
     "namePlaceholder": "Masukkan nama kumpulan",
-    "belongMch": "Pedagang: {mchNo}",
-    "belongMchEmpty": "Diisi automatik selepas memilih pedagang saluran",
     "sectionMembers": "Ahli Kumpulan",
     "sectionMembersHint": "Pilih penerima dilaporkan dan tetapkan nisbah; jumlah tidak boleh melebihi 100%, bakinya untuk pedagang; maksimum {max} ahli setiap kumpulan",
     "memberCount": "{count} dipilih",

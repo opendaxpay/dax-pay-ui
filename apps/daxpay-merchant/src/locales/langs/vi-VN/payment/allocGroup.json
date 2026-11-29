@@ -30,7 +30,8 @@
     "saveMembers": "Lưu thành viên",
     "addReceiver": "Thêm người nhận",
     "add": "Thêm",
-    "remove": "Xóa"
+    "remove": "Xóa",
+    "next": "Tiếp theo"
   },
   "column": {
     "seq": "STT",
@@ -74,7 +75,6 @@
     "createSuccess": "Đã tạo nhóm phân bổ",
     "saveSuccess": "Đã lưu nhóm phân bổ",
     "membersSaveSuccess": "Đã lưu thành viên nhóm",
-    "channelChanged": "Đã đổi merchant kênh; thành viên nhóm đã được xóa, vui lòng thêm lại",
     "maxMembers": "Tối đa {max} thành viên mỗi nhóm",
     "maxMembersPartial": "Tối đa {max} thành viên mỗi nhóm; lần này chỉ thêm {count}",
     "totalExceed": "Tổng tỷ lệ của tất cả thành viên không được vượt quá 100%",
@@ -92,18 +92,14 @@
     "memberEmpty": "Giữ ít nhất một thành viên; xóa nhóm để làm trống"
   },
   "form": {
+    "pickTitle": "Chọn merchant kênh",
+    "pickHint": "Nhóm chia tiền thuộc merchant kênh; một merchant kênh có thể có nhiều nhóm. Chỉ hiển thị sản phẩm hỗ trợ chia tiền.",
     "createTitle": "Nhóm phân bổ mới",
     "editTitle": "Sửa nhóm phân bổ",
-    "sectionBasic": "Quyền sở hữu & tên",
-    "sectionBasicHint": "Nhóm thuộc merchant kênh; có thể tạo nhiều nhóm",
     "channelMch": "Merchant kênh",
     "channelMchPlaceholder": "Chọn merchant kênh",
-    "channelMchHint": "Chỉ sản phẩm hỗ trợ phân bổ mới tạo được nhóm",
-    "channelMchLocked": "Quyền sở hữu không thể thay đổi sau khi tạo",
     "name": "Tên nhóm",
     "namePlaceholder": "Nhập tên nhóm",
-    "belongMch": "Merchant: {mchNo}",
-    "belongMchEmpty": "Tự động điền sau khi chọn merchant kênh",
     "sectionMembers": "Thành viên nhóm",
     "sectionMembersHint": "Chọn người nhận đã đăng ký và đặt tỷ lệ; tổng không vượt quá 100%, phần dư thuộc merchant; tối đa {max} thành viên mỗi nhóm",
     "memberCount": "Đã chọn {count}",

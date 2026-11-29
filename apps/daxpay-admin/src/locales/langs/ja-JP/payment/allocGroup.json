@@ -30,7 +30,8 @@
     "saveMembers": "メンバーを保存",
     "addReceiver": "受取人を追加",
     "add": "追加",
-    "remove": "削除"
+    "remove": "削除",
+    "next": "次へ"
   },
   "column": {
     "seq": "番号",
@@ -74,7 +75,6 @@
     "createSuccess": "精算グループを作成しました",
     "saveSuccess": "精算グループを保存しました",
     "membersSaveSuccess": "グループメンバーを保存しました",
-    "channelChanged": "チャネル加盟店を切り替えたため、グループメンバーをクリアしました。再度追加してください",
     "maxMembers": "1グループ最大 {max} 人",
     "maxMembersPartial": "1グループ最大 {max} 人のため、今回は {count} 人のみ追加しました",
     "totalExceed": "全メンバーの精算比率合計は 100% を超えられません",
@@ -92,18 +92,14 @@
     "memberEmpty": "精算グループには少なくとも 1 人のメンバーが必要です。空にする場合はグループを削除してください"
   },
   "form": {
+    "pickTitle": "所属チャネル加盟店を選択",
+    "pickHint": "分帳グループはチャネル加盟店に紐づきます。1つの加盟店に複数グループを作成できます。分帳対応製品のみ選択できます。",
     "createTitle": "精算グループを作成",
     "editTitle": "精算グループを編集",
-    "sectionBasic": "所属と名称",
-    "sectionBasicHint": "精算グループはチャネル加盟店に属します。複数作成できます",
     "channelMch": "チャネル加盟店",
     "channelMchPlaceholder": "チャネル加盟店を選択",
-    "channelMchHint": "精算対応製品のみ精算グループを作成できます",
-    "channelMchLocked": "所属は作成後に変更できません",
     "name": "グループ名",
     "namePlaceholder": "精算グループ名を入力",
-    "belongMch": "所属加盟店：{mchNo}",
-    "belongMchEmpty": "チャネル加盟店を選択すると自動入力されます",
     "sectionMembers": "グループメンバー",
     "sectionMembersHint": "届出済み受取人を選び精算比率を設定します。合計は 100% を超えず、端数は加盟店に残ります。1グループ最大 {max} 人",
     "memberCount": "{count} 人選択済み",

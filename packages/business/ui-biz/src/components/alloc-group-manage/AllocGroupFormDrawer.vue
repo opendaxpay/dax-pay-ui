@@ -6,10 +6,8 @@
 
   import { $t } from '@vben/locales';
 
-  import { productI18nMap } from '../../enums/payment/productEnum';
   import { useMessage } from '../../hooks/useMessage';
   import { percentToRatio, ratioToPercent } from '../../utils/alloc-ratio';
-  import { ChannelMerchantSelect } from '../channel';
   import { NameNoCell } from '../name-no-cell';
 
   defineOptions({ name: 'AllocGroupFormDrawer' });
@@ -17,7 +15,7 @@
   /**
    * 分账组表单抽屉(新建/编辑共用, 建组与配成员一屏完成)
    *
-   * 归属只选通道商户(商户由通道商户自动带出), 组成员按「已报备接收方 + 分账比例」在表格内直接维护:
+   * 归属在进入抽屉前已确定(通道商户工作台带入 / 公共菜单先选归属), 抽屉内不再复述归属:
    * - 新建: 一次提交 create-with-members(成员可空), 建组与成员同一事务;
    * - 编辑: 归属只读, 先 update 改名称、再 members-save 全量覆盖成员;
    * - 比例后端存万分比整数(10000 = 100%), 界面按百分比录入, 换算只在提交/回显两个边界做;
@@ -27,8 +25,6 @@
     defineProps<{
       /** 分账组接口适配器(各端注入) */
       adapter: AllocGroupApiAdapter;
-      /** 通道商户锁定(通道商户工作台上下文作用域进入): 新建时归属不可改 */
-      channelMchLocked?: boolean;
       /**
        * 固定支付产品范围(通道子页注入)
        *
@@ -36,7 +32,7 @@
        */
       fixedProducts?: string[];
     }>(),
-    { channelMchLocked: false, fixedProducts: () => [] },
+    { fixedProducts: () => [] },
   );
 
   const emit = defineEmits<{
@@ -90,12 +86,11 @@
 
   /** 新建时预填的归属商户号(通道商户候选未命中时的接收方接口兜底) */
   const prefillMchNo = ref<string>();
-  /** 编辑入口带入的支付产品(列表已按通道商户反解) */
+  /** 新建入口带入的支付产品(用于接收方候选接口分派) */
   const editingProduct = ref<string>();
 
-  /** 通道商户候选(新建选择与产品/归属商户反解共用) */
+  /** 通道商户候选(产品/归属商户反解共用) */
   const channelOptions = ref<AllocChannelMchOption[]>([]);
-  const channelLoading = ref(false);
 
   /** 组成员草稿 */
   const memberRows = ref<MemberRow[]>([]);
@@ -125,18 +120,15 @@
     channelOptions.value.find((option) => option.channelMchNo === form.value.channelMchNo),
   );
 
-  /** 当前支付产品(固定单产品 → 选中的通道商户 → 编辑入口带入) */
+  /** 当前支付产品(固定单产品 → 选中的通道商户 → 入口带入) */
   const currentProduct = computed(
     () => fixedProduct.value || selectedChannelOption.value?.product || editingProduct.value || '',
   );
 
-  /** 当前归属商户号(通道商户候选带出, 候选未命中时回落到带入值) */
+  /** 当前归属商户号(通道商户候选带出, 候选未命中时回落到带入值; 仅用于接收方接口入参) */
   const currentMchNo = computed(
     () => selectedChannelOption.value?.mchNo || prefillMchNo.value || editingRow.value?.mchNo || '',
   );
-
-  /** 编辑态通道商户展示的产品名(无产品时只展示通道商户号) */
-  const editingProductLabel = computed(() => productLabel(currentProduct.value));
 
   /** 接收方是否可用(产品反解不到时 options 端点无法分派) */
   const receiverAvailable = computed(() => !!currentProduct.value);
@@ -172,15 +164,6 @@
     return true;
   });
 
-  /** 支付产品展示名(无产品时返回空, 由 NameNoCell 只展示通道商户号) */
-  function productLabel(product?: string): string {
-    if (!product) {
-      return '';
-    }
-    const i18nKey = productI18nMap[product];
-    return i18nKey ? $t(i18nKey) : product;
-  }
-
   /** 接收方类型展示名(与成员抽屉/接收方管理同口径) */
   function typeText(type?: string): string {
     return type ? $t(`payment.allocGroup.receiverType.${type}`) : '-';
@@ -213,7 +196,6 @@
    * 加载通道商户候选(只含支持分账的产品, 适配器已过滤; 通道子页按固定产品再收窄)
    */
   function loadChannelOptions() {
-    channelLoading.value = true;
     return props.adapter
       .loadChannelMchOptions()
       .then((list) => {
@@ -221,19 +203,7 @@
       })
       .catch(() => {
         channelOptions.value = [];
-      })
-      .finally(() => {
-        channelLoading.value = false;
       });
-  }
-
-  /** 带入的通道商户不在全集候选内时补一个回显项(仅用于下拉回显) */
-  function ensureChannelOption() {
-    const current = form.value.channelMchNo;
-    if (!current || channelOptions.value.some((option) => option.channelMchNo === current)) {
-      return;
-    }
-    channelOptions.value = [{ channelMchNo: current, label: current, value: current }, ...channelOptions.value];
   }
 
   /**
@@ -285,19 +255,21 @@
   }
 
   /**
-   * 打开新建抽屉(带入查询条已选/上下文锁定的通道商户, 商户仅用于接收方接口兜底)
+   * 打开新建抽屉(归属在入口已确定: 工作台带入或公共菜单先选)
+   *
+   * product 由入口按所选通道商户带出, 用于接收方候选接口分派; 未带出时回落到通道商户反解。
    */
-  async function openCreate(prefill?: { channelMchNo?: string; mchNo?: string }) {
+  async function openCreate(prefill?: { channelMchNo?: string; mchNo?: string; product?: string }) {
     mode.value = 'create';
     editingRow.value = undefined;
-    editingProduct.value = undefined;
+    editingProduct.value = prefill?.product;
     prefillMchNo.value = prefill?.mchNo;
     form.value = { channelMchNo: prefill?.channelMchNo, name: '' };
     resetMembers();
     pendingSection.value = 'basic';
     visible.value = true;
+    // 通道商户候选用于产品/归属商户反解(归属本身已在入口确定)
     await loadChannelOptions();
-    ensureChannelOption();
   }
 
   /**
@@ -318,19 +290,6 @@
     // 通道商户全集用于产品/归属商户反解, 失败不影响已带入的产品
     loadChannelOptions();
     await loadMembers();
-  }
-
-  /**
-   * 通道商户变更(组成员属于原通道商户, 直接清空避免提交串组数据)
-   */
-  function handleChannelChange(value?: string) {
-    if ((value || '') !== (form.value.channelMchNo || '')) {
-      if (memberRows.value.length > 0) {
-        message.warning($t('payment.allocGroup.message.channelChanged'));
-      }
-      memberRows.value = [];
-    }
-    form.value.channelMchNo = value;
   }
 
   /**
@@ -596,59 +555,19 @@
       @close="handleClose"
     >
       <a-spin :spinning="loading">
+        <!-- 归属由进入入口决定(工作台带入 / 公共菜单先选), 抽屉内不再复述 -->
         <div class="border-b border-border pb-4">
-          <div class="mb-4 flex flex-wrap items-baseline gap-2">
-            <span class="text-sm font-semibold">{{ $t('payment.allocGroup.form.sectionBasic') }}</span>
-            <span class="text-xs text-muted-foreground">
-              {{ $t('payment.allocGroup.form.sectionBasicHint') }}
-            </span>
-          </div>
-          <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <div>
-              <div class="mb-1 text-xs text-muted-foreground">
-                <span class="text-red-500">*</span>
-                {{ $t('payment.allocGroup.form.channelMch') }}
-              </div>
-              <template v-if="isEdit">
-                <div class="flex h-8 items-center rounded-md bg-muted px-3 text-sm">
-                  <NameNoCell :name="editingProductLabel" :no="form.channelMchNo" />
-                </div>
-                <div class="mt-1 text-xs text-muted-foreground">
-                  {{ $t('payment.allocGroup.form.channelMchLocked') }}
-                </div>
-              </template>
-              <template v-else>
-                <ChannelMerchantSelect
-                  :value="form.channelMchNo"
-                  :disabled="channelLoading || channelMchLocked"
-                  :options="channelOptions"
-                  :placeholder="$t('payment.allocGroup.form.channelMchPlaceholder')"
-                  @change="handleChannelChange"
-                />
-                <div class="mt-1 text-xs text-muted-foreground">
-                  {{ $t('payment.allocGroup.form.channelMchHint') }}
-                </div>
-              </template>
+          <div class="max-w-2xl">
+            <div class="mb-1 text-xs text-muted-foreground">
+              <span class="text-red-500">*</span>
+              {{ $t('payment.allocGroup.form.name') }}
             </div>
-            <div>
-              <div class="mb-1 text-xs text-muted-foreground">
-                <span class="text-red-500">*</span>
-                {{ $t('payment.allocGroup.form.name') }}
-              </div>
-              <a-input
-                v-model:value="form.name"
-                :maxlength="64"
-                allow-clear
-                :placeholder="$t('payment.allocGroup.form.namePlaceholder')"
-              />
-            </div>
-          </div>
-          <div class="mt-3 rounded-md bg-muted px-3 py-2 text-xs leading-5 text-muted-foreground">
-            {{
-              $t('payment.allocGroup.form.belongMch', {
-                mchNo: currentMchNo || $t('payment.allocGroup.form.belongMchEmpty'),
-              })
-            }}
+            <a-input
+              v-model:value="form.name"
+              :maxlength="64"
+              allow-clear
+              :placeholder="$t('payment.allocGroup.form.namePlaceholder')"
+            />
           </div>
         </div>
 
@@ -734,11 +653,13 @@
                 }}
               </a-tag>
               <div class="flex-1"></div>
-              <span class="text-xs text-muted-foreground">
+              <!-- 零成员时不再重复「共 0 个成员 · 尾差留存商户」 -->
+              <span v-if="memberRows.length > 0" class="text-xs text-muted-foreground">
                 {{ $t('payment.allocGroup.form.totalMeta', { count: memberRows.length }) }}
               </span>
             </div>
-            <div class="mt-2">
+            <!-- 零成员不画 0% 进度条 -->
+            <div v-if="memberRows.length > 0" class="mt-2">
               <a-progress
                 :percent="Math.min(totalPercent, 100)"
                 :show-info="false"

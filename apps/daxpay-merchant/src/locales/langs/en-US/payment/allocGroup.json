@@ -30,7 +30,8 @@
     "saveMembers": "Save Members",
     "addReceiver": "Add Receiver",
     "add": "Add",
-    "remove": "Remove"
+    "remove": "Remove",
+    "next": "Next"
   },
   "column": {
     "seq": "No.",
@@ -74,7 +75,6 @@
     "createSuccess": "Allocation group created",
     "saveSuccess": "Allocation group saved",
     "membersSaveSuccess": "Group members saved",
-    "channelChanged": "Channel merchant switched; group members cleared, please add again",
     "maxMembers": "At most {max} members per group",
     "maxMembersPartial": "At most {max} members per group; only {count} added this time",
     "totalExceed": "Total ratio of all members cannot exceed 100%",
@@ -92,18 +92,14 @@
     "memberEmpty": "Keep at least one member; delete the group to clear it"
   },
   "form": {
+    "pickTitle": "Select channel merchant",
+    "pickHint": "A split group belongs to a channel merchant, and one channel merchant can have multiple groups. Only products that support splitting are listed.",
     "createTitle": "New Allocation Group",
     "editTitle": "Edit Allocation Group",
-    "sectionBasic": "Ownership & Name",
-    "sectionBasicHint": "Groups belong to a channel merchant; multiple groups are allowed",
     "channelMch": "Channel Merchant",
     "channelMchPlaceholder": "Select a channel merchant",
-    "channelMchHint": "Only products supporting allocation can create groups",
-    "channelMchLocked": "Ownership cannot be changed after creation",
     "name": "Group Name",
     "namePlaceholder": "Enter the group name",
-    "belongMch": "Merchant: {mchNo}",
-    "belongMchEmpty": "Filled automatically after selecting a channel merchant",
     "sectionMembers": "Group Members",
     "sectionMembersHint": "Choose reported receivers and set ratios; total must not exceed 100%, the remainder stays with the merchant; at most {max} members per group",
     "memberCount": "{count} selected",

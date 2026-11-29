@@ -62,8 +62,8 @@
       /**
        * 只读索引模式(两端公共分账组页)
        *
-       * 索引页只负责跨商户/跨通道查询与跳转, 不提供任何写入口;
-       * 操作列保留成员查看, 并增加“去维护”跳转到该组所属通道商户的工作台子页。
+       * 公共页只读: 只做跨商户/跨通道查询、成员查看与「去维护」跳转,
+       * 新建/编辑/删除/成员维护统一在通道商户工作台子页完成。
        */
       indexMode?: boolean;
       /** 只读模式(运营端全局台账): 隐藏新建/编辑/删除/成员维护, 仅保留查询与成员查看 */
@@ -116,6 +116,13 @@
   /** 通道商户候选(查询筛选、新建表单与成员抽屉的产品解析共用) */
   const channelMchOptions = ref<AllocChannelMchOption[]>([]);
   const channelMchLoading = ref(false);
+
+  /** 新建前置的归属选择弹窗(公共菜单 / 无锁定子页共用) */
+  const pickVisible = ref(false);
+  const pickLoading = ref(false);
+  const pickMchNo = ref<string>();
+  const pickChannelMchNo = ref<string>();
+  const pickOptions = ref<AllocChannelMchOption[]>([]);
 
   // 上下文作用域: URL 带 mchNo/channelMchNo 进入时锁定(通道商户工作台磁贴), 下级筛选保持可选;
   // 菜单直连(无上下文参数)保持全部可选; 页内不改 URL, 退出走 exitScope 新开页签
@@ -355,15 +362,72 @@
   );
 
   /**
-   * 打开新建抽屉(带入查询条已选/上下文锁定的通道商户, 避免重复选择)
+   * 打开新建抽屉
+   *
+   * 工作台带锁定参数进入时归属已确定, 直接开抽屉; 公共菜单与无锁定子页先选归属通道商户。
    */
   function handleCreate() {
-    const queryChannelMchNo = queryForm.value.channelMchNo ? String(queryForm.value.channelMchNo) : '';
-    const matched = channelMchOptions.value.some((option) => option.channelMchNo === queryChannelMchNo);
-    formDrawerRef.value?.openCreate({
-      channelMchNo: lockedChannelMchNo.value || (matched ? queryChannelMchNo : undefined),
-      mchNo: lockedMchNo.value || (queryForm.value.mchNo ? String(queryForm.value.mchNo) : undefined),
-    });
+    if (lockedChannelMchNo.value) {
+      formDrawerRef.value?.openCreate({
+        channelMchNo: lockedChannelMchNo.value,
+        mchNo: lockedMchNo.value || undefined,
+        product:
+          fixedProduct.value ||
+          channelMchOptions.value.find((option) => option.channelMchNo === lockedChannelMchNo.value)
+            ?.product,
+      });
+      return;
+    }
+    openPickChannelMch();
+  }
+
+  /** 加载归属选择弹窗的通道商户候选(按固定产品收窄, 选商户时按商户收窄) */
+  function loadPickOptions() {
+    pickLoading.value = true;
+    props.adapter
+      .loadChannelMchOptions(pickMchNo.value)
+      .then((list) => {
+        pickOptions.value = (list || []).filter((option) => matchFixedProduct(option));
+      })
+      .catch(() => {
+        pickOptions.value = [];
+      })
+      .finally(() => {
+        pickLoading.value = false;
+      });
+  }
+
+  /** 打开归属选择弹窗(公共菜单新建 / 子页无锁定参数) */
+  function openPickChannelMch() {
+    pickMchNo.value = undefined;
+    pickChannelMchNo.value = undefined;
+    pickOptions.value = [];
+    pickVisible.value = true;
+    loadPickOptions();
+  }
+
+  /** 弹窗内切换商户: 通道商户候选按商户重载并清空已选 */
+  function handlePickMchChange() {
+    pickChannelMchNo.value = undefined;
+    loadPickOptions();
+  }
+
+  /** 弹窗内选中通道商户 */
+  function handlePickChannelChange(value?: string) {
+    pickChannelMchNo.value = value;
+  }
+
+  /** 弹窗确认: 归属确定后打开同一个表单抽屉(抽屉内不再有第二套归属控件) */
+  function handlePickConfirm() {
+    const channelMchNo = pickChannelMchNo.value;
+    if (!channelMchNo) {
+      message.warning($t('payment.allocGroup.message.selectChannelMch'));
+      return;
+    }
+    const picked = pickOptions.value.find((option) => option.channelMchNo === channelMchNo);
+    const mchNo = pickMchNo.value || picked?.mchNo;
+    pickVisible.value = false;
+    formDrawerRef.value?.openCreate({ channelMchNo, mchNo, product: picked?.product });
   }
 
   /**
@@ -585,10 +649,51 @@
       </a-card>
     </div>
 
+    <!-- 新建前置: 归属通道商户选择(公共菜单新建 / 无锁定子页共用) -->
+    <a-modal
+      v-model:open="pickVisible"
+      :width="560"
+      destroy-on-hidden
+      :title="$t('payment.allocGroup.form.pickTitle')"
+    >
+      <div class="text-xs leading-5 text-muted-foreground">
+        {{ $t('payment.allocGroup.form.pickHint') }}
+      </div>
+      <div v-if="showMerchant" class="mt-4">
+        <div class="mb-1 text-xs text-muted-foreground">
+          {{ $t('payment.allocGroup.query.merchant') }}
+        </div>
+        <MerchantSelect
+          v-model="pickMchNo"
+          :loader="merchantLoader"
+          :placeholder="$t('payment.allocGroup.query.selectPlaceholder')"
+          @change="handlePickMchChange"
+        />
+      </div>
+      <div class="mt-4">
+        <div class="mb-1 text-xs text-muted-foreground">
+          <span class="text-red-500">*</span>
+          {{ $t('payment.allocGroup.form.channelMch') }}
+        </div>
+        <ChannelMerchantSelect
+          :value="pickChannelMchNo"
+          :disabled="pickLoading"
+          :options="pickOptions"
+          :placeholder="$t('payment.allocGroup.form.channelMchPlaceholder')"
+          @change="handlePickChannelChange"
+        />
+      </div>
+      <template #footer>
+        <a-button @click="pickVisible = false">{{ $t('payment.allocGroup.action.cancel') }}</a-button>
+        <a-button type="primary" :disabled="!pickChannelMchNo" @click="handlePickConfirm">
+          {{ $t('payment.allocGroup.action.next') }}
+        </a-button>
+      </template>
+    </a-modal>
+
     <AllocGroupFormDrawer
       ref="formDrawerRef"
       :adapter="adapter"
-      :channel-mch-locked="!!lockedChannelMchNo"
       :fixed-products="fixedProducts"
       @saved="queryPage"
     />

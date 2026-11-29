@@ -30,7 +30,8 @@
     "saveMembers": "บันทึกสมาชิก",
     "addReceiver": "เพิ่มผู้รับ",
     "add": "เพิ่ม",
-    "remove": "ลบ"
+    "remove": "ลบ",
+    "next": "ถัดไป"
   },
   "column": {
     "seq": "ลำดับ",
@@ -74,7 +75,6 @@
     "createSuccess": "สร้างกลุ่มการแบ่งแล้ว",
     "saveSuccess": "บันทึกกลุ่มการแบ่งแล้ว",
     "membersSaveSuccess": "บันทึกสมาชิกกลุ่มแล้ว",
-    "channelChanged": "เปลี่ยน Merchant ช่องทางแล้ว สมาชิกกลุ่มถูกล้าง กรุณาเพิ่มใหม่",
     "maxMembers": "สูงสุด {max} สมาชิกต่อกลุ่ม",
     "maxMembersPartial": "สูงสุด {max} สมาชิกต่อกลุ่ม ครั้งนี้เพิ่มเพียง {count}",
     "totalExceed": "อัตรารวมของสมาชิกทั้งหมดต้องไม่เกิน 100%",
@@ -92,18 +92,14 @@
     "memberEmpty": "ต้องมีสมาชิกอย่างน้อยหนึ่งคน หากต้องการล้างให้ลบกลุ่ม"
   },
   "form": {
+    "pickTitle": "เลือกช่องทาง merchant",
+    "pickHint": "กลุ่มแบ่งเงินผูกกับ merchant ช่องทาง โดยหนึ่ง merchant มีได้หลายกลุ่ม แสดงเฉพาะผลิตภัณฑ์ที่รองรับการแบ่งเงิน",
     "createTitle": "สร้างกลุ่มการแบ่ง",
     "editTitle": "แก้ไขกลุ่มการแบ่ง",
-    "sectionBasic": "ความเป็นเจ้าของและชื่อ",
-    "sectionBasicHint": "กลุ่มอยู่ใน Merchant ช่องทาง สามารถมีหลายกลุ่มได้",
     "channelMch": "Merchant ช่องทาง",
     "channelMchPlaceholder": "เลือก Merchant ช่องทาง",
-    "channelMchHint": "เฉพาะผลิตภัณฑ์ที่รองรับการแบ่งจึงสร้างกลุ่มได้",
-    "channelMchLocked": "ความเป็นเจ้าของไม่สามารถเปลี่ยนได้หลังสร้าง",
     "name": "ชื่อกลุ่ม",
     "namePlaceholder": "กรอกชื่อกลุ่ม",
-    "belongMch": "Merchant: {mchNo}",
-    "belongMchEmpty": "กรอกอัตโนมัติหลังเลือก Merchant ช่องทาง",
     "sectionMembers": "สมาชิกกลุ่ม",
     "sectionMembersHint": "เลือกผู้รับที่ลงทะเบียนและตั้งอัตรา รวมต้องไม่เกิน 100% ส่วนต่างเป็นของ Merchant สูงสุด {max} สมาชิกต่อกลุ่ม",
     "memberCount": "เลือกแล้ว {count}",

@@ -30,7 +30,8 @@
     "saveMembers": "Simpan Anggota",
     "addReceiver": "Tambah Penerima",
     "add": "Tambah",
-    "remove": "Hapus"
+    "remove": "Hapus",
+    "next": "Berikutnya"
   },
   "column": {
     "seq": "No.",
@@ -74,7 +75,6 @@
     "createSuccess": "Grup alokasi dibuat",
     "saveSuccess": "Grup alokasi disimpan",
     "membersSaveSuccess": "Anggota grup disimpan",
-    "channelChanged": "Merchant saluran diubah; anggota grup dikosongkan, silakan tambah lagi",
     "maxMembers": "Maksimal {max} anggota per grup",
     "maxMembersPartial": "Maksimal {max} anggota per grup; hanya {count} ditambahkan kali ini",
     "totalExceed": "Total rasio semua anggota tidak boleh melebihi 100%",
@@ -92,18 +92,14 @@
     "memberEmpty": "Pertahankan minimal satu anggota; hapus grup untuk mengosongkannya"
   },
   "form": {
+    "pickTitle": "Pilih merchant kanal",
+    "pickHint": "Grup bagi hasil terikat pada merchant kanal; satu merchant kanal dapat memiliki beberapa grup. Hanya produk yang mendukung bagi hasil yang tersedia.",
     "createTitle": "Grup Alokasi Baru",
     "editTitle": "Edit Grup Alokasi",
-    "sectionBasic": "Kepemilikan & Nama",
-    "sectionBasicHint": "Grup dimiliki merchant saluran; beberapa grup diperbolehkan",
     "channelMch": "Merchant Saluran",
     "channelMchPlaceholder": "Pilih merchant saluran",
-    "channelMchHint": "Hanya produk yang mendukung alokasi dapat membuat grup",
-    "channelMchLocked": "Kepemilikan tidak dapat diubah setelah dibuat",
     "name": "Nama Grup",
     "namePlaceholder": "Masukkan nama grup",
-    "belongMch": "Merchant: {mchNo}",
-    "belongMchEmpty": "Terisi otomatis setelah memilih merchant saluran",
     "sectionMembers": "Anggota Grup",
     "sectionMembersHint": "Pilih penerima terdaftar dan atur rasio; total tidak boleh melebihi 100%, sisanya untuk merchant; maksimal {max} anggota per grup",
     "memberCount": "{count} dipilih",

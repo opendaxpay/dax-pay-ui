@@ -30,7 +30,8 @@
     "saveMembers": "保存成员",
     "addReceiver": "添加接收方",
     "add": "添加",
-    "remove": "移除"
+    "remove": "移除",
+    "next": "下一步"
   },
   "column": {
     "seq": "序号",
@@ -74,7 +75,6 @@
     "createSuccess": "分账组已创建",
     "saveSuccess": "分账组已保存",
     "membersSaveSuccess": "组成员已保存",
-    "channelChanged": "已切换通道商户，组成员已清空，请重新添加",
     "maxMembers": "单组最多 {max} 人",
     "maxMembersPartial": "单组最多 {max} 人，本次仅添加 {count} 人",
     "totalExceed": "全部成员分账比例合计不能超过 100%",
@@ -92,18 +92,14 @@
     "memberEmpty": "分账组至少保留一个成员，如需清空请直接删除分账组"
   },
   "form": {
+    "pickTitle": "选择归属通道商户",
+    "pickHint": "分账组挂在通道商户下，一个通道商户可建多个组；仅支持分账的产品可选。",
     "createTitle": "新建分账组",
     "editTitle": "编辑分账组",
-    "sectionBasic": "归属与名称",
-    "sectionBasicHint": "分账组挂在通道商户下，一个通道商户可建多个组",
     "channelMch": "通道商户",
     "channelMchPlaceholder": "选择通道商户",
-    "channelMchHint": "仅支持分账的产品可创建分账组",
-    "channelMchLocked": "归属创建后不可修改",
     "name": "组名称",
     "namePlaceholder": "请输入分账组名称",
-    "belongMch": "归属商户：{mchNo}",
-    "belongMchEmpty": "选择通道商户后自动带出",
     "sectionMembers": "组成员",
     "sectionMembersHint": "选已报备接收方并设置分账比例，合计不超过 100%，尾差留存商户；单组最多 {max} 人",
     "memberCount": "已选 {count} 人",
