@@ -130,7 +130,7 @@ export interface VirtualDeviceQuery {
   batchNo?: string;
   /** 商户号 */
   mchNo?: string;
-  /** 关联应用号(空=全部应用) */
+  /** 关联应用号(空=未分配) */
   appId?: string;
   /** 使用门店号(门店工作台跳转预置筛选用) */
   storeNo?: string;
@@ -146,7 +146,7 @@ export interface VirtualDeviceGenerateParam {
   count?: number;
   /** 绑定商户号(空=平台库存) */
   mchNo?: string;
-  /** 关联应用号(仅绑定商户时有效, 空=全部应用) */
+  /** 关联应用号(仅绑定商户时有效, 空=未分配) */
   appId?: string;
   /** 使用门店号(仅绑定商户时有效, 空=商户通用) */
   storeNo?: string;
@@ -192,7 +192,7 @@ export interface VirtualDeviceResult extends BaseEntity {
   batchNo?: string;
   /** 关联应用号 */
   appId?: string;
-  /** 应用名称(由 appId 翻译, 空=全部应用) */
+  /** 应用名称(由 appId 翻译, 空=未分配) */
   appName?: string;
   /** 使用门店号(空=未分配) */
   storeNo?: string;

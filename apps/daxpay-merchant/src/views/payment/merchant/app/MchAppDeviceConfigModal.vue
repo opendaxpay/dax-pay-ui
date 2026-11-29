@@ -3,8 +3,6 @@
 
   import { $t } from '@vben/locales';
 
-  import { IconifyIcon } from '@vben-core/icons';
-
   import { AppDeviceConfigApi, type AppDeviceConfigParam } from '#/api/payment/device/app-device-config.api';
   import { PermCodes } from '#/constants/perm-codes';
   import { useFormEdit } from '#/hooks/useFormEdit';
@@ -26,12 +24,11 @@
 
   const canManage = computed(() => hasPermission(PermCodes.Merchant.App.MANAGE));
 
-  // 收款播报简版配置(播报/打印开关 + 门店订单严格匹配 + 内置版式)
+  // 收款播报简版配置(播报/打印开关 + 内置版式)
   const form = ref<AppDeviceConfigParam>({
     appId: '',
     broadcastEnable: false,
     printEnable: false,
-    storeStrictMatch: false,
     templateCode: 'standard',
   });
 
@@ -39,9 +36,6 @@
   const templateOptions = computed(() => [
     { label: $t('payment.device.virtual.appConfig.templateStandard'), value: 'standard' },
   ]);
-
-  // 门店订单严格匹配的完整说明(正文只留一行短句, 详情收进问号提示)
-  const storeStrictTooltip = computed(() => $t('payment.device.virtual.appConfig.storeStrictHintFull'));
 
   /**
    * 打开弹窗并加载配置
@@ -54,7 +48,6 @@
       appId: params.appId,
       broadcastEnable: false,
       printEnable: false,
-      storeStrictMatch: false,
       templateCode: 'standard',
     };
     visible.value = true;
@@ -76,7 +69,6 @@
         appId: appId.value,
         broadcastEnable: !!data?.broadcastEnable,
         printEnable: !!data?.printEnable,
-        storeStrictMatch: !!data?.storeStrictMatch,
         templateCode: data?.templateCode || 'standard',
       };
       appName.value = data?.appName || appName.value;
@@ -140,28 +132,6 @@
               <div class="config-row__desc">{{ $t('payment.device.virtual.appConfig.printHint') }}</div>
             </div>
             <a-switch v-model:checked="form.printEnable" :disabled="!canManage" />
-          </div>
-        </div>
-
-        <div class="config-card">
-          <!-- 门店订单严格匹配(完整说明收进问号提示) -->
-          <div class="config-row">
-            <div class="config-row__main">
-              <div class="config-row__label">
-                {{ $t('payment.device.virtual.appConfig.storeStrict') }}
-                <a-tooltip :title="storeStrictTooltip">
-                  <IconifyIcon
-                    icon="ant-design:question-circle-outlined"
-                    class="config-row__help"
-                    :aria-label="$t('payment.device.virtual.appConfig.storeStrictHintFull')"
-                  />
-                </a-tooltip>
-              </div>
-              <div class="config-row__desc">
-                {{ $t('payment.device.virtual.appConfig.storeStrictHint') }}
-              </div>
-            </div>
-            <a-switch v-model:checked="form.storeStrictMatch" :disabled="!canManage" />
           </div>
         </div>
 

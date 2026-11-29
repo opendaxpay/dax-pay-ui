@@ -10,8 +10,9 @@ import { defHttp, requestClient } from '#/api/request';
  * 收款设备(虚拟设备) API（商户端 /mch/device/virtual/*）
  *
  * 当前仅虚拟设备（vendor=virtual，手机 APP 变云音箱/云打印）；商户号由后端登录态强制隔离。
- * 商户自助能力：查看 / 应用与门店调整 / 启停 / 激活二维码 / 试播试打;
- * 设备由运营端生成并绑定商户, 商户在 APP 端扫激活二维码(或手填设备号)激活。
+ * 商户自助能力：查看 / 应用与门店调整 / 启停 / 激活二维码 / 试播试打 / 认领平台库存设备;
+ * 设备由运营端生成入平台库存, 商户可按设备号认领, 也可由运营端直接绑定商户;
+ * 商户在 APP 端扫激活二维码(或手填设备号)激活。
  */
 export const VirtualDeviceApi = {
   /**
@@ -55,7 +56,7 @@ export const VirtualDeviceApi = {
   },
 
   /**
-   * 调整使用应用(空=全部应用)
+   * 调整使用应用(空=未分配)
    */
   bindApp(data: VirtualDeviceBindAppParam): Promise<Result<void>> {
     return defHttp.post({ url: '/mch/device/virtual/bind-app', data });
@@ -76,7 +77,7 @@ export const VirtualDeviceApi = {
   },
 
   /**
-   * 批量调整使用应用(空=全部应用)
+   * 批量调整使用应用(空=未分配)
    */
   bindAppBatch(data: VirtualDeviceBindAppBatchParam): Promise<Result<void>> {
     return defHttp.post({ url: '/mch/device/virtual/bind-app-batch', data });
@@ -87,6 +88,13 @@ export const VirtualDeviceApi = {
    */
   bindStoreBatch(data: VirtualDeviceBindStoreBatchParam): Promise<Result<void>> {
     return defHttp.post({ url: '/mch/device/virtual/bind-store-batch', data });
+  },
+
+  /**
+   * 认领平台库存设备(设备号 → 当前商户, 可同时落应用/门店归属)
+   */
+  claim(data: VirtualDeviceClaimParam): Promise<Result<void>> {
+    return defHttp.post({ url: '/mch/device/virtual/claim', data });
   },
 
   /**
@@ -129,7 +137,7 @@ export const VirtualDeviceApi = {
 export interface VirtualDeviceQuery {
   /** 设备号(模糊) */
   deviceNo?: string;
-  /** 关联应用号(空=全部应用) */
+  /** 关联应用号(空=未分配) */
   appId?: string;
   /** 使用门店号(空=未分配) */
   storeNo?: string;
@@ -141,7 +149,7 @@ export interface VirtualDeviceQuery {
 export interface VirtualDeviceBindAppParam {
   /** 设备主键 */
   id: string;
-  /** 应用号(空=全部应用) */
+  /** 应用号(空=未分配) */
   appId?: string;
 }
 
@@ -149,7 +157,7 @@ export interface VirtualDeviceBindAppParam {
 export interface VirtualDeviceBindAppBatchParam {
   /** 设备主键列表 */
   ids: string[];
-  /** 应用号(空=全部应用) */
+  /** 应用号(空=未分配) */
   appId?: string;
 }
 
@@ -177,6 +185,16 @@ export interface VirtualDeviceBindStoreParam {
   storeNo: string;
 }
 
+/** 认领平台库存设备参数 */
+export interface VirtualDeviceClaimParam {
+  /** 设备号(设备 APP 显示; 也支持粘贴激活二维码内容 daxpay:activate:{sn}) */
+  deviceNo: string;
+  /** 应用号(空=未分配) */
+  appId?: string;
+  /** 门店号(空=未分配, 不参与门店级播报/打印) */
+  storeNo?: string;
+}
+
 /** 收款设备结果 */
 export interface VirtualDeviceResult extends BaseEntity {
   /** 设备名称 */
@@ -185,9 +203,9 @@ export interface VirtualDeviceResult extends BaseEntity {
   deviceNo?: string;
   /** 设备厂商(virtual=虚拟设备, 当前仅此一种) */
   vendor?: string;
-  /** 关联应用号(空=全部应用) */
+  /** 关联应用号(空=未分配) */
   appId?: string;
-  /** 应用名称(空=全部应用) */
+  /** 应用名称(空=未分配) */
   appName?: string;
   /** 使用门店号(空=未分配) */
   storeNo?: string;

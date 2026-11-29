@@ -343,7 +343,7 @@
               show-overflow
             >
               <template #default="{ row }">
-                <span>{{ row.appName || $t('payment.merchant.store.bind.allApps') }}</span>
+                <span>{{ row.appName || $t('payment.merchant.store.bind.unassigned') }}</span>
               </template>
             </vxe-column>
           </vxe-table>

@@ -164,6 +164,10 @@ export interface DeviceQrCodeBindStoreParam {
 export interface DeviceQrCodeClaimParam {
   /** 码牌编码 */
   code: string;
+  /** 应用号(空=支付时使用默认应用) */
+  appId?: string;
+  /** 门店号(空=支付时使用默认门店) */
+  storeNo?: string;
 }
 
 /** 支付码牌结果 */
