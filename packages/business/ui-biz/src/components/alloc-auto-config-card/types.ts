@@ -99,6 +99,41 @@ export interface AllocAutoTaskRecord {
 }
 
 /**
+ * 自动分账配置卡受控属性
+ *
+ * 规则行由宿主页持有并经 v-model 传入(保存也由宿主页统一发起),
+ * 卡片只负责候选加载、行内编辑与执行记录抽屉, 不内置加载/保存。
+ */
+export interface AllocAutoConfigCardProps {
+  /** 自动分账接口适配器(各端注入端点) */
+  adapter: AllocAutoConfigAdapter;
+  /** 应用号(规则按应用维度维护) */
+  appId: string;
+  /** 是否可进入编辑态(只读空态引导按钮是否可用, 由宿主按管理权限与加载状态判定) */
+  canEdit?: boolean;
+  /** 是否允许维护(分账管理权限, 控制行内控件与任务重试入口) */
+  canManage?: boolean;
+  /** 是否处于页面编辑态(只读态仅展示文本) */
+  editing?: boolean;
+  /** 页面数据加载中(避免父级加载期间闪现空态) */
+  loading?: boolean;
+  /** 商户号(预留: 运营端按商户收窄通道商户候选, 暂不参与逻辑) */
+  mchNo?: string;
+  /** 规则行(v-model, 页面统一保存) */
+  modelValue?: AllocAutoConfigRow[];
+  /** 无卡壳模式(抽屉等自带容器时传 true, 去掉 a-card 外壳与「自动分账」标题, 避免大卡套小卡) */
+  plain?: boolean;
+}
+
+/** 自动分账配置卡事件 */
+export interface AllocAutoConfigCardEmits {
+  /** 只读空态点击「配置自动分账」, 由宿主页进入编辑态 */
+  'edit': [];
+  /** 规则行变更(v-model 回写, 保存由宿主页统一发起) */
+  'update:modelValue': [value: AllocAutoConfigRow[]];
+}
+
+/**
  * 自动分账配置卡适配器
  *
  * 规则/任务端点由各端注入(运营端 /admin/*, 商户端 /mch/*),

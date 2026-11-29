@@ -1,0 +1,14 @@
+{
+  "title": "Cài đặt kịch bản thanh toán",
+  "saveSuccess": "Đã lưu thành công",
+  "confirmLeaveTitle": "Bỏ các thay đổi chưa lưu?",
+  "confirmLeaveDesc": "Trang này có thay đổi chưa lưu (phân chia mặc định mã QR) sẽ bị mất nếu bạn rời đi.",
+  "continueEdit": "Tiếp tục chỉnh sửa",
+  "discardChange": "Bỏ thay đổi",
+  "groupScene": "Kịch bản thanh toán",
+  "tileDesc": "Cấu hình hành vi phân chia mặc định cho thanh toán mã QR",
+  "qrcodeAllocation": "Phân bổ mặc định",
+  "qrcodeAllocationHint": "Khi bật, thanh toán quét mã từ bảng mã QR của ứng dụng này sẽ được phân bổ mặc định; nếu sản phẩm không hỗ trợ phân bổ, thanh toán sẽ tự động được hạ cấp thành thanh toán thường",
+  "allocWarningTitle": "Cảnh báo khả năng phân bổ",
+  "allocWarningDesc": "Sản phẩm thanh toán được định tuyến cho các tình huống quét sau không hỗ trợ phân bổ; khi bật, các thanh toán đó sẽ bị hạ cấp thành thanh toán thường"
+}

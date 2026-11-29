@@ -4,6 +4,7 @@
   "selectApp": "Select Payment App",
   "selectAppHint": "Select a payment app above before viewing or maintaining its automatic allocation rules.",
   "empty": "No automatic allocation rules configured for this app",
+  "emptyAction": "Configure Auto Allocation",
   "loadFailed": "Failed to load automatic allocation rules; please refresh and try again",
   "addPlaceholder": "Select a channel merchant to add",
   "addEmpty": "No channel merchants available to add",
@@ -29,6 +30,7 @@
     "action": "Actions"
   },
   "action": {
+    "add": "Add",
     "save": "Save",
     "records": "Execution Records"
   },
@@ -74,5 +76,5 @@
       "action": "Actions"
     }
   },
-  "readonlyHint": "View only on the platform side; maintain rules and retry tasks on the merchant side."
+  "readonlyHint": "Your account does not have allocation management permission; rules are view-only."
 }

@@ -1,0 +1,14 @@
+{
+  "title": "Pengaturan Skenario Pembayaran",
+  "saveSuccess": "Berhasil disimpan",
+  "confirmLeaveTitle": "Buang perubahan yang belum disimpan?",
+  "confirmLeaveDesc": "Halaman ini memiliki perubahan yang belum disimpan (pembagian default kode QR) yang akan hilang jika Anda keluar.",
+  "continueEdit": "Lanjutkan Mengedit",
+  "discardChange": "Buang Perubahan",
+  "groupScene": "Skenario Pembayaran",
+  "tileDesc": "Atur perilaku pembagian default untuk pembayaran kode QR",
+  "qrcodeAllocation": "Alokasi Bawaan",
+  "qrcodeAllocationHint": "Saat diaktifkan, pembayaran hasil pindai dari papan kode QR aplikasi ini dialokasikan secara bawaan; jika produk tidak mendukung alokasi, pembayaran otomatis diturunkan menjadi pembayaran biasa",
+  "allocWarningTitle": "Peringatan Kemampuan Alokasi",
+  "allocWarningDesc": "Produk pembayaran yang dirutekan untuk skenario pindai berikut tidak mendukung alokasi; saat diaktifkan, pembayaran tersebut akan diturunkan menjadi pembayaran biasa"
+}

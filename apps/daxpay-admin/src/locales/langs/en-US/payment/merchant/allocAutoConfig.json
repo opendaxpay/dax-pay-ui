@@ -1,0 +1,14 @@
+{
+  "title": "Auto Allocation Config",
+  "tileDesc": "Configure auto allocation rules for channel merchants, and view or retry execution records",
+  "saveSuccess": "Saved successfully",
+  "confirmLeaveTitle": "Discard unsaved changes?",
+  "confirmLeaveDesc": "This page has unsaved auto allocation rule changes that will be lost if you leave.",
+  "continueEdit": "Keep Editing",
+  "discardChange": "Discard Changes",
+  "loadFailed": "Failed to load auto allocation rules. Please refresh and try again",
+  "clearAllocTitle": "Clear all auto allocation rules?",
+  "clearAllocDesc": "After saving, this app will have no auto allocation rules (rules are fully overwritten per app; empty rules mean cleared).",
+  "clearAndSave": "Clear and Save",
+  "noPermission": "Your account does not have permission to view allocations"
+}

@@ -29,7 +29,6 @@
     "backToAppList": "アプリ一覧に戻る",
     "appNotFound": "アプリが見つかりません。リストに戻ってください。",
     "groupRoute": "決済ルーティング",
-    "groupScene": "決済シーン",
     "groupIntegration": "外部連携",
     "groupManage": "アプリ管理",
     "payRouteDesc": "各ウォレット (WeChat/Alipay/…) がこのアプリに使用するチャネル販売者を選択します",

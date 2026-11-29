@@ -84,7 +84,7 @@
     const enabled = app.status === 'enable';
     return {
       dotClass: enabled ? 'bg-primary' : 'bg-muted-foreground/60',
-      // 启用 / 禁用
+      // 启用 / 停用
       text: enabled ? $t('payment.merchant.app.app.statusEnable') : $t('payment.merchant.app.app.statusDisabled'),
     };
   }

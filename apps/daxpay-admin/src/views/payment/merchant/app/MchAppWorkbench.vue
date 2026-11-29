@@ -22,8 +22,10 @@
   import { usePermission } from '#/hooks/usePermission';
   import { normalizeRouteQueryValue, useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
 
+  import MchAppAllocAutoConfigDrawer from './MchAppAllocAutoConfigDrawer.vue';
   import MchAppDeviceConfigModal from './MchAppDeviceConfigModal.vue';
   import MchAppInfoEdit from './MchAppInfoEdit.vue';
+  import MchAppPaySceneConfigModal from './MchAppPaySceneConfigModal.vue';
 
   defineOptions({ name: 'MchAppWorkbench' });
 
@@ -59,6 +61,8 @@
   const payConfigCheck = ref<AppPayConfigCheckResult>();
   const appEditRef = ref<InstanceType<typeof MchAppInfoEdit>>();
   const deviceConfigRef = ref<InstanceType<typeof MchAppDeviceConfigModal>>();
+  const paySceneConfigRef = ref<InstanceType<typeof MchAppPaySceneConfigModal>>();
+  const allocAutoConfigRef = ref<InstanceType<typeof MchAppAllocAutoConfigDrawer>>();
   // 页签标题动态化为「{应用名} · 应用配置」
   const { setTabObjectTitle } = useDynamicTabTitle($t('payment.merchant.app.app.workbenchTitle'));
 
@@ -106,6 +110,32 @@
         group: $t('payment.merchant.app.app.groupRoute'),
         color: 'green',
         cards: routeCards,
+      });
+    }
+
+    // 收款场景: 应用级收款行为(码牌默认分账 / 自动分账规则), 与通道路由/网关配置同属收款配置
+    const sceneCards: WorkbenchTile[] = [];
+    if (hasPermission(PermCodes.Merchant.App.VIEW)) {
+      sceneCards.push({
+        key: 'paySceneConfig',
+        title: $t('payment.merchant.payScene.title'),
+        icon: 'ant-design:control-outlined',
+        description: $t('payment.merchant.payScene.tileDesc'),
+      });
+    }
+    if (hasPermission(PermCodes.Trade.Alloc.VIEW)) {
+      sceneCards.push({
+        key: 'allocAutoConfig',
+        title: $t('payment.merchant.allocAutoConfig.title'),
+        icon: 'ant-design:partition-outlined',
+        description: $t('payment.merchant.allocAutoConfig.tileDesc'),
+      });
+    }
+    if (sceneCards.length > 0) {
+      groups.push({
+        group: $t('payment.merchant.payScene.groupScene'),
+        color: 'orange',
+        cards: sceneCards,
       });
     }
 
@@ -284,6 +314,15 @@
    */
   function handleCardSelect(key: string) {
     switch (key) {
+      case 'allocAutoConfig': {
+        // 自动分账配置(抽屉: 规则维护 + 执行记录)
+        allocAutoConfigRef.value?.show({
+          mchNo: mchNo.value,
+          appId: appId.value,
+          appName: appInfo.value.appName,
+        });
+        break;
+      }
       case 'cancelDefault': {
         handleCancelDefault();
         break;
@@ -325,6 +364,15 @@
         router.push({
           path: '/payment/route',
           query: { mchNo: mchNo.value, appId: appId.value },
+        });
+        break;
+      }
+      case 'paySceneConfig': {
+        // 收款场景设置(弹窗: 码牌默认分账)
+        paySceneConfigRef.value?.show({
+          mchNo: mchNo.value,
+          appId: appId.value,
+          appName: appInfo.value.appName,
         });
         break;
       }
@@ -444,6 +492,8 @@
     </a-spin>
 
     <MchAppDeviceConfigModal ref="deviceConfigRef" />
+    <MchAppPaySceneConfigModal ref="paySceneConfigRef" />
+    <MchAppAllocAutoConfigDrawer ref="allocAutoConfigRef" />
     <MchAppInfoEdit ref="appEditRef" @ok="handleEditOk" />
   </div>
 </template>

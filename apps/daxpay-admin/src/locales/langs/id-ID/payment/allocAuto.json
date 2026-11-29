@@ -4,6 +4,7 @@
   "selectApp": "Pilih App Pembayaran",
   "selectAppHint": "Pilih app pembayaran di atas terlebih dahulu, lalu lihat atau kelola aturan alokasi otomatisnya.",
   "empty": "App ini belum memiliki aturan alokasi otomatis",
+  "emptyAction": "Atur Alokasi Otomatis",
   "loadFailed": "Gagal memuat aturan alokasi otomatis; silakan muat ulang halaman dan coba lagi",
   "addPlaceholder": "Pilih merchant saluran untuk ditambahkan",
   "addEmpty": "Tidak ada merchant saluran yang dapat ditambahkan",
@@ -29,6 +30,7 @@
     "action": "Aksi"
   },
   "action": {
+    "add": "Tambah",
     "save": "Simpan",
     "records": "Riwayat Eksekusi"
   },
@@ -74,5 +76,5 @@
       "action": "Aksi"
     }
   },
-  "readonlyHint": "Hanya lihat di sisi platform; kelola aturan dan jalankan ulang tugas di sisi merchant."
+  "readonlyHint": "Akun Anda tidak memiliki izin pengelolaan pembagian; aturan hanya dapat dilihat."
 }

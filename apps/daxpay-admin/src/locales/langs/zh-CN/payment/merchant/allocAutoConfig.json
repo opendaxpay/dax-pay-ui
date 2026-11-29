@@ -1,0 +1,14 @@
+{
+  "title": "自动分账配置",
+  "tileDesc": "配置通道商户的自动分账规则，查看并重试执行记录",
+  "saveSuccess": "保存成功",
+  "confirmLeaveTitle": "放弃未保存的修改？",
+  "confirmLeaveDesc": "当前页有未保存的自动分账规则修改，离开后将丢失。",
+  "continueEdit": "继续编辑",
+  "discardChange": "放弃修改",
+  "loadFailed": "自动分账规则加载失败，请刷新后重试",
+  "clearAllocTitle": "清空全部自动分账规则？",
+  "clearAllocDesc": "保存后该应用将不再有自动分账规则（按应用全量覆盖，空规则即清空）。",
+  "clearAndSave": "清空并保存",
+  "noPermission": "当前账号无分账查看权限"
+}

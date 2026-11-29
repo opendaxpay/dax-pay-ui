@@ -81,6 +81,7 @@ import mPaymentDeviceTerminal from './payment/device/terminal.json';
 import mPaymentDeviceVirtual from './payment/device/virtual.json';
 import mPaymentDouyinApp from './payment/douyin/app.json';
 import mPaymentMerchantAggregate from './payment/merchant/aggregate.json';
+import mPaymentMerchantAllocAutoConfig from './payment/merchant/allocAutoConfig.json';
 import mPaymentMerchantApp from './payment/merchant/app.json';
 import mPaymentMerchantBase from './payment/merchant/base.json';
 import mPaymentMerchantCashier from './payment/merchant/cashier.json';
@@ -90,6 +91,7 @@ import mPaymentMerchantCredential from './payment/merchant/credential.json';
 import mPaymentMerchantForm from './payment/merchant/form.json';
 import mPaymentMerchantGatewayConfig from './payment/merchant/gatewayConfig.json';
 import mPaymentMerchantManage from './payment/merchant/manage.json';
+import mPaymentMerchantPayScene from './payment/merchant/payScene.json';
 import mPaymentMerchantRoute from './payment/merchant/route.json';
 import mPaymentMerchantStore from './payment/merchant/store.json';
 import mPaymentMerchantUser from './payment/merchant/user.json';
@@ -220,6 +222,7 @@ const entries: LocaleEntry[] = [
   [['payment', 'device', 'virtual'], mPaymentDeviceVirtual],
   [['payment', 'douyin', 'app'], mPaymentDouyinApp],
   [['payment', 'merchant', 'aggregate'], mPaymentMerchantAggregate],
+  [['payment', 'merchant', 'allocAutoConfig'], mPaymentMerchantAllocAutoConfig],
   [['payment', 'merchant', 'app'], mPaymentMerchantApp],
   [['payment', 'merchant', 'base'], mPaymentMerchantBase],
   [['payment', 'merchant', 'cashier'], mPaymentMerchantCashier],
@@ -229,6 +232,7 @@ const entries: LocaleEntry[] = [
   [['payment', 'merchant', 'form'], mPaymentMerchantForm],
   [['payment', 'merchant', 'gatewayConfig'], mPaymentMerchantGatewayConfig],
   [['payment', 'merchant', 'manage'], mPaymentMerchantManage],
+  [['payment', 'merchant', 'payScene'], mPaymentMerchantPayScene],
   [['payment', 'merchant', 'route'], mPaymentMerchantRoute],
   [['payment', 'merchant', 'store'], mPaymentMerchantStore],
   [['payment', 'merchant', 'user'], mPaymentMerchantUser],

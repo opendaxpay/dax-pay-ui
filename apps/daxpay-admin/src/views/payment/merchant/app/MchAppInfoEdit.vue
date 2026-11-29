@@ -3,7 +3,6 @@
 
   import { $t } from '@vben/locales';
 
-  import { type DeviceQrCodeAllocWarningResult, DeviceQrCodeApi } from '#/api/payment/device/qrcode.api';
   import { MchAppInfoApi, type MchAppInfoParam, type MchAppInfoResult } from '#/api/payment/merchant/mch-app-info.api';
   import { FormEditType } from '#/enums/formEditType';
   import { useFormEdit } from '#/hooks/useFormEdit';
@@ -23,15 +22,10 @@
     appName: '',
     status: 'enable',
     defaultApp: false,
-    allocation: false,
   });
 
   // 编辑场景下记录原始状态, 用于检测"默认应用从启用变为停用"以触发二次确认
   const originalStatus = ref<string>('enable');
-  // 编辑场景应用号(分账能力预警预检用, 不参与提交)
-  const editAppId = ref<string>();
-  // 分账能力预警清单(开启分账时提示将降级的扫码场景, 不阻断保存)
-  const allocWarnings = ref<DeviceQrCodeAllocWarningResult[]>([]);
 
   const statusOptions = computed(() => [
     { label: $t('payment.merchant.app.app.statusEnable'), value: 'enable' },
@@ -52,10 +46,7 @@
       appName: '',
       status: 'enable',
       defaultApp: false,
-      allocation: false,
     };
-    editAppId.value = undefined;
-    allocWarnings.value = [];
     formRef.value?.resetFields();
   }
 
@@ -85,44 +76,11 @@
         appName: row.appName,
         status: row.status || 'enable',
         defaultApp: !!row.defaultApp,
-        allocation: !!row.allocation,
       };
       // 记录原始状态, 用于 handleOk 检测停用默认应用
       originalStatus.value = row.status || 'enable';
-      editAppId.value = row.appId || undefined;
-      // 已开启分账时预检能力(预警不阻断)
-      if (formState.value.allocation) {
-        await loadAllocWarning();
-      }
     } finally {
       confirmLoading.value = false;
-    }
-  }
-
-  /**
-   * 加载分账能力预警(开启分账时提示将降级的扫码场景, 失败不阻断编辑)
-   */
-  async function loadAllocWarning() {
-    if (!mchNo.value || !editAppId.value) {
-      allocWarnings.value = [];
-      return;
-    }
-    try {
-      const { data } = await DeviceQrCodeApi.allocCapabilityWarning(mchNo.value, editAppId.value);
-      allocWarnings.value = data || [];
-    } catch {
-      allocWarnings.value = [];
-    }
-  }
-
-  /**
-   * 分账开关切换: 开启时预检能力, 关闭清空预警
-   */
-  function handleAllocChange(checked: any) {
-    if (checked) {
-      loadAllocWarning();
-    } else {
-      allocWarnings.value = [];
     }
   }
 
@@ -213,26 +171,6 @@
         <a-form-item v-if="editable" :label="$t('payment.merchant.app.app.defaultApp')">
           <a-switch v-model:checked="formState.defaultApp" />
         </a-form-item>
-        <!-- 分账应用: 开启后该应用下扫码支付默认透传分账标识; 产品不支持时下单自动降级普通收款 -->
-        <a-form-item :label="$t('payment.device.qrcode.field.allocation')">
-          <a-switch v-model:checked="formState.allocation" @change="handleAllocChange" />
-          <span class="ml-2 text-xs text-muted-foreground">{{ $t('payment.device.qrcode.allocationTip') }}</span>
-        </a-form-item>
-        <!-- 分账能力预警(不阻断, 仅提示将降级的场景) -->
-        <div v-if="formState.allocation && allocWarnings.length > 0" class="mb-4">
-          <a-alert type="warning" show-icon>
-            <template #message>{{ $t('payment.device.qrcode.allocWarningTitle') }}</template>
-            <template #description>
-              <div>{{ $t('payment.device.qrcode.allocWarningDesc') }}</div>
-              <div v-for="(w, i) in allocWarnings" :key="i" class="mt-1">
-                ·
-                {{ $t(`payment.device.qrcode.clientEnv.${w.clientEnv}`) }}
-                {{ $t(`payment.device.qrcode.payForm.${w.payForm}`) }}
-                ({{ w.product }})
-              </div>
-            </template>
-          </a-alert>
-        </div>
       </a-form>
     </a-spin>
   </a-modal>

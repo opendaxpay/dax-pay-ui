@@ -1,0 +1,14 @@
+{
+  "title": "Payment Scene Settings",
+  "saveSuccess": "Saved successfully",
+  "confirmLeaveTitle": "Discard unsaved changes?",
+  "confirmLeaveDesc": "This page has unsaved changes (QR code default allocation) that will be lost if you leave.",
+  "continueEdit": "Keep Editing",
+  "discardChange": "Discard Changes",
+  "groupScene": "Payment Scenes",
+  "tileDesc": "Configure the default allocation behavior for QR code payments",
+  "qrcodeAllocation": "Default Allocation",
+  "qrcodeAllocationHint": "When enabled, payments scanned from this app's QR code plates are allocated by default; if the product does not support allocation, payments are automatically downgraded to normal payments",
+  "allocWarningTitle": "Allocation Capability Warning",
+  "allocWarningDesc": "The payment products routed for the following scan scenarios do not support allocation; when enabled, those payments will be downgraded to normal payments"
+}

@@ -1,15 +1,16 @@
 <script lang="ts" setup>
   import type {
     AllocAutoChannelOption,
-    AllocAutoConfigAdapter,
+    AllocAutoConfigCardEmits,
+    AllocAutoConfigCardProps,
     AllocAutoConfigRow,
     AllocAutoGroupOption,
-    AllocAutoRuleSaveItem,
     AllocAutoTaskRecord,
   } from './types';
 
   import { computed, onMounted, ref, watch } from 'vue';
 
+  import { IconifyIcon } from '@vben/icons';
   import { $t } from '@vben/locales';
 
   import { productI18nMap } from '../../enums/payment/productEnum';
@@ -20,31 +21,25 @@
   defineOptions({ name: 'AllocAutoConfigCard' });
 
   /**
-   * 自动分账配置卡片(独立页主体, 按应用维度维护)
+   * 自动分账配置卡片(受控组件, 内嵌应用工作台「自动分账配置」抽屉等宿主容器)
    *
    * 规则粒度 = 一个「应用 × 通道商户」: 启用后该应用在该通道商户下的分账订单支付成功,
-   * 延迟指定时间自动按所选分账组拆分并完结。卡片自行加载/保存(saveBatch 按应用全量覆盖,
-   * 未提交的行由后端删除, 空规则即清空); 只读态仅供运营端查看并打开执行记录抽屉排查任务。
+   * 延迟指定时间自动按所选分账组拆分并完结。规则行由宿主经 v-model 传入并在宿主统一保存
+   * (saveBatch 按应用全量覆盖); 卡片只负责通道商户/分账组候选加载、行内编辑、执行记录抽屉,
+   * 编辑态行内控件需「宿主编辑态 + 分账管理权限」双条件解锁, 只读态展示已配置行。
    * 接口路径全部由 adapter 注入, 运营端与商户端复用。
    */
-  const props = withDefaults(
-    defineProps<{
-      /** 自动分账接口适配器(各端注入端点) */
-      adapter: AllocAutoConfigAdapter;
-      /** 应用号(必填, 规则按应用维度维护) */
-      appId: string;
-      /** 只读模式(运营端只读, 隐藏保存/添加/行内编辑与任务重试) */
-      readonly?: boolean;
-    }>(),
-    {
-      readonly: false,
-    },
-  );
+  const props = withDefaults(defineProps<AllocAutoConfigCardProps>(), {
+    modelValue: () => [],
+    editing: false,
+    canManage: false,
+    canEdit: false,
+    loading: false,
+    plain: false,
+    mchNo: undefined,
+  });
 
-  const emit = defineEmits<{
-    /** 保存成功后通知宿主页(刷新标题/外部分析等) */
-    changed: [];
-  }>();
+  const emit = defineEmits<AllocAutoConfigCardEmits>();
 
   /** 编辑态行(在规则行基础上补一个分钟口径的编辑字段, 提交时换算回秒) */
   interface AllocAutoEditRow extends AllocAutoConfigRow {
@@ -63,16 +58,21 @@
 
   const { confirm, message } = useMessage();
 
-  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
-  const actionColumnWidth = useActionColumnWidth(props.readonly ? 120 : 200);
+  // 是否可编辑行内控件(页面编辑态 + 分账管理权限); 只读态展示文本并隐藏添加/删除/重试
+  const editable = computed(() => props.editing && props.canManage);
+
+  // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮); 编辑态多一个删除按钮
+  const editActionColumnWidth = useActionColumnWidth(200);
+  const viewActionColumnWidth = useActionColumnWidth(120);
+  const actionColumnWidth = computed(() =>
+    editable.value ? editActionColumnWidth.value : viewActionColumnWidth.value,
+  );
   const taskActionColumnWidth = useActionColumnWidth(120);
 
-  // 规则行(本地编辑副本, 保存时整体提交)
+  // 规则行(本地编辑副本; 父级加载完成/保存回读后重新赋值时整体重建)
   const rows = ref<AllocAutoEditRow[]>([]);
-  const loading = ref(false);
-  // 加载失败时禁止保存: 空行集合若被误提交会清空该应用的全部规则
-  const loadFailed = ref(false);
-  const saving = ref(false);
+  // 上一次由本组件 emit 的数组引用: 父级 v-model 回写同一数组时不重建编辑副本(避免输入中的值被重置)
+  let lastEmitted: AllocAutoConfigRow[] | null = null;
 
   // 可添加的通道商户候选(仅支持分账的产品, 由适配器过滤)
   const channelOptions = ref<AllocAutoChannelOption[]>([]);
@@ -118,6 +118,9 @@
   /** 已配置的通道商户号(添加下拉排除) */
   const usedChannelMchNos = computed(() => new Set(rows.value.map((row) => row.channelMchNo)));
 
+  // 只读空态: 加载完成且无规则时用引导块替代空表格(带权限时展示大按钮进入编辑态)
+  const showEmptyGuide = computed(() => !props.editing && !props.loading && rows.value.length === 0);
+
   /** 可添加的通道商户候选(排除已在规则行中的) */
   const addableChannelOptions = computed(() =>
     channelOptions.value
@@ -139,70 +142,58 @@
   }
 
   /**
-   * 编辑副本 → 保存行
+   * 编辑副本 → 规则行
    *
-   * 延迟直接回传行上的秒值(用户改动时才由输入控件换算), 未改动的行保留后端回读值,
-   * 避免「后端按通道最小间隔取大」后的非整分钟值(如支付宝 30 秒)被分钟四舍五入后再次改写;
-   * 留空(undefined)时不传, 由后端按 1800 秒兜底并与通道最小间隔取大。
+   * 延迟保持秒值(用户改动时才由输入控件换算), 未改动的行保留后端回读值,
+   * 避免「后端按通道最小间隔取大」后的非整分钟值(如支付宝 30 秒)被分钟四舍五入后再次改写。
    */
-  function toSaveRule(row: AllocAutoEditRow): AllocAutoRuleSaveItem {
+  function toConfigRow(row: AllocAutoEditRow): AllocAutoConfigRow {
     return {
       channelMchNo: row.channelMchNo,
+      channelMerchantName: row.channelMerchantName,
       delaySeconds: row.delaySeconds,
       enabled: row.enabled !== false,
       groupId: row.groupId,
+      groupName: row.groupName,
+      groupNo: row.groupNo,
+      mchNo: row.mchNo,
+      product: row.product,
     };
   }
 
   /**
-   * 应用切换/首屏加载: 规则与通道商户候选一起刷新, 分账组候选缓存按应用失效
+   * 提交本地编辑结果给父级(登记数组引用, 父级回写同一数组时不重建编辑副本)
    */
-  function reload() {
+  function commit() {
+    const value = rows.value.map((row) => toConfigRow(row));
+    lastEmitted = value;
+    emit('update:modelValue', value);
+  }
+
+  // 父级整体赋值(加载完成/保存后回读/取消回滚)时重建编辑副本; 自身上抛的数组回写直接跳过
+  watch(
+    () => props.modelValue,
+    (value) => {
+      if (value && value === lastEmitted) {
+        return;
+      }
+      rows.value = (value ?? []).map((row) => toEditRow(row));
+    },
+    { immediate: true },
+  );
+
+  /**
+   * 应用切换/首屏: 通道商户候选加载, 分账组候选缓存按应用失效(规则行由父级经 v-model 传入)
+   */
+  function reloadChannelOptions() {
     groupOptionsMap.value = {};
     groupLoadingMap.value = {};
     groupRequests.clear();
-    loadRules();
     loadChannelOptions();
   }
 
-  // 加载序号: 连续切换应用时只认最后一次响应, 避免旧应用数据覆盖新应用
-  let loadToken = 0;
+  // 通道商户候选加载序号: 连续切换应用时只认最后一次响应, 避免旧应用候选覆盖新应用
   let channelToken = 0;
-
-  /**
-   * 加载该应用的自动分账规则
-   */
-  function loadRules() {
-    const token = ++loadToken;
-    if (!props.appId) {
-      rows.value = [];
-      loading.value = false;
-      loadFailed.value = false;
-      return;
-    }
-    loading.value = true;
-    loadFailed.value = false;
-    props.adapter
-      .listByApp(props.appId)
-      .then((list) => {
-        if (token !== loadToken) {
-          return;
-        }
-        rows.value = (list ?? []).map((row) => toEditRow(row));
-      })
-      .catch(() => {
-        // 请求错误已由拦截器统一提示, 此处仅标记加载失败并禁用保存
-        if (token === loadToken) {
-          rows.value = [];
-          loadFailed.value = true;
-        }
-      })
-      .finally(() => {
-        if (token === loadToken) {
-          loading.value = false;
-        }
-      });
-  }
 
   /**
    * 加载可添加的通道商户候选(运营端按应用归属商户收窄)
@@ -268,9 +259,9 @@
 
   // 规则行增减通道商户时, 编辑态预加载各行分账组候选
   watch(
-    [() => props.readonly, () => rows.value.map((row) => row.channelMchNo).join(',')],
+    [() => editable.value, () => rows.value.map((row) => row.channelMchNo).join(',')],
     () => {
-      if (props.readonly) {
+      if (!editable.value) {
         return;
       }
       for (const row of rows.value) {
@@ -337,10 +328,20 @@
   }
 
   /**
-   * 分账组变更: 回填名称(提交只带主键)
+   * 分账组变更: 回填名称并上抛(提交只带主键)
    */
   function handleGroupChange(row: AllocAutoEditRow) {
     row.groupName = groupOptionsMap.value[row.channelMchNo]?.find((item) => item.id === row.groupId)?.name;
+    commit();
+  }
+
+  /**
+   * 启用状态变更
+   */
+  function handleEnabledChange(row: AllocAutoEditRow) {
+    // a-switch 已通过 v-model 更新行值, 这里只需同步上线并上抛
+    row.enabled = row.enabled !== false;
+    commit();
   }
 
   /**
@@ -350,16 +351,26 @@
     if (value === null || value === '') {
       row.delayMinutes = null;
       row.delaySeconds = undefined;
+      commit();
       return;
     }
     const minutes = Number(value);
     if (!Number.isFinite(minutes)) {
       row.delayMinutes = null;
       row.delaySeconds = undefined;
+      commit();
       return;
     }
     row.delayMinutes = minutes;
     row.delaySeconds = Math.round(minutes * 60);
+    commit();
+  }
+
+  /**
+   * 点击「添加」: 把已选通道商户追加为规则行(选中候选不立即入列表)
+   */
+  function handleAddSelected() {
+    void handleAddChannel(addingChannelMchNo.value);
   }
 
   /**
@@ -391,10 +402,11 @@
       row.groupId = defaultGroup.id;
       row.groupName = defaultGroup.name;
     }
+    commit();
   }
 
   /**
-   * 删除规则行(仅编辑态可见, 保存时全量覆盖即删除该组合规则)
+   * 删除规则行(仅编辑态可见; 只更新本地数组, 由宿主页保存时全量覆盖即删除该组合规则)
    */
   function handleRemove(row: AllocAutoEditRow) {
     confirm({
@@ -405,50 +417,9 @@
       okButtonProps: { danger: true },
       onOk() {
         rows.value = rows.value.filter((item) => item.channelMchNo !== row.channelMchNo);
+        commit();
       },
     });
-  }
-
-  /**
-   * 保存规则(全量覆盖: 未提交的已存在行由后端删除, 空规则合法即清空)
-   */
-  async function handleSave() {
-    if (!props.appId || saving.value || loadFailed.value) {
-      return;
-    }
-    // 分账组为后端必填项, 先在前端拦下避免逐行报错
-    const missingGroup = rows.value.find((row) => !row.groupId);
-    if (missingGroup) {
-      message.warning($t('payment.allocAuto.message.groupRequired', { name: channelMchLabel(missingGroup) }));
-      return;
-    }
-    if (rows.value.length === 0) {
-      const confirmed = await confirm({
-        title: $t('payment.allocAuto.confirm.clearTitle'),
-        content: $t('payment.allocAuto.confirm.clearContent'),
-        okText: $t('common.save'),
-        cancelText: $t('common.cancelText'),
-        okButtonProps: { danger: true },
-      });
-      if (!confirmed) {
-        return;
-      }
-    }
-    saving.value = true;
-    try {
-      const list = await props.adapter.saveBatch(
-        props.appId,
-        rows.value.map((row) => toSaveRule(row)),
-      );
-      // 保存后回读后端落库结果(延迟可能与通道最小间隔取大后的值不同)
-      rows.value = (list ?? []).map((row) => toEditRow(row));
-      message.success($t('payment.allocAuto.message.saveSuccess'));
-      emit('changed');
-    } catch {
-      // 请求错误已由拦截器统一提示, 保留当前编辑态供修正后重试
-    } finally {
-      saving.value = false;
-    }
   }
 
   /**
@@ -513,9 +484,9 @@
     queryTaskPage();
   }
 
-  // 仅「跳过/失败」的任务可重新执行(只读态不提供入口, 后端二次校验)
+  // 仅「跳过/失败」的任务可重新执行(无分账管理权限不提供入口, 后端二次校验)
   function canRetryTask(row: AllocAutoTaskRecord): boolean {
-    return !props.readonly && RETRYABLE_STATUS.has(row.status ?? '');
+    return props.canManage && RETRYABLE_STATUS.has(row.status ?? '');
   }
 
   /**
@@ -546,40 +517,36 @@
     });
   }
 
-  // 应用切换(宿主页切换应用): 规则与候选一起重载
+  // 应用/商户变化(运营端同页切换上下文)时重载通道商户候选; 规则行由宿主页加载后经 v-model 传入
   watch(
-    () => props.appId,
+    () => [props.appId, props.mchNo],
     () => {
-      reload();
+      reloadChannelOptions();
     },
   );
 
   onMounted(() => {
-    reload();
+    reloadChannelOptions();
   });
 </script>
 
 <template>
   <div>
-    <!-- 规则主体: 一行一个通道商户, 编辑态行内直接维护分账组/延迟/启用, 保存时按应用全量覆盖 -->
-    <a-card size="small" :title="$t('payment.allocAuto.title')">
-      <template #extra>
-        <a-button
-          v-if="!readonly"
-          type="primary"
-          :loading="saving"
-          :disabled="!appId || loadFailed"
-          @click="handleSave"
-        >
-          {{ $t('payment.allocAuto.action.save') }}
+    <!-- 规则主体: 一行一个通道商户, 编辑态行内直接维护分账组/延迟/启用, 由宿主统一保存(全量覆盖) -->
+    <component
+      :is="plain ? 'div' : 'a-card'"
+      v-bind="plain ? {} : { size: 'small', title: $t('payment.allocAuto.title') }"
+    >
+      <!-- 只读空态: 无规则时用引导块替代空表格; 大按钮仅在有编辑条件时出现(宿主按管理权限与加载状态判定) -->
+      <div v-if="showEmptyGuide" class="alloc-empty-guide">
+        <IconifyIcon icon="lucide:split" class="text-muted-foreground/40 size-10" />
+        <div class="text-sm text-muted-foreground">{{ $t('payment.allocAuto.empty') }}</div>
+        <a-button v-if="canEdit" type="primary" size="large" @click="emit('edit')">
+          {{ $t('payment.allocAuto.emptyAction') }}
         </a-button>
-      </template>
-
-      <div v-if="loadFailed" class="mb-3">
-        <a-alert type="warning" show-icon :message="$t('payment.allocAuto.loadFailed')" />
       </div>
-
       <vxe-table
+        v-else
         :row-config="{ keyField: 'channelMchNo' }"
         :data="rows"
         :loading="loading"
@@ -598,7 +565,7 @@
         <vxe-column field="groupId" :title="$t('payment.allocAuto.column.group')" :min-width="220">
           <template #default="{ row }">
             <a-select
-              v-if="!readonly"
+              v-if="editable"
               v-model:value="row.groupId"
               :loading="groupLoadingMap[row.channelMchNo]"
               :options="groupOptionsOf(row)"
@@ -617,7 +584,7 @@
         <vxe-column field="delaySeconds" :title="$t('payment.allocAuto.column.delay')" :width="190" align="center">
           <template #default="{ row }">
             <a-input-number
-              v-if="!readonly"
+              v-if="editable"
               v-model:value="row.delayMinutes"
               :min="0"
               :max="MAX_DELAY_MINUTES"
@@ -632,7 +599,7 @@
         </vxe-column>
         <vxe-column field="enabled" :title="$t('payment.allocAuto.column.enabled')" :width="90" align="center">
           <template #default="{ row }">
-            <a-switch v-if="!readonly" v-model:checked="row.enabled" />
+            <a-switch v-if="editable" v-model:checked="row.enabled" @change="handleEnabledChange(row)" />
             <a-tag v-else :color="row.enabled ? 'green' : 'default'">
               {{ row.enabled ? $t('payment.allocAuto.status.enabled') : $t('payment.allocAuto.status.disabled') }}
             </a-tag>
@@ -652,7 +619,7 @@
               <a-button type="link" size="small" @click="openTaskDrawer(row)">
                 {{ $t('payment.allocAuto.action.records') }}
               </a-button>
-              <a-button v-if="!readonly" type="link" size="small" danger @click="handleRemove(row)">
+              <a-button v-if="editable" type="link" size="small" danger @click="handleRemove(row)">
                 {{ $t('common.delete') }}
               </a-button>
             </a-space>
@@ -660,8 +627,8 @@
         </vxe-column>
       </vxe-table>
 
-      <!-- 编辑态才可添加通道商户; 只读态仅展示已配置行 -->
-      <div v-if="!readonly" class="mt-3 flex flex-wrap items-center gap-2">
+      <!-- 编辑态才可添加通道商户; 选中候选后需点「添加」才入列表, 避免误触即增行; 只读态仅展示已配置行 -->
+      <div v-if="editable" class="mt-3 flex flex-wrap items-center gap-2">
         <a-select
           v-model:value="addingChannelMchNo"
           :options="addableChannelOptions"
@@ -675,18 +642,21 @@
           show-search
           option-filter-prop="label"
           style="width: 320px"
-          @change="handleAddChannel"
         />
+        <a-button type="primary" :disabled="!addingChannelMchNo" @click="handleAddSelected">
+          {{ $t('payment.allocAuto.action.add') }}
+        </a-button>
         <span class="text-xs text-muted-foreground">{{ $t('payment.allocAuto.addHint') }}</span>
       </div>
 
-      <div v-if="!readonly" class="mt-3 text-xs leading-5 text-muted-foreground">
+      <div v-if="editable" class="mt-3 text-xs leading-5 text-muted-foreground">
         {{ $t('payment.allocAuto.delayTip') }}
       </div>
+      <!-- 进入编辑态但没有分账管理权限时, 说明规则仍只读的原因 -->
       <div class="mt-3 text-xs leading-5 text-muted-foreground">
-        {{ readonly ? $t('payment.allocAuto.readonlyHint') : $t('payment.allocAuto.desc') }}
+        {{ editing && !canManage ? $t('payment.allocAuto.readonlyHint') : $t('payment.allocAuto.desc') }}
       </div>
-    </a-card>
+    </component>
 
     <!-- 自动分账执行记录: 排查未自动分账, 跳过/失败任务可重新执行 -->
     <a-drawer
@@ -782,3 +752,15 @@
     </a-drawer>
   </div>
 </template>
+
+<style scoped>
+  /* 只读空态引导块: 图标 + 说明 + 进入编辑态的大按钮(无编辑条件时只保留图标与说明) */
+  .alloc-empty-guide {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 0 32px;
+  }
+</style>

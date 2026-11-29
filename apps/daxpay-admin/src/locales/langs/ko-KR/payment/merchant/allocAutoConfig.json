@@ -1,0 +1,14 @@
+{
+  "title": "자동 분할 정산 설정",
+  "tileDesc": "채널 가맹점의 자동 분할 정산 규칙을 설정하고 실행 기록을 확인·재시도합니다",
+  "saveSuccess": "저장되었습니다",
+  "confirmLeaveTitle": "저장하지 않은 변경 사항을 버리시겠습니까?",
+  "confirmLeaveDesc": "이 페이지에는 저장하지 않은 자동 분할 정산 규칙 변경 사항이 있으며, 나가면 손실됩니다.",
+  "continueEdit": "계속 편집",
+  "discardChange": "변경 사항 버리기",
+  "loadFailed": "자동 분할 정산 규칙을 불러오지 못했습니다. 새로고침 후 다시 시도하세요",
+  "clearAllocTitle": "모든 자동 분할 정산 규칙을 비우시겠습니까?",
+  "clearAllocDesc": "저장하면 이 앱에는 자동 분할 정산 규칙이 없어집니다(앱 단위 전체 덮어쓰기, 빈 규칙은 비우기를 의미).",
+  "clearAndSave": "비우고 저장",
+  "noPermission": "이 계정에는 분할 정산 조회 권한이 없습니다"
+}

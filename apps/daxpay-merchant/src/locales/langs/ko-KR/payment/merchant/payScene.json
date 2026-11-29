@@ -1,0 +1,14 @@
+{
+  "title": "결제 시나리오 설정",
+  "saveSuccess": "저장되었습니다",
+  "confirmLeaveTitle": "저장하지 않은 변경사항을 버리시겠습니까?",
+  "confirmLeaveDesc": "이 페이지에 저장되지 않은 변경 사항(QR코드 기본 분할 정산)이 있습니다. 나가면 손실됩니다.",
+  "continueEdit": "계속 편집",
+  "discardChange": "변경사항 버리기",
+  "groupScene": "결제 시나리오",
+  "tileDesc": "QR코드 결제의 기본 분할 정산 동작 설정",
+  "qrcodeAllocation": "기본 분할",
+  "qrcodeAllocationHint": "활성화하면 이 앱의 QR코드 표지판 스캔 결제는 기본적으로 분할됩니다. 상품이 분할을 지원하지 않으면 자동으로 일반 결제로 전환됩니다",
+  "allocWarningTitle": "분할 기능 경고",
+  "allocWarningDesc": "다음 스캔 시나리오에서 현재 라우팅되는 결제 상품은 분할을 지원하지 않습니다. 활성화하면 해당 결제는 일반 결제로 전환됩니다"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Konfigurasi Pembahagian Automatik",
+  "tileDesc": "Konfigurasikan peraturan pembahagian automatik untuk pedagang saluran, lihat dan ulang rekod pelaksanaan",
+  "saveSuccess": "Berjaya disimpan",
+  "confirmLeaveTitle": "Buang perubahan yang belum disimpan?",
+  "confirmLeaveDesc": "Halaman ini mempunyai perubahan peraturan pembahagian automatik yang belum disimpan dan akan hilang jika anda keluar.",
+  "continueEdit": "Teruskan Mengedit",
+  "discardChange": "Buang Perubahan",
+  "loadFailed": "Gagal memuatkan peraturan pembahagian automatik. Sila muat semula dan cuba lagi",
+  "clearAllocTitle": "Kosongkan semua peraturan pembahagian automatik?",
+  "clearAllocDesc": "Selepas disimpan, aplikasi ini tidak akan mempunyai peraturan pembahagian automatik (ditimpa sepenuhnya mengikut aplikasi; peraturan kosong bermaksud dikosongkan).",
+  "clearAndSave": "Kosongkan dan Simpan",
+  "noPermission": "Akaun anda tiada kebenaran untuk melihat pembahagian"
+}

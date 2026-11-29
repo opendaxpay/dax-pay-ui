@@ -70,6 +70,13 @@ export const MchAppInfoApi = {
   },
 
   /**
+   * 更新应用码牌默认分账（只改该字段）
+   */
+  updateAllocation(data: { allocation: boolean; appId: string }): Promise<Result<void>> {
+    return defHttp.post({ url: '/mch/app-info/update-allocation', data });
+  },
+
+  /**
    * 删除商户应用
    */
   delete(id: string): Promise<Result<void>> {

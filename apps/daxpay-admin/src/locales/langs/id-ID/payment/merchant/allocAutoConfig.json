@@ -1,0 +1,14 @@
+{
+  "title": "Konfigurasi Pembagian Otomatis",
+  "tileDesc": "Atur aturan pembagian otomatis untuk merchant kanal, serta lihat dan ulangi catatan eksekusi",
+  "saveSuccess": "Berhasil disimpan",
+  "confirmLeaveTitle": "Buang perubahan yang belum disimpan?",
+  "confirmLeaveDesc": "Halaman ini memiliki perubahan aturan pembagian otomatis yang belum disimpan dan akan hilang jika Anda keluar.",
+  "continueEdit": "Lanjutkan Mengedit",
+  "discardChange": "Buang Perubahan",
+  "loadFailed": "Gagal memuat aturan pembagian otomatis. Silakan muat ulang dan coba lagi",
+  "clearAllocTitle": "Kosongkan semua aturan pembagian otomatis?",
+  "clearAllocDesc": "Setelah disimpan, aplikasi ini tidak akan memiliki aturan pembagian otomatis (ditimpa penuh per aplikasi; aturan kosong berarti dikosongkan).",
+  "clearAndSave": "Kosongkan dan Simpan",
+  "noPermission": "Akun Anda tidak memiliki izin untuk melihat pembagian"
+}

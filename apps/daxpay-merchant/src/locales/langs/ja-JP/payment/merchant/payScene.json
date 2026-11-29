@@ -1,0 +1,14 @@
+{
+  "title": "決済シーン設定",
+  "saveSuccess": "保存しました",
+  "confirmLeaveTitle": "未保存の変更を破棄しますか？",
+  "confirmLeaveDesc": "このページには未保存の変更（QRコードのデフォルト分帳）があります。離れると失われます。",
+  "continueEdit": "編集を続ける",
+  "discardChange": "変更を破棄",
+  "groupScene": "決済シーン",
+  "tileDesc": "QRコード決済のデフォルト分帳動作を設定",
+  "qrcodeAllocation": "デフォルト精算",
+  "qrcodeAllocationHint": "有効にすると、このアプリのQRコードプレートからのスキャン決済はデフォルトで精算されます。商品が精算に対応していない場合は通常決済に自動的に切り替わります",
+  "allocWarningTitle": "精算能力の警告",
+  "allocWarningDesc": "以下のスキャン場面で現在ルーティングされる決済商品は精算に対応していません。有効にすると該当する決済は通常決済に切り替わります"
+}

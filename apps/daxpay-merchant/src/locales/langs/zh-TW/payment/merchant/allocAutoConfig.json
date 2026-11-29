@@ -1,0 +1,14 @@
+{
+  "title": "自動分帳設定",
+  "tileDesc": "設定通道商戶的自動分帳規則，檢視並重試執行記錄",
+  "saveSuccess": "儲存成功",
+  "confirmLeaveTitle": "放棄未儲存的修改？",
+  "confirmLeaveDesc": "目前頁面有未儲存的自動分帳規則修改，離開後將遺失。",
+  "continueEdit": "繼續編輯",
+  "discardChange": "放棄修改",
+  "loadFailed": "自動分帳規則載入失敗，請重新整理後重試",
+  "clearAllocTitle": "清空全部自動分帳規則？",
+  "clearAllocDesc": "儲存後該應用將不再有自動分帳規則（按應用全量覆蓋，空規則即清空）。",
+  "clearAndSave": "清空並儲存",
+  "noPermission": "目前帳號無分帳檢視權限"
+}

@@ -4,6 +4,7 @@
   "selectApp": "選擇支付應用",
   "selectAppHint": "請先在上方選擇支付應用，再檢視或維護該應用的自動分帳規則。",
   "empty": "該應用尚未設定自動分帳規則",
+  "emptyAction": "設定自動分帳",
   "loadFailed": "自動分帳規則載入失敗，請重新整理頁面後重試",
   "addPlaceholder": "選擇要新增的通道商戶",
   "addEmpty": "暫無可新增的通道商戶",
@@ -29,6 +30,7 @@
     "action": "操作"
   },
   "action": {
+    "add": "新增",
     "save": "儲存",
     "records": "執行記錄"
   },
@@ -74,5 +76,5 @@
       "action": "操作"
     }
   },
-  "readonlyHint": "營運端僅供檢視：規則維護與任務重新執行請在商戶端操作。"
+  "readonlyHint": "目前帳號無分賬管理權限，規則僅供檢視。"
 }

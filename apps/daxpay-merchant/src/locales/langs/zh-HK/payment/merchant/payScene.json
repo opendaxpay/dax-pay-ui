@@ -1,0 +1,14 @@
+{
+  "title": "收款場景設定",
+  "saveSuccess": "儲存成功",
+  "confirmLeaveTitle": "放棄未儲存的修改？",
+  "confirmLeaveDesc": "目前頁面有未儲存的修改（碼牌預設分賬），離開後將遺失。",
+  "continueEdit": "繼續編輯",
+  "discardChange": "放棄修改",
+  "groupScene": "收款場景",
+  "tileDesc": "設定碼牌掃碼的預設分賬行為",
+  "qrcodeAllocation": "默認分帳",
+  "qrcodeAllocationHint": "開啟後該應用下碼牌掃碼支付默認分帳；產品不支援分帳時自動降級為普通收款",
+  "allocWarningTitle": "分帳能力預警",
+  "allocWarningDesc": "以下掃碼場景目前路由的支付產品不支援分帳，開啟後對應支付將降級為普通收款"
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Tetapan Senario Pembayaran",
+  "saveSuccess": "Berjaya disimpan",
+  "confirmLeaveTitle": "Buang perubahan yang belum disimpan?",
+  "confirmLeaveDesc": "Halaman ini mempunyai perubahan yang belum disimpan (pembahagian lalai kod QR) yang akan hilang jika anda keluar.",
+  "continueEdit": "Teruskan Mengedit",
+  "discardChange": "Buang Perubahan",
+  "groupScene": "Senario Pembayaran",
+  "tileDesc": "Konfigurasikan tingkah laku pembahagian lalai untuk pembayaran kod QR",
+  "qrcodeAllocation": "Peruntukan Lalai",
+  "qrcodeAllocationHint": "Apabila didayakan, pembayaran imbasan daripada plat kod QR apl ini akan diperuntukkan secara lalai; jika produk tidak menyokong peruntukan, pembayaran akan diturunkan secara automatik kepada pembayaran biasa",
+  "allocWarningTitle": "Amaran Keupayaan Peruntukan",
+  "allocWarningDesc": "Produk pembayaran yang dirutekan untuk senario imbas berikut tidak menyokong peruntukan; apabila didayakan, pembayaran tersebut akan diturunkan kepada pembayaran biasa"
+}

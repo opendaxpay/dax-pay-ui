@@ -1,0 +1,14 @@
+{
+  "title": "收款场景设置",
+  "saveSuccess": "保存成功",
+  "confirmLeaveTitle": "放弃未保存的修改？",
+  "confirmLeaveDesc": "当前页有未保存的修改（码牌默认分账），离开后将丢失。",
+  "continueEdit": "继续编辑",
+  "discardChange": "放弃修改",
+  "groupScene": "收款场景",
+  "tileDesc": "配置码牌扫码的默认分账行为",
+  "qrcodeAllocation": "默认分账",
+  "qrcodeAllocationHint": "开启后该应用下码牌扫码支付默认分账；产品不支持分账时自动降级为普通收款",
+  "allocWarningTitle": "分账能力预警",
+  "allocWarningDesc": "以下扫码场景当前路由的支付产品不支持分账，开启后对应支付将降级为普通收款"
+}

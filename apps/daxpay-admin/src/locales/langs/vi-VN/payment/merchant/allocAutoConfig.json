@@ -1,0 +1,14 @@
+{
+  "title": "Cấu hình phân chia tự động",
+  "tileDesc": "Cấu hình quy tắc phân chia tự động cho merchant kênh, xem và chạy lại lịch sử thực thi",
+  "saveSuccess": "Đã lưu thành công",
+  "confirmLeaveTitle": "Bỏ các thay đổi chưa lưu?",
+  "confirmLeaveDesc": "Trang này có thay đổi quy tắc phân chia tự động chưa lưu và sẽ bị mất nếu bạn rời đi.",
+  "continueEdit": "Tiếp tục chỉnh sửa",
+  "discardChange": "Bỏ thay đổi",
+  "loadFailed": "Không tải được quy tắc phân chia tự động. Vui lòng làm mới và thử lại",
+  "clearAllocTitle": "Xóa toàn bộ quy tắc phân chia tự động?",
+  "clearAllocDesc": "Sau khi lưu, ứng dụng này sẽ không còn quy tắc phân chia tự động (ghi đè toàn bộ theo ứng dụng; quy tắc rỗng nghĩa là xóa).",
+  "clearAndSave": "Xóa và lưu",
+  "noPermission": "Tài khoản của bạn không có quyền xem phân chia"
+}

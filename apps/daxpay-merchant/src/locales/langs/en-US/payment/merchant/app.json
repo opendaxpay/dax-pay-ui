@@ -29,7 +29,6 @@
     "backToAppList": "Back to App List",
     "appNotFound": "App not found. Please return to the list.",
     "groupRoute": "Payment Routing",
-    "groupScene": "Payment Scenarios",
     "groupIntegration": "External Integration",
     "groupManage": "App Management",
     "payRouteDesc": "Choose which channel merchant each wallet (WeChat/Alipay/…) uses for this app",

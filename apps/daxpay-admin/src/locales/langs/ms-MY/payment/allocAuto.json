@@ -4,6 +4,7 @@
   "selectApp": "Pilih App Pembayaran",
   "selectAppHint": "Sila pilih app pembayaran di atas dahulu, kemudian lihat atau urus peraturan peruntukan automatiknya.",
   "empty": "App ini belum mempunyai peraturan peruntukan automatik",
+  "emptyAction": "Tetapkan Peruntukan Automatik",
   "loadFailed": "Gagal memuatkan peraturan peruntukan automatik; sila muat semula halaman dan cuba lagi",
   "addPlaceholder": "Pilih pedagang saluran untuk ditambah",
   "addEmpty": "Tiada pedagang saluran untuk ditambah",
@@ -29,6 +30,7 @@
     "action": "Tindakan"
   },
   "action": {
+    "add": "Tambah",
     "save": "Simpan",
     "records": "Rekod Pelaksanaan"
   },
@@ -74,5 +76,5 @@
       "action": "Tindakan"
     }
   },
-  "readonlyHint": "Paparan sahaja di pihak platform; urus peraturan dan jalankan semula tugas di pihak pedagang."
+  "readonlyHint": "Akaun anda tiada kebenaran pengurusan pembahagian; peraturan hanya boleh dilihat."
 }
