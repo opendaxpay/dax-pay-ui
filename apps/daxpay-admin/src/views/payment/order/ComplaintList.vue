@@ -2,6 +2,7 @@
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
   import { computed, onMounted, onUnmounted, ref } from 'vue';
+  import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
@@ -22,9 +23,14 @@
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
 
+  import ComplaintSyncModal from './components/ComplaintSyncModal.vue';
+  import ComplaintSyncRecordDrawer from './components/ComplaintSyncRecordDrawer.vue';
   import { useOrderLabels } from './composables/useOrderLabels';
 
   defineOptions({ name: 'ComplaintList' });
+
+  const route = useRoute();
+  const router = useRouter();
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
@@ -35,13 +41,19 @@
   const actionColumnWidth = useActionColumnWidth(200);
 
   const loading = ref(false);
-  const syncLoading = ref(false);
   const actionLoading = ref(false);
   const xTable = ref<VxeTableInstance>();
   const xToolbar = ref<VxeToolbarInstance>();
   const queryForm = ref<ComplaintQuery>({});
   const pageConfig = ref({ currentPage: 1, pageSize: 10, total: 0 });
   const tableData = ref<ComplaintResult[]>([]);
+
+  // 同步弹窗(手动同步范围选择)
+  const syncModalOpen = ref(false);
+  // 同步记录抽屉: 轮次列表 + 单轮明细
+  const syncRecordOpen = ref(false);
+  // 指定轮次时抽屉直接定位到该轮明细(通道商户页触发同步后跳转)
+  const initialSyncTaskId = ref<string>();
 
   // 详情抽屉
   const drawerVisible = ref(false);
@@ -223,26 +235,24 @@
   }
 
   /**
-   * 手动触发全量投诉同步
+   * 打开手动同步弹窗
    *
-   * 后端异步执行(全量遍历渠道商户耗时较长), 立即返回; 结果需稍后刷新列表查看。
+   * 同步为异步任务(按时间窗向各通道拉取投诉), 提交后可在同步记录中逐轮查看结果。
    */
-  function handleSyncNow() {
-    confirm({
-      title: $t('payment.order.complaint.confirm.syncTitle'),
-      content: $t('payment.order.complaint.confirm.syncContent'),
-      okText: $t('payment.order.complaint.confirm.syncOk'),
-      cancelText: $t('common.cancelText'),
-      onOk: async () => {
-        syncLoading.value = true;
-        try {
-          await ComplaintApi.syncNow();
-          message.success($t('payment.order.complaint.confirm.syncSuccess'));
-        } finally {
-          syncLoading.value = false;
-        }
-      },
-    });
+  function handleOpenSync() {
+    syncModalOpen.value = true;
+  }
+
+  // 同步任务提交成功: 打开同步记录并定位到本轮
+  function handleSynced(taskId: string) {
+    initialSyncTaskId.value = taskId;
+    syncRecordOpen.value = true;
+  }
+
+  // 打开同步记录(不指定轮次, 从第一页轮次列表开始)
+  function handleOpenSyncRecord() {
+    initialSyncTaskId.value = undefined;
+    syncRecordOpen.value = true;
   }
 
   // 释放代理下载产生的对象 URL
@@ -426,6 +436,13 @@
 
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
+    // 从通道商户页触发同步后跳转进入: 自动打开同步记录并定位本轮, 随后清除 query 防止刷新重复触发
+    const syncTaskId = route.query.syncTaskId;
+    if (typeof syncTaskId === 'string' && syncTaskId) {
+      initialSyncTaskId.value = syncTaskId;
+      syncRecordOpen.value = true;
+      router.replace({ query: { ...route.query, syncTaskId: undefined } });
+    }
     queryPage();
   });
 
@@ -450,14 +467,16 @@
       <a-card>
         <vxe-toolbar ref="xToolbar" custom refresh :refresh-options="{ queryMethod: queryPage }">
           <template #buttons>
-            <!-- 立即同步: 向各通道拉取投诉数据(异步执行) -->
-            <a-button
-              v-if="hasPermission(PermCodes.Trade.Complaint.MANAGE)"
-              :loading="syncLoading"
-              @click="handleSyncNow"
-            >
-              {{ $t('payment.order.complaint.action.syncNow') }}
-            </a-button>
+            <a-space>
+              <!-- 立即同步: 打开同步弹窗选择同步范围(异步执行) -->
+              <a-button v-if="hasPermission(PermCodes.Trade.Complaint.MANAGE)" @click="handleOpenSync">
+                {{ $t('payment.order.complaint.action.syncNow') }}
+              </a-button>
+              <!-- 同步记录: 查看每轮同步的通道商户拉取结果 -->
+              <a-button v-if="hasPermission(PermCodes.Trade.Complaint.VIEW)" @click="handleOpenSyncRecord">
+                {{ $t('payment.order.complaint.action.syncRecord') }}
+              </a-button>
+            </a-space>
           </template>
         </vxe-toolbar>
         <vxe-table ref="xTable" :row-config="{ keyField: 'id' }" :data="tableData" :loading="loading">
@@ -503,6 +522,12 @@
               <a-tag :color="statusColor(row.status)">{{ statusLabel(row.status) }}</a-tag>
             </template>
           </vxe-column>
+          <vxe-column
+            field="complaintTime"
+            :title="$t('payment.order.complaint.field.complaintTime')"
+            :min-width="170"
+            formatter="formatDateTime"
+          />
           <vxe-column field="deadline" :title="$t('payment.order.complaint.field.deadline')" :min-width="190">
             <template #default="{ row }">
               <!-- 超时处理时限红字高亮, 提示须立即跟进 -->
@@ -698,5 +723,10 @@
         </template>
       </a-spin>
     </a-drawer>
+
+    <!-- 同步投诉弹窗: 选择全部/指定通道商户范围 -->
+    <ComplaintSyncModal v-model:open="syncModalOpen" @synced="handleSynced" />
+    <!-- 同步记录抽屉: 轮次列表 + 单轮通道商户明细 -->
+    <ComplaintSyncRecordDrawer v-model:open="syncRecordOpen" :initial-task-id="initialSyncTaskId" />
   </div>
 </template>
