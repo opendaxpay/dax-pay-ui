@@ -430,6 +430,17 @@
       "platform": "Balasan Platform",
       "empty": "Belum ada riwayat negosiasi"
     },
+    "notifyRecord": {
+      "title": "Riwayat Callback",
+      "notifyId": "ID Notifikasi",
+      "eventType": "Jenis Peristiwa",
+      "actionType": "Jenis Tindakan",
+      "status": "Status",
+      "taskId": "ID Tugas",
+      "createTime": "Waktu Diterima",
+      "errorMsg": "Alasan Gagal",
+      "empty": "Belum ada riwayat callback"
+    },
     "replyPlaceholder": "Masukkan isi balasan (tanggapi keluhan dalam 72 jam)",
     "replyRequired": "Isi balasan tidak boleh kosong",
     "replySuccess": "Balasan terkirim",

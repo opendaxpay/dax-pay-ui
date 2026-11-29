@@ -25,6 +25,28 @@ export const WechatComplaintNotifyApi = {
   },
 };
 
+/**
+ * 微信服务商投诉回调配置 API
+ *
+ * 服务商级配置: 一个地址接收该服务商下全部子商户的投诉推送, 无商户入参。
+ */
+export const WechatIsvComplaintNotifyApi = {
+  /**
+   * 查询服务商投诉回调配置
+   */
+  get(): Promise<Result<WechatComplaintNotifyConfig>> {
+    return defHttp.get({ url: '/admin/wechat/isv/complaint-notify-config/get' });
+  },
+  /**
+   * 切换服务商投诉回调开关(开启时向微信注册回调地址, 关闭时删除)
+   *
+   * silentError: 注册失败原因需由抽屉逐字展示, 全局错误提示会重复弹一次
+   */
+  toggle(data: { enabled: boolean }): Promise<Result<void>> {
+    return defHttp.post({ url: '/admin/wechat/isv/complaint-notify-config/toggle', data, silentError: true });
+  },
+};
+
 /** 微信投诉回调配置 */
 export interface WechatComplaintNotifyConfig {
   /** 商户号 */

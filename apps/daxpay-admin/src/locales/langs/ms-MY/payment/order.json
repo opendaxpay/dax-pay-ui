@@ -430,6 +430,17 @@
       "platform": "Balasan Platform",
       "empty": "Tiada sejarah rundingan"
     },
+    "notifyRecord": {
+      "title": "Sejarah Panggilan Balik",
+      "notifyId": "ID Pemberitahuan",
+      "eventType": "Jenis Peristiwa",
+      "actionType": "Jenis Tindakan",
+      "status": "Status",
+      "taskId": "ID Tugas",
+      "createTime": "Masa Diterima",
+      "errorMsg": "Sebab Gagal",
+      "empty": "Tiada sejarah panggilan balik"
+    },
     "replyPlaceholder": "Masukkan kandungan balasan (balas aduan dalam 72 jam)",
     "replyRequired": "Kandungan balasan tidak boleh kosong",
     "replySuccess": "Balasan dihantar",

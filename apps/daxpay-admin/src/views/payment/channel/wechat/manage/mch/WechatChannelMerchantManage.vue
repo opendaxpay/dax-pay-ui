@@ -19,6 +19,7 @@
   import WxChannelAppCapability from '#/views/payment/wx/channel/WxChannelAppCapability.vue';
 
   import WechatChannelMerchantBasicInfo from './WechatChannelMerchantBasicInfo.vue';
+  import WechatIsvComplaintNotifyConfig from './WechatIsvComplaintNotifyConfig.vue';
 
   defineOptions({ name: 'WechatChannelMerchantManage' });
 
@@ -48,6 +49,7 @@
   const basicInfoRef = ref<InstanceType<typeof WechatChannelMerchantBasicInfo>>();
   const capabilityRef = ref<InstanceType<typeof WxChannelAppCapability>>();
   const editNameRef = ref<InstanceType<typeof ChannelMerchantNameEditModal>>();
+  const isvComplaintNotifyRef = ref<InstanceType<typeof WechatIsvComplaintNotifyConfig>>();
 
   /** 功能卡片配置 */
   const functionCards = computed<ChannelWorkbenchGroup[]>(() => [
@@ -88,6 +90,13 @@
           title: $t('payment.order.alloc.groupTileTitle'),
           icon: 'ant-design:partition-outlined',
           description: $t('payment.order.alloc.groupTileDesc'),
+        },
+        {
+          // 投诉回调: 服务商级回调地址, 一个地址接收全部子商户投诉推送
+          key: 'isvComplaintNotify',
+          title: $t('payment.channel.wechatManage.cardIsvComplaintNotify'),
+          icon: 'ant-design:notification-outlined',
+          description: $t('payment.channel.wechatManage.cardIsvComplaintNotifyDesc'),
         },
       ],
     },
@@ -168,6 +177,10 @@
       });
       return;
     }
+    if (card.key === 'isvComplaintNotify') {
+      isvComplaintNotifyRef.value?.open();
+      return;
+    }
     if (card.key === 'app') {
       router.push({
         path: '/payment/wx/app',
@@ -228,6 +241,9 @@
     />
 
     <ChannelMerchantNameEditModal ref="editNameRef" :channel-merchant="channelMerchant" @success="emit('success')" />
+
+    <!-- 服务商级投诉回调配置: 一个地址接收该服务商下全部子商户推送 -->
+    <WechatIsvComplaintNotifyConfig ref="isvComplaintNotifyRef" />
 
     <WxChannelAppCapability ref="capabilityRef" />
   </div>

@@ -26,6 +26,14 @@ export const ComplaintApi = {
     });
   },
 
+  /** 投诉回调记录(按接收时间倒序, 最多 50 条) */
+  notifyRecordList(complaintId: string): Promise<Result<ComplaintNotifyRecordResult[]>> {
+    return defHttp.get({
+      url: '/admin/complaint/notify-record/list',
+      params: { complaintId },
+    });
+  },
+
   /** 回复留言(平台代商户) */
   reply(data: ComplaintReplyParam): Promise<Result<void>> {
     return defHttp.post({ url: '/admin/complaint/reply', data });
@@ -182,6 +190,26 @@ export interface ComplaintNegoResult extends BaseEntity {
   operatorName?: string;
   /** 协商发生时间 */
   negoTime?: string;
+}
+
+/** 投诉回调记录 */
+export interface ComplaintNotifyRecordResult {
+  /** 主键 */
+  id: string;
+  /** 回调通知号 */
+  notifyId?: string;
+  /** 回调事件类型 */
+  eventType?: string;
+  /** 回调动作类型 */
+  actionType?: string;
+  /** 处理状态: success/failed/skipped */
+  status?: string;
+  /** 触发的同步任务号 */
+  taskId?: string;
+  /** 失败原因 */
+  errorMsg?: string;
+  /** 接收时间 */
+  createTime?: string;
 }
 
 /** 投诉回复参数 */

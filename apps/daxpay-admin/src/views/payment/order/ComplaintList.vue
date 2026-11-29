@@ -15,6 +15,7 @@
   import {
     ComplaintApi,
     type ComplaintNegoResult,
+    type ComplaintNotifyRecordResult,
     type ComplaintQuery,
     type ComplaintResult,
   } from '#/api/payment/order/complaint.api';
@@ -61,6 +62,9 @@
   const detail = ref<ComplaintResult>({});
   const negoList = ref<ComplaintNegoResult[]>([]);
   const negoLoading = ref(false);
+  // 回调记录(通道投诉通知接收台账, 加载失败不阻断详情)
+  const notifyRecords = ref<ComplaintNotifyRecordResult[]>([]);
+  const notifyLoading = ref(false);
 
   // 用户投诉图片(微信经代理下载为对象 URL, 支付宝为公网 URL 直连)
   const payerImages = ref<{ mediaId: string; url?: string }[]>([]);
@@ -188,6 +192,71 @@
   const canReply = computed(() => {
     return detail.value.status !== 'finished' && hasPermission(PermCodes.Trade.Complaint.MANAGE) && hasAbility('REPLY');
   });
+
+  // 回调记录表格列(通道通知接收台账, 紧凑展示排查依据)
+  const notifyRecordColumns = computed(() => [
+    {
+      dataIndex: 'createTime',
+      key: 'createTime',
+      title: $t('payment.order.complaint.notifyRecord.createTime'),
+      width: 170,
+    },
+    {
+      dataIndex: 'notifyId',
+      key: 'notifyId',
+      title: $t('payment.order.complaint.notifyRecord.notifyId'),
+      width: 240,
+      ellipsis: true,
+    },
+    {
+      dataIndex: 'eventType',
+      key: 'eventType',
+      title: $t('payment.order.complaint.notifyRecord.eventType'),
+      width: 160,
+      ellipsis: true,
+    },
+    {
+      dataIndex: 'actionType',
+      key: 'actionType',
+      title: $t('payment.order.complaint.notifyRecord.actionType'),
+      width: 140,
+      ellipsis: true,
+    },
+    {
+      dataIndex: 'status',
+      key: 'status',
+      title: $t('payment.order.complaint.notifyRecord.status'),
+      width: 100,
+    },
+    {
+      dataIndex: 'taskId',
+      key: 'taskId',
+      title: $t('payment.order.complaint.notifyRecord.taskId'),
+      width: 180,
+      ellipsis: true,
+    },
+    {
+      dataIndex: 'errorMsg',
+      key: 'errorMsg',
+      title: $t('payment.order.complaint.notifyRecord.errorMsg'),
+      ellipsis: true,
+    },
+  ]);
+
+  // 回调处理状态文案(复用同步记录状态词条: 成功/失败/跳过)
+  function notifyStatusLabel(status?: string): string {
+    if (status === 'success') return $t('payment.order.complaint.sync.status.success');
+    if (status === 'failed') return $t('payment.order.complaint.sync.status.failed');
+    if (status === 'skipped') return $t('payment.order.complaint.sync.status.skipped');
+    return status || '-';
+  }
+
+  // 回调处理状态标签颜色(success=绿 failed=红 skipped=默认)
+  function notifyStatusColor(status?: string): string {
+    if (status === 'success') return 'green';
+    if (status === 'failed') return 'red';
+    return 'default';
+  }
 
   // 协商方向: 用户灰 / 商户蓝 / 平台紫
   function negoColor(direction?: string): string {
@@ -319,6 +388,20 @@
     }
   }
 
+  /** 加载投诉回调记录(辅助排查信息, 失败不影响详情与协商记录) */
+  async function loadNotifyRecords(complaintId: string) {
+    notifyLoading.value = true;
+    try {
+      const { data } = await ComplaintApi.notifyRecordList(complaintId);
+      notifyRecords.value = data || [];
+    } catch {
+      // 回调记录拉取失败保持空态, 不阻断详情展示
+      notifyRecords.value = [];
+    } finally {
+      notifyLoading.value = false;
+    }
+  }
+
   async function refreshDetail() {
     if (!detail.value.id) return;
     const { data } = await ComplaintApi.getById(detail.value.id);
@@ -333,6 +416,7 @@
     replyContent.value = '';
     replyImages.value = [];
     negoList.value = [];
+    notifyRecords.value = [];
     clearPayerImages();
     if (!row.id) {
       return;
@@ -340,7 +424,7 @@
     detailLoading.value = true;
     try {
       await refreshDetail();
-      await Promise.all([loadNegotiations(row.id), loadPayerImages()]);
+      await Promise.all([loadNegotiations(row.id), loadNotifyRecords(row.id), loadPayerImages()]);
     } finally {
       detailLoading.value = false;
     }
@@ -694,6 +778,50 @@
               <span class="text-muted-foreground">{{ $t('payment.order.complaint.nego.empty') }}</span>
             </a-timeline-item>
           </a-timeline>
+        </a-spin>
+
+        <a-divider orientation="left" plain>
+          {{ $t('payment.order.complaint.notifyRecord.title') }}
+        </a-divider>
+        <a-spin :spinning="notifyLoading">
+          <a-table
+            v-if="notifyRecords.length > 0"
+            :columns="notifyRecordColumns"
+            :data-source="notifyRecords"
+            :pagination="false"
+            :scroll="{ x: 1080 }"
+            row-key="id"
+            size="small"
+          >
+            <template #bodyCell="{ column, record }">
+              <template v-if="column.key === 'createTime'">
+                {{ formatDateTime((record as ComplaintNotifyRecordResult).createTime) || '-' }}
+              </template>
+              <template v-else-if="column.key === 'notifyId'">
+                <span class="font-mono text-xs">{{ (record as ComplaintNotifyRecordResult).notifyId || '-' }}</span>
+              </template>
+              <template v-else-if="column.key === 'eventType'">
+                {{ (record as ComplaintNotifyRecordResult).eventType || '-' }}
+              </template>
+              <template v-else-if="column.key === 'actionType'">
+                {{ (record as ComplaintNotifyRecordResult).actionType || '-' }}
+              </template>
+              <template v-else-if="column.key === 'status'">
+                <a-tag :color="notifyStatusColor((record as ComplaintNotifyRecordResult).status)">
+                  {{ notifyStatusLabel((record as ComplaintNotifyRecordResult).status) }}
+                </a-tag>
+              </template>
+              <template v-else-if="column.key === 'taskId'">
+                <span class="font-mono text-xs">{{ (record as ComplaintNotifyRecordResult).taskId || '-' }}</span>
+              </template>
+              <template v-else-if="column.key === 'errorMsg'">
+                <span class="break-all">{{ (record as ComplaintNotifyRecordResult).errorMsg || '-' }}</span>
+              </template>
+            </template>
+          </a-table>
+          <div v-else-if="!notifyLoading" class="text-sm text-muted-foreground">
+            {{ $t('payment.order.complaint.notifyRecord.empty') }}
+          </div>
         </a-spin>
 
         <template v-if="canReply">

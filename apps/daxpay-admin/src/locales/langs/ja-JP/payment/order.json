@@ -430,6 +430,17 @@
       "platform": "プラットフォームの返信",
       "empty": "交渉履歴はありません"
     },
+    "notifyRecord": {
+      "title": "コールバック記録",
+      "notifyId": "通知 ID",
+      "eventType": "イベント種別",
+      "actionType": "アクション種別",
+      "status": "ステータス",
+      "taskId": "タスク ID",
+      "createTime": "受信日時",
+      "errorMsg": "失敗理由",
+      "empty": "コールバック記録はありません"
+    },
     "replyPlaceholder": "返信内容を入力（72 時間以内にクレームへ対応してください）",
     "replyRequired": "返信内容を入力してください",
     "replySuccess": "返信を送信しました",

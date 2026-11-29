@@ -430,6 +430,17 @@
       "platform": "平台回复",
       "empty": "暂无协商记录"
     },
+    "notifyRecord": {
+      "title": "回调记录",
+      "notifyId": "通知号",
+      "eventType": "事件类型",
+      "actionType": "动作类型",
+      "status": "状态",
+      "taskId": "任务号",
+      "createTime": "接收时间",
+      "errorMsg": "失败原因",
+      "empty": "暂无回调记录"
+    },
     "replyPlaceholder": "请输入回复内容（72 小时内须响应投诉）",
     "replyRequired": "回复内容不能为空",
     "replySuccess": "回复已提交",

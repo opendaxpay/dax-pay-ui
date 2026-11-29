@@ -430,6 +430,17 @@
       "platform": "Platform Reply",
       "empty": "No negotiation records"
     },
+    "notifyRecord": {
+      "title": "Callback Records",
+      "notifyId": "Notify ID",
+      "eventType": "Event Type",
+      "actionType": "Action Type",
+      "status": "Status",
+      "taskId": "Task ID",
+      "createTime": "Received At",
+      "errorMsg": "Failure Reason",
+      "empty": "No callback records"
+    },
     "replyPlaceholder": "Enter your reply (respond to the complaint within 72 hours)",
     "replyRequired": "Reply content cannot be empty",
     "replySuccess": "Reply submitted",

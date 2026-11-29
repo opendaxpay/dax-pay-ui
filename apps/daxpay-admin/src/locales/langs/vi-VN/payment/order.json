@@ -430,6 +430,17 @@
       "platform": "Trả lời của nền tảng",
       "empty": "Chưa có lịch sử thương lượng"
     },
+    "notifyRecord": {
+      "title": "Lịch sử callback",
+      "notifyId": "Mã thông báo",
+      "eventType": "Loại sự kiện",
+      "actionType": "Loại hành động",
+      "status": "Trạng thái",
+      "taskId": "Mã tác vụ",
+      "createTime": "Thời gian nhận",
+      "errorMsg": "Lý do thất bại",
+      "empty": "Chưa có lịch sử callback"
+    },
     "replyPlaceholder": "Nhập nội dung trả lời (phản hồi khiếu nại trong 72 giờ)",
     "replyRequired": "Nội dung trả lời không được để trống",
     "replySuccess": "Đã gửi trả lời",

@@ -430,6 +430,17 @@
       "platform": "平台回覆",
       "empty": "暫無協商記錄"
     },
+    "notifyRecord": {
+      "title": "回調記錄",
+      "notifyId": "通知號",
+      "eventType": "事件類型",
+      "actionType": "動作類型",
+      "status": "狀態",
+      "taskId": "任務號",
+      "createTime": "接收時間",
+      "errorMsg": "失敗原因",
+      "empty": "暫無回調記錄"
+    },
     "replyPlaceholder": "請輸入回覆內容（72 小時內須回應投訴）",
     "replyRequired": "回覆內容不能為空",
     "replySuccess": "回覆已提交",

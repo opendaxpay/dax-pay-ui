@@ -430,6 +430,17 @@
       "platform": "플랫폼 답변",
       "empty": "협상 기록이 없습니다"
     },
+    "notifyRecord": {
+      "title": "콜백 기록",
+      "notifyId": "알림 ID",
+      "eventType": "이벤트 유형",
+      "actionType": "동작 유형",
+      "status": "상태",
+      "taskId": "작업 ID",
+      "createTime": "수신 시간",
+      "errorMsg": "실패 사유",
+      "empty": "콜백 기록이 없습니다"
+    },
     "replyPlaceholder": "답변 내용을 입력하세요(72시간 내 민원 대응 필요)",
     "replyRequired": "답변 내용을 입력하세요",
     "replySuccess": "답변이 제출되었습니다",
