@@ -7,13 +7,18 @@
   import { IconifyIcon } from '@vben-core/icons';
 
   import { PageTitleBar } from '@daxpay/ui-biz/components/page-title-bar';
-  import { WorkbenchTileGrid, type WorkbenchTileGroup } from '@daxpay/ui-biz/components/workbench-tile';
+  import {
+    type WorkbenchTile,
+    WorkbenchTileGrid,
+    type WorkbenchTileGroup,
+  } from '@daxpay/ui-biz/components/workbench-tile';
   import { useDynamicTabTitle } from '@daxpay/ui-biz/hooks/useDynamicTabTitle';
 
   import {
     ChannelMerchantApi,
     type ChannelMerchantResult,
   } from '#/api/payment/global/channel-merchant/channel-merchant.api';
+  import { ComplaintApi } from '#/api/payment/order/complaint.api';
   import RouteQueryMissingState from '#/components/route/RouteQueryMissingState.vue';
   import { PermCodes } from '#/constants/perm-codes';
   import { ProductEnum, productI18nMap, productNameMap } from '#/enums/payment';
@@ -22,6 +27,9 @@
   import { usePermission } from '#/hooks/usePermission';
   import { normalizeRouteQueryValue, useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
   import { getProductConsole } from '#/views/payment/shared/productConsoleRegistry';
+
+  import ChannelMerchantGlobalReferenceDrawer from '../../channel-merchant-global/ChannelMerchantReferenceDrawer.vue';
+  import ChannelMerchantReferenceDrawer from '../ChannelMerchantReferenceDrawer.vue';
 
   defineOptions({ name: 'ChannelMerchantDetailDispatch' });
 
@@ -74,7 +82,7 @@
 
   const route = useRoute();
   const router = useRouter();
-  const { message: msg } = useMessage();
+  const { confirm, message: msg } = useMessage();
   const { openDeleteConfirm } = useDeleteConfirm();
   const { hasPermission } = usePermission();
 
@@ -131,6 +139,17 @@
    * 危险操作区与面板共用此门控: 两者同帧出现, 避免静态的危险操作先渲染、面板后到再把它顶开
    */
   const panelSettled = ref(false);
+
+  /** 引用明细抽屉开关(工作台磁贴入口) */
+  const referenceDrawerOpen = ref(false);
+
+  /**
+   * 引用明细抽屉组件: 按入口选择对应 API 的实现
+   * (商户维度入口走 /admin/merchant/... 端点, 全局独立入口走 /admin/channel/... 端点, 两组件 props 同构)
+   */
+  const referenceDrawerComponent = computed(() =>
+    isGlobalEntry.value ? ChannelMerchantGlobalReferenceDrawer : ChannelMerchantReferenceDrawer,
+  );
 
   /** 按当前产品解析页头标题 */
   const pageTitle = computed(() => $t(pageTitleI18nKeyMap[resolvedProduct.value] ?? DEFAULT_TITLE_KEY));
@@ -205,6 +224,75 @@
           goBack();
         }),
     });
+  }
+
+  /**
+   * 同步该通道商户近 7 天投诉
+   *
+   * 异步执行, 提交后跳转投诉列表页并带上轮次ID, 由投诉页自动打开同步记录定位本轮结果。
+   */
+  function handleSyncComplaint() {
+    const record = channelMerchant.value;
+    const channelMerchantName = record.channelMerchantName || record.channelMchNo || '';
+    confirm({
+      title: $t('payment.order.complaint.sync.rowSync.title'),
+      content: $t('payment.order.complaint.sync.rowSync.confirm', { name: channelMerchantName }),
+      okText: $t('payment.order.complaint.sync.start'),
+      cancelText: $t('common.cancelText'),
+      onOk: async () => {
+        const { data } = await ComplaintApi.syncNow({
+          mchNo: mchNo.value || record.mchNo || '',
+          channelMchNo: record.channelMchNo!,
+        });
+        msg.success($t('payment.order.complaint.sync.triggered'));
+        if (data) {
+          router.push({ path: '/trade/complaint', query: { syncTaskId: String(data) } });
+        }
+      },
+    });
+  }
+
+  /**
+   * 其他操作分组: 引用明细 + 同步投诉
+   *
+   * 从通道商户列表操作列移入工作台磁贴(列表只保留「管理」), 与上方各通道功能分组同款几何。
+   */
+  const actionGroups = computed<WorkbenchTileGroup[]>(() => {
+    const cards: WorkbenchTile[] = [
+      {
+        key: 'reference',
+        title: $t('payment.merchant.channelMerchant.referenceDrawerTitle'),
+        icon: 'ant-design:link-outlined',
+        description: $t('payment.merchant.channelMerchant.cardReferenceDesc'),
+      },
+    ];
+    // 同步投诉: 同步该通道商户近 7 天投诉, 需投诉管理权限
+    if (hasPermission(PermCodes.Trade.Complaint.MANAGE)) {
+      cards.push({
+        key: 'syncComplaint',
+        title: $t('payment.order.complaint.sync.rowSync.title'),
+        icon: 'ant-design:sync-outlined',
+        description: $t('payment.merchant.channelMerchant.cardSyncComplaintDesc'),
+      });
+    }
+    return [
+      {
+        group: $t('payment.merchant.channelMerchant.groupOther'),
+        color: 'blue',
+        cards,
+      },
+    ];
+  });
+
+  /** 其他操作磁贴点击分发 */
+  function handleActionSelect(key: string) {
+    if (key === 'reference') {
+      referenceDrawerOpen.value = true;
+      return;
+    }
+    if (key === 'syncComplaint') {
+      handleSyncComplaint();
+    }
   }
 
   /**
@@ -390,6 +478,9 @@
           </div>
         </div>
 
+        <!-- 其他操作分组: 引用明细/同步投诉(从列表操作列移入工作台磁贴), 与下方危险操作组同款网格几何 -->
+        <WorkbenchTileGrid v-if="panelSettled" class="mt-10" :groups="actionGroups" @select="handleActionSelect" />
+
         <!-- 危险操作分组: 复用工作台磁贴网格(页面内其它分组同款几何), 删除入口从列表操作列移入此处
              与面板共用 panelSettled 门控: 面板未就绪(接口/异步分包加载中)不渲染, 避免危险操作先出现再被顶开 -->
         <WorkbenchTileGrid
@@ -400,5 +491,13 @@
         />
       </a-spin>
     </a-card>
+
+    <!-- 引用明细抽屉(工作台磁贴入口; 按入口复用对应端点的抽屉实现) -->
+    <component
+      :is="referenceDrawerComponent"
+      v-model:open="referenceDrawerOpen"
+      :channel-mch-no="channelMerchant.channelMchNo"
+      :channel-merchant-name="channelMerchant.channelMerchantName"
+    />
   </div>
 </template>

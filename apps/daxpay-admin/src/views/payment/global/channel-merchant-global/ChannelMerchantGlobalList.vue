@@ -38,7 +38,7 @@
   const { hasPermission } = usePermission();
 
   // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
-  const actionColumnWidth = useActionColumnWidth(160);
+  const actionColumnWidth = useActionColumnWidth(120);
 
   // 平台沙箱总闸关闭时环境状态列整列不显示(后端已同时过滤沙箱行)
   const { sandboxEnabled } = useSandboxEnabled();
@@ -473,7 +473,7 @@
             </template>
           </vxe-column>
 
-          <!-- 操作列: 文字按钮 -->
+          <!-- 操作列: 仅「管理」, 引用明细已移入通道商户工作台磁贴 -->
           <vxe-column fixed="right" :width="actionColumnWidth" :show-overflow="false" :title="$t('common.operation')">
             <template #default="{ row }">
               <a-space :size="2">
@@ -483,10 +483,6 @@
                 <!-- 管理 -->
                 <a-button type="link" size="small" @click="handleManage(row)">
                   {{ $t('payment.merchant.channelMerchant.manage') }}
-                </a-button>
-                <!-- 引用明细 -->
-                <a-button type="link" size="small" @click="handleReference(row)">
-                  {{ $t('payment.merchant.channelMerchant.reference') }}
                 </a-button>
               </a-space>
             </template>
