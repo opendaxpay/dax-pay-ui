@@ -294,7 +294,9 @@
   },
   "complaint": {
     "title": "Phiếu khiếu nại",
+    "cardDesc": "Xem phiếu khiếu nại của merchant kênh này",
     "detail": "Chi tiết phiếu khiếu nại",
+    "viewTrade": "Xem giao dịch",
     "section": {
       "basic": "Thông tin cơ bản",
       "images": "Hình ảnh khiếu nại",
@@ -304,6 +306,7 @@
     "field": {
       "complaintNo": "Mã khiếu nại nền tảng",
       "channelComplaintId": "ID khiếu nại kênh",
+      "app": "Ứng dụng",
       "platform": "Nền tảng khiếu nại",
       "complaintType": "Loại vấn đề",
       "complaintReason": "Lý do khiếu nại",

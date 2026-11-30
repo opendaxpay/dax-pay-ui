@@ -104,6 +104,13 @@
           icon: 'ant-design:transaction-outlined',
           description: $t('payment.merchant.channelMerchant.cardTransferSceneDesc'),
         },
+        {
+          // 投诉工单: 跳投诉列表子页并按当前通道商户锁定
+          key: 'complaintList',
+          title: $t('payment.order.complaint.title'),
+          icon: 'ant-design:message-outlined',
+          description: $t('payment.order.complaint.cardDesc'),
+        },
       ],
     },
     {
@@ -173,6 +180,17 @@
       router.push({
         path: '/payment/channel/alipay/direct/alloc-group',
         query: { channelMchNo: channelMchNo.value },
+      });
+      return;
+    }
+    if (card.key === 'complaintList') {
+      // 跳投诉工单子页并按当前通道商户锁定作用域
+      router.push({
+        path: '/trade/complaint/channel',
+        query: {
+          channelMchNo: channelMchNo.value,
+          channelMchName: channelMerchant.value.channelMerchantName || channelMchNo.value,
+        },
       });
       return;
     }

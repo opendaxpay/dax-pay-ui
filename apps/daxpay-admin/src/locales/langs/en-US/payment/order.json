@@ -308,6 +308,7 @@
   },
   "complaint": {
     "title": "Complaint Tickets",
+    "cardDesc": "View complaint tickets for this channel merchant",
     "detail": "Complaint Ticket Details",
     "section": {
       "basic": "Basic Info",
@@ -318,6 +319,7 @@
     "field": {
       "complaintNo": "Complaint No.",
       "channelComplaintId": "Channel Complaint ID",
+      "app": "App",
       "platform": "Complaint Platform",
       "complaintType": "Issue Type",
       "complaintReason": "Complaint Reason",
@@ -355,7 +357,8 @@
       "syncRecord": "Sync Records",
       "finish": "Mark Finished",
       "reply": "Reply",
-      "upload": "Upload Image"
+      "upload": "Upload Image",
+      "viewTrade": "View Trade"
     },
     "confirm": {
       "syncTitle": "Confirm Sync",
@@ -394,6 +397,8 @@
         "triggerType": "Trigger",
         "triggerAuto": "Scheduled",
         "triggerManual": "Manual",
+        "triggerCallback": "Callback",
+        "triggerDeep": "Deep sync",
         "operator": "Triggered By",
         "scope": "Scope",
         "startTime": "Started At",

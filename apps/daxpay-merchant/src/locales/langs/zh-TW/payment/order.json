@@ -294,7 +294,9 @@
   },
   "complaint": {
     "title": "投訴工單",
+    "cardDesc": "查看該通道商戶的投訴工單",
     "detail": "投訴單詳情",
+    "viewTrade": "查看交易",
     "section": {
       "basic": "基礎資訊",
       "images": "用戶投訴圖片",
@@ -304,6 +306,7 @@
     "field": {
       "complaintNo": "平台投訴單號",
       "channelComplaintId": "渠道投訴ID",
+      "app": "應用",
       "platform": "投訴平台",
       "complaintType": "問題類型",
       "complaintReason": "投訴原因",

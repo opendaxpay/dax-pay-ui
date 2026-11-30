@@ -308,6 +308,7 @@
   },
   "complaint": {
     "title": "投訴工單",
+    "cardDesc": "查看該通道商戶的投訴工單",
     "detail": "投訴單詳情",
     "section": {
       "basic": "基礎資訊",
@@ -318,6 +319,7 @@
     "field": {
       "complaintNo": "平台投訴單號",
       "channelComplaintId": "渠道投訴ID",
+      "app": "應用",
       "platform": "投訴平台",
       "complaintType": "問題類型",
       "complaintReason": "投訴原因",
@@ -355,7 +357,8 @@
       "syncRecord": "同步記錄",
       "finish": "回饋完結",
       "reply": "回覆",
-      "upload": "上傳憑證圖片"
+      "upload": "上傳憑證圖片",
+      "viewTrade": "查看交易"
     },
     "confirm": {
       "syncTitle": "同步確認",
@@ -394,6 +397,8 @@
         "triggerType": "觸發方式",
         "triggerAuto": "定時",
         "triggerManual": "手動",
+        "triggerCallback": "回調",
+        "triggerDeep": "深度同步",
         "operator": "觸發人",
         "scope": "同步範圍",
         "startTime": "開始時間",

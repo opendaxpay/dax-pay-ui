@@ -294,7 +294,9 @@
   },
   "complaint": {
     "title": "クレームチケット",
+    "cardDesc": "このチャネル加盟店の苦情チケットを表示",
     "detail": "クレームチケット詳細",
+    "viewTrade": "取引を表示",
     "section": {
       "basic": "基本情報",
       "images": "申立人の画像",
@@ -304,6 +306,7 @@
     "field": {
       "complaintNo": "プラットフォームクレーム番号",
       "channelComplaintId": "チャネルクレームID",
+      "app": "アプリ",
       "platform": "クレームプラットフォーム",
       "complaintType": "問題タイプ",
       "complaintReason": "クレーム理由",

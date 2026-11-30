@@ -308,6 +308,7 @@
   },
   "complaint": {
     "title": "Tiket Keluhan",
+    "cardDesc": "Lihat tiket keluhan untuk merchant saluran ini",
     "detail": "Detail Tiket Keluhan",
     "section": {
       "basic": "Informasi Dasar",
@@ -318,6 +319,7 @@
     "field": {
       "complaintNo": "No. Keluhan Platform",
       "channelComplaintId": "ID Keluhan Channel",
+      "app": "Aplikasi",
       "platform": "Platform Keluhan",
       "complaintType": "Jenis Masalah",
       "complaintReason": "Alasan Keluhan",
@@ -355,7 +357,8 @@
       "syncRecord": "Riwayat Sinkronisasi",
       "finish": "Tandai Selesai",
       "reply": "Balas",
-      "upload": "Unggah Gambar Bukti"
+      "upload": "Unggah Gambar Bukti",
+      "viewTrade": "Lihat Transaksi"
     },
     "confirm": {
       "syncTitle": "Konfirmasi Sinkronisasi",
@@ -394,6 +397,8 @@
         "triggerType": "Pemicu",
         "triggerAuto": "Terjadwal",
         "triggerManual": "Manual",
+        "triggerCallback": "Panggilan balik",
+        "triggerDeep": "Sinkronisasi mendalam",
         "operator": "Dipicu Oleh",
         "scope": "Cakupan",
         "startTime": "Waktu Mulai",

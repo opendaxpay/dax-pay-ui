@@ -308,6 +308,7 @@
   },
   "complaint": {
     "title": "민원 티켓",
+    "cardDesc": "이 채널 가맹점의 민원 티켓 보기",
     "detail": "민원 티켓 상세",
     "section": {
       "basic": "기본 정보",
@@ -318,6 +319,7 @@
     "field": {
       "complaintNo": "플랫폼 민원 번호",
       "channelComplaintId": "채널 민원 ID",
+      "app": "앱",
       "platform": "민원 플랫폼",
       "complaintType": "문제 유형",
       "complaintReason": "민원 사유",
@@ -355,7 +357,8 @@
       "syncRecord": "동기화 기록",
       "finish": "완료 보고",
       "reply": "답변",
-      "upload": "증빙 이미지 업로드"
+      "upload": "증빙 이미지 업로드",
+      "viewTrade": "거래 보기"
     },
     "confirm": {
       "syncTitle": "동기화 확인",
@@ -394,6 +397,8 @@
         "triggerType": "실행 방식",
         "triggerAuto": "정기",
         "triggerManual": "수동",
+        "triggerCallback": "콜백",
+        "triggerDeep": "심층 동기화",
         "operator": "실행자",
         "scope": "동기화 범위",
         "startTime": "시작 시간",

@@ -41,7 +41,9 @@
   const triggerOptions = computed(() => [
     { label: $t('payment.order.complaint.sync.record.filterAll'), value: '' },
     { label: $t('payment.order.complaint.sync.record.triggerAuto'), value: 'auto' },
+    { label: $t('payment.order.complaint.sync.record.triggerDeep'), value: 'auto_deep' },
     { label: $t('payment.order.complaint.sync.record.triggerManual'), value: 'manual' },
+    { label: $t('payment.order.complaint.sync.record.triggerCallback'), value: 'callback' },
   ]);
   const statusOptions = computed(() => [
     { label: $t('payment.order.complaint.sync.record.filterAll'), value: '' },
@@ -84,7 +86,9 @@
 
   function triggerLabel(triggerType?: string): string {
     if (triggerType === 'auto') return $t('payment.order.complaint.sync.record.triggerAuto');
+    if (triggerType === 'auto_deep') return $t('payment.order.complaint.sync.record.triggerDeep');
     if (triggerType === 'manual') return $t('payment.order.complaint.sync.record.triggerManual');
+    if (triggerType === 'callback') return $t('payment.order.complaint.sync.record.triggerCallback');
     return triggerType || '-';
   }
 
@@ -335,7 +339,7 @@
           <a-select
             v-model:value="taskFilter.triggerType"
             :options="triggerOptions"
-            class="w-[120px]"
+            class="w-[150px]"
             @change="handleFilterChange"
           />
           <a-select
@@ -482,6 +486,13 @@
               {{ scopeName(currentTask) }}
               <template v-if="scopeSubText(currentTask)"> · {{ scopeSubText(currentTask) }}</template>
             </span>
+          </div>
+          <!-- 回调单笔任务: 展示本次定向回查的通道投诉单号 -->
+          <div v-if="currentTask?.channelComplaintId" class="flex min-w-0 gap-2">
+            <span class="shrink-0 text-muted-foreground">
+              {{ $t('payment.order.complaint.field.channelComplaintId') }}
+            </span>
+            <span class="min-w-0 break-all">{{ currentTask.channelComplaintId }}</span>
           </div>
           <div class="flex min-w-0 gap-2">
             <span class="shrink-0 text-muted-foreground">

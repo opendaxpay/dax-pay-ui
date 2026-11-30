@@ -294,7 +294,9 @@
   },
   "complaint": {
     "title": "민원 티켓",
+    "cardDesc": "이 채널 가맹점의 민원 티켓 보기",
     "detail": "민원 티켓 상세",
+    "viewTrade": "거래 보기",
     "section": {
       "basic": "기본 정보",
       "images": "신고자 이미지",
@@ -304,6 +306,7 @@
     "field": {
       "complaintNo": "플랫폼 민원 번호",
       "channelComplaintId": "채널 민원 ID",
+      "app": "앱",
       "platform": "민원 플랫폼",
       "complaintType": "문제 유형",
       "complaintReason": "민원 사유",

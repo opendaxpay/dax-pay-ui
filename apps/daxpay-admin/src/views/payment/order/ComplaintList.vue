@@ -1,22 +1,23 @@
 <script lang="ts" setup>
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
-  import { computed, onMounted, onUnmounted, ref } from 'vue';
+  import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
   import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
+  import { PageTitleBar } from '@daxpay/ui-biz/components/page-title-bar';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+  import { useContextScope } from '@daxpay/ui-biz/hooks/useContextScope';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
-  import { merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
+  import { MerchantApi, merchantOptionLoader } from '#/api/payment/merchant/merchant.api';
   import {
     ComplaintApi,
     type ComplaintNegoResult,
     type ComplaintNotifyRecordResult,
-    type ComplaintQuery,
     type ComplaintResult,
   } from '#/api/payment/order/complaint.api';
   import { BQuery, type QueryField } from '#/components/query';
@@ -45,7 +46,7 @@
   const actionLoading = ref(false);
   const xTable = ref<VxeTableInstance>();
   const xToolbar = ref<VxeToolbarInstance>();
-  const queryForm = ref<ComplaintQuery>({});
+  const queryForm = ref<Record<string, any>>({});
   const pageConfig = ref({ currentPage: 1, pageSize: 10, total: 0 });
   const tableData = ref<ComplaintResult[]>([]);
 
@@ -95,61 +96,72 @@
     { label: $t('payment.order.complaint.platform.wechat'), value: 'wechat' },
   ]);
 
-  const queryFields = computed<QueryField[]>(() => [
-    {
-      type: 'string',
-      field: 'complaintNo',
-      // 平台投诉单号
-      name: $t('payment.order.complaint.field.complaintNo'),
-      placeholder: $t('payment.order.complaint.placeholder.complaintNo'),
-    },
-    {
-      type: 'string',
-      field: 'channelComplaintId',
-      // 渠道投诉ID
-      name: $t('payment.order.complaint.field.channelComplaintId'),
-      placeholder: $t('payment.order.complaint.placeholder.channelComplaintId'),
-    },
-    {
-      type: 'string',
-      field: 'tradeNo',
-      // 资金交易号
-      name: $t('payment.order.field.tradeNo'),
-      placeholder: $t('payment.order.placeholder.tradeNo'),
-    },
-    {
-      // 商户
-      type: 'merchant',
-      field: 'mchNo',
-      name: $t('payment.order.field.merchant'),
-    },
-    {
-      type: 'list',
-      field: 'platform',
-      // 投诉平台
-      name: $t('payment.order.complaint.field.platform'),
-      selectList: platformOptions.value,
-    },
-    {
-      type: 'list',
-      field: 'status',
-      // 状态
-      name: $t('payment.order.complaint.field.status'),
-      selectList: statusOptions.value,
-    },
-    {
-      type: 'list',
-      field: 'overdue',
-      // 是否超时
-      name: $t('payment.order.complaint.field.overdue'),
-      selectList: [
-        // 已超时
-        { label: $t('payment.order.complaint.overdueValue.yes'), value: true },
-        // 未超时
-        { label: $t('payment.order.complaint.overdueValue.no'), value: false },
-      ],
-    },
-  ]);
+  const queryFields = computed<QueryField[]>(() => {
+    const fields: QueryField[] = [
+      {
+        type: 'string',
+        field: 'complaintNo',
+        // 平台投诉单号
+        name: $t('payment.order.complaint.field.complaintNo'),
+        placeholder: $t('payment.order.complaint.placeholder.complaintNo'),
+      },
+      {
+        type: 'string',
+        field: 'channelComplaintId',
+        // 渠道投诉ID
+        name: $t('payment.order.complaint.field.channelComplaintId'),
+        placeholder: $t('payment.order.complaint.placeholder.channelComplaintId'),
+      },
+      {
+        type: 'string',
+        field: 'tradeNo',
+        // 资金交易号
+        name: $t('payment.order.field.tradeNo'),
+        placeholder: $t('payment.order.placeholder.tradeNo'),
+      },
+      {
+        type: 'string',
+        field: 'appId',
+        // 应用编号
+        name: $t('payment.order.complaint.field.app'),
+        placeholder: $t('common.pleaseInput'),
+      },
+      {
+        // 商户
+        type: 'merchant',
+        field: 'mchNo',
+        name: $t('payment.order.field.merchant'),
+      },
+      {
+        type: 'list',
+        field: 'platform',
+        // 投诉平台
+        name: $t('payment.order.complaint.field.platform'),
+        selectList: platformOptions.value,
+      },
+      {
+        type: 'list',
+        field: 'status',
+        // 状态
+        name: $t('payment.order.complaint.field.status'),
+        selectList: statusOptions.value,
+      },
+      {
+        type: 'list',
+        field: 'overdue',
+        // 是否超时
+        name: $t('payment.order.complaint.field.overdue'),
+        selectList: [
+          // 已超时
+          { label: $t('payment.order.complaint.overdueValue.yes'), value: true },
+          // 未超时
+          { label: $t('payment.order.complaint.overdueValue.no'), value: false },
+        ],
+      },
+    ];
+    // 子页锁定字段不再展示(商户筛选由工作台带入)
+    return fields.filter((field) => !field.field || !scope.isLocked(field.field));
+  });
 
   function statusLabel(status?: string): string {
     const hit = statusOptions.value.find((o) => o.value === status);
@@ -297,8 +309,24 @@
     }
   }
 
+  // 通道商户工作台子页: URL 带 mchNo/channelMchNo 进入时锁定作用域并隐藏对应筛选; 菜单直连行为不变
+  const scope = useContextScope({
+    routePath: ['/trade/complaint', '/trade/complaint/channel'],
+    entryKeys: ['mchNo', 'channelMchNo'],
+    queryForm,
+    resolveMerchant: (mchNo) => MerchantApi.findByMchNo(mchNo).then((res) => res.data),
+    reload: () => {
+      pageConfig.value.currentPage = 1;
+      queryPage();
+    },
+  });
+  // 作用域状态取成顶层绑定: ComputedRef 嵌在普通对象上不会被模板自动解包
+  const { active: scopeActive } = scope;
+  // 子页同步范围默认锁定当前通道商户, 避免在单商户子页误触发全量同步
+  const lockedChannelMchNo = computed(() => scope.lockedValues.value.channelMchNo || '');
+
   function resetQuery() {
-    queryForm.value = {};
+    scope.resetQuery();
     pageConfig.value.currentPage = 1;
     queryPage();
   }
@@ -518,6 +546,31 @@
     });
   }
 
+  /**
+   * 查看关联交易: 跳支付交易列表并按资金交易号预填查询
+   */
+  function goTradeList(tradeNo?: string) {
+    if (!tradeNo) {
+      return;
+    }
+    router.push({ path: '/trade/pay-trade', query: { tradeNo } });
+  }
+
+  // 子页锁定对象名(工作台磁贴带 channelMchName 进入; 缺失时回落通道商户号)
+  const scopeName = computed(() => {
+    const name = route.query.channelMchName;
+    return typeof name === 'string' && name ? name : scope.lockedValues.value.channelMchNo || '';
+  });
+
+  function handleBack() {
+    // 优先回来源工作台; 直接打开子页(无历史)时回通道商户列表兜底
+    if (window.history.length > 1) {
+      router.back();
+      return;
+    }
+    router.push({ path: '/payment/global/channel-merchant' });
+  }
+
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
     // 从通道商户页触发同步后跳转进入: 自动打开同步记录并定位本轮, 随后清除 query 防止刷新重复触发
@@ -527,8 +580,25 @@
       syncRecordOpen.value = true;
       router.replace({ query: { ...route.query, syncTaskId: undefined } });
     }
+    // 支付详情投诉区块「查看全部」跳转: 按路由携带的资金交易号预填查询
+    const routeTradeNo = route.query.tradeNo;
+    if (typeof routeTradeNo === 'string' && routeTradeNo) {
+      queryForm.value.tradeNo = routeTradeNo;
+    }
     queryPage();
   });
+
+  // keep-alive 复用组件不再走 onMounted: 同路由 query 的 tradeNo 变化时重新预填并查询
+  watch(
+    () => route.query.tradeNo,
+    (tradeNo) => {
+      if (typeof tradeNo === 'string' && tradeNo) {
+        queryForm.value.tradeNo = tradeNo;
+        pageConfig.value.currentPage = 1;
+        queryPage();
+      }
+    },
+  );
 
   onUnmounted(() => {
     clearPayerImages();
@@ -538,6 +608,9 @@
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
+      <template v-if="scopeActive" #title>
+        <PageTitleBar back :title="$t('payment.order.complaint.title')" :name="scopeName" @back="handleBack" />
+      </template>
       <BQuery
         :fields="queryFields"
         :merchant-loader="merchantOptionLoader"
@@ -585,6 +658,11 @@
           <vxe-column field="mchName" :title="$t('payment.order.field.merchant')" :min-width="150">
             <template #default="{ row }">
               <NameNoCell :name="row.mchName" :no="row.mchNo" />
+            </template>
+          </vxe-column>
+          <vxe-column field="appName" :title="$t('payment.order.complaint.field.app')" :min-width="150">
+            <template #default="{ row }">
+              <NameNoCell :name="row.appName" :no="row.appId" />
             </template>
           </vxe-column>
           <vxe-column field="amount" :title="$t('payment.order.field.amount')" :min-width="110" align="right">
@@ -696,11 +774,21 @@
           <a-descriptions-item :label="$t('payment.order.field.merchant')">
             <NameNoCell :name="detail.mchName" :no="detail.mchNo" />
           </a-descriptions-item>
+          <a-descriptions-item :label="$t('payment.order.complaint.field.app')">
+            {{ detail.appName || detail.appId || '-' }}
+          </a-descriptions-item>
           <a-descriptions-item :label="$t('payment.order.field.amount')">
             {{ formatAmount(detail.amount) }}
           </a-descriptions-item>
           <a-descriptions-item :label="$t('payment.order.field.tradeNo')">
-            {{ detail.tradeNo || '-' }}
+            <template v-if="detail.tradeNo">
+              <span class="font-mono">{{ detail.tradeNo }}</span>
+              <!-- 查看关联交易: 跳支付交易列表并按资金交易号预填查询 -->
+              <a class="vben-link ml-2" href="javascript:" @click="goTradeList(detail.tradeNo)">
+                {{ $t('payment.order.complaint.action.viewTrade') }}
+              </a>
+            </template>
+            <span v-else>-</span>
           </a-descriptions-item>
           <a-descriptions-item :label="$t('payment.order.complaint.field.complaintType')" :span="2">
             {{ detail.complaintType || '-' }}
@@ -852,8 +940,12 @@
       </a-spin>
     </a-drawer>
 
-    <!-- 同步投诉弹窗: 选择全部/指定通道商户范围 -->
-    <ComplaintSyncModal v-model:open="syncModalOpen" @synced="handleSynced" />
+    <!-- 同步投诉弹窗: 选择全部/指定通道商户范围(子页默认锁定当前通道商户) -->
+    <ComplaintSyncModal
+      v-model:open="syncModalOpen"
+      :default-channel-mch-no="lockedChannelMchNo || undefined"
+      @synced="handleSynced"
+    />
     <!-- 同步记录抽屉: 轮次列表 + 单轮通道商户明细 -->
     <ComplaintSyncRecordDrawer v-model:open="syncRecordOpen" :initial-task-id="initialSyncTaskId" />
   </div>

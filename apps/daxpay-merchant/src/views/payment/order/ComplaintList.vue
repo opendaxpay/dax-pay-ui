@@ -1,20 +1,18 @@
 <script lang="ts" setup>
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
-  import { computed, onMounted, onUnmounted, ref } from 'vue';
+  import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
+  import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
+  import { PageTitleBar } from '@daxpay/ui-biz/components/page-title-bar';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
+  import { useContextScope } from '@daxpay/ui-biz/hooks/useContextScope';
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
-  import {
-    ComplaintApi,
-    type ComplaintNegoResult,
-    type ComplaintQuery,
-    type ComplaintResult,
-  } from '#/api/payment/order/complaint.api';
+  import { ComplaintApi, type ComplaintNegoResult, type ComplaintResult } from '#/api/payment/order/complaint.api';
   import { BQuery, type QueryField } from '#/components/query';
   import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
@@ -26,6 +24,8 @@
 
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
+  const route = useRoute();
+  const router = useRouter();
   // 支付通道展示名(通道编码 → 10 语种名称, 缺失映射回退原编码)
   const { channelLabel } = useOrderLabels();
 
@@ -36,7 +36,7 @@
   const actionLoading = ref(false);
   const xTable = ref<VxeTableInstance>();
   const xToolbar = ref<VxeToolbarInstance>();
-  const queryForm = ref<ComplaintQuery>({});
+  const queryForm = ref<Record<string, any>>({});
   const pageConfig = ref({ currentPage: 1, pageSize: 10, total: 0 });
   const tableData = ref<ComplaintResult[]>([]);
 
@@ -98,6 +98,13 @@
       // 资金交易号
       name: $t('payment.order.field.tradeNo'),
       placeholder: $t('payment.order.placeholder.tradeNo'),
+    },
+    {
+      type: 'string',
+      field: 'appId',
+      // 应用编号
+      name: $t('payment.order.complaint.field.app'),
+      placeholder: $t('common.pleaseInput'),
     },
     {
       type: 'list',
@@ -208,8 +215,21 @@
     }
   }
 
+  // 通道商户工作台子页: URL 带 channelMchNo 进入时锁定作用域; 菜单直连行为不变
+  const scope = useContextScope({
+    routePath: ['/trade/complaint', '/trade/complaint/channel'],
+    entryKeys: ['channelMchNo'],
+    queryForm,
+    reload: () => {
+      pageConfig.value.currentPage = 1;
+      queryPage();
+    },
+  });
+  // 作用域状态取成顶层绑定: ComputedRef 嵌在普通对象上不会被模板自动解包
+  const { active: scopeActive } = scope;
+
   function resetQuery() {
-    queryForm.value = {};
+    scope.resetQuery();
     pageConfig.value.currentPage = 1;
     queryPage();
   }
@@ -393,10 +413,53 @@
     });
   }
 
+  /**
+   * 查看交易: 跳支付交易列表并按交易号预填查询
+   */
+  function goTradeList() {
+    const tradeNo = detail.value.tradeNo;
+    if (!tradeNo) {
+      return;
+    }
+    router.push({ path: '/trade/pay-trade', query: { tradeNo } });
+  }
+
+  // 子页锁定对象名(工作台磁贴带 channelMchName 进入; 缺失时回落通道商户号)
+  const scopeName = computed(() => {
+    const name = route.query.channelMchName;
+    return typeof name === 'string' && name ? name : scope.lockedValues.value.channelMchNo || '';
+  });
+
+  function handleBack() {
+    // 优先回来源工作台; 直接打开子页(无历史)时回通道商户列表兜底
+    if (window.history.length > 1) {
+      router.back();
+      return;
+    }
+    router.push({ path: '/mch/channel-merchant' });
+  }
+
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
+    // 支付详情/消息页签「查看全部」跳转: 按路由携带的资金交易号预填查询
+    const routeTradeNo = route.query.tradeNo;
+    if (typeof routeTradeNo === 'string' && routeTradeNo) {
+      queryForm.value.tradeNo = routeTradeNo;
+    }
     queryPage();
   });
+
+  // 同路由 query 变化时重新预填并查询(菜单 keep_alive, 复用组件不再走 onMounted)
+  watch(
+    () => route.query.tradeNo,
+    (tradeNo) => {
+      if (typeof tradeNo === 'string' && tradeNo) {
+        queryForm.value.tradeNo = tradeNo;
+        pageConfig.value.currentPage = 1;
+        queryPage();
+      }
+    },
+  );
 
   onUnmounted(() => {
     clearPayerImages();
@@ -406,6 +469,9 @@
 <template>
   <div class="m-3 p-3 bg-background rounded-lg list-page-compact">
     <a-card>
+      <template v-if="scopeActive" #title>
+        <PageTitleBar back :title="$t('payment.order.complaint.title')" :name="scopeName" @back="handleBack" />
+      </template>
       <BQuery :fields="queryFields" :query-params="queryForm" @query="queryPage" @reset="resetQuery" />
     </a-card>
 
@@ -430,6 +496,9 @@
             align="center"
           >
             <template #default="{ row }">{{ platformLabel(row.platform) }}</template>
+          </vxe-column>
+          <vxe-column field="appName" :title="$t('payment.order.complaint.field.app')" :min-width="150">
+            <template #default="{ row }">{{ row.appName || row.appId || '-' }}</template>
           </vxe-column>
           <vxe-column field="amount" :title="$t('payment.order.field.amount')" :min-width="110" align="right">
             <template #default="{ row }">{{ formatAmount(row.amount) }}</template>
@@ -531,11 +600,21 @@
           <a-descriptions-item :label="$t('payment.order.field.channelMchNo')">
             {{ detail.channelMchNo || '-' }}
           </a-descriptions-item>
+          <a-descriptions-item :label="$t('payment.order.complaint.field.app')">
+            {{ detail.appName || detail.appId || '-' }}
+          </a-descriptions-item>
           <a-descriptions-item :label="$t('payment.order.field.amount')">
             {{ formatAmount(detail.amount) }}
           </a-descriptions-item>
           <a-descriptions-item :label="$t('payment.order.field.tradeNo')">
-            {{ detail.tradeNo || '-' }}
+            <!-- 交易号可跳支付交易列表(按交易号预填查询) -->
+            <a-space v-if="detail.tradeNo" :size="4">
+              <span>{{ detail.tradeNo }}</span>
+              <a-button type="link" size="small" class="px-0!" @click="goTradeList">
+                {{ $t('payment.order.complaint.viewTrade') }}
+              </a-button>
+            </a-space>
+            <span v-else>-</span>
           </a-descriptions-item>
           <a-descriptions-item :label="$t('payment.order.complaint.field.complaintType')">
             {{ detail.complaintType || '-' }}

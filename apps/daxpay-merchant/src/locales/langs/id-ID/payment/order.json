@@ -294,7 +294,9 @@
   },
   "complaint": {
     "title": "Tiket Keluhan",
+    "cardDesc": "Lihat tiket keluhan untuk merchant saluran ini",
     "detail": "Detail Tiket Keluhan",
+    "viewTrade": "Lihat Transaksi",
     "section": {
       "basic": "Informasi Dasar",
       "images": "Gambar Pengadu",
@@ -304,6 +306,7 @@
     "field": {
       "complaintNo": "No. Keluhan Platform",
       "channelComplaintId": "ID Keluhan Channel",
+      "app": "Aplikasi",
       "platform": "Platform Keluhan",
       "complaintType": "Jenis Masalah",
       "complaintReason": "Alasan Keluhan",

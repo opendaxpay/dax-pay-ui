@@ -294,7 +294,9 @@
   },
   "complaint": {
     "title": "Tiket Aduan",
+    "cardDesc": "Lihat tiket aduan untuk pedagang saluran ini",
     "detail": "Butiran Tiket Aduan",
+    "viewTrade": "Lihat Transaksi",
     "section": {
       "basic": "Maklumat Asas",
       "images": "Imej Pengadu",
@@ -304,6 +306,7 @@
     "field": {
       "complaintNo": "No. Aduan Platform",
       "channelComplaintId": "ID Aduan Saluran",
+      "app": "Aplikasi",
       "platform": "Platform Aduan",
       "complaintType": "Jenis Isu",
       "complaintReason": "Sebab Aduan",

@@ -308,6 +308,7 @@
   },
   "complaint": {
     "title": "クレームチケット",
+    "cardDesc": "このチャネル加盟店の苦情チケットを表示",
     "detail": "クレームチケット詳細",
     "section": {
       "basic": "基本情報",
@@ -318,6 +319,7 @@
     "field": {
       "complaintNo": "プラットフォームクレーム番号",
       "channelComplaintId": "チャネルクレームID",
+      "app": "アプリ",
       "platform": "クレームプラットフォーム",
       "complaintType": "問題タイプ",
       "complaintReason": "クレーム理由",
@@ -355,7 +357,8 @@
       "syncRecord": "同期履歴",
       "finish": "完了報告",
       "reply": "返信",
-      "upload": "証憑画像をアップロード"
+      "upload": "証憑画像をアップロード",
+      "viewTrade": "取引を表示"
     },
     "confirm": {
       "syncTitle": "同期の確認",
@@ -394,6 +397,8 @@
         "triggerType": "実行方法",
         "triggerAuto": "定時",
         "triggerManual": "手動",
+        "triggerCallback": "コールバック",
+        "triggerDeep": "深度同期",
         "operator": "実行者",
         "scope": "同期範囲",
         "startTime": "開始日時",

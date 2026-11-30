@@ -308,6 +308,7 @@
   },
   "complaint": {
     "title": "Phiếu khiếu nại",
+    "cardDesc": "Xem phiếu khiếu nại của merchant kênh này",
     "detail": "Chi tiết phiếu khiếu nại",
     "section": {
       "basic": "Thông tin cơ bản",
@@ -318,6 +319,7 @@
     "field": {
       "complaintNo": "Mã khiếu nại nền tảng",
       "channelComplaintId": "ID khiếu nại kênh",
+      "app": "Ứng dụng",
       "platform": "Nền tảng khiếu nại",
       "complaintType": "Loại vấn đề",
       "complaintReason": "Lý do khiếu nại",
@@ -355,7 +357,8 @@
       "syncRecord": "Lịch sử đồng bộ",
       "finish": "Báo hoàn tất",
       "reply": "Trả lời",
-      "upload": "Tải ảnh chứng từ"
+      "upload": "Tải ảnh chứng từ",
+      "viewTrade": "Xem giao dịch"
     },
     "confirm": {
       "syncTitle": "Xác nhận đồng bộ",
@@ -394,6 +397,8 @@
         "triggerType": "Hình thức",
         "triggerAuto": "Định kỳ",
         "triggerManual": "Thủ công",
+        "triggerCallback": "Callback",
+        "triggerDeep": "Đồng bộ sâu",
         "operator": "Người thực hiện",
         "scope": "Phạm vi",
         "startTime": "Thời gian bắt đầu",

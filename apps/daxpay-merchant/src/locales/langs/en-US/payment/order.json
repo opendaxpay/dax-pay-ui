@@ -294,7 +294,9 @@
   },
   "complaint": {
     "title": "Complaint Tickets",
+    "cardDesc": "View complaint tickets for this channel merchant",
     "detail": "Complaint Ticket Details",
+    "viewTrade": "View Trade",
     "section": {
       "basic": "Basic Info",
       "images": "Payer Images",
@@ -304,6 +306,7 @@
     "field": {
       "complaintNo": "Complaint No.",
       "channelComplaintId": "Channel Complaint ID",
+      "app": "App",
       "platform": "Complaint Platform",
       "complaintType": "Issue Type",
       "complaintReason": "Complaint Reason",

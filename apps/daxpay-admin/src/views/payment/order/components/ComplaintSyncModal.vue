@@ -10,6 +10,11 @@
 
   defineOptions({ name: 'ComplaintSyncModal' });
 
+  const props = defineProps<{
+    /** 默认锁定的通道商户号(从通道商户子页打开时带入, 缺省为全量同步) */
+    defaultChannelMchNo?: string;
+  }>();
+
   const emit = defineEmits<{ synced: [taskId: string] }>();
 
   const open = defineModel<boolean>('open', { default: false });
@@ -54,9 +59,9 @@
     if (!visible) {
       return;
     }
-    // 每次打开重置为全量范围, 并刷新通道商户候选(可能刚开通新通道商户)
-    mode.value = 'all';
-    selectedChannelMchNo.value = undefined;
+    // 从通道商户子页打开时默认锁定该通道商户, 避免误触发全量同步; 其它入口保持全量范围
+    mode.value = props.defaultChannelMchNo ? 'one' : 'all';
+    selectedChannelMchNo.value = props.defaultChannelMchNo;
     loadCandidates().catch(() => {
       // 候选加载失败由全局拦截器提示, 不影响全量同步提交
     });

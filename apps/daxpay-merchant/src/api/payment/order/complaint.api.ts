@@ -58,7 +58,7 @@ export const ComplaintApi = {
   },
 };
 
-/** 投诉单查询(商户归属由后端按登录态隔离, 不传 mchNo/channelMchNo) */
+/** 投诉单查询(商户归属由后端按登录态隔离, 不传 mchNo) */
 export interface ComplaintQuery {
   /** 投诉平台: alipay/wechat */
   platform?: string;
@@ -72,6 +72,10 @@ export interface ComplaintQuery {
   complaintNo?: string;
   /** 本地支付交易号 */
   tradeNo?: string;
+  /** 应用编号 */
+  appId?: string;
+  /** 通道商户号(工作台子页锁定用, 只在本商户范围内过滤) */
+  channelMchNo?: string;
 }
 
 /** 投诉单结果 */
@@ -92,6 +96,10 @@ export interface ComplaintResult extends MchEntity {
   outTradeNo?: string;
   /** 通道交易号 */
   outOrderNo?: string;
+  /** 应用编号(关联交易反查回填, 可空) */
+  appId?: string;
+  /** 应用名称(由 appId 翻译) */
+  appName?: string;
   /** 投诉涉及金额(分) */
   amount?: number;
   /** 投诉类型 */

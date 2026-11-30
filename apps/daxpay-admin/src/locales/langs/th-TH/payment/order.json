@@ -308,6 +308,7 @@
   },
   "complaint": {
     "title": "ตั๋วข้อร้องเรียน",
+    "cardDesc": "ดูตั๋วข้อร้องเรียนของร้านค้าช่องทางนี้",
     "detail": "รายละเอียดตั๋วข้อร้องเรียน",
     "section": {
       "basic": "ข้อมูลพื้นฐาน",
@@ -318,6 +319,7 @@
     "field": {
       "complaintNo": "เลขที่ข้อร้องเรียนแพลตฟอร์ม",
       "channelComplaintId": "รหัสข้อร้องเรียนช่องทาง",
+      "app": "แอป",
       "platform": "แพลตฟอร์มข้อร้องเรียน",
       "complaintType": "ประเภทปัญหา",
       "complaintReason": "เหตุผลข้อร้องเรียน",
@@ -355,7 +357,8 @@
       "syncRecord": "ประวัติการซิงค์",
       "finish": "แจ้งเสร็จสิ้น",
       "reply": "ตอบกลับ",
-      "upload": "อัปโหลดภาพหลักฐาน"
+      "upload": "อัปโหลดภาพหลักฐาน",
+      "viewTrade": "ดูธุรกรรม"
     },
     "confirm": {
       "syncTitle": "ยืนยันการซิงค์",
@@ -394,6 +397,8 @@
         "triggerType": "รูปแบบการทำงาน",
         "triggerAuto": "ตามกำหนด",
         "triggerManual": "Manual",
+        "triggerCallback": "คอลแบ็ก",
+        "triggerDeep": "ซิงค์เชิงลึก",
         "operator": "ผู้ดำเนินการ",
         "scope": "ขอบเขต",
         "startTime": "เวลาเริ่ม",

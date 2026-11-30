@@ -116,6 +116,8 @@ export interface ComplaintQuery {
   complaintNo?: string;
   /** 本地支付交易号 */
   tradeNo?: string;
+  /** 应用编号 */
+  appId?: string;
   /** 商户号 */
   mchNo?: string;
   /** 渠道商户号 */
@@ -140,6 +142,10 @@ export interface ComplaintResult extends MchEntity {
   outTradeNo?: string;
   /** 通道交易号 */
   outOrderNo?: string;
+  /** 应用编号(关联交易反查回填, 可空) */
+  appId?: string;
+  /** 应用名称(由 appId 翻译) */
+  appName?: string;
   /** 投诉涉及金额(分) */
   amount?: number;
   /** 投诉类型 */
@@ -244,7 +250,7 @@ export interface ComplaintSyncParam {
 
 /** 投诉同步轮次查询 */
 export interface ComplaintSyncTaskQuery {
-  /** 触发方式: AUTO/MANUAL */
+  /** 触发方式: auto/auto_deep/manual/callback */
   triggerType?: string;
   /** 轮次状态: RUNNING/SUCCESS/PARTIAL/FAILED/SKIPPED */
   status?: string;
@@ -254,8 +260,8 @@ export interface ComplaintSyncTaskQuery {
 export interface ComplaintSyncTask {
   /** 轮次ID */
   id: string;
-  /** 触发方式: AUTO(定时)/MANUAL(手动) */
-  triggerType: 'auto' | 'manual';
+  /** 触发方式: auto(定时)/auto_deep(深度补拉)/manual(手动)/callback(回调) */
+  triggerType: 'auto' | 'auto_deep' | 'callback' | 'manual';
   /** 触发人(手动触发时的操作人) */
   operator?: string;
   /** 同步范围-商户号 */
@@ -268,6 +274,8 @@ export interface ComplaintSyncTask {
   channel?: string;
   /** 同步范围-支付产品形态码 */
   product?: string;
+  /** 通道投诉单号(回调任务单笔回查目标) */
+  channelComplaintId?: string;
   /** 拉取时间窗开始 */
   windowStart: string;
   /** 拉取时间窗结束 */
