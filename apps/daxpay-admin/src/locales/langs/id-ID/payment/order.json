@@ -354,6 +354,7 @@
     },
     "action": {
       "syncNow": "Sinkronkan Sekarang",
+      "syncOne": "Sinkronkan Ulang",
       "syncRecord": "Riwayat Sinkronisasi",
       "finish": "Tandai Selesai",
       "reply": "Balas",
@@ -365,6 +366,7 @@
       "syncContent": "Jalankan sinkronisasi keluhan penuh sekarang? Data keluhan akan diambil dari semua channel; segarkan daftar setelah selesai.",
       "syncOk": "Mulai Sinkronisasi",
       "syncSuccess": "Sinkronisasi dimulai. Segarkan daftar nanti untuk melihat hasilnya.",
+      "syncOneSuccess": "Keluhan diperbarui dari saluran",
       "finishTitle": "Konfirmasi Selesai",
       "finishContent": "Konfirmasi keluhan ini sudah ditangani dan laporkan selesai ke channel?",
       "finishOk": "Tandai Selesai",

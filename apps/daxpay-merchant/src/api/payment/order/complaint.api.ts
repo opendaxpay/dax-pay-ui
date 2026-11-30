@@ -36,6 +36,15 @@ export const ComplaintApi = {
     return defHttp.post({ url: '/mch/complaint/finish', params: { id } });
   },
 
+  /**
+   * 单笔同步刷新(详情页手动触发)
+   *
+   * 按投诉单回查通道并落库, 同步执行, 返回刷新后的详情(含能力集)。
+   */
+  syncOne(id: string): Promise<Result<ComplaintResult>> {
+    return defHttp.post({ url: '/mch/complaint/sync-one', params: { id } });
+  },
+
   /** 上传处理凭证图片(返回通道侧图片凭证 token, 回复时引用) */
   uploadImage(data: ComplaintUploadImageParam): Promise<Result<string>> {
     return defHttp.post({ url: '/mch/complaint/upload-image', data });

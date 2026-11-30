@@ -354,6 +354,7 @@
     },
     "action": {
       "syncNow": "立即同步",
+      "syncOne": "同步刷新",
       "syncRecord": "同步记录",
       "finish": "反馈完结",
       "reply": "回复",
@@ -365,6 +366,7 @@
       "syncContent": "确定立即触发全量投诉同步吗？将向各通道拉取投诉数据，执行完成后刷新列表查看结果。",
       "syncOk": "开始同步",
       "syncSuccess": "同步任务已触发，请稍后刷新列表查看结果",
+      "syncOneSuccess": "已从通道刷新投诉单",
       "finishTitle": "反馈完结确认",
       "finishContent": "确认该投诉已处理完成并反馈通道完结？",
       "finishOk": "反馈完结",

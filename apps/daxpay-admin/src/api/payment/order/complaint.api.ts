@@ -74,6 +74,15 @@ export const ComplaintApi = {
     return defHttp.post({ url: '/admin/complaint/sync-now', data });
   },
 
+  /**
+   * 单笔同步刷新(详情页手动触发)
+   *
+   * 按投诉单回查通道并落库, 同步执行, 返回刷新后的详情(含能力集)。
+   */
+  syncOne(id: string): Promise<Result<ComplaintResult>> {
+    return defHttp.post({ url: '/admin/complaint/sync-one', params: { id } });
+  },
+
   /** 同步轮次分页 */
   syncTaskPage(
     params: ComplaintSyncTaskQuery & { current?: number; size?: number },

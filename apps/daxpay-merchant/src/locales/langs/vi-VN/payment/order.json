@@ -340,6 +340,7 @@
     },
     "action": {
       "syncNow": "Đồng bộ ngay",
+      "syncOne": "Đồng bộ lại",
       "finish": "Báo hoàn tất",
       "reply": "Trả lời",
       "upload": "Tải ảnh chứng từ"
@@ -349,6 +350,7 @@
       "syncContent": "Kích hoạt đồng bộ toàn bộ khiếu nại ngay? Dữ liệu sẽ được kéo từ tất cả kênh; làm mới danh sách sau khi hoàn tất.",
       "syncOk": "Bắt đầu đồng bộ",
       "syncSuccess": "Đã kích hoạt đồng bộ. Vui lòng làm mới danh sách sau.",
+      "syncOneSuccess": "Đã làm mới khiếu nại từ kênh",
       "finishTitle": "Xác nhận hoàn tất",
       "finishContent": "Xác nhận khiếu nại đã được xử lý và báo hoàn tất cho kênh?",
       "finishOk": "Báo hoàn tất",

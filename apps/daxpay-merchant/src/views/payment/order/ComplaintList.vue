@@ -43,6 +43,8 @@
   // 详情抽屉
   const drawerVisible = ref(false);
   const detailLoading = ref(false);
+  // 单笔同步刷新(按通道投诉单号回查)
+  const syncOneLoading = ref(false);
   const detail = ref<ComplaintResult>({});
   const negoList = ref<ComplaintNegoResult[]>([]);
   const negoLoading = ref(false);
@@ -176,6 +178,11 @@
     return detail.value.status !== 'finished' && hasPermission(PermCodes.Trade.Complaint.MANAGE) && hasAbility('REPLY');
   });
 
+  // 详情页单笔同步刷新: 有管理权限且通道+平台支持单笔回查
+  const canSyncOne = computed(() => {
+    return hasPermission(PermCodes.Trade.Complaint.MANAGE) && hasAbility('SYNC_ONE');
+  });
+
   // 协商方向: 用户灰 / 商户蓝 / 平台紫
   function negoColor(direction?: string): string {
     if (direction === 'merchant') return 'blue';
@@ -303,6 +310,28 @@
     const { data } = await ComplaintApi.getById(detail.value.id);
     if (data) {
       detail.value = data;
+    }
+  }
+
+  /**
+   * 单笔同步刷新
+   *
+   * 按通道投诉单号回查单笔, 覆盖 7 天窗口外老投诉/已完结单的状态变更与图片资源重取;
+   * 同步会更新投诉单与协商记录, 成功后详情、时间线、图片一并重载。
+   */
+  async function handleSyncOne() {
+    const complaintId = detail.value.id;
+    if (!complaintId) return;
+    syncOneLoading.value = true;
+    try {
+      const { data } = await ComplaintApi.syncOne(complaintId);
+      if (data) {
+        detail.value = data;
+      }
+      await Promise.all([loadNegotiations(complaintId), loadPayerImages()]);
+      message.success($t('payment.order.complaint.confirm.syncOneSuccess'));
+    } finally {
+      syncOneLoading.value = false;
     }
   }
 
@@ -580,6 +609,12 @@
       destroy-on-hidden
       @close="clearPayerImages"
     >
+      <template #extra>
+        <!-- 单笔同步刷新: 按通道投诉单号回查并落库, 覆盖窗口外/已完结单的状态变更 -->
+        <a-button v-if="canSyncOne" size="small" :loading="syncOneLoading" @click="handleSyncOne">
+          {{ $t('payment.order.complaint.action.syncOne') }}
+        </a-button>
+      </template>
       <a-spin :spinning="detailLoading">
         <a-divider orientation="left" plain>
           {{ $t('payment.order.complaint.section.basic') }}

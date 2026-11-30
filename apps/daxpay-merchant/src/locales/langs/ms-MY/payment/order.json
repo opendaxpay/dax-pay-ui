@@ -340,6 +340,7 @@
     },
     "action": {
       "syncNow": "Segerak Sekarang",
+      "syncOne": "Segerak Semula",
       "finish": "Tanda Selesai",
       "reply": "Balas",
       "upload": "Muat Naik Imej Bukti"
@@ -349,6 +350,7 @@
       "syncContent": "Mulakan segerak penuh aduan sekarang? Data aduan akan diambil dari semua saluran; muat semula senarai selepas selesai.",
       "syncOk": "Mula Segerak",
       "syncSuccess": "Segerak dimulakan. Muat semula senarai sebentar lagi.",
+      "syncOneSuccess": "Aduan disegarkan semula daripada saluran",
       "finishTitle": "Pengesahan Selesai",
       "finishContent": "Sahkan aduan ini telah diselesaikan dan laporkan selesai kepada saluran?",
       "finishOk": "Tanda Selesai",

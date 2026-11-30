@@ -340,6 +340,7 @@
     },
     "action": {
       "syncNow": "立即同步",
+      "syncOne": "同步重新整理",
       "finish": "回饋完結",
       "reply": "回覆",
       "upload": "上傳憑證圖片"
@@ -349,6 +350,7 @@
       "syncContent": "確定立即觸發全量投訴同步嗎？將向各通道拉取投訴資料，執行完成後重新整理列表查看結果。",
       "syncOk": "開始同步",
       "syncSuccess": "同步任務已觸發，請稍後重新整理列表查看結果",
+      "syncOneSuccess": "已從通道重新整理投訴單",
       "finishTitle": "回饋完結確認",
       "finishContent": "確認該投訴已處理完成並回饋通道完結？",
       "finishOk": "回饋完結",

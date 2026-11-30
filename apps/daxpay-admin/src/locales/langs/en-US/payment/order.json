@@ -354,6 +354,7 @@
     },
     "action": {
       "syncNow": "Sync Now",
+      "syncOne": "Refresh",
       "syncRecord": "Sync Records",
       "finish": "Mark Finished",
       "reply": "Reply",
@@ -365,6 +366,7 @@
       "syncContent": "Trigger a full complaint sync now? Complaint data will be pulled from all channels; refresh the list after it completes.",
       "syncOk": "Start Sync",
       "syncSuccess": "Sync triggered. Refresh the list shortly to see results.",
+      "syncOneSuccess": "Complaint refreshed from channel",
       "finishTitle": "Confirm Finish",
       "finishContent": "Confirm this complaint has been resolved and report it as finished to the channel?",
       "finishOk": "Mark Finished",
