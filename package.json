@@ -71,5 +71,12 @@
     "node": "^22.13.0 || ^24.0.0",
     "pnpm": ">=10.0.0"
   },
-  "packageManager": "pnpm@10.32.1"
+  "packageManager": "pnpm@10.32.1",
+  "pnpm": {
+    "overrides": {
+      "follow-redirects": "1.16.3",
+      "dompurify": "3.5.0",
+      "markdown-it": "14.3.3"
+    }
+  }
 }
