@@ -507,7 +507,7 @@
     <a-drawer
       v-model:open="drawerVisible"
       :title="$t('payment.order.complaint.detail')"
-      default-size="760"
+      :default-size="760"
       destroy-on-hidden
       @close="clearPayerImages"
     >
