@@ -3,6 +3,7 @@ import { $t } from '@vben/locales';
 import {
   channelI18nMap,
   channelNameMap,
+  complaintTypeI18nMap,
   productI18nMap,
   productNameMap,
   providerI18nMap,
@@ -63,5 +64,16 @@ export function useOrderLabels() {
     return productNameMap[code] || code;
   }
 
-  return { channelLabel, methodLabel, providerLabel, productLabel };
+  /** 投诉类型展示名(微信 problem_type 英文枚举走 10 语翻译, 支付宝中文标签等原样展示) */
+  function complaintTypeLabel(code?: string): string {
+    if (!code) return '-';
+    const i18nKey = complaintTypeI18nMap[code.toUpperCase()];
+    if (i18nKey) {
+      const text = $t(i18nKey);
+      if (text && text !== i18nKey) return text;
+    }
+    return code;
+  }
+
+  return { channelLabel, complaintTypeLabel, methodLabel, providerLabel, productLabel };
 }

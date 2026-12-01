@@ -33,7 +33,7 @@
   const { confirm, message } = useMessage();
   const { hasPermission } = usePermission();
   // 支付通道展示名(通道编码 → 10 语种名称, 缺失映射回退原编码)
-  const { channelLabel } = useOrderLabels();
+  const { channelLabel, complaintTypeLabel } = useOrderLabels();
 
   // 操作列宽度按界面语言补偿(日/韩/泰/越等操作文案更长, 固定宽度会裁掉按钮)
   const actionColumnWidth = useActionColumnWidth(200);
@@ -391,7 +391,10 @@
             :title="$t('payment.order.complaint.field.complaintType')"
             :min-width="130"
             show-overflow
-          />
+          >
+            <!-- 微信 problem_type 为英文枚举, 展示层翻译; 支付宝中文标签原样展示 -->
+            <template #default="{ row }">{{ complaintTypeLabel(row.complaintType) }}</template>
+          </vxe-column>
           <vxe-column
             field="status"
             :title="$t('payment.order.complaint.field.status')"
