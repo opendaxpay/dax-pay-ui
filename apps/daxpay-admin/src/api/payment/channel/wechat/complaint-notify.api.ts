@@ -55,8 +55,6 @@ export interface WechatComplaintNotifyConfig {
   channelMchNo?: string;
   /** 所属支付产品 */
   product?: string;
-  /** 平台全局开关是否开启 */
-  globalEnabled?: boolean;
   /** 商户开关是否开启 */
   enabled?: boolean;
   /** 平台侧回调地址 */

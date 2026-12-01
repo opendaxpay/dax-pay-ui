@@ -26,8 +26,8 @@
   // 投诉回调配置(null 表示加载中或加载失败)
   const config = ref<null | WechatComplaintNotifyConfig>(null);
 
-  /** 开关是否禁用: 平台未开启或后端地址不满足 HTTPS 时无法向微信注册 */
-  const switchDisabled = computed(() => !config.value?.globalEnabled || !config.value?.httpsReady);
+  /** 开关是否禁用: 后端地址不满足 HTTPS 时无法向微信注册 */
+  const switchDisabled = computed(() => !config.value?.httpsReady);
 
   /** 是否加载失败(加载结束仍无配置) */
   const loadFailed = computed(() => !loading.value && config.value === null);
@@ -114,15 +114,6 @@
       </div>
 
       <template v-else-if="config">
-        <!-- 平台全局开关未开启 -->
-        <div v-if="!config.globalEnabled" class="alert-block">
-          <a-alert
-            type="warning"
-            show-icon
-            :message="$t('payment.channel.wechatManage.complaintNotifyGlobalDisabled')"
-          />
-        </div>
-
         <!-- 后端地址未配置或不是 HTTPS, 微信拒绝注册 -->
         <div v-if="!config.httpsReady" class="alert-block">
           <a-alert
