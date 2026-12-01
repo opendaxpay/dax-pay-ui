@@ -749,10 +749,9 @@
             }}</div>
             <div class="text-xs text-muted-foreground">
               {{ $t('payment.order.complaint.field.mch') }}
-              <span class="text-[13px] text-foreground">{{ detail.mchName || '-' }}</span>
+              <span class="text-foreground">{{ detail.mchName || detail.mchNo || '-' }}</span>
             </div>
-            <div class="mt-0.5 font-mono text-xs text-muted-foreground">{{ detail.mchNo || '-' }}</div>
-            <div class="mt-2 text-xs text-muted-foreground">
+            <div class="mt-1.5 text-xs text-muted-foreground">
               {{ $t('payment.order.complaint.field.app') }}
               <span class="text-foreground">{{ detail.appName || detail.appId || '-' }}</span>
             </div>
