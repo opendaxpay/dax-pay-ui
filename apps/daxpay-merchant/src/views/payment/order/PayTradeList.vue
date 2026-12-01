@@ -1,8 +1,8 @@
 <script lang="ts" setup>
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
-  import { computed, onMounted, ref } from 'vue';
-  import { useRouter } from 'vue-router';
+  import { computed, onMounted, ref, watch } from 'vue';
+  import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
 
@@ -26,6 +26,7 @@
 
   // 操作列只剩"查看", 基准宽度收窄(仍按界面语言补偿, 避免外语文案被裁)
   const actionColumnWidth = useActionColumnWidth(100);
+  const route = useRoute();
   const router = useRouter();
 
   // 列表编码字段展示名(支付通道/支付渠道)
@@ -220,10 +221,46 @@
     router.push({ path: '/trade/pay-trade/detail', query: { id: row.containerId, type, tab: 'fund' } });
   }
 
+  /**
+   * 清除一次性预填参数 tradeNo(消费后清参)
+   *
+   * 仅在菜单开启 query_sync(页签按 path 记账, meta.fullPathKey=false)时清理:
+   * 清参会改变 fullPath, 页签 key 若含 query 会裂出独立页签, 且 keep-alive 实例名变化导致整页重挂(预填丢失);
+   * 按 path 记账时页签 key 稳定, 清参只影响地址栏, 组件实例与查询表单保持。
+   */
+  function clearTradeNoQuery() {
+    if (route.meta.fullPathKey !== false || !route.query.tradeNo) {
+      return;
+    }
+    const restQuery = { ...route.query };
+    delete restQuery.tradeNo;
+    void router.replace({ path: route.path, query: restQuery });
+  }
+
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
+    // 投诉详情「查看交易」跳转: 按路由携带的交易号预填查询
+    const routeTradeNo = route.query.tradeNo;
+    if (typeof routeTradeNo === 'string' && routeTradeNo) {
+      queryForm.value.tradeNo = routeTradeNo;
+      // 预填只消费一次: 读入后清掉 URL 参数, 避免页签切换/刷新一直带着该筛选条件
+      clearTradeNoQuery();
+    }
     queryPage();
   });
+
+  // 同路由 query 变化时(keep-alive 复用组件不再走 onMounted)重新预填并查询
+  watch(
+    () => route.query.tradeNo,
+    (tradeNo) => {
+      if (typeof tradeNo === 'string' && tradeNo) {
+        queryForm.value.tradeNo = tradeNo;
+        pageConfig.value.currentPage = 1;
+        clearTradeNoQuery();
+        queryPage();
+      }
+    },
+  );
 </script>
 
 <template>

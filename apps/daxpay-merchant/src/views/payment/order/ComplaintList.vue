@@ -211,12 +211,30 @@
     router.push({ path: '/mch/channel-merchant' });
   }
 
+  /**
+   * 清除一次性预填参数 tradeNo(消费后清参)
+   *
+   * 仅在菜单开启 query_sync(页签按 path 记账, meta.fullPathKey=false)时清理:
+   * 清参会改变 fullPath, 页签 key 若含 query 会裂出独立页签, 且 keep-alive 实例名变化导致整页重挂(预填丢失);
+   * 按 path 记账时页签 key 稳定, 清参只影响地址栏, 组件实例与查询表单保持。
+   */
+  function clearTradeNoQuery() {
+    if (route.meta.fullPathKey !== false || !route.query.tradeNo) {
+      return;
+    }
+    const restQuery = { ...route.query };
+    delete restQuery.tradeNo;
+    void router.replace({ path: route.path, query: restQuery });
+  }
+
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
     // 支付详情/消息页签「查看全部」跳转: 按路由携带的资金交易号预填查询
     const routeTradeNo = route.query.tradeNo;
     if (typeof routeTradeNo === 'string' && routeTradeNo) {
       queryForm.value.tradeNo = routeTradeNo;
+      // 预填只消费一次: 读入后清掉 URL 参数, 避免页签切换/刷新一直带着该筛选条件
+      clearTradeNoQuery();
     }
     queryPage();
   });
@@ -228,6 +246,7 @@
       if (typeof tradeNo === 'string' && tradeNo) {
         queryForm.value.tradeNo = tradeNo;
         pageConfig.value.currentPage = 1;
+        clearTradeNoQuery();
         queryPage();
       }
     },
@@ -269,7 +288,7 @@
             <template #default="{ row }">{{ row.appName || row.appId || '-' }}</template>
           </vxe-column>
           <vxe-column field="amount" :title="$t('payment.order.field.amount')" :min-width="110" align="right">
-            <template #default="{ row }">{{ formatAmount(row.amount) }}</template>
+            <template #default="{ row }">{{ formatAmount(row.amount ?? row.tradeAmount) }}</template>
           </vxe-column>
           <vxe-column
             field="complaintType"
