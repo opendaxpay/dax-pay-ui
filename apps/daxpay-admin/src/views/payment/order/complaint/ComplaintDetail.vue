@@ -48,6 +48,8 @@
   // 用户投诉图片(微信经代理下载为对象 URL, 支付宝为公网 URL 直连)
   const payerImages = ref<{ mediaId: string; url?: string }[]>([]);
   const payerImageLoading = ref(false);
+  // 协商记录图片(资源 ID → 可渲染 URL), 与投诉图片各自独立解析
+  const negoImageMap = ref<Map<string, string>>(new Map());
   // 代理下载产生的对象 URL, 离开页面/切换单据时统一释放
   const objectUrls: string[] = [];
 
@@ -186,17 +188,11 @@
     }
   }
 
-  /** 协商记录图片: 用户留言的图片按 mediaId 关联已下载的投诉图片, 其余凭证仅展示数量 */
+  /** 协商记录图片: 返回已解析出 URL 的资源, 下载失败/过期的项不渲染 */
   function negoImageUrls(nego: ComplaintNegoResult): string[] {
-    const ids = parseImageIds(nego.imageIds);
-    if (ids.length === 0) return [];
-    const urlMap = new Map(payerImages.value.filter((item) => item.url).map((item) => [item.mediaId, item.url!]));
-    const urls: string[] = [];
-    for (const id of ids) {
-      const url = urlMap.get(id);
-      if (url) urls.push(url);
-    }
-    return urls;
+    return parseImageIds(nego.imageIds)
+      .map((id) => negoImageMap.value.get(id))
+      .filter((url): url is string => !!url);
   }
 
   /** 解析后端时间串(东八区墙钟 yyyy-MM-dd HH:mm:ss) */
@@ -292,6 +288,7 @@
     }
     objectUrls.length = 0;
     payerImages.value = [];
+    negoImageMap.value = new Map();
     replyImages.value = replyImages.value.map((item) => {
       if (item.url) URL.revokeObjectURL(item.url);
       return { ...item, url: undefined };
@@ -349,6 +346,47 @@
     } finally {
       negoLoading.value = false;
     }
+    await loadNegoImages();
+  }
+
+  /**
+   * 加载协商记录图片
+   *
+   * 协商记录的图片资源与投诉单图片不是同一批(用户在协商中另发的图), 不能靠 ID 关联投诉图片;
+   * 微信临时 URL 每次拉取都变, 关联也永远对不上, 故按资源 ID 逐个解析。
+   * 已下载的投诉图片直接复用; 通道无图片下载能力时资源本身是公网 URL, 直连渲染。
+   */
+  async function loadNegoImages() {
+    const id = detail.value.id;
+    const nextMap = new Map<string, string>();
+    negoImageMap.value = nextMap;
+    if (!id) return;
+    const ids = [...new Set(negoList.value.flatMap((nego) => parseImageIds(nego.imageIds)))];
+    if (ids.length === 0) return;
+    const loaded = new Map(payerImages.value.filter((item) => item.url).map((item) => [item.mediaId, item.url!]));
+    if (!hasAbility('IMAGE')) {
+      for (const mediaId of ids) nextMap.set(mediaId, mediaId);
+      return;
+    }
+    await Promise.all(
+      ids.map(async (mediaId) => {
+        const existed = loaded.get(mediaId);
+        if (existed) {
+          nextMap.set(mediaId, existed);
+          return;
+        }
+        try {
+          const blob = await ComplaintApi.downloadImage(id, mediaId);
+          // 业务异常(过期/能力不支持)时后端回 JSON 体而非图片, 按失败项处理
+          if (blob.type.includes('json')) return;
+          const url = URL.createObjectURL(blob);
+          objectUrls.push(url);
+          nextMap.set(mediaId, url);
+        } catch {
+          // 临时资源过期是预期场景, 失败项不渲染, 不阻断其余图片
+        }
+      }),
+    );
   }
 
   /** 加载投诉回调记录(辅助排查信息, 失败不影响详情与协商记录) */
@@ -709,7 +747,10 @@
             <div class="mb-2 text-sm font-semibold text-foreground">{{
               $t('payment.order.complaint.detailPage.section.merchantApp')
             }}</div>
-            <div class="text-[13px] text-foreground">{{ detail.mchName || '-' }}</div>
+            <div class="text-xs text-muted-foreground">
+              {{ $t('payment.order.complaint.field.mch') }}
+              <span class="text-[13px] text-foreground">{{ detail.mchName || '-' }}</span>
+            </div>
             <div class="mt-0.5 font-mono text-xs text-muted-foreground">{{ detail.mchNo || '-' }}</div>
             <div class="mt-2 text-xs text-muted-foreground">
               {{ $t('payment.order.complaint.field.app') }}
@@ -723,6 +764,10 @@
             }}</div>
             <div class="text-[13px] text-foreground">{{ channelLabel(detail.channel) || '-' }}</div>
             <div class="mt-1.5 break-all text-xs text-muted-foreground">
+              {{ $t('payment.order.field.channelMch') }}
+              <span class="text-foreground">{{ detail.channelMchName || '-' }}</span>
+            </div>
+            <div class="mt-0.5 break-all text-xs text-muted-foreground">
               {{ $t('payment.order.field.channelMchNo') }}
               <span class="font-mono">{{ detail.channelMchNo || '-' }}</span>
             </div>

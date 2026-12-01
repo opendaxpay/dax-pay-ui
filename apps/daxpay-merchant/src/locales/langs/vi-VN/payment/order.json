@@ -65,6 +65,7 @@
     "expiredTime": "Thời gian đã hết hạn",
     "payTime": "Thời gian trả lương",
     "closeTime": "Đóng thời gian",
+    "channelMch": "Merchant kênh",
     "channelMchNo": "Số người bán kênh",
     "capability": "Khả năng",
     "channelAppId": "Ứng dụng kênh",
@@ -342,6 +343,7 @@
     "field": {
       "complaintNo": "Mã khiếu nại nền tảng",
       "channelComplaintId": "ID khiếu nại kênh",
+      "mch": "Merchant",
       "app": "Ứng dụng",
       "platform": "Nền tảng khiếu nại",
       "complaintType": "Loại vấn đề",

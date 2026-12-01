@@ -65,6 +65,7 @@
     "expiredTime": "만료된 시간",
     "payTime": "급여 시간",
     "closeTime": "마감 시간",
+    "channelMch": "채널 가맹점",
     "channelMchNo": "채널 판매자 번호",
     "capability": "능력",
     "channelAppId": "채널 앱",
@@ -342,6 +343,7 @@
     "field": {
       "complaintNo": "플랫폼 민원 번호",
       "channelComplaintId": "채널 민원 ID",
+      "mch": "가맹점",
       "app": "앱",
       "platform": "민원 플랫폼",
       "complaintType": "문제 유형",

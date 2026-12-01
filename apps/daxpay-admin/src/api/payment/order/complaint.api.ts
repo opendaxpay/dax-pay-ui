@@ -131,6 +131,8 @@ export interface ComplaintQuery {
   mchNo?: string;
   /** 渠道商户号 */
   channelMchNo?: string;
+  /** 通道商户名称 */
+  channelMchName?: string;
 }
 
 /** 投诉单结果 */

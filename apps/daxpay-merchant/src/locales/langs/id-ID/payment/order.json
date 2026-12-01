@@ -65,6 +65,7 @@
     "expiredTime": "Waktu Kedaluwarsa",
     "payTime": "Waktu Bayar",
     "closeTime": "Waktu Tutup",
+    "channelMch": "Merchant Channel",
     "channelMchNo": "Nomor Pedagang Saluran.",
     "capability": "Kemampuan",
     "channelAppId": "Aplikasi Saluran",
@@ -342,6 +343,7 @@
     "field": {
       "complaintNo": "No. Keluhan Platform",
       "channelComplaintId": "ID Keluhan Channel",
+      "mch": "Merchant",
       "app": "Aplikasi",
       "platform": "Platform Keluhan",
       "complaintType": "Jenis Masalah",

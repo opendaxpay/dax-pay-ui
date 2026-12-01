@@ -65,6 +65,7 @@
     "expiredTime": "Expired Time",
     "payTime": "Pay Time",
     "closeTime": "Close Time",
+    "channelMch": "Channel Merchant",
     "channelMchNo": "Channel Merchant No.",
     "capability": "Capability",
     "channelAppId": "Channel App ID",
@@ -342,6 +343,7 @@
     "field": {
       "complaintNo": "Complaint No.",
       "channelComplaintId": "Channel Complaint ID",
+      "mch": "Merchant",
       "app": "App",
       "platform": "Complaint Platform",
       "complaintType": "Issue Type",

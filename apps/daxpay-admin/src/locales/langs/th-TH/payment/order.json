@@ -65,6 +65,7 @@
     "expiredTime": "เวลาที่หมดอายุ",
     "payTime": "จ่ายเวลา",
     "closeTime": "ปิดเวลา",
+    "channelMch": "Merchant ช่องทาง",
     "channelMchNo": "ช่องทางร้านค้าหมายเลข",
     "capability": "ความสามารถ",
     "channelAppId": "แอปช่องทาง",
@@ -355,6 +356,7 @@
     "field": {
       "complaintNo": "เลขที่ข้อร้องเรียนแพลตฟอร์ม",
       "channelComplaintId": "รหัสข้อร้องเรียนช่องทาง",
+      "mch": "Merchant",
       "app": "แอป",
       "platform": "แพลตฟอร์มข้อร้องเรียน",
       "complaintType": "ประเภทปัญหา",

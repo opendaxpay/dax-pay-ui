@@ -97,6 +97,10 @@ export interface ComplaintResult extends MchEntity {
   platform?: string;
   /** 支付产品形态码 */
   product?: string;
+  /** 渠道商户号 */
+  channelMchNo?: string;
+  /** 通道商户名称 */
+  channelMchName?: string;
   /** 渠道投诉工单ID */
   channelComplaintId?: string;
   /** 关联本地支付交易号 */

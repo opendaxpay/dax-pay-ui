@@ -671,7 +671,10 @@
             <div class="mb-2 text-sm font-semibold text-foreground">{{
               $t('payment.order.complaint.detailPage.section.merchantApp')
             }}</div>
-            <div class="text-[13px] text-foreground">{{ detail.mchName || '-' }}</div>
+            <div class="text-xs text-muted-foreground">
+              {{ $t('payment.order.complaint.field.mch') }}
+              <span class="text-[13px] text-foreground">{{ detail.mchName || '-' }}</span>
+            </div>
             <div class="mt-0.5 font-mono text-xs text-muted-foreground">{{ detail.mchNo || '-' }}</div>
             <div class="mt-2 text-xs text-muted-foreground">
               {{ $t('payment.order.complaint.field.app') }}
@@ -685,6 +688,10 @@
             }}</div>
             <div class="text-[13px] text-foreground">{{ channelLabel(detail.channel) || '-' }}</div>
             <div class="mt-1.5 break-all text-xs text-muted-foreground">
+              {{ $t('payment.order.field.channelMch') }}
+              <span class="text-foreground">{{ detail.channelMchName || '-' }}</span>
+            </div>
+            <div class="mt-0.5 break-all text-xs text-muted-foreground">
               {{ $t('payment.order.field.channelMchNo') }}
               <span class="font-mono">{{ detail.channelMchNo || '-' }}</span>
             </div>

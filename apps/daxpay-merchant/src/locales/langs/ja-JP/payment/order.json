@@ -65,6 +65,7 @@
     "expiredTime": "有効期限切れ",
     "payTime": "支払い時間",
     "closeTime": "閉店時間",
+    "channelMch": "チャネルマーチャント",
     "channelMchNo": "チャネル加盟店番号",
     "capability": "能力",
     "channelAppId": "チャネルアプリ",
@@ -342,6 +343,7 @@
     "field": {
       "complaintNo": "プラットフォームクレーム番号",
       "channelComplaintId": "チャネルクレームID",
+      "mch": "マーチャント",
       "app": "アプリ",
       "platform": "クレームプラットフォーム",
       "complaintType": "問題タイプ",

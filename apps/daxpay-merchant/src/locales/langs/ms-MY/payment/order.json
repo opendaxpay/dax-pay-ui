@@ -65,6 +65,7 @@
     "expiredTime": "Masa Tamat",
     "payTime": "Masa Bayar",
     "closeTime": "Masa Tutup",
+    "channelMch": "Pedagang Saluran",
     "channelMchNo": "Saluran Peniaga No.",
     "capability": "Keupayaan",
     "channelAppId": "Aplikasi Saluran",
@@ -342,6 +343,7 @@
     "field": {
       "complaintNo": "No. Aduan Platform",
       "channelComplaintId": "ID Aduan Saluran",
+      "mch": "Pedagang",
       "app": "Aplikasi",
       "platform": "Platform Aduan",
       "complaintType": "Jenis Isu",

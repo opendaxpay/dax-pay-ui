@@ -65,6 +65,7 @@
     "expiredTime": "過期時間",
     "payTime": "支付成功時間",
     "closeTime": "關閉時間",
+    "channelMch": "通道商戶",
     "channelMchNo": "通道商戶號",
     "capability": "支付能力",
     "channelAppId": "通道應用",
@@ -355,6 +356,7 @@
     "field": {
       "complaintNo": "平台投訴單號",
       "channelComplaintId": "渠道投訴ID",
+      "mch": "商戶",
       "app": "應用",
       "platform": "投訴平台",
       "complaintType": "問題類型",
