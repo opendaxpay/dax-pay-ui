@@ -7,6 +7,8 @@
    * 右上角角标两种用法: 卡片数据挂 badge 字段(仅待配置渲染橙标, 组件内置), 或页面用 #badge
    * 作用域插槽按 card.key 自行渲染(名单类/自定义文案场景); 两者都传时插槽优先, 都不传不渲染
    */
+  import { computed } from 'vue';
+
   import { IconifyIcon } from '@vben/icons';
   import { $t } from '@vben/locales';
 
@@ -14,7 +16,7 @@
 
   defineOptions({ name: 'WorkbenchTileGrid' });
 
-  defineProps<{
+  const props = defineProps<{
     groups: WorkbenchTileGroup[];
   }>();
 
@@ -60,6 +62,11 @@
     /** 危险操作卡(删除等)红色系 */
     danger?: boolean;
     description: string;
+    /**
+     * 是否隐藏: 由页面按权限/业务条件计算, true 时不渲染该卡且不参与空态判断;
+     * 用于「无权限时点击会落到未注册路由」的入口卡
+     */
+    hidden?: boolean;
     icon: string;
     key: string;
     title: string;
@@ -86,6 +93,16 @@
     red: 'bg-red-500',
   };
 
+  /** 过滤 hidden 卡后的分组: 整组卡全部隐藏且无扩展卡时连组标题一起隐藏 */
+  const visibleGroups = computed<WorkbenchTileGroup[]>(() =>
+    props.groups
+      .map((group) => ({
+        ...group,
+        cards: group.cards.filter((card) => !card.hidden),
+      }))
+      .filter((group) => group.cards.length > 0 || group.extra),
+  );
+
   /** 卡片图标背景色 */
   const iconBgColorMap: Record<TileColor, string> = {
     blue: 'bg-primary/10 text-primary',
@@ -108,7 +125,7 @@
 
 <template>
   <div class="space-y-10 py-2">
-    <div v-for="group in groups" :key="group.group">
+    <div v-for="group in visibleGroups" :key="group.group">
       <div class="mb-5 flex items-center gap-3 px-2">
         <div class="h-5 w-1.5 rounded-full shadow-sm" :class="groupBarColorMap[group.color]" />
         <span class="text-lg font-extrabold tracking-tight text-foreground">{{ group.group }}</span>
@@ -218,7 +235,7 @@
       </div>
     </div>
 
-    <div v-if="groups.length === 0 || groups.every((g) => g.cards.length === 0 && !g.extra)" class="py-16 text-center text-sm text-muted-foreground">
+    <div v-if="visibleGroups.length === 0" class="py-16 text-center text-sm text-muted-foreground">
       {{ $t('common.noData') }}
     </div>
   </div>

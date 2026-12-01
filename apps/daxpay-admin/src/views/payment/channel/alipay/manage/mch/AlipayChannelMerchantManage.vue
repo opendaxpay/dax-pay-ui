@@ -11,6 +11,8 @@
   import { CredentialStatusTag } from '@daxpay/ui-biz/components/credential-status-tag';
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
+  import { PermCodes } from '#/constants/perm-codes';
+  import { usePermission } from '#/hooks/usePermission';
   import TerminalManageCard from '#/views/payment/device/terminal/channel/TerminalManageCard.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/global/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import { channelConfigBadgeMap } from '#/views/payment/shared/channel-config-badge';
@@ -35,6 +37,7 @@
     cards: ChannelWorkbenchTile[];
   }
 
+  const { hasPermission } = usePermission();
   const router = useRouter();
   const mchNo = ref('');
   const channelMchNo = ref('');
@@ -101,8 +104,9 @@
           description: $t('payment.order.alloc.groupTileDesc'),
         },
         {
-          // 投诉工单: 跳投诉列表子页并按当前通道商户锁定
+          // 投诉工单: 跳投诉列表子页并按当前通道商户锁定; 无查看权限时隐藏(点击会落到未注册路由)
           key: 'complaintList',
+          hidden: !hasPermission(PermCodes.Trade.Complaint.VIEW),
           title: $t('payment.order.complaint.title'),
           icon: 'ant-design:message-outlined',
           description: $t('payment.order.complaint.cardDesc'),

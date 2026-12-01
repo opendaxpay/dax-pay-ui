@@ -12,7 +12,9 @@
   import { WorkbenchTileGrid } from '@daxpay/ui-biz/components/workbench-tile';
 
   import { WxMchAppApi } from '#/api/payment/wx/mch-app.api';
+  import { PermCodes } from '#/constants/perm-codes';
   import { useMessage } from '#/hooks/useMessage';
+  import { usePermission } from '#/hooks/usePermission';
   import TerminalManageCard from '#/views/payment/device/terminal/channel/TerminalManageCard.vue';
   import ChannelMerchantNameEditModal from '#/views/payment/global/channel-merchant/detail/ChannelMerchantNameEditModal.vue';
   import { channelConfigBadgeMap } from '#/views/payment/shared/channel-config-badge';
@@ -39,6 +41,7 @@
   }
 
   const { message } = useMessage();
+  const { hasPermission } = usePermission();
   const router = useRouter();
 
   const mchNo = ref('');
@@ -99,8 +102,9 @@
           description: $t('payment.channel.wechatManage.cardIsvComplaintNotifyDesc'),
         },
         {
-          // 投诉工单: 跳投诉列表子页并按当前通道商户锁定
+          // 投诉工单: 跳投诉列表子页并按当前通道商户锁定; 无查看权限时隐藏(点击会落到未注册路由)
           key: 'complaintList',
+          hidden: !hasPermission(PermCodes.Trade.Complaint.VIEW),
           title: $t('payment.order.complaint.title'),
           icon: 'ant-design:message-outlined',
           description: $t('payment.order.complaint.cardDesc'),

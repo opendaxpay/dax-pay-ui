@@ -107,8 +107,9 @@
           description: $t('payment.merchant.channelMerchant.cardAllocGroupDesc'),
         },
         {
-          // 投诉工单: 跳投诉列表子页并按当前通道商户锁定
+          // 投诉工单: 跳投诉列表子页并按当前通道商户锁定; 无查看权限时隐藏(点击会落到未注册路由)
           key: 'complaintList',
+          hidden: !hasPermission(PermCodes.Trade.Complaint.VIEW),
           title: $t('payment.order.complaint.title'),
           icon: 'ant-design:message-outlined',
           description: $t('payment.order.complaint.cardDesc'),
