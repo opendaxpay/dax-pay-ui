@@ -13,6 +13,7 @@
     "goods": "商品明细",
     "fund": "资金与退款",
     "alloc": "分账记录",
+    "complaint": "投诉与异常",
     "msg": "消息与回调",
     "raw": "原始数据",
     "info": "退款信息"
@@ -139,7 +140,9 @@
     "deliveryTimes": "第 {count} 次投递",
     "refundCreateEvent": "发起退款",
     "abnormalEvent": "异常：{msg}",
-    "viewNotice": "查看通知 →"
+    "viewNotice": "查看通知 →",
+    "complaintWarning": "该订单有 {count} 条未完结投诉（待处理 {pending} 条、处理中 {processing} 条）",
+    "complaintView": "去处理 →"
   },
   "order": {
     "business": "业务信息",
@@ -210,7 +213,12 @@
     "abnormalColAmount": "金额(元)",
     "abnormalColType": "异常类型",
     "abnormalColHandleStatus": "处理状态",
-    "abnormalColCreateTime": "创建时间"
+    "abnormalColCreateTime": "创建时间",
+    "complaintAbnormalTitle": "投诉与异常",
+    "complaintTitle": "投诉工单",
+    "complaintEmpty": "无投诉工单",
+    "complaintAbnormalEmpty": "暂无投诉与异常",
+    "complaintViewAll": "查看全部"
   },
   "raw": {
     "payBodyTitle": "支付参数（payBody）",

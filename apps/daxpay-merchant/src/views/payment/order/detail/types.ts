@@ -3,6 +3,7 @@ import type { DescItem } from '@daxpay/ui-biz/components/order-detail';
 import type { MchNoticeTaskResult } from '#/api/payment/notice/mch-notice.api';
 import type { AbnormalOrderResult } from '#/api/payment/order/abnormal-order.api';
 import type { AllocOrderResult } from '#/api/payment/order/alloc-order.api';
+import type { ComplaintResult } from '#/api/payment/order/complaint.api';
 import type { OrderGoodsItem } from '#/api/payment/order/normal-order.api';
 import type { PayTradeResult } from '#/api/payment/order/pay-trade.api';
 import type { RefundOrderResult } from '#/api/payment/order/refund-order.api';
@@ -95,7 +96,9 @@ export interface PayOrderView {
   callbacks?: PayCallbackRecordResult[];
   notices?: MchNoticeTaskResult[];
   abnormalOrders?: AbnormalOrderResult[];
-  /** 当前用户可见区块(trade/refund/alloc/fundFlow/callback/notice/abnormal) */
+  /** 投诉工单(最多 50 条) */
+  complaints?: ComplaintResult[];
+  /** 当前用户可见区块(trade/refund/alloc/fundFlow/callback/notice/abnormal/complaint) */
   permittedSections: string[];
 }
 

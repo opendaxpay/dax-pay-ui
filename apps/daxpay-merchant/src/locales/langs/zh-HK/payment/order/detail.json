@@ -13,6 +13,7 @@
     "goods": "商品明細",
     "fund": "資金與退款",
     "alloc": "分賬記錄",
+    "complaint": "投訴與異常",
     "msg": "訊息與回調",
     "raw": "原始數據",
     "info": "退款資料"
@@ -139,7 +140,9 @@
     "deliveryTimes": "第 {count} 次投遞",
     "refundCreateEvent": "發起退款",
     "abnormalEvent": "異常：{msg}",
-    "viewNotice": "查看通知 →"
+    "viewNotice": "查看通知 →",
+    "complaintWarning": "該訂單有 {count} 宗未完成投訴（待處理 {pending} 宗、處理中 {processing} 宗）",
+    "complaintView": "去處理 →"
   },
   "order": {
     "business": "業務資料",
@@ -210,7 +213,12 @@
     "abnormalColAmount": "金額(元)",
     "abnormalColType": "異常類型",
     "abnormalColHandleStatus": "處理狀態",
-    "abnormalColCreateTime": "創建時間"
+    "abnormalColCreateTime": "創建時間",
+    "complaintAbnormalTitle": "投訴與異常",
+    "complaintTitle": "投訴工單",
+    "complaintEmpty": "無投訴工單",
+    "complaintAbnormalEmpty": "暫無投訴與異常",
+    "complaintViewAll": "查看全部"
   },
   "raw": {
     "payBodyTitle": "支付參數（payBody）",

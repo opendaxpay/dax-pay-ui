@@ -13,6 +13,7 @@
     "goods": "รายละเอียดสินค้า",
     "fund": "เงินและการคืนเงิน",
     "alloc": "บันทึกการแบ่งบัญชี",
+    "complaint": "ข้อร้องเรียนและความผิดปกติ",
     "msg": "ข้อความและการเรียกกลับ",
     "raw": "ข้อมูลดิบ",
     "info": "ข้อมูลการคืนเงิน"
@@ -139,7 +140,9 @@
     "deliveryTimes": "ครั้งที่ {count}",
     "refundCreateEvent": "เริ่มคืนเงิน",
     "abnormalEvent": "ผิดปกติ: {msg}",
-    "viewNotice": "ดูการแจ้งเตือน →"
+    "viewNotice": "ดูการแจ้งเตือน →",
+    "complaintWarning": "คำสั่งซื้อนี้มีข้อร้องเรียนที่ยังไม่เสร็จสิ้น {count} รายการ (รอดำเนินการ {pending} รายการ, กำลังดำเนินการ {processing} รายการ)",
+    "complaintView": "ดำเนินการ →"
   },
   "order": {
     "business": "ข้อมูลธุรกิจ",
@@ -210,7 +213,12 @@
     "abnormalColAmount": "จำนวน (หยวน)",
     "abnormalColType": "ประเภทผิดปกติ",
     "abnormalColHandleStatus": "สถานะการดำเนินการ",
-    "abnormalColCreateTime": "เวลาสร้าง"
+    "abnormalColCreateTime": "เวลาสร้าง",
+    "complaintAbnormalTitle": "ข้อร้องเรียนและความผิดปกติ",
+    "complaintTitle": "ตั๋วข้อร้องเรียน",
+    "complaintEmpty": "ไม่มีตั๋วข้อร้องเรียน",
+    "complaintAbnormalEmpty": "ไม่มีข้อร้องเรียนหรือความผิดปกติ",
+    "complaintViewAll": "ดูทั้งหมด"
   },
   "raw": {
     "payBodyTitle": "พารามิเตอร์ชำระเงิน (payBody)",

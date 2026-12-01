@@ -13,6 +13,7 @@
     "goods": "Rincian Barang",
     "fund": "Dana & Pengembalian",
     "alloc": "Catatan Alokasi",
+    "complaint": "Keluhan & Anomali",
     "msg": "Pesan & Callback",
     "raw": "Data Mentah",
     "info": "Info Pengembalian"
@@ -139,7 +140,9 @@
     "deliveryTimes": "Pengiriman ke-{count}",
     "refundCreateEvent": "Pengembalian diajukan",
     "abnormalEvent": "Abnormal: {msg}",
-    "viewNotice": "Lihat notifikasi →"
+    "viewNotice": "Lihat notifikasi →",
+    "complaintWarning": "Pesanan ini memiliki {count} keluhan yang belum selesai ({pending} menunggu, {processing} sedang diproses)",
+    "complaintView": "Tangani →"
   },
   "order": {
     "business": "Info Bisnis",
@@ -210,7 +213,12 @@
     "abnormalColAmount": "Jumlah (CNY)",
     "abnormalColType": "Jenis Abnormal",
     "abnormalColHandleStatus": "Status Penanganan",
-    "abnormalColCreateTime": "Waktu Dibuat"
+    "abnormalColCreateTime": "Waktu Dibuat",
+    "complaintAbnormalTitle": "Keluhan & Anomali",
+    "complaintTitle": "Tiket Keluhan",
+    "complaintEmpty": "Tidak ada tiket keluhan",
+    "complaintAbnormalEmpty": "Tidak ada keluhan atau anomali",
+    "complaintViewAll": "Lihat Semua"
   },
   "raw": {
     "payBodyTitle": "Parameter Pembayaran (payBody)",

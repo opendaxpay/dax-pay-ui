@@ -1,6 +1,7 @@
 import type { MchNoticeTaskResult } from '#/api/payment/notice/mch-notice.api';
 import type { AbnormalOrderResult } from '#/api/payment/order/abnormal-order.api';
 import type { AllocOrderResult } from '#/api/payment/order/alloc-order.api';
+import type { ComplaintResult } from '#/api/payment/order/complaint.api';
 import type { GatewayOrderResult } from '#/api/payment/order/gateway-order.api';
 import type { NormalOrderResult } from '#/api/payment/order/normal-order.api';
 import type { PayTradeResult } from '#/api/payment/order/pay-trade.api';
@@ -41,7 +42,15 @@ export const OrderDetailApi = {
 };
 
 /** 详情聚合区块标识(后端按权限裁剪后下发) */
-export type PayDetailSection = 'abnormal' | 'alloc' | 'callback' | 'fundFlow' | 'notice' | 'refund' | 'trade';
+export type PayDetailSection =
+  | 'abnormal'
+  | 'alloc'
+  | 'callback'
+  | 'complaint'
+  | 'fundFlow'
+  | 'notice'
+  | 'refund'
+  | 'trade';
 
 /** 支付订单聚合详情(普通/网关二选一, 其余分节按权限裁剪) */
 export interface PayOrderDetailResult {
@@ -65,7 +74,9 @@ export interface PayOrderDetailResult {
   notices?: MchNoticeTaskResult[];
   /** 异常订单 */
   abnormalOrders?: AbnormalOrderResult[];
-  /** 有权限的聚合区块(trade/refund/alloc/fundFlow/callback/notice/abnormal) */
+  /** 投诉工单(最多 50 条, 按投诉时间倒序) */
+  complaints?: ComplaintResult[];
+  /** 有权限的聚合区块(trade/refund/alloc/fundFlow/callback/notice/abnormal/complaint) */
   permittedSections?: string[];
 }
 

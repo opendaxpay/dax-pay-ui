@@ -20,6 +20,7 @@
   import PayDetailHeader from './components/PayDetailHeader.vue';
   import PayDetailRail from './components/PayDetailRail.vue';
   import PayAllocTab from './components/tabs/PayAllocTab.vue';
+  import PayComplaintTab from './components/tabs/PayComplaintTab.vue';
   import PayFundTab from './components/tabs/PayFundTab.vue';
   import PayGoodsTab from './components/tabs/PayGoodsTab.vue';
   import PayMessageTab from './components/tabs/PayMessageTab.vue';
@@ -33,6 +34,8 @@
 
   /** 退款详情路由 */
   const REFUND_DETAIL_PATH = '/trade/refund-order/detail';
+  /** 投诉详情路由 */
+  const COMPLAINT_DETAIL_PATH = '/trade/complaint/detail';
 
   const router = useRouter();
   const { confirm, message } = useMessage();
@@ -44,6 +47,7 @@
     activeTab,
     allocs,
     callbacks,
+    complaints,
     fundFlows,
     gatewayOrder,
     handleTabChange,
@@ -63,11 +67,13 @@
     railChannelInfo,
     refunds,
     routeContext,
+    sections,
     selectTab,
     statusTags,
     steps,
     timelineEvents,
     trade,
+    tradeNo,
     visibleTabs,
   } = usePayDetailData();
 
@@ -75,17 +81,39 @@
   const refundModalRef = ref();
   const allocDrawerRef = ref();
 
-  /**
-   * 是否存在待处理异常单(存在时正文顶部警示, 引导到异常订单页处置)
-   */
-  const pendingAbnormal = computed(() => abnormalOrders.value.some((item) => item.handleStatus === 'pending'));
+  /** 未完结投诉数(待处理 + 处理中, 用于概览警示) */
+  const activeComplaintCount = computed(
+    () => complaints.value.filter((item) => ['pending', 'processing'].includes(item.status ?? '')).length,
+  );
+
+  /** 待处理投诉数(决定概览警示级别: 有待处理用 error, 仅处理中用 warning) */
+  const pendingComplaintCount = computed(() => complaints.value.filter((item) => item.status === 'pending').length);
+
+  /** 概览投诉警示级别 */
+  const complaintAlertType = computed<'error' | 'warning'>(() =>
+    pendingComplaintCount.value > 0 ? 'error' : 'warning',
+  );
+
+  /** 概览投诉警示文案(仅未完结投诉, 已完结不占概览) */
+  const complaintWarning = computed(() =>
+    $t('payment.order.detail.complaintWarning', {
+      count: activeComplaintCount.value,
+      pending: pendingComplaintCount.value,
+      processing: activeComplaintCount.value - pendingComplaintCount.value,
+    }),
+  );
 
   /**
-   * 跳转异常订单列表并按资金交易号预填查询
+   * 去处理投诉: 仅 1 条未完结时直达投诉详情, 多条跳投诉列表并按交易号筛选
    */
-  function goAbnormalOrder() {
-    const tradeNo = abnormalOrders.value.find((item) => item.handleStatus === 'pending')?.tradeNo;
-    router.push({ path: '/trade/abnormal-order', query: tradeNo ? { tradeNo } : {} });
+  function goComplaintHandle() {
+    const active = complaints.value.filter((item) => ['pending', 'processing'].includes(item.status ?? ''));
+    const only = active.length === 1 ? active[0] : undefined;
+    if (only?.id) {
+      router.push({ path: COMPLAINT_DETAIL_PATH, query: { id: only.id } });
+      return;
+    }
+    router.push({ path: '/trade/complaint', query: tradeNo.value ? { tradeNo: tradeNo.value } : {} });
   }
 
   /**
@@ -290,17 +318,6 @@
     @back="routeContext.goFallback"
   />
   <div v-else class="m-3">
-    <!-- 待处理异常单警示: 点击跳异常订单页并带资金交易号预填 -->
-    <div v-if="pendingAbnormal" class="mb-3">
-      <a-alert type="error" show-icon :message="$t('payment.order.abnormalOrder.pendingTip')">
-        <template #action>
-          <a-button type="link" size="small" @click="goAbnormalOrder">
-            {{ $t('payment.order.abnormalOrder.jumpHandle') }}
-          </a-button>
-        </template>
-      </a-alert>
-    </div>
-
     <PayDetailHeader
       :amount-text="formatMoney(orderAmount)"
       :back-text="$t('payment.order.detail.action.back')"
@@ -335,10 +352,11 @@
               <template #tab>
                 <span class="inline-flex items-center gap-1">
                   {{ tab.label }}
-                  <!-- 纯条数统计用中性灰, 红色留给异常语义; 不用 a-badge: 无子元素时容器零宽, 角标绝对定位会压住标题文字 -->
+                  <!-- 投诉与异常角标用红色警示, 其余纯条数统计用中性灰; 不用 a-badge: 无子元素时容器零宽, 角标绝对定位会压住标题文字 -->
                   <span
                     v-if="tab.count"
-                    class="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#8c8c8c] px-1 text-[10px] font-normal leading-none text-white"
+                    :class="tab.key === 'complaint' ? 'bg-[#ff4d4f]' : 'bg-[#8c8c8c]'"
+                    class="inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-normal leading-none text-white"
                   >
                     {{ tab.count }}
                   </span>
@@ -348,12 +366,19 @@
           </a-tabs>
 
           <div class="pt-2">
-            <PayOverviewTab
-              v-if="activeTab === 'overview'"
-              :events="timelineEvents"
-              :key-info="overviewKeyInfo"
-              @select="handleEventSelect"
-            />
+            <template v-if="activeTab === 'overview'">
+              <!-- 投诉警示: 仅未完结投诉置顶提示(已完结不占概览), 点击直达投诉详情/投诉列表去处理 -->
+              <div v-if="activeComplaintCount > 0" class="mb-3">
+                <a-alert :message="complaintWarning" :type="complaintAlertType" show-icon>
+                  <template #action>
+                    <a-button type="link" size="small" @click="goComplaintHandle">
+                      {{ $t('payment.order.detail.link.handleComplaint') }}
+                    </a-button>
+                  </template>
+                </a-alert>
+              </div>
+              <PayOverviewTab :events="timelineEvents" :key-info="overviewKeyInfo" @select="handleEventSelect" />
+            </template>
             <PayOrderInfoTab
               v-else-if="activeTab === 'order'"
               :gateway-order="gatewayOrder"
@@ -374,12 +399,14 @@
               @view-refund="(refund) => openRefundDetail(refund.id ?? undefined)"
             />
             <PayAllocTab v-else-if="activeTab === 'alloc'" :alloc-status="trade?.allocStatus" :allocs="allocs" />
-            <PayMessageTab
-              v-else-if="activeTab === 'msg'"
+            <PayComplaintTab
+              v-else-if="activeTab === 'complaint'"
               :abnormal-orders="abnormalOrders"
-              :callbacks="callbacks"
-              :notices="notices"
+              :complaints="complaints"
+              :sections="sections"
+              :trade-no="tradeNo"
             />
+            <PayMessageTab v-else-if="activeTab === 'msg'" :callbacks="callbacks" :notices="notices" />
             <PayRawTab
               v-else-if="activeTab === 'raw'"
               :order-error-msg="order?.errorMsg"

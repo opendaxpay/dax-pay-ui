@@ -31,6 +31,7 @@
     "fund": "Quỹ & Hoàn tiền",
     "goods": "Chi tiết hàng hóa",
     "info": "Thông tin hoàn tiền",
+    "complaint": "Khiếu nại & Bất thường",
     "msg": "Thông điệp & Gọi lại",
     "order": "Thông tin đơn hàng",
     "overview": "Tổng quan",
@@ -55,6 +56,8 @@
     "callbacks": "Gọi lại kênh",
     "notices": "Thông báo người bán",
     "abnormals": "Đơn hàng bất thường",
+    "complaints": "Phiếu khiếu nại",
+    "complaintAbnormal": "Khiếu nại & Bất thường",
     "refundInfo": "Thông tin hoàn tiền",
     "notifyAudit": "Thông báo & Kiểm toán",
     "relatedOrder": "Đơn thanh toán gốc",
@@ -88,6 +91,8 @@
     "noAbnormal": "Không có đơn hàng bất thường",
     "noAlloc": "Chưa khởi tạo phân bổ cho khoản tiền này",
     "noCallback": "Chưa nhận gọi lại kênh",
+    "noComplaint": "Không có phiếu khiếu nại",
+    "noComplaintAbnormal": "Không có khiếu nại hoặc bất thường",
     "noError": "Không có thông tin lỗi",
     "noEvents": "Chưa có hoạt động",
     "noFundTrade": "Chưa tạo giao dịch quỹ",
@@ -167,12 +172,15 @@
     "orderInfo": "Xem thông tin đơn hàng →",
     "refundDetail": "Xem chi tiết hoàn tiền →",
     "refundInfo": "Xem thông tin hoàn tiền →",
-    "view": "Xem →"
+    "view": "Xem →",
+    "handleComplaint": "Xử lý →",
+    "viewAllComplaints": "Xem tất cả khiếu nại →"
   },
   "meta": {
     "relatedPay": "Thanh toán gốc"
   },
   "count": "{count} mục",
+  "complaintWarning": "Đơn hàng này có {count} khiếu nại chưa hoàn tất ({pending} chờ xử lý, {processing} đang xử lý)",
   "timeline": {
     "alloc": "Phân bổ {status}, số tiền {amount}",
     "callbackReceived": "Đã nhận gọi lại {type} ({status})",

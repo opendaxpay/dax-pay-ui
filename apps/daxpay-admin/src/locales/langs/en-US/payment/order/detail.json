@@ -31,6 +31,7 @@
     "fund": "Funds & Refunds",
     "goods": "Goods Details",
     "info": "Refund Info",
+    "complaint": "Complaints & Exceptions",
     "msg": "Messages & Callbacks",
     "order": "Order Info",
     "overview": "Overview",
@@ -55,6 +56,8 @@
     "callbacks": "Channel Callbacks",
     "notices": "Merchant Notices",
     "abnormals": "Abnormal Orders",
+    "complaints": "Complaint Tickets",
+    "complaintAbnormal": "Complaints & Exceptions",
     "refundInfo": "Refund Info",
     "notifyAudit": "Notify & Audit",
     "relatedOrder": "Original Order",
@@ -88,6 +91,8 @@
     "noAbnormal": "No abnormal orders",
     "noAlloc": "No allocation initiated for this trade",
     "noCallback": "No channel callback received",
+    "noComplaint": "No complaint tickets",
+    "noComplaintAbnormal": "No complaints or exceptions",
     "noError": "No error info",
     "noEvents": "No activity yet",
     "noFundTrade": "Fund trade not created yet",
@@ -167,12 +172,15 @@
     "orderInfo": "View Order Info →",
     "refundDetail": "View Refund Details →",
     "refundInfo": "View Refund Info →",
-    "view": "View →"
+    "view": "View →",
+    "handleComplaint": "Handle →",
+    "viewAllComplaints": "View All Complaints →"
   },
   "meta": {
     "relatedPay": "Original Payment"
   },
   "count": "{count} item(s)",
+  "complaintWarning": "Open complaints on this order: {count} ({pending} pending, {processing} in progress)",
   "timeline": {
     "alloc": "Allocation {status}, amount {amount}",
     "callbackReceived": "{type} callback received ({status})",

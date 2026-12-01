@@ -31,6 +31,7 @@
     "fund": "Dana & Pengembalian Dana",
     "goods": "Rincian Barang",
     "info": "Info Pengembalian Dana",
+    "complaint": "Keluhan & Anomali",
     "msg": "Pesan & Panggilan Balik",
     "order": "Info Pesanan",
     "overview": "Ringkasan",
@@ -55,6 +56,8 @@
     "callbacks": "Panggilan Balik Saluran",
     "notices": "Pemberitahuan Pedagang",
     "abnormals": "Pesanan Abnormal",
+    "complaints": "Tiket Keluhan",
+    "complaintAbnormal": "Keluhan & Anomali",
     "refundInfo": "Info Pengembalian Dana",
     "notifyAudit": "Notifikasi & Audit",
     "relatedOrder": "Pesanan Asli",
@@ -88,6 +91,8 @@
     "noAbnormal": "Tidak ada pesanan abnormal",
     "noAlloc": "Belum ada alokasi untuk dana ini",
     "noCallback": "Tidak ada panggilan balik saluran",
+    "noComplaint": "Tidak ada tiket keluhan",
+    "noComplaintAbnormal": "Tidak ada keluhan atau anomali",
     "noError": "Tidak ada info kesalahan",
     "noEvents": "Belum ada aktivitas",
     "noFundTrade": "Transaksi dana belum dibuat",
@@ -167,12 +172,15 @@
     "orderInfo": "Lihat Info Pesanan →",
     "refundDetail": "Lihat Detail Pengembalian Dana →",
     "refundInfo": "Lihat Info Pengembalian Dana →",
-    "view": "Lihat →"
+    "view": "Lihat →",
+    "handleComplaint": "Tangani →",
+    "viewAllComplaints": "Lihat Semua Keluhan →"
   },
   "meta": {
     "relatedPay": "Pembayaran Asli"
   },
   "count": "{count} item",
+  "complaintWarning": "Pesanan ini memiliki {count} keluhan yang belum selesai ({pending} menunggu, {processing} sedang diproses)",
   "timeline": {
     "alloc": "Alokasi {status}, jumlah {amount}",
     "callbackReceived": "Panggilan balik {type} diterima ({status})",

@@ -31,6 +31,7 @@
     "fund": "資金與退款",
     "goods": "商品明細",
     "info": "退款資訊",
+    "complaint": "投訴與異常",
     "msg": "訊息與回調",
     "order": "訂單資訊",
     "overview": "概覽",
@@ -55,6 +56,8 @@
     "callbacks": "通道回調",
     "notices": "商戶通知",
     "abnormals": "異常訂單",
+    "complaints": "投訴工單",
+    "complaintAbnormal": "投訴與異常",
     "refundInfo": "退款資訊",
     "notifyAudit": "通知與審計",
     "relatedOrder": "原支付訂單",
@@ -88,6 +91,8 @@
     "noAbnormal": "無異常訂單",
     "noAlloc": "該筆資金未發起分帳",
     "noCallback": "未收到通道回調",
+    "noComplaint": "無投訴工單",
+    "noComplaintAbnormal": "暫無投訴與異常",
     "noError": "無錯誤資訊",
     "noEvents": "暫無動態",
     "noFundTrade": "尚未生成資金交易",
@@ -167,12 +172,15 @@
     "orderInfo": "查看訂單資訊 →",
     "refundDetail": "查看退款詳情 →",
     "refundInfo": "查看退款資訊 →",
-    "view": "查看 →"
+    "view": "查看 →",
+    "handleComplaint": "去處理 →",
+    "viewAllComplaints": "查看全部投訴 →"
   },
   "meta": {
     "relatedPay": "原支付單"
   },
   "count": "共{count}條",
+  "complaintWarning": "該訂單有 {count} 條未完結投訴（待處理 {pending} 條、處理中 {processing} 條）",
   "timeline": {
     "alloc": "分帳{status}，金額 {amount}",
     "callbackReceived": "{type}回調已接收（{status}）",

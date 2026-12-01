@@ -43,9 +43,9 @@ function latestNoticeOf(list: MchNoticeTaskResult[]): MchNoticeTaskResult | unde
   return latest;
 }
 
-/** 支付详情可见分节(后端未下发时按全量可见兜底) */
+/** 支付详情可见分节(后端未下发时兜底; 兜底集不含异常单 abnormal 分节) */
 function paySections(d: PayOrderView): string[] {
-  return d.permittedSections ?? ['trade', 'refund', 'alloc', 'fundFlow', 'callback', 'notice'];
+  return d.permittedSections ?? ['trade', 'refund', 'alloc', 'fundFlow', 'callback', 'notice', 'complaint'];
 }
 
 /** 退款详情可见分节(后端未下发时按全量可见兜底) */

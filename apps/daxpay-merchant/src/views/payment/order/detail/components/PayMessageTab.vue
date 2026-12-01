@@ -1,22 +1,19 @@
 <script lang="ts" setup>
   import type { PayOrderView } from '../types';
 
-  import type { AbnormalOrderResult } from '#/api/payment/order/abnormal-order.api';
-
   import { computed, ref } from 'vue';
-  import { useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
   import { formatDateTime } from '@vben/utils';
 
   import { DetailSection } from '@daxpay/ui-biz/components/order-detail';
 
-  import { amountText, formatJsonBody, statusLabel } from '../detailDictionaries';
+  import { formatJsonBody, statusLabel } from '../detailDictionaries';
   import DetailEmpty from './DetailEmpty.vue';
 
   defineOptions({ name: 'PayMessageTab' });
 
-  /** 支付详情 · 消息与回调(通道回调 / 商户通知 / 异常订单; 开源版无投诉工单域, 不含投诉分节) */
+  /** 支付详情 · 消息与回调(通道回调 / 商户通知); 投诉与异常归「投诉与异常」页签 */
   const props = defineProps<{
     /** 是否可重发商户通知 */
     canResendNotice: boolean;
@@ -25,8 +22,6 @@
 
   const emit = defineEmits<{ resendNotice: [id?: string] }>();
 
-  const router = useRouter();
-
   // 分节权限(回调/通知/异常分别裁剪)
   function hasSection(key: string): boolean {
     return props.detail.permittedSections.includes(key);
@@ -34,12 +29,10 @@
 
   const callbacks = computed(() => props.detail.callbacks ?? []);
   const notices = computed(() => props.detail.notices ?? []);
-  const abnormalOrders = computed(() => props.detail.abnormalOrders ?? []);
 
   // 数量提示
   const callbackHint = computed(() => $t('payment.order.detail.msg.count', { count: callbacks.value.length }));
   const noticeHint = computed(() => $t('payment.order.detail.msg.count', { count: notices.value.length }));
-  const abnormalHint = computed(() => $t('payment.order.detail.msg.count', { count: abnormalOrders.value.length }));
 
   // 报文查看(通道回调 / 商户通知共用)
   const payloadVisible = ref(false);
@@ -64,28 +57,6 @@
     payloadTitle.value = $t('payment.order.detail.msg.noticeTitle');
     payloadText.value = formatJsonBody(content) || $t('payment.order.detail.msg.payloadEmpty');
     payloadVisible.value = true;
-  }
-
-  // 异常单处理状态颜色(待处理=橙, 已确认成功=绿, 已忽略=默认灰)
-  function abnormalHandleStatusColor(status?: string): string {
-    if (status === 'pending') return 'orange';
-    if (status === 'confirmed') return 'green';
-    return 'default';
-  }
-
-  // 异常单处理状态文案
-  function abnormalHandleStatusLabel(status?: string): string {
-    if (status === 'pending') return $t('payment.order.abnormalOrder.statusPending');
-    if (status === 'confirmed') return $t('payment.order.abnormalOrder.statusConfirmed');
-    if (status === 'ignored') return $t('payment.order.abnormalOrder.statusIgnored');
-    return status || '-';
-  }
-
-  /**
-   * 去处置: 跳异常订单列表并按交易号预填查询(商户端只读, 实际处置在运营端)
-   */
-  function goHandle(record: AbnormalOrderResult) {
-    router.push({ path: '/trade/abnormal-order', query: record.tradeNo ? { tradeNo: record.tradeNo } : {} });
   }
 </script>
 
@@ -192,60 +163,6 @@
         </table>
       </div>
       <DetailEmpty v-else :text="$t('payment.order.detail.msg.noticeEmpty')" />
-    </DetailSection>
-
-    <DetailSection
-      v-if="hasSection('abnormal')"
-      :title="$t('payment.order.detail.msg.abnormalTitle')"
-      :hint="abnormalHint"
-    >
-      <div v-if="abnormalOrders.length > 0" class="overflow-x-auto">
-        <table class="w-full text-sm">
-          <thead>
-            <tr class="border-b border-gray-100 text-left text-xs text-muted-foreground dark:border-gray-500/30">
-              <th class="py-2 pr-4 font-medium">{{ $t('payment.order.detail.msg.abnormalColTradeNo') }}</th>
-              <th class="py-2 pr-4 font-medium">{{ $t('payment.order.detail.msg.abnormalColBizOrderNo') }}</th>
-              <th class="py-2 pr-4 text-right font-medium">{{ $t('payment.order.detail.msg.abnormalColAmount') }}</th>
-              <th class="py-2 pr-4 font-medium">{{ $t('payment.order.detail.msg.abnormalColType') }}</th>
-              <th class="py-2 pr-4 font-medium">{{ $t('payment.order.detail.msg.abnormalColHandleStatus') }}</th>
-              <th class="py-2 pr-4 font-medium">{{ $t('payment.order.detail.msg.abnormalColCreateTime') }}</th>
-              <th class="py-2 font-medium">{{ $t('payment.order.detail.msg.noticeColAction') }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr
-              v-for="(order, index) in abnormalOrders"
-              :key="order.id ?? index"
-              class="border-b border-gray-50 dark:border-gray-500/20"
-            >
-              <td class="py-2 pr-4 font-mono text-xs">{{ order.tradeNo || '-' }}</td>
-              <td class="py-2 pr-4 font-mono text-xs">{{ order.bizOrderNo || '-' }}</td>
-              <td class="py-2 pr-4 text-right tabular-nums">¥{{ amountText(order.amount) }}</td>
-              <td class="py-2 pr-4">{{ order.abnormalType || '-' }}</td>
-              <td class="py-2 pr-4">
-                <a-tag :color="abnormalHandleStatusColor(order.handleStatus)">
-                  {{ abnormalHandleStatusLabel(order.handleStatus) }}
-                </a-tag>
-              </td>
-              <td class="py-2 pr-4 tabular-nums">{{ formatDateTime(order.createTime) || '-' }}</td>
-              <td class="py-2">
-                <!-- 仅待处理可跳转处置(商户端只读, 处置动作在运营端) -->
-                <a-button
-                  v-if="order.handleStatus === 'pending'"
-                  type="link"
-                  size="small"
-                  class="px-0!"
-                  @click="goHandle(order)"
-                >
-                  {{ $t('payment.order.abnormalOrder.jumpHandle') }}
-                </a-button>
-                <span v-else>-</span>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <DetailEmpty v-else :text="$t('payment.order.detail.msg.abnormalEmpty')" />
     </DetailSection>
 
     <!-- 报文查看(通道回调 / 商户通知共用) -->

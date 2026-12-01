@@ -13,6 +13,7 @@
     "goods": "Goods Details",
     "fund": "Funds & Refunds",
     "alloc": "Allocation Records",
+    "complaint": "Complaints & Exceptions",
     "msg": "Messages & Callbacks",
     "raw": "Raw Data",
     "info": "Refund Info"
@@ -139,7 +140,9 @@
     "deliveryTimes": "Delivery #{count}",
     "refundCreateEvent": "Refund initiated",
     "abnormalEvent": "Abnormal: {msg}",
-    "viewNotice": "View notice →"
+    "viewNotice": "View notice →",
+    "complaintWarning": "Open complaints on this order: {count} ({pending} pending, {processing} in progress)",
+    "complaintView": "Handle →"
   },
   "order": {
     "business": "Business Info",
@@ -210,7 +213,12 @@
     "abnormalColAmount": "Amount (CNY)",
     "abnormalColType": "Abnormal Type",
     "abnormalColHandleStatus": "Handle Status",
-    "abnormalColCreateTime": "Created At"
+    "abnormalColCreateTime": "Created At",
+    "complaintAbnormalTitle": "Complaints & Exceptions",
+    "complaintTitle": "Complaint Tickets",
+    "complaintEmpty": "No complaint tickets",
+    "complaintAbnormalEmpty": "No complaints or exceptions",
+    "complaintViewAll": "View All"
   },
   "raw": {
     "payBodyTitle": "Payment Parameters (payBody)",

@@ -31,6 +31,7 @@
     "fund": "자금 및 환불",
     "goods": "상품 내역",
     "info": "환불 정보",
+    "complaint": "불만 및 이상",
     "msg": "메시지 및 콜백",
     "order": "주문 정보",
     "overview": "개요",
@@ -55,6 +56,8 @@
     "callbacks": "채널 콜백",
     "notices": "가맹점 알림",
     "abnormals": "이상 주문",
+    "complaints": "불만 티켓",
+    "complaintAbnormal": "불만 및 이상",
     "refundInfo": "환불 정보",
     "notifyAudit": "알림 및 감사",
     "relatedOrder": "원 결제 주문",
@@ -88,6 +91,8 @@
     "noAbnormal": "이상 주문이 없습니다",
     "noAlloc": "이 자금은 분할을 시작하지 않았습니다",
     "noCallback": "채널 콜백이 없습니다",
+    "noComplaint": "불만 티켓이 없습니다",
+    "noComplaintAbnormal": "불만 또는 이상 내역이 없습니다",
     "noError": "오류 정보가 없습니다",
     "noEvents": "동향이 없습니다",
     "noFundTrade": "자금 거래가 아직 생성되지 않았습니다",
@@ -167,12 +172,15 @@
     "orderInfo": "주문 정보 보기 →",
     "refundDetail": "환불 상세 보기 →",
     "refundInfo": "환불 정보 보기 →",
-    "view": "보기 →"
+    "view": "보기 →",
+    "handleComplaint": "처리하기 →",
+    "viewAllComplaints": "전체 불만 보기 →"
   },
   "meta": {
     "relatedPay": "원 결제"
   },
   "count": "총 {count}건",
+  "complaintWarning": "이 주문에는 미완료 불만이 {count}건 있습니다(대기 {pending}건, 처리 중 {processing}건)",
   "timeline": {
     "alloc": "분할 {status}, 금액 {amount}",
     "callbackReceived": "{type} 콜백 수신({status})",

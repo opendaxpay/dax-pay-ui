@@ -13,6 +13,7 @@
     "goods": "상품 내역",
     "fund": "자금 및 환불",
     "alloc": "분할 정산 기록",
+    "complaint": "민원 및 이상",
     "msg": "메시지 및 콜백",
     "raw": "원본 데이터",
     "info": "환불 정보"
@@ -139,7 +140,9 @@
     "deliveryTimes": "{count}회 발송",
     "refundCreateEvent": "환불 시작",
     "abnormalEvent": "이상: {msg}",
-    "viewNotice": "통지 보기 →"
+    "viewNotice": "통지 보기 →",
+    "complaintWarning": "이 주문에는 미완료 민원이 {count}건 있습니다(대기 {pending}건, 처리 중 {processing}건)",
+    "complaintView": "처리하기 →"
   },
   "order": {
     "business": "비즈니스 정보",
@@ -210,7 +213,12 @@
     "abnormalColAmount": "금액(위안)",
     "abnormalColType": "이상 유형",
     "abnormalColHandleStatus": "처리 상태",
-    "abnormalColCreateTime": "생성 시간"
+    "abnormalColCreateTime": "생성 시간",
+    "complaintAbnormalTitle": "민원 및 이상",
+    "complaintTitle": "민원 티켓",
+    "complaintEmpty": "민원 티켓 없음",
+    "complaintAbnormalEmpty": "민원 또는 이상 내역이 없습니다",
+    "complaintViewAll": "전체 보기"
   },
   "raw": {
     "payBodyTitle": "결제 파라미터(payBody)",

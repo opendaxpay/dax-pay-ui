@@ -13,6 +13,7 @@
     "goods": "商品明細",
     "fund": "資金と返金",
     "alloc": "精算記録",
+    "complaint": "クレームと異常",
     "msg": "メッセージとコールバック",
     "raw": "生データ",
     "info": "返金情報"
@@ -139,7 +140,9 @@
     "deliveryTimes": "第 {count} 回配信",
     "refundCreateEvent": "返金開始",
     "abnormalEvent": "異常：{msg}",
-    "viewNotice": "通知を見る →"
+    "viewNotice": "通知を見る →",
+    "complaintWarning": "この注文には未完了のクレームが {count} 件あります（未対応 {pending} 件、対応中 {processing} 件）",
+    "complaintView": "対応する →"
   },
   "order": {
     "business": "業務情報",
@@ -210,7 +213,12 @@
     "abnormalColAmount": "金額(元)",
     "abnormalColType": "異常種別",
     "abnormalColHandleStatus": "処理状態",
-    "abnormalColCreateTime": "作成時間"
+    "abnormalColCreateTime": "作成時間",
+    "complaintAbnormalTitle": "クレームと異常",
+    "complaintTitle": "クレームチケット",
+    "complaintEmpty": "クレームチケットなし",
+    "complaintAbnormalEmpty": "クレーム・異常はありません",
+    "complaintViewAll": "すべて表示"
   },
   "raw": {
     "payBodyTitle": "支払いパラメータ（payBody）",

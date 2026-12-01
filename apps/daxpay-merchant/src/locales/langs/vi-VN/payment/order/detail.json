@@ -13,6 +13,7 @@
     "goods": "Chi tiết hàng hóa",
     "fund": "Tiền và hoàn tiền",
     "alloc": "Bản ghi phân bổ",
+    "complaint": "Khiếu nại & Bất thường",
     "msg": "Tin nhắn và gọi lại",
     "raw": "Dữ liệu thô",
     "info": "Thông tin hoàn tiền"
@@ -139,7 +140,9 @@
     "deliveryTimes": "Lần gửi thứ {count}",
     "refundCreateEvent": "Tạo hoàn tiền",
     "abnormalEvent": "Bất thường: {msg}",
-    "viewNotice": "Xem thông báo →"
+    "viewNotice": "Xem thông báo →",
+    "complaintWarning": "Đơn hàng này có {count} khiếu nại chưa hoàn tất ({pending} chờ xử lý, {processing} đang xử lý)",
+    "complaintView": "Xử lý →"
   },
   "order": {
     "business": "Thông tin nghiệp vụ",
@@ -210,7 +213,12 @@
     "abnormalColAmount": "Số tiền (CNY)",
     "abnormalColType": "Loại bất thường",
     "abnormalColHandleStatus": "Trạng thái xử lý",
-    "abnormalColCreateTime": "Thời gian tạo"
+    "abnormalColCreateTime": "Thời gian tạo",
+    "complaintAbnormalTitle": "Khiếu nại & Bất thường",
+    "complaintTitle": "Phiếu khiếu nại",
+    "complaintEmpty": "Không có phiếu khiếu nại",
+    "complaintAbnormalEmpty": "Không có khiếu nại hoặc bất thường",
+    "complaintViewAll": "Xem tất cả"
   },
   "raw": {
     "payBodyTitle": "Tham số thanh toán (payBody)",

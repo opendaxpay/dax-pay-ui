@@ -31,6 +31,7 @@
     "fund": "資金と返金",
     "goods": "商品明細",
     "info": "返金情報",
+    "complaint": "クレームと異常",
     "msg": "メッセージとコールバック",
     "order": "注文情報",
     "overview": "概要",
@@ -55,6 +56,8 @@
     "callbacks": "チャネルコールバック",
     "notices": "加盟店通知",
     "abnormals": "異常注文",
+    "complaints": "クレームチケット",
+    "complaintAbnormal": "クレームと異常",
     "refundInfo": "返金情報",
     "notifyAudit": "通知と監査",
     "relatedOrder": "元の支払い注文",
@@ -88,6 +91,8 @@
     "noAbnormal": "異常注文はありません",
     "noAlloc": "この資金では精算を開始していません",
     "noCallback": "チャネルコールバックは未受信です",
+    "noComplaint": "クレームチケットはありません",
+    "noComplaintAbnormal": "クレーム・異常はありません",
     "noError": "エラー情報はありません",
     "noEvents": "動きはまだありません",
     "noFundTrade": "資金取引はまだ生成されていません",
@@ -167,12 +172,15 @@
     "orderInfo": "注文情報を見る →",
     "refundDetail": "返金詳細を見る →",
     "refundInfo": "返金情報を見る →",
-    "view": "見る →"
+    "view": "見る →",
+    "handleComplaint": "対応する →",
+    "viewAllComplaints": "すべてのクレームを表示 →"
   },
   "meta": {
     "relatedPay": "元の支払い"
   },
   "count": "計{count}件",
+  "complaintWarning": "この注文には未完了のクレームが {count} 件あります（未対応 {pending} 件、対応中 {processing} 件）",
   "timeline": {
     "alloc": "精算{status}、金額 {amount}",
     "callbackReceived": "{type}コールバックを受信（{status}）",

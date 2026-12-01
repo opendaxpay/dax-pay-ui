@@ -32,7 +32,7 @@ const OWN_PATHS = ['/trade/order/detail', '/trade/pay-order/gateway/detail', '/t
 const FALLBACK_PATH = '/trade/pay-order/normal';
 
 /** Tab 标识(与原型 ?tab= 取值一致) */
-export type PayDetailTab = 'alloc' | 'fund' | 'goods' | 'msg' | 'order' | 'overview' | 'raw';
+export type PayDetailTab = 'alloc' | 'complaint' | 'fund' | 'goods' | 'msg' | 'order' | 'overview' | 'raw';
 
 /** Tab 项 */
 export interface PayDetailTabItem {
@@ -41,7 +41,7 @@ export interface PayDetailTabItem {
   count?: number;
 }
 
-const TAB_KEYS = new Set<PayDetailTab>(['alloc', 'fund', 'goods', 'msg', 'order', 'overview', 'raw']);
+const TAB_KEYS = new Set<PayDetailTab>(['alloc', 'complaint', 'fund', 'goods', 'msg', 'order', 'overview', 'raw']);
 
 /**
  * 支付详情页数据模型
@@ -110,10 +110,22 @@ export function usePayDetailData() {
   const notices = computed(() => detail.value.notices ?? []);
   /** 异常订单 */
   const abnormalOrders = computed(() => detail.value.abnormalOrders ?? []);
+  /** 投诉工单(随详情聚合下发, 最多 50 条) */
+  const complaints = computed(() => detail.value.complaints ?? []);
 
-  /** 聚合区块(trade/refund/alloc/fundFlow/callback/notice/abnormal) */
+  /** 聚合区块(trade/refund/alloc/fundFlow/callback/notice/abnormal/complaint) */
   const sections = computed<string[]>(
-    () => detail.value.permittedSections ?? ['trade', 'refund', 'alloc', 'fundFlow', 'callback', 'notice', 'abnormal'],
+    () =>
+      detail.value.permittedSections ?? [
+        'trade',
+        'refund',
+        'alloc',
+        'fundFlow',
+        'callback',
+        'notice',
+        'abnormal',
+        'complaint',
+      ],
   );
 
   /** 金额(分): 订单金额优先, 缺失回落到交易金额 */
@@ -270,8 +282,17 @@ export function usePayDetailData() {
     if (sections.value.includes('alloc')) {
       tabs.push({ count: allocs.value.length, key: 'alloc', label: $t('payment.order.detail.tab.alloc') });
     }
-    if (sections.value.some((section) => ['abnormal', 'callback', 'notice'].includes(section))) {
+    if (sections.value.some((section) => ['abnormal', 'complaint'].includes(section))) {
       tabs.push({
+        // 投诉与异常角标 = 投诉 + 异常单(与页签内分节一致)
+        count: complaints.value.length + abnormalOrders.value.length,
+        key: 'complaint',
+        label: $t('payment.order.detail.tab.complaint'),
+      });
+    }
+    if (sections.value.some((section) => ['callback', 'notice'].includes(section))) {
+      tabs.push({
+        // 消息角标 = 回调 + 通知
         count: callbacks.value.length + notices.value.length,
         key: 'msg',
         label: $t('payment.order.detail.tab.msg'),
@@ -389,6 +410,7 @@ export function usePayDetailData() {
     canAlloc,
     canFinishAlloc,
     canRefund,
+    complaints,
     fundFlows,
     gatewayOrder,
     handleTabChange,
@@ -413,6 +435,7 @@ export function usePayDetailData() {
     refundableAmount,
     refunds,
     routeContext,
+    sections,
     selectTab,
     statusTags,
     steps,

@@ -31,6 +31,7 @@
     "fund": "Dana & Bayaran Balik",
     "goods": "Butiran Barangan",
     "info": "Info Bayaran Balik",
+    "complaint": "Aduan & Anomali",
     "msg": "Mesej & Panggil Balik",
     "order": "Info Pesanan",
     "overview": "Gambaran Keseluruhan",
@@ -55,6 +56,8 @@
     "callbacks": "Panggil Balik Saluran",
     "notices": "Pemberitahuan Peniaga",
     "abnormals": "Pesanan Tidak Normal",
+    "complaints": "Tiket Aduan",
+    "complaintAbnormal": "Aduan & Anomali",
     "refundInfo": "Info Bayaran Balik",
     "notifyAudit": "Pemberitahuan & Audit",
     "relatedOrder": "Pesanan Asal",
@@ -88,6 +91,8 @@
     "noAbnormal": "Tiada pesanan tidak normal",
     "noAlloc": "Belum memulakan peruntukan untuk dana ini",
     "noCallback": "Tiada panggil balik saluran",
+    "noComplaint": "Tiada tiket aduan",
+    "noComplaintAbnormal": "Tiada aduan atau anomali",
     "noError": "Tiada maklumat ralat",
     "noEvents": "Belum ada aktiviti",
     "noFundTrade": "Transaksi dana belum dijana",
@@ -167,12 +172,15 @@
     "orderInfo": "Lihat Info Pesanan →",
     "refundDetail": "Lihat Butiran Bayaran Balik →",
     "refundInfo": "Lihat Info Bayaran Balik →",
-    "view": "Lihat →"
+    "view": "Lihat →",
+    "handleComplaint": "Kendalikan →",
+    "viewAllComplaints": "Lihat Semua Aduan →"
   },
   "meta": {
     "relatedPay": "Pembayaran Asal"
   },
   "count": "{count} item",
+  "complaintWarning": "Pesanan ini mempunyai {count} aduan yang belum selesai ({pending} menunggu, {processing} sedang diproses)",
   "timeline": {
     "alloc": "Peruntukan {status}, amaun {amount}",
     "callbackReceived": "Panggil balik {type} diterima ({status})",

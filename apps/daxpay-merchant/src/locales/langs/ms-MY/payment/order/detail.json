@@ -13,6 +13,7 @@
     "goods": "Butiran Barangan",
     "fund": "Dana & Bayaran Balik",
     "alloc": "Rekod Peruntukan",
+    "complaint": "Aduan & Anomali",
     "msg": "Mesej & Panggilan Balik",
     "raw": "Data Mentah",
     "info": "Maklumat Bayaran Balik"
@@ -139,7 +140,9 @@
     "deliveryTimes": "Penghantaran ke-{count}",
     "refundCreateEvent": "Bayaran balik dimulakan",
     "abnormalEvent": "Tidak normal: {msg}",
-    "viewNotice": "Lihat notifikasi →"
+    "viewNotice": "Lihat notifikasi →",
+    "complaintWarning": "Pesanan ini mempunyai {count} aduan yang belum selesai ({pending} menunggu, {processing} sedang diproses)",
+    "complaintView": "Kendalikan →"
   },
   "order": {
     "business": "Maklumat Perniagaan",
@@ -210,7 +213,12 @@
     "abnormalColAmount": "Jumlah (CNY)",
     "abnormalColType": "Jenis Tidak Normal",
     "abnormalColHandleStatus": "Status Pengendalian",
-    "abnormalColCreateTime": "Masa Dicipta"
+    "abnormalColCreateTime": "Masa Dicipta",
+    "complaintAbnormalTitle": "Aduan & Anomali",
+    "complaintTitle": "Tiket Aduan",
+    "complaintEmpty": "Tiada tiket aduan",
+    "complaintAbnormalEmpty": "Tiada aduan atau anomali",
+    "complaintViewAll": "Lihat Semua"
   },
   "raw": {
     "payBodyTitle": "Parameter Pembayaran (payBody)",

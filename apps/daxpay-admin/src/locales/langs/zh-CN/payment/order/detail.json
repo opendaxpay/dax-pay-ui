@@ -31,6 +31,7 @@
     "fund": "资金与退款",
     "goods": "商品明细",
     "info": "退款信息",
+    "complaint": "投诉与异常",
     "msg": "消息与回调",
     "order": "订单信息",
     "overview": "概览",
@@ -55,6 +56,8 @@
     "callbacks": "通道回调",
     "notices": "商户通知",
     "abnormals": "异常订单",
+    "complaints": "投诉工单",
+    "complaintAbnormal": "投诉与异常",
     "refundInfo": "退款信息",
     "notifyAudit": "通知与审计",
     "relatedOrder": "原支付订单",
@@ -88,6 +91,8 @@
     "noAbnormal": "无异常订单",
     "noAlloc": "该笔资金未发起分账",
     "noCallback": "未收到通道回调",
+    "noComplaint": "无投诉工单",
+    "noComplaintAbnormal": "暂无投诉与异常",
     "noError": "无错误信息",
     "noEvents": "暂无动态",
     "noFundTrade": "尚未生成资金交易",
@@ -167,12 +172,15 @@
     "orderInfo": "查看订单信息 →",
     "refundDetail": "查看退款详情 →",
     "refundInfo": "查看退款信息 →",
-    "view": "查看 →"
+    "view": "查看 →",
+    "handleComplaint": "去处理 →",
+    "viewAllComplaints": "查看全部投诉 →"
   },
   "meta": {
     "relatedPay": "原支付单"
   },
   "count": "共{count}条",
+  "complaintWarning": "该订单有 {count} 条未完结投诉（待处理 {pending} 条、处理中 {processing} 条）",
   "timeline": {
     "alloc": "分账{status}，金额 {amount}",
     "callbackReceived": "{type}回调已接收（{status}）",
