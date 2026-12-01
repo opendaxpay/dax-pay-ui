@@ -298,7 +298,28 @@ const refundOrderDetailRoute: RouteRecordRaw = {
   },
 };
 
+/** 投诉详情路由（静态隐藏子页，投诉工单列表/通道商户工作台/支付详情投诉区块跳转进入，无菜单种子） */
+const complaintDetailRoute: RouteRecordRaw = {
+  name: 'ComplaintDetail',
+  path: 'trade/complaint/detail',
+  component: () => import('#/views/payment/order/complaint/ComplaintDetail.vue'),
+  meta: {
+    // 投诉详情(隐藏子页, 侧栏高亮回落到投诉工单列表; 按 query.id 逐单展示, 单页签内切换不裂页签)
+    title: 'payment.order.complaint.detail',
+    hideInMenu: true,
+    fullPathKey: false,
+    activePath: '/trade/complaint',
+    // 面包屑链: 静态隐藏子页挂在 Root 下, matched 缺失菜单层级, 按菜单树手工补全(投诉与异常>投诉工单>投诉详情)
+    customBreadcrumb: [
+      { path: '/trade/complaints', title: 'menu.complaint' },
+      { path: '/trade/complaint', title: 'menu.complaint.ticket' },
+      { path: '/trade/complaint/detail', title: 'payment.order.complaint.detail' },
+    ],
+  },
+};
+
 export {
+  complaintDetailRoute,
   coreRoutes,
   fallbackNotFoundRoute,
   gatewayPayOrderDetailRoute,

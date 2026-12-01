@@ -296,6 +296,42 @@
     "title": "민원 티켓",
     "cardDesc": "이 채널 가맹점의 민원 티켓 보기",
     "detail": "민원 티켓 상세",
+    "detailPage": {
+      "back": "목록으로 돌아가기",
+      "missingId": "클레임 ID가 없습니다. 클레임 티켓 목록에서 열어 주세요.",
+      "section": {
+        "progress": "처리 진행 상황",
+        "trade": "관련 거래",
+        "merchantApp": "가맹점 및 앱",
+        "channel": "채널 정보",
+        "ops": "처리 정보",
+        "complaint": "결제자 클레임",
+        "reply": "결제자에게 답변"
+      },
+      "step": {
+        "pending": "대기 중",
+        "replied": "가맹점 / 플랫폼 답변",
+        "unreplied": "아직 답변 없음",
+        "finished": "완료"
+      },
+      "repliedTimes": "{count}회 답변함",
+      "remain": "{time} 남음",
+      "overdueBy": "{time} 초과",
+      "durDh": "{d}일 {h}시간",
+      "durHm": "{h}시간 {m}분",
+      "durM": "{m}분",
+      "deadlineHint": "처리 기한 {time}",
+      "send": "답변 보내기",
+      "uploadHint": "jpg / png 지원, 최대 3장",
+      "replySyncHint": "답변이 {platform}에 동기화됩니다",
+      "replyUnsupported": "이 채널은 온라인 답변을 지원하지 않습니다",
+      "doneTip": "이 클레임은 완료되었습니다. 계속 소통하려면 채널에 재개를 요청하세요.",
+      "lastSync": "마지막 동기화",
+      "notifyCount": "콜백 기록(최근 {count}건)",
+      "merchantTradeNo": "가맹점 거래 번호",
+      "expand": "전체 보기",
+      "collapse": "접기"
+    },
     "viewTrade": "거래 보기",
     "section": {
       "basic": "기본 정보",
@@ -343,7 +379,8 @@
       "syncOne": "동기화 새로고침",
       "finish": "완료 보고",
       "reply": "답변",
-      "upload": "증빙 이미지 업로드"
+      "upload": "증빙 이미지 업로드",
+      "viewTrade": "거래 보기"
     },
     "confirm": {
       "syncTitle": "동기화 확인",

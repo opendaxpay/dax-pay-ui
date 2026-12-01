@@ -296,6 +296,42 @@
     "title": "Tiket Aduan",
     "cardDesc": "Lihat tiket aduan untuk pedagang saluran ini",
     "detail": "Butiran Tiket Aduan",
+    "detailPage": {
+      "back": "Kembali ke Senarai",
+      "missingId": "ID aduan tiada. Sila buka daripada senarai tiket aduan.",
+      "section": {
+        "progress": "Kemajuan Pemprosesan",
+        "trade": "Transaksi Berkaitan",
+        "merchantApp": "Peniaga & Aplikasi",
+        "channel": "Maklumat Saluran",
+        "ops": "Maklumat Pemprosesan",
+        "complaint": "Aduan Pembayar",
+        "reply": "Balas Pembayar"
+      },
+      "step": {
+        "pending": "Menunggu",
+        "replied": "Peniaga / Platform membalas",
+        "unreplied": "Belum dibalas",
+        "finished": "Selesai"
+      },
+      "repliedTimes": "Dibalas {count} kali",
+      "remain": "Baki {time}",
+      "overdueBy": "Lewat {time}",
+      "durDh": "{d} hari {h} jam",
+      "durHm": "{h} jam {m} minit",
+      "durM": "{m} minit",
+      "deadlineHint": "Had masa {time}",
+      "send": "Hantar Balasan",
+      "uploadHint": "Menyokong jpg / png, maksimum 3 imej",
+      "replySyncHint": "Balasan akan disegerakkan ke {platform}",
+      "replyUnsupported": "Saluran ini tidak menyokong balasan dalam talian",
+      "doneTip": "Aduan ini telah selesai. Hubungi saluran untuk membuka semula jika perlu.",
+      "lastSync": "Segerak terakhir",
+      "notifyCount": "Rekod callback (terkini {count})",
+      "merchantTradeNo": "No. Transaksi Peniaga",
+      "expand": "Lihat sepenuhnya",
+      "collapse": "Sembunyikan"
+    },
     "viewTrade": "Lihat Transaksi",
     "section": {
       "basic": "Maklumat Asas",
@@ -343,7 +379,8 @@
       "syncOne": "Segerak Semula",
       "finish": "Tanda Selesai",
       "reply": "Balas",
-      "upload": "Muat Naik Imej Bukti"
+      "upload": "Muat Naik Imej Bukti",
+      "viewTrade": "Lihat Transaksi"
     },
     "confirm": {
       "syncTitle": "Pengesahan Segerak",

@@ -3,6 +3,7 @@ import type { RouteRecordRaw } from 'vue-router';
 import { traverseTreeValues } from '@vben/utils';
 
 import {
+  complaintDetailRoute,
   coreRoutes,
   fallbackNotFoundRoute,
   gatewayPayOrderDetailRoute,
@@ -32,6 +33,7 @@ if (rootRoute) {
     gatewayPayOrderDetailRoute,
     payTradeDetailRoute,
     refundOrderDetailRoute,
+    complaintDetailRoute,
   ];
 }
 

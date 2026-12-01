@@ -296,6 +296,42 @@
     "title": "Complaint Tickets",
     "cardDesc": "View complaint tickets for this channel merchant",
     "detail": "Complaint Ticket Details",
+    "detailPage": {
+      "back": "Back to List",
+      "missingId": "Missing complaint ID. Please open this page from the complaint ticket list.",
+      "section": {
+        "progress": "Processing Progress",
+        "trade": "Related Trade",
+        "merchantApp": "Merchant & App",
+        "channel": "Channel Info",
+        "ops": "Processing Info",
+        "complaint": "Payer Complaint",
+        "reply": "Reply to Payer"
+      },
+      "step": {
+        "pending": "Pending",
+        "replied": "Merchant / Platform Reply",
+        "unreplied": "Not replied yet",
+        "finished": "Finished"
+      },
+      "repliedTimes": "Replied {count} times",
+      "remain": "{time} left",
+      "overdueBy": "Overdue by {time}",
+      "durDh": "{d}d {h}h",
+      "durHm": "{h}h {m}m",
+      "durM": "{m}m",
+      "deadlineHint": "Deadline {time}",
+      "send": "Send Reply",
+      "uploadHint": "JPG / PNG, up to 3 images",
+      "replySyncHint": "Reply will be synced to {platform}",
+      "replyUnsupported": "Online reply is not supported for this channel",
+      "doneTip": "This complaint is finished. Contact the channel to reopen the conversation.",
+      "lastSync": "Last sync",
+      "notifyCount": "Callback records (latest {count})",
+      "merchantTradeNo": "Merchant Trade No.",
+      "expand": "Show more",
+      "collapse": "Show less"
+    },
     "viewTrade": "View Trade",
     "section": {
       "basic": "Basic Info",
@@ -343,7 +379,8 @@
       "syncOne": "Refresh",
       "finish": "Mark Finished",
       "reply": "Reply",
-      "upload": "Upload Image"
+      "upload": "Upload Image",
+      "viewTrade": "View Trade"
     },
     "confirm": {
       "syncTitle": "Confirm Sync",

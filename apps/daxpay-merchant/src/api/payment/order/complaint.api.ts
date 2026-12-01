@@ -117,6 +117,8 @@ export interface ComplaintResult extends MchEntity {
   complaintReason?: string;
   /** 投诉内容全文 */
   complaintContent?: string;
+  /** 投诉时间(通道侧投诉发生时间) */
+  complaintTime?: string;
   /** 投诉人名称 */
   payerName?: string;
   /** 投诉人联系方式(脱敏) */

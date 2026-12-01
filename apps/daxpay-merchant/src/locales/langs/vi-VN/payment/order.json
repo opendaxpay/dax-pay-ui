@@ -296,6 +296,42 @@
     "title": "Phiếu khiếu nại",
     "cardDesc": "Xem phiếu khiếu nại của merchant kênh này",
     "detail": "Chi tiết phiếu khiếu nại",
+    "detailPage": {
+      "back": "Quay lại danh sách",
+      "missingId": "Thiếu ID khiếu nại. Vui lòng mở từ danh sách phiếu khiếu nại.",
+      "section": {
+        "progress": "Tiến độ xử lý",
+        "trade": "Giao dịch liên quan",
+        "merchantApp": "Merchant & Ứng dụng",
+        "channel": "Thông tin kênh",
+        "ops": "Thông tin xử lý",
+        "complaint": "Khiếu nại của người trả tiền",
+        "reply": "Trả lời người trả tiền"
+      },
+      "step": {
+        "pending": "Chờ xử lý",
+        "replied": "Merchant / Nền tảng trả lời",
+        "unreplied": "Chưa trả lời",
+        "finished": "Đã hoàn tất"
+      },
+      "repliedTimes": "Đã trả lời {count} lần",
+      "remain": "Còn {time}",
+      "overdueBy": "Quá hạn {time}",
+      "durDh": "{d} ngày {h} giờ",
+      "durHm": "{h} giờ {m} phút",
+      "durM": "{m} phút",
+      "deadlineHint": "Hạn xử lý {time}",
+      "send": "Gửi trả lời",
+      "uploadHint": "Hỗ trợ jpg / png, tối đa 3 ảnh",
+      "replySyncHint": "Trả lời sẽ được đồng bộ tới {platform}",
+      "replyUnsupported": "Kênh này không hỗ trợ trả lời trực tuyến",
+      "doneTip": "Khiếu nại này đã hoàn tất. Liên hệ kênh để mở lại nếu cần tiếp tục trao đổi.",
+      "lastSync": "Đồng bộ lần cuối",
+      "notifyCount": "Bản ghi callback (mới nhất {count})",
+      "merchantTradeNo": "Mã giao dịch phía merchant",
+      "expand": "Xem thêm",
+      "collapse": "Thu gọn"
+    },
     "viewTrade": "Xem giao dịch",
     "section": {
       "basic": "Thông tin cơ bản",
@@ -343,7 +379,8 @@
       "syncOne": "Đồng bộ lại",
       "finish": "Báo hoàn tất",
       "reply": "Trả lời",
-      "upload": "Tải ảnh chứng từ"
+      "upload": "Tải ảnh chứng từ",
+      "viewTrade": "Xem giao dịch"
     },
     "confirm": {
       "syncTitle": "Xác nhận đồng bộ",

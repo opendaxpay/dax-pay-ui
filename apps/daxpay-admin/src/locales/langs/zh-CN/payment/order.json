@@ -310,6 +310,42 @@
     "title": "投诉工单",
     "cardDesc": "查看该通道商户的投诉工单",
     "detail": "投诉单详情",
+    "detailPage": {
+      "back": "返回列表",
+      "missingId": "缺少投诉单ID，请从投诉工单列表进入",
+      "section": {
+        "progress": "处理进度",
+        "trade": "关联交易",
+        "merchantApp": "商户与应用",
+        "channel": "通道信息",
+        "ops": "处理信息",
+        "complaint": "用户投诉",
+        "reply": "回复用户"
+      },
+      "step": {
+        "pending": "待处理",
+        "replied": "商户 / 平台回复",
+        "unreplied": "尚未回复",
+        "finished": "已完结"
+      },
+      "repliedTimes": "已回复 {count} 次",
+      "remain": "剩余 {time}",
+      "overdueBy": "已超时 {time}",
+      "durDh": "{d} 天 {h} 小时",
+      "durHm": "{h} 小时 {m} 分",
+      "durM": "{m} 分钟",
+      "deadlineHint": "处理时限 {time}",
+      "send": "发送回复",
+      "uploadHint": "支持 jpg / png，最多 3 张",
+      "replySyncHint": "回复将同步到 {platform}",
+      "replyUnsupported": "当前通道不支持在线回复",
+      "doneTip": "本投诉已完结，如需继续沟通请联系通道重新发起",
+      "lastSync": "最后同步",
+      "notifyCount": "回调记录（最近 {count} 条）",
+      "merchantTradeNo": "商户侧交易号",
+      "expand": "展开全文",
+      "collapse": "收起"
+    },
     "section": {
       "basic": "基础信息",
       "images": "用户投诉图片",

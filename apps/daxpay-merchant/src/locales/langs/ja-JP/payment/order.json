@@ -296,6 +296,42 @@
     "title": "クレームチケット",
     "cardDesc": "このチャネル加盟店の苦情チケットを表示",
     "detail": "クレームチケット詳細",
+    "detailPage": {
+      "back": "リストに戻る",
+      "missingId": "クレームIDがありません。クレームチケット一覧から開いてください。",
+      "section": {
+        "progress": "処理進捗",
+        "trade": "関連取引",
+        "merchantApp": "加盟店とアプリ",
+        "channel": "チャネル情報",
+        "ops": "処理情報",
+        "complaint": "申立人のクレーム",
+        "reply": "申立人への返信"
+      },
+      "step": {
+        "pending": "未処理",
+        "replied": "加盟店 / プラットフォームの返信",
+        "unreplied": "未返信",
+        "finished": "完了"
+      },
+      "repliedTimes": "{count} 回返信済み",
+      "remain": "残り {time}",
+      "overdueBy": "{time} 超過",
+      "durDh": "{d} 日 {h} 時間",
+      "durHm": "{h} 時間 {m} 分",
+      "durM": "{m} 分",
+      "deadlineHint": "処理期限 {time}",
+      "send": "返信を送信",
+      "uploadHint": "jpg / png 対応、最大 3 枚",
+      "replySyncHint": "返信は {platform} に同期されます",
+      "replyUnsupported": "このチャネルはオンライン返信に対応していません",
+      "doneTip": "このクレームは完了しています。継続してやり取りする場合はチャネルに再開を依頼してください。",
+      "lastSync": "最終同期",
+      "notifyCount": "コールバック記録（最新 {count} 件）",
+      "merchantTradeNo": "加盟店側取引番号",
+      "expand": "全文を表示",
+      "collapse": "折りたたむ"
+    },
     "viewTrade": "取引を表示",
     "section": {
       "basic": "基本情報",
@@ -343,7 +379,8 @@
       "syncOne": "再同期",
       "finish": "完了報告",
       "reply": "返信",
-      "upload": "証憑画像をアップロード"
+      "upload": "証憑画像をアップロード",
+      "viewTrade": "取引を表示"
     },
     "confirm": {
       "syncTitle": "同期の確認",

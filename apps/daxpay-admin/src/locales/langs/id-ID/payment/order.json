@@ -310,6 +310,42 @@
     "title": "Tiket Keluhan",
     "cardDesc": "Lihat tiket keluhan untuk merchant saluran ini",
     "detail": "Detail Tiket Keluhan",
+    "detailPage": {
+      "back": "Kembali ke Daftar",
+      "missingId": "ID keluhan tidak ditemukan. Silakan buka dari daftar tiket keluhan.",
+      "section": {
+        "progress": "Progres Penanganan",
+        "trade": "Transaksi Terkait",
+        "merchantApp": "Merchant & Aplikasi",
+        "channel": "Info Saluran",
+        "ops": "Info Penanganan",
+        "complaint": "Keluhan Pembayar",
+        "reply": "Balas Pembayar"
+      },
+      "step": {
+        "pending": "Menunggu",
+        "replied": "Merchant / Platform membalas",
+        "unreplied": "Belum dibalas",
+        "finished": "Selesai"
+      },
+      "repliedTimes": "Dibalas {count} kali",
+      "remain": "Sisa {time}",
+      "overdueBy": "Terlambat {time}",
+      "durDh": "{d} hari {h} jam",
+      "durHm": "{h} jam {m} menit",
+      "durM": "{m} menit",
+      "deadlineHint": "Batas waktu {time}",
+      "send": "Kirim Balasan",
+      "uploadHint": "Mendukung jpg / png, maksimal 3 gambar",
+      "replySyncHint": "Balasan akan disinkronkan ke {platform}",
+      "replyUnsupported": "Saluran ini tidak mendukung balasan online",
+      "doneTip": "Keluhan ini sudah selesai. Hubungi saluran untuk membuka kembali jika perlu.",
+      "lastSync": "Sinkronisasi terakhir",
+      "notifyCount": "Catatan callback (terbaru {count})",
+      "merchantTradeNo": "No. Transaksi Merchant",
+      "expand": "Selengkapnya",
+      "collapse": "Sembunyikan"
+    },
     "section": {
       "basic": "Informasi Dasar",
       "images": "Gambar Pengadu",

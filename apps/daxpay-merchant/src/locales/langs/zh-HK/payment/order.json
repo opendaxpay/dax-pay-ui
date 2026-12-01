@@ -296,6 +296,42 @@
     "title": "投訴工單",
     "cardDesc": "查看該通道商戶的投訴工單",
     "detail": "投訴單詳情",
+    "detailPage": {
+      "back": "返回列表",
+      "missingId": "缺少投訴單ID，請從投訴工單列表進入",
+      "section": {
+        "progress": "處理進度",
+        "trade": "關聯交易",
+        "merchantApp": "商戶與應用",
+        "channel": "通道資訊",
+        "ops": "處理資訊",
+        "complaint": "用戶投訴",
+        "reply": "回覆用戶"
+      },
+      "step": {
+        "pending": "待處理",
+        "replied": "商戶 / 平台回覆",
+        "unreplied": "尚未回覆",
+        "finished": "已完結"
+      },
+      "repliedTimes": "已回覆 {count} 次",
+      "remain": "剩餘 {time}",
+      "overdueBy": "已超時 {time}",
+      "durDh": "{d} 天 {h} 小時",
+      "durHm": "{h} 小時 {m} 分",
+      "durM": "{m} 分鐘",
+      "deadlineHint": "處理時限 {time}",
+      "send": "發送回覆",
+      "uploadHint": "支援 jpg / png，最多 3 張",
+      "replySyncHint": "回覆將同步到 {platform}",
+      "replyUnsupported": "當前通道不支援線上回覆",
+      "doneTip": "本投訴已完結，如需繼續溝通請聯繫通道重新發起",
+      "lastSync": "最後同步",
+      "notifyCount": "回調記錄（最近 {count} 條）",
+      "merchantTradeNo": "商戶側交易號",
+      "expand": "展開全文",
+      "collapse": "收起"
+    },
     "viewTrade": "查看交易",
     "section": {
       "basic": "基礎資料",
@@ -343,7 +379,8 @@
       "syncOne": "同步重新整理",
       "finish": "回饋完結",
       "reply": "回覆",
-      "upload": "上載憑證圖片"
+      "upload": "上載憑證圖片",
+      "viewTrade": "查看交易"
     },
     "confirm": {
       "syncTitle": "同步確認",
