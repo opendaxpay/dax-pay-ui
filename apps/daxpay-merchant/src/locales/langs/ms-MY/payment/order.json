@@ -91,7 +91,8 @@
     "receiverType": "Jenis Penerima",
     "receiverAccount": "Akaun Penerima",
     "allocStatus": "Status Peruntukan",
-    "outTerminalNo": "No. Terminal Saluran"
+    "outTerminalNo": "No. Terminal Saluran",
+    "merchant": "Peniaga"
   },
   "bizStatus": {
     "wait_pay": "Menunggu",
@@ -326,6 +327,9 @@
       "uploadHint": "Menyokong jpg / png, maksimum 3 imej",
       "replySyncHint": "Balasan akan disegerakkan ke {platform}",
       "replyUnsupported": "Saluran ini tidak menyokong balasan dalam talian",
+      "upgradeContent": "Kandungan tambahan pelanggan",
+      "viewComplain": "Lihat butiran aduan saluran",
+      "negoUnsupported": "Alipay tidak menyediakan penyegerakan sejarah rundingan. Sila lihat mesej pelanggan dalam portal pedagang Alipay.",
       "doneTip": "Aduan ini telah selesai. Hubungi saluran untuk membuka semula jika perlu.",
       "lastSync": "Segerak terakhir",
       "notifyCount": "Rekod callback (terkini {count})",
@@ -357,7 +361,9 @@
       "overdue": "Melebihi Had",
       "replyCount": "Bilangan Balasan",
       "syncTime": "Masa Segerak",
-      "finishTime": "Masa Selesai"
+      "finishTime": "Masa Selesai",
+      "complaintAmount": "Amaun Aduan",
+      "tradeAmount": "Amaun Transaksi"
     },
     "placeholder": {
       "complaintNo": "Masukkan No. aduan platform",
@@ -366,6 +372,16 @@
     "platform": {
       "alipay": "Alipay",
       "wechat": "WeChat"
+    },
+    "type": {
+      "refund": "Masalah Bayaran Balik",
+      "serviceNotWork": "Perkhidmatan Tidak Berfungsi",
+      "multiplePayment": "Pembayaran Berganda",
+      "productNotReceived": "Produk Tidak Diterima",
+      "productQuality": "Masalah Kualiti Produk",
+      "serviceNotAsDescribed": "Perkhidmatan Tidak Seperti Diterangkan",
+      "unauthorizedPayment": "Pembayaran Tanpa Kebenaran",
+      "others": "Masalah Lain"
     },
     "status": {
       "pending": "Menunggu",

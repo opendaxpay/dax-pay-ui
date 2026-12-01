@@ -340,6 +340,9 @@
       "uploadHint": "支持 jpg / png，最多 3 张",
       "replySyncHint": "回复将同步到 {platform}",
       "replyUnsupported": "当前通道不支持在线回复",
+      "upgradeContent": "顾客补充内容",
+      "viewComplain": "查看通道投诉详情",
+      "negoUnsupported": "支付宝渠道不提供协商记录同步，顾客留言请在支付宝商家后台查看",
       "doneTip": "本投诉已完结，如需继续沟通请联系通道重新发起",
       "lastSync": "最后同步",
       "notifyCount": "回调记录（最近 {count} 条）",
@@ -371,7 +374,9 @@
       "overdue": "是否超时",
       "replyCount": "回复次数",
       "syncTime": "同步时间",
-      "finishTime": "完结时间"
+      "finishTime": "完结时间",
+      "complaintAmount": "投诉金额",
+      "tradeAmount": "交易金额"
     },
     "placeholder": {
       "complaintNo": "请输入平台投诉单号",
@@ -380,6 +385,16 @@
     "platform": {
       "alipay": "支付宝",
       "wechat": "微信"
+    },
+    "type": {
+      "refund": "退款问题",
+      "serviceNotWork": "服务未生效",
+      "multiplePayment": "重复支付",
+      "productNotReceived": "未收到商品",
+      "productQuality": "商品质量问题",
+      "serviceNotAsDescribed": "服务与描述不符",
+      "unauthorizedPayment": "未经授权的支付",
+      "others": "其他问题"
     },
     "status": {
       "pending": "待处理",

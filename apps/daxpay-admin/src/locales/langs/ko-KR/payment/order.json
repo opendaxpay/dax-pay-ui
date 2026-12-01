@@ -340,6 +340,9 @@
       "uploadHint": "jpg / png 지원, 최대 3장",
       "replySyncHint": "답변이 {platform}에 동기화됩니다",
       "replyUnsupported": "이 채널은 온라인 답변을 지원하지 않습니다",
+      "upgradeContent": "고객 추가 내용",
+      "viewComplain": "채널 민원 상세 보기",
+      "negoUnsupported": "Alipay는 협의 기록 동기화를 지원하지 않습니다. 고객 메시지는 Alipay 판매자 포털에서 확인하세요.",
       "doneTip": "이 클레임은 완료되었습니다. 계속 소통하려면 채널에 재개를 요청하세요.",
       "lastSync": "마지막 동기화",
       "notifyCount": "콜백 기록(최근 {count}건)",
@@ -371,7 +374,9 @@
       "overdue": "기한 초과",
       "replyCount": "답변 횟수",
       "syncTime": "동기화 시간",
-      "finishTime": "완료 시간"
+      "finishTime": "완료 시간",
+      "complaintAmount": "민원 금액",
+      "tradeAmount": "거래 금액"
     },
     "placeholder": {
       "complaintNo": "플랫폼 민원 번호를 입력하세요",
@@ -380,6 +385,16 @@
     "platform": {
       "alipay": "Alipay",
       "wechat": "WeChat"
+    },
+    "type": {
+      "refund": "환불 문제",
+      "serviceNotWork": "서비스 미적용",
+      "multiplePayment": "중복 결제",
+      "productNotReceived": "상품 미수령",
+      "productQuality": "상품 품질 문제",
+      "serviceNotAsDescribed": "서비스 설명 불일치",
+      "unauthorizedPayment": "미승인 결제",
+      "others": "기타 문제"
     },
     "status": {
       "pending": "대기 중",

@@ -99,6 +99,31 @@
     return hit ? hit.label : platform || '-';
   }
 
+  // 投诉类型选项(微信 problem_type 枚举; 支付宝为标签串直出, 未命中回退原码)
+  const complaintTypeOptions = computed(() => [
+    // 退款问题
+    { label: $t('payment.order.complaint.type.refund'), value: 'REFUND' },
+    // 服务未生效
+    { label: $t('payment.order.complaint.type.serviceNotWork'), value: 'SERVICE_NOT_WORK' },
+    // 重复支付
+    { label: $t('payment.order.complaint.type.multiplePayment'), value: 'MULTIPLE_PAYMENT' },
+    // 未收到商品
+    { label: $t('payment.order.complaint.type.productNotReceived'), value: 'PRODUCT_NOT_RECEIVED' },
+    // 商品质量问题
+    { label: $t('payment.order.complaint.type.productQuality'), value: 'PRODUCT_QUALITY' },
+    // 服务与描述不符
+    { label: $t('payment.order.complaint.type.serviceNotAsDescribed'), value: 'SERVICE_NOT_AS_DESCRIBED' },
+    // 未经授权的支付
+    { label: $t('payment.order.complaint.type.unauthorizedPayment'), value: 'UNAUTHORIZED_PAYMENT' },
+    // 其他问题
+    { label: $t('payment.order.complaint.type.others'), value: 'OTHERS' },
+  ]);
+
+  function complaintTypeLabel(type?: string): string {
+    const hit = complaintTypeOptions.value.find((o) => o.value === type);
+    return hit ? hit.label : type || '-';
+  }
+
   // 联系方式脱敏展示
   function maskContact(contact?: string): string {
     if (!contact) return '-';
@@ -247,7 +272,7 @@
       {
         key: 'finished',
         title: $t('payment.order.complaint.detailPage.step.finished'),
-        desc: finished ? formatDateTime(detail.value.finishTime) || '-' : '-',
+        desc: finished ? formatDateTime(detail.value.finishTime) || '' : '-',
         state: finished ? 'done' : '',
       },
     ];
@@ -548,14 +573,25 @@
         </div>
 
         <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <span class="text-2xl font-bold text-foreground">{{ formatAmount(detail.amount) }}</span>
+          <span v-if="detail.amount != null || detail.tradeAmount != null" class="inline-flex items-baseline gap-1.5">
+            <span class="text-xs text-muted-foreground">
+              {{
+                detail.amount != null
+                  ? $t('payment.order.complaint.field.complaintAmount')
+                  : $t('payment.order.complaint.field.tradeAmount')
+              }}
+            </span>
+            <span class="text-2xl font-bold text-foreground">{{
+              formatAmount(detail.amount ?? detail.tradeAmount)
+            }}</span>
+          </span>
           <span class="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
             <i class="h-2 w-2 shrink-0 rounded-full" :class="statusDotClass"></i>
             {{ statusLabel(detail.status) }}
           </span>
           <span class="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
             <ChannelLogo v-if="detail.channel" :channel="detail.channel" :product="detail.product" :size="18" />
-            {{ platformLabel(detail.platform) }} · {{ detail.complaintType || '-' }}
+            {{ platformLabel(detail.platform) }} · {{ complaintTypeLabel(detail.complaintType) }}
           </span>
           <span
             v-if="detail.status !== 'finished' && remainText"
@@ -568,8 +604,8 @@
             v-if="detail.status === 'finished'"
             class="rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground"
           >
-            {{ $t('payment.order.complaint.detailPage.step.finished') }} ·
-            {{ formatDateTime(detail.finishTime) || '-' }}
+            {{ $t('payment.order.complaint.detailPage.step.finished') }}
+            <template v-if="detail.finishTime"> · {{ formatDateTime(detail.finishTime) }}</template>
           </span>
           <span class="text-xs text-muted-foreground">
             {{ $t('payment.order.complaint.detailPage.repliedTimes', { count: detail.replyCount ?? 0 }) }}
@@ -608,7 +644,7 @@
                 ></span>
                 <div class="min-w-0">
                   <div class="text-[13px] font-medium text-foreground">{{ step.title }}</div>
-                  <div class="mt-0.5 break-all text-xs text-muted-foreground">{{ step.desc }}</div>
+                  <div v-if="step.desc" class="mt-0.5 break-all text-xs text-muted-foreground">{{ step.desc }}</div>
                 </div>
               </div>
             </div>
@@ -653,7 +689,7 @@
               </div>
               <div class="mt-1.5 text-xs text-muted-foreground">
                 {{ $t('payment.order.field.amount') }}
-                <span class="font-medium text-foreground">{{ formatAmount(detail.amount) }}</span>
+                <span class="font-medium text-foreground">{{ formatAmount(detail.tradeAmount) }}</span>
               </div>
               <div class="mt-1 break-all text-xs text-muted-foreground">
                 {{ $t('payment.order.field.outOrderNo') }}
@@ -782,6 +818,15 @@
                   : $t('payment.order.complaint.detailPage.expand')
               }}
             </button>
+            <!-- 顾客升级/补充内容: 通道(如支付宝 upgrade_content)回传的后续留言, 有值才展示 -->
+            <div v-if="detail.upgradeContent" class="mt-2 rounded-md border border-border bg-muted/30 px-3 py-2">
+              <div class="mb-1 text-xs font-medium text-muted-foreground">
+                {{ $t('payment.order.complaint.detailPage.upgradeContent') }}
+              </div>
+              <div class="text-[13px] leading-relaxed break-all whitespace-pre-wrap text-foreground">
+                {{ detail.upgradeContent }}
+              </div>
+            </div>
             <a-spin :spinning="payerImageLoading">
               <div v-if="payerImages.length > 0" class="mt-3 flex flex-wrap gap-2">
                 <template v-for="image in payerImages" :key="image.mediaId">
@@ -816,6 +861,18 @@
               <span class="rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">{{
                 negoList.length
               }}</span>
+              <!-- 通道投诉详情链接(如支付宝 complain_url), 新窗口打开 -->
+              <a-button
+                v-if="detail.complainUrl"
+                type="link"
+                size="small"
+                class="ml-auto flex-none px-0!"
+                :href="detail.complainUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ $t('payment.order.complaint.detailPage.viewComplain') }}
+              </a-button>
             </div>
             <a-spin :spinning="negoLoading">
               <div v-if="negoList.length > 0" class="flex flex-col gap-4">
@@ -867,6 +924,13 @@
                 {{ $t('payment.order.complaint.nego.empty') }}
               </div>
             </a-spin>
+            <!-- 支付宝通道不提供协商记录同步, 顾客留言需到支付宝商家后台查看 -->
+            <div
+              v-if="detail.platform === 'alipay'"
+              class="mt-3 border-t border-border pt-2 text-[11px] leading-relaxed text-muted-foreground"
+            >
+              {{ $t('payment.order.complaint.detailPage.negoUnsupported') }}
+            </div>
           </a-card>
 
           <a-card variant="borderless" class="rounded-xl shadow-sm">

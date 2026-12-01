@@ -50,6 +50,11 @@
   const payerImageLoading = ref(false);
   // 协商记录图片(资源 ID → 可渲染 URL), 与投诉图片各自独立解析
   const negoImageMap = ref<Map<string, string>>(new Map());
+  // 协商记录下载失败(过期/异常)的资源 ID, 避免下载进行中误判为"图片已过期"
+  const negoFailedImageIds = ref<Set<string>>(new Set());
+  const negoImageLoading = ref(false);
+  // 协商图片加载序号, 防止切换单据或重复同步时旧请求覆盖新状态
+  let negoImageSeq = 0;
   // 代理下载产生的对象 URL, 离开页面/切换单据时统一释放
   const objectUrls: string[] = [];
 
@@ -106,6 +111,31 @@
   function platformLabel(platform?: string): string {
     const hit = platformOptions.value.find((o) => o.value === platform);
     return hit ? hit.label : platform || '-';
+  }
+
+  // 投诉类型选项(微信 problem_type 枚举; 支付宝为标签串直出, 未命中回退原码)
+  const complaintTypeOptions = computed(() => [
+    // 退款问题
+    { label: $t('payment.order.complaint.type.refund'), value: 'REFUND' },
+    // 服务未生效
+    { label: $t('payment.order.complaint.type.serviceNotWork'), value: 'SERVICE_NOT_WORK' },
+    // 重复支付
+    { label: $t('payment.order.complaint.type.multiplePayment'), value: 'MULTIPLE_PAYMENT' },
+    // 未收到商品
+    { label: $t('payment.order.complaint.type.productNotReceived'), value: 'PRODUCT_NOT_RECEIVED' },
+    // 商品质量问题
+    { label: $t('payment.order.complaint.type.productQuality'), value: 'PRODUCT_QUALITY' },
+    // 服务与描述不符
+    { label: $t('payment.order.complaint.type.serviceNotAsDescribed'), value: 'SERVICE_NOT_AS_DESCRIBED' },
+    // 未经授权的支付
+    { label: $t('payment.order.complaint.type.unauthorizedPayment'), value: 'UNAUTHORIZED_PAYMENT' },
+    // 其他问题
+    { label: $t('payment.order.complaint.type.others'), value: 'OTHERS' },
+  ]);
+
+  function complaintTypeLabel(type?: string): string {
+    const hit = complaintTypeOptions.value.find((o) => o.value === type);
+    return hit ? hit.label : type || '-';
   }
 
   // 联系方式脱敏展示
@@ -188,11 +218,30 @@
     }
   }
 
-  /** 协商记录图片: 返回已解析出 URL 的资源, 下载失败/过期的项不渲染 */
-  function negoImageUrls(nego: ComplaintNegoResult): string[] {
+  /**
+   * 图片资源标识 → 可渲染地址
+   *
+   * 支付宝回复凭证以 `图片地址|文件Key` 形式落库, 仅前段是图片地址(带 Key 整串请求会被 CDN 拒绝);
+   * 页面经 HTTPS 访问时 http 资源会被浏览器按混合内容拦截, 统一升级为 https。
+   */
+  function toRenderableImageUrl(raw: string): string {
+    const url = raw.includes('|') ? raw.slice(0, raw.indexOf('|')) : raw;
+    if (url.startsWith('http://') && window.location.protocol === 'https:') {
+      return `https://${url.slice('http://'.length)}`;
+    }
+    return url;
+  }
+
+  /** 协商记录图片: 已解析 URL 的资源(下载失败/过期项不渲染, 由失败提示兜底) */
+  function negoLoadedImages(nego: ComplaintNegoResult): string[] {
     return parseImageIds(nego.imageIds)
       .map((id) => negoImageMap.value.get(id))
       .filter((url): url is string => !!url);
+  }
+
+  /** 协商记录是否存在拉取失败(过期)的图片 */
+  function negoHasExpiredImage(nego: ComplaintNegoResult): boolean {
+    return parseImageIds(nego.imageIds).some((id) => negoFailedImageIds.value.has(id));
   }
 
   /** 解析后端时间串(东八区墙钟 yyyy-MM-dd HH:mm:ss) */
@@ -264,7 +313,7 @@
       {
         key: 'finished',
         title: $t('payment.order.complaint.detailPage.step.finished'),
-        desc: finished ? formatDateTime(detail.value.finishTime) || '-' : '-',
+        desc: finished ? formatDateTime(detail.value.finishTime) || '' : '-',
         state: finished ? 'done' : '',
       },
     ];
@@ -283,12 +332,15 @@
 
   /** 释放代理下载与预览产生的对象 URL */
   function clearObjectUrls() {
+    negoImageSeq++;
     for (const url of objectUrls) {
       URL.revokeObjectURL(url);
     }
     objectUrls.length = 0;
     payerImages.value = [];
     negoImageMap.value = new Map();
+    negoFailedImageIds.value = new Set();
+    negoImageLoading.value = false;
     replyImages.value = replyImages.value.map((item) => {
       if (item.url) URL.revokeObjectURL(item.url);
       return { ...item, url: undefined };
@@ -307,7 +359,7 @@
     const mediaIds = parseImageIds(detail.value.payerImageIds);
     if (mediaIds.length === 0 || !id) return;
     if (!hasAbility('IMAGE')) {
-      payerImages.value = mediaIds.map((mediaId) => ({ mediaId, url: mediaId }));
+      payerImages.value = mediaIds.map((mediaId) => ({ mediaId, url: toRenderableImageUrl(mediaId) }));
       return;
     }
     payerImageLoading.value = true;
@@ -357,36 +409,54 @@
    * 已下载的投诉图片直接复用; 通道无图片下载能力时资源本身是公网 URL, 直连渲染。
    */
   async function loadNegoImages() {
+    const seq = ++negoImageSeq;
     const id = detail.value.id;
-    const nextMap = new Map<string, string>();
-    negoImageMap.value = nextMap;
+    negoImageMap.value = new Map();
+    negoFailedImageIds.value = new Set();
+    negoImageLoading.value = false;
     if (!id) return;
     const ids = [...new Set(negoList.value.flatMap((nego) => parseImageIds(nego.imageIds)))];
     if (ids.length === 0) return;
     const loaded = new Map(payerImages.value.filter((item) => item.url).map((item) => [item.mediaId, item.url!]));
     if (!hasAbility('IMAGE')) {
-      for (const mediaId of ids) nextMap.set(mediaId, mediaId);
+      const nextMap = new Map<string, string>();
+      for (const mediaId of ids) nextMap.set(mediaId, toRenderableImageUrl(mediaId));
+      negoImageMap.value = nextMap;
       return;
     }
-    await Promise.all(
-      ids.map(async (mediaId) => {
-        const existed = loaded.get(mediaId);
-        if (existed) {
-          nextMap.set(mediaId, existed);
-          return;
-        }
-        try {
-          const blob = await ComplaintApi.downloadImage(id, mediaId);
-          // 业务异常(过期/能力不支持)时后端回 JSON 体而非图片, 按失败项处理
-          if (blob.type.includes('json')) return;
-          const url = URL.createObjectURL(blob);
-          objectUrls.push(url);
-          nextMap.set(mediaId, url);
-        } catch {
-          // 临时资源过期是预期场景, 失败项不渲染, 不阻断其余图片
-        }
-      }),
-    );
+    negoImageLoading.value = true;
+    try {
+      await Promise.all(
+        ids.map(async (mediaId) => {
+          const existed = loaded.get(mediaId);
+          if (existed) {
+            if (seq === negoImageSeq) negoImageMap.value.set(mediaId, existed);
+            return;
+          }
+          try {
+            const blob = await ComplaintApi.downloadImage(id, mediaId);
+            // 业务异常(过期/能力不支持)时后端回 JSON 体而非图片, 按失败项处理
+            if (blob.type.includes('json') || blob.size === 0) {
+              if (seq === negoImageSeq) negoFailedImageIds.value.add(mediaId);
+              return;
+            }
+            const url = URL.createObjectURL(blob);
+            // 加载期间已切换单据或重新同步时立即释放, 避免内存泄漏与旧结果回写
+            if (seq !== negoImageSeq) {
+              URL.revokeObjectURL(url);
+              return;
+            }
+            objectUrls.push(url);
+            negoImageMap.value.set(mediaId, url);
+          } catch {
+            // 临时资源过期是预期场景, 仅标记失败项, 不阻断其余图片
+            if (seq === negoImageSeq) negoFailedImageIds.value.add(mediaId);
+          }
+        }),
+      );
+    } finally {
+      if (seq === negoImageSeq) negoImageLoading.value = false;
+    }
   }
 
   /** 加载投诉回调记录(辅助排查信息, 失败不影响详情与协商记录) */
@@ -624,14 +694,25 @@
         </div>
 
         <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
-          <span class="text-2xl font-bold text-foreground">{{ formatAmount(detail.amount) }}</span>
+          <span v-if="detail.amount != null || detail.tradeAmount != null" class="inline-flex items-baseline gap-1.5">
+            <span class="text-xs text-muted-foreground">
+              {{
+                detail.amount != null
+                  ? $t('payment.order.complaint.field.complaintAmount')
+                  : $t('payment.order.complaint.field.tradeAmount')
+              }}
+            </span>
+            <span class="text-2xl font-bold text-foreground">{{
+              formatAmount(detail.amount ?? detail.tradeAmount)
+            }}</span>
+          </span>
           <span class="inline-flex items-center gap-1.5 text-sm font-medium text-foreground">
             <i class="h-2 w-2 shrink-0 rounded-full" :class="statusDotClass"></i>
             {{ statusLabel(detail.status) }}
           </span>
           <span class="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
             <ChannelLogo v-if="detail.channel" :channel="detail.channel" :product="detail.product" :size="18" />
-            {{ platformLabel(detail.platform) }} · {{ detail.complaintType || '-' }}
+            {{ platformLabel(detail.platform) }} · {{ complaintTypeLabel(detail.complaintType) }}
           </span>
           <span
             v-if="detail.status !== 'finished' && remainText"
@@ -644,8 +725,8 @@
             v-if="detail.status === 'finished'"
             class="rounded-full bg-muted px-2.5 py-0.5 text-xs text-muted-foreground"
           >
-            {{ $t('payment.order.complaint.detailPage.step.finished') }} ·
-            {{ formatDateTime(detail.finishTime) || '-' }}
+            {{ $t('payment.order.complaint.detailPage.step.finished') }}
+            <template v-if="detail.finishTime"> · {{ formatDateTime(detail.finishTime) }}</template>
           </span>
           <span class="text-xs text-muted-foreground">
             {{ $t('payment.order.complaint.detailPage.repliedTimes', { count: detail.replyCount ?? 0 }) }}
@@ -684,7 +765,7 @@
                 ></span>
                 <div class="min-w-0">
                   <div class="text-[13px] font-medium text-foreground">{{ step.title }}</div>
-                  <div class="mt-0.5 break-all text-xs text-muted-foreground">{{ step.desc }}</div>
+                  <div v-if="step.desc" class="mt-0.5 break-all text-xs text-muted-foreground">{{ step.desc }}</div>
                 </div>
               </div>
             </div>
@@ -729,7 +810,7 @@
               </div>
               <div class="mt-1.5 text-xs text-muted-foreground">
                 {{ $t('payment.order.field.amount') }}
-                <span class="font-medium text-foreground">{{ formatAmount(detail.amount) }}</span>
+                <span class="font-medium text-foreground">{{ formatAmount(detail.tradeAmount) }}</span>
               </div>
               <div class="mt-1 break-all text-xs text-muted-foreground">
                 {{ $t('payment.order.field.outOrderNo') }}
@@ -885,6 +966,15 @@
                   : $t('payment.order.complaint.detailPage.expand')
               }}
             </button>
+            <!-- 顾客升级/补充内容: 通道(如支付宝 upgrade_content)回传的后续留言, 有值才展示 -->
+            <div v-if="detail.upgradeContent" class="mt-2 rounded-md border border-border bg-muted/30 px-3 py-2">
+              <div class="mb-1 text-xs font-medium text-muted-foreground">
+                {{ $t('payment.order.complaint.detailPage.upgradeContent') }}
+              </div>
+              <div class="text-[13px] leading-relaxed break-all whitespace-pre-wrap text-foreground">
+                {{ detail.upgradeContent }}
+              </div>
+            </div>
             <a-spin :spinning="payerImageLoading">
               <div v-if="payerImages.length > 0" class="mt-3 flex flex-wrap gap-2">
                 <template v-for="image in payerImages" :key="image.mediaId">
@@ -919,6 +1009,18 @@
               <span class="rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">{{
                 negoList.length
               }}</span>
+              <!-- 通道投诉详情链接(如支付宝 complain_url), 新窗口打开 -->
+              <a-button
+                v-if="detail.complainUrl"
+                type="link"
+                size="small"
+                class="ml-auto flex-none px-0!"
+                :href="detail.complainUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ $t('payment.order.complaint.detailPage.viewComplain') }}
+              </a-button>
             </div>
             <a-spin :spinning="negoLoading">
               <div v-if="negoList.length > 0" class="flex flex-col gap-4">
@@ -949,20 +1051,30 @@
                       <span v-if="nego.operatorName">· {{ nego.operatorName }}</span>
                       <span>· {{ formatDateTime(nego.negoTime) }}</span>
                     </div>
-                    <div
-                      v-if="negoImageUrls(nego).length > 0"
-                      class="mt-1.5 flex flex-wrap gap-1.5"
-                      :class="nego.direction === 'user' ? '' : 'justify-end'"
-                    >
-                      <a-image v-for="url in negoImageUrls(nego)" :key="url" :src="url" :width="72" />
-                    </div>
-                    <div
-                      v-else-if="parseImageIds(nego.imageIds).length > 0"
-                      class="mt-1 text-[11px] text-muted-foreground"
-                      :class="nego.direction === 'user' ? '' : 'text-right'"
-                    >
-                      {{ $t('payment.order.complaint.imageCount', { count: parseImageIds(nego.imageIds).length }) }}
-                    </div>
+                    <template v-if="parseImageIds(nego.imageIds).length > 0">
+                      <div
+                        v-if="negoLoadedImages(nego).length > 0"
+                        class="mt-1.5 flex flex-wrap gap-1.5"
+                        :class="nego.direction === 'user' ? '' : 'justify-end'"
+                      >
+                        <a-image v-for="url in negoLoadedImages(nego)" :key="url" :src="url" :width="72" />
+                      </div>
+                      <div
+                        v-else-if="negoImageLoading && !negoHasExpiredImage(nego)"
+                        class="mt-1.5 flex"
+                        :class="nego.direction === 'user' ? '' : 'justify-end'"
+                      >
+                        <a-spin size="small" />
+                      </div>
+                      <!-- 微信协商图片为临时 URL, 过期后需单笔同步刷新重新拉取 -->
+                      <div
+                        v-if="negoHasExpiredImage(nego)"
+                        class="mt-1 text-[11px] text-muted-foreground"
+                        :class="nego.direction === 'user' ? '' : 'text-right'"
+                      >
+                        {{ $t('payment.order.complaint.imageExpired') }}
+                      </div>
+                    </template>
                   </div>
                 </div>
               </div>
@@ -970,6 +1082,13 @@
                 {{ $t('payment.order.complaint.nego.empty') }}
               </div>
             </a-spin>
+            <!-- 支付宝通道不提供协商记录同步, 顾客留言需到支付宝商家后台查看 -->
+            <div
+              v-if="detail.platform === 'alipay'"
+              class="mt-3 border-t border-border pt-2 text-[11px] leading-relaxed text-muted-foreground"
+            >
+              {{ $t('payment.order.complaint.detailPage.negoUnsupported') }}
+            </div>
           </a-card>
 
           <a-card variant="borderless" class="rounded-xl shadow-sm">

@@ -159,6 +159,8 @@ export interface ComplaintResult extends MchEntity {
   appName?: string;
   /** 投诉涉及金额(分) */
   amount?: number;
+  /** 关联交易金额(分, 按 tradeNo 反查支付单回填) */
+  tradeAmount?: number;
   /** 投诉类型 */
   complaintType?: string;
   /** 投诉原因摘要 */
@@ -173,6 +175,10 @@ export interface ComplaintResult extends MchEntity {
   payerContact?: string;
   /** 用户投诉图片资源列表(JSON 数组字符串) */
   payerImageIds?: string;
+  /** 顾客升级/补充内容(通道返回, 可空) */
+  upgradeContent?: string;
+  /** 通道投诉详情链接(可空) */
+  complainUrl?: string;
   /** 统一状态 */
   status?: string;
   /** 通道原始状态 */

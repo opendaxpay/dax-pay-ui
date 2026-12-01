@@ -340,6 +340,9 @@
       "uploadHint": "Mendukung jpg / png, maksimal 3 gambar",
       "replySyncHint": "Balasan akan disinkronkan ke {platform}",
       "replyUnsupported": "Saluran ini tidak mendukung balasan online",
+      "upgradeContent": "Tambahan dari pelanggan",
+      "viewComplain": "Lihat detail keluhan kanal",
+      "negoUnsupported": "Alipay tidak menyediakan sinkronisasi riwayat negosiasi. Silakan lihat pesan pelanggan di portal merchant Alipay.",
       "doneTip": "Keluhan ini sudah selesai. Hubungi saluran untuk membuka kembali jika perlu.",
       "lastSync": "Sinkronisasi terakhir",
       "notifyCount": "Catatan callback (terbaru {count})",
@@ -371,7 +374,9 @@
       "overdue": "Melewati Batas",
       "replyCount": "Jumlah Balasan",
       "syncTime": "Waktu Sinkronisasi",
-      "finishTime": "Waktu Selesai"
+      "finishTime": "Waktu Selesai",
+      "complaintAmount": "Jumlah Keluhan",
+      "tradeAmount": "Jumlah Transaksi"
     },
     "placeholder": {
       "complaintNo": "Masukkan No. keluhan platform",
@@ -380,6 +385,16 @@
     "platform": {
       "alipay": "Alipay",
       "wechat": "WeChat"
+    },
+    "type": {
+      "refund": "Masalah Pengembalian Dana",
+      "serviceNotWork": "Layanan Tidak Berfungsi",
+      "multiplePayment": "Pembayaran Ganda",
+      "productNotReceived": "Produk Tidak Diterima",
+      "productQuality": "Masalah Kualitas Produk",
+      "serviceNotAsDescribed": "Layanan Tidak Sesuai Deskripsi",
+      "unauthorizedPayment": "Pembayaran Tanpa Izin",
+      "others": "Masalah Lainnya"
     },
     "status": {
       "pending": "Menunggu",

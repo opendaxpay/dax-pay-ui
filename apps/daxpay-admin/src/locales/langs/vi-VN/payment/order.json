@@ -340,6 +340,9 @@
       "uploadHint": "Hỗ trợ jpg / png, tối đa 3 ảnh",
       "replySyncHint": "Trả lời sẽ được đồng bộ tới {platform}",
       "replyUnsupported": "Kênh này không hỗ trợ trả lời trực tuyến",
+      "upgradeContent": "Nội dung bổ sung của khách hàng",
+      "viewComplain": "Xem chi tiết khiếu nại kênh",
+      "negoUnsupported": "Alipay không hỗ trợ đồng bộ lịch sử thương lượng. Vui lòng xem tin nhắn của khách hàng trong cổng thương nhân Alipay.",
       "doneTip": "Khiếu nại này đã hoàn tất. Liên hệ kênh để mở lại nếu cần tiếp tục trao đổi.",
       "lastSync": "Đồng bộ lần cuối",
       "notifyCount": "Bản ghi callback (mới nhất {count})",
@@ -371,7 +374,9 @@
       "overdue": "Quá hạn",
       "replyCount": "Số lần trả lời",
       "syncTime": "Thời gian đồng bộ",
-      "finishTime": "Thời gian hoàn tất"
+      "finishTime": "Thời gian hoàn tất",
+      "complaintAmount": "Số tiền khiếu nại",
+      "tradeAmount": "Số tiền giao dịch"
     },
     "placeholder": {
       "complaintNo": "Nhập mã khiếu nại nền tảng",
@@ -380,6 +385,16 @@
     "platform": {
       "alipay": "Alipay",
       "wechat": "WeChat"
+    },
+    "type": {
+      "refund": "Vấn đề hoàn tiền",
+      "serviceNotWork": "Dịch vụ không hoạt động",
+      "multiplePayment": "Thanh toán trùng lặp",
+      "productNotReceived": "Chưa nhận được hàng",
+      "productQuality": "Vấn đề chất lượng hàng hóa",
+      "serviceNotAsDescribed": "Dịch vụ không đúng mô tả",
+      "unauthorizedPayment": "Thanh toán không được ủy quyền",
+      "others": "Vấn đề khác"
     },
     "status": {
       "pending": "Chờ xử lý",

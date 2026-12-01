@@ -91,7 +91,8 @@
     "receiverType": "接收方類型",
     "receiverAccount": "接收方帳號",
     "allocStatus": "分帳狀態",
-    "outTerminalNo": "通道終端號"
+    "outTerminalNo": "通道終端號",
+    "merchant": "商戶"
   },
   "bizStatus": {
     "wait_pay": "待支付",
@@ -326,6 +327,9 @@
       "uploadHint": "支援 jpg / png，最多 3 張",
       "replySyncHint": "回覆將同步到 {platform}",
       "replyUnsupported": "當前通道不支援線上回覆",
+      "upgradeContent": "顧客補充內容",
+      "viewComplain": "檢視通道投訴詳情",
+      "negoUnsupported": "支付寶管道不提供協商記錄同步，顧客留言請在支付寶商家後台查看",
       "doneTip": "本投訴已完結，如需繼續溝通請聯繫通道重新發起",
       "lastSync": "最後同步",
       "notifyCount": "回調記錄（最近 {count} 條）",
@@ -357,7 +361,9 @@
       "overdue": "是否逾時",
       "replyCount": "回覆次數",
       "syncTime": "同步時間",
-      "finishTime": "完結時間"
+      "finishTime": "完結時間",
+      "complaintAmount": "投訴金額",
+      "tradeAmount": "交易金額"
     },
     "placeholder": {
       "complaintNo": "請輸入平台投訴單號",
@@ -366,6 +372,16 @@
     "platform": {
       "alipay": "支付寶",
       "wechat": "微信"
+    },
+    "type": {
+      "refund": "退款問題",
+      "serviceNotWork": "服務未生效",
+      "multiplePayment": "重複支付",
+      "productNotReceived": "未收到商品",
+      "productQuality": "商品品質問題",
+      "serviceNotAsDescribed": "服務與描述不符",
+      "unauthorizedPayment": "未經授權的支付",
+      "others": "其他問題"
     },
     "status": {
       "pending": "待處理",

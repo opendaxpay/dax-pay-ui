@@ -91,7 +91,8 @@
     "receiverType": "Receiver Type",
     "receiverAccount": "Receiver Account",
     "allocStatus": "Allocation Status",
-    "outTerminalNo": "Channel Terminal No."
+    "outTerminalNo": "Channel Terminal No.",
+    "merchant": "Merchant"
   },
   "bizStatus": {
     "wait_pay": "Waiting",
@@ -326,6 +327,9 @@
       "uploadHint": "JPG / PNG, up to 3 images",
       "replySyncHint": "Reply will be synced to {platform}",
       "replyUnsupported": "Online reply is not supported for this channel",
+      "upgradeContent": "Customer supplement",
+      "viewComplain": "View complaint details",
+      "negoUnsupported": "Alipay does not provide negotiation sync. Please view customer messages in the Alipay merchant portal.",
       "doneTip": "This complaint is finished. Contact the channel to reopen the conversation.",
       "lastSync": "Last sync",
       "notifyCount": "Callback records (latest {count})",
@@ -357,7 +361,9 @@
       "overdue": "Overdue",
       "replyCount": "Replies",
       "syncTime": "Synced At",
-      "finishTime": "Finished At"
+      "finishTime": "Finished At",
+      "complaintAmount": "Complaint Amount",
+      "tradeAmount": "Trade Amount"
     },
     "placeholder": {
       "complaintNo": "Enter complaint No.",
@@ -366,6 +372,16 @@
     "platform": {
       "alipay": "Alipay",
       "wechat": "WeChat"
+    },
+    "type": {
+      "refund": "Refund Issue",
+      "serviceNotWork": "Service Not Effective",
+      "multiplePayment": "Duplicate Payment",
+      "productNotReceived": "Product Not Received",
+      "productQuality": "Product Quality Issue",
+      "serviceNotAsDescribed": "Service Not as Described",
+      "unauthorizedPayment": "Unauthorized Payment",
+      "others": "Other Issue"
     },
     "status": {
       "pending": "Pending",

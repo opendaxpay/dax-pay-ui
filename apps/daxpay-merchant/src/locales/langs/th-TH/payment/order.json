@@ -91,7 +91,8 @@
     "receiverType": "ประเภทผู้รับ",
     "receiverAccount": "บัญชีผู้รับ",
     "allocStatus": "สถานะการแบ่ง",
-    "outTerminalNo": "หมายเลขเทอร์มินัลช่องทาง"
+    "outTerminalNo": "หมายเลขเทอร์มินัลช่องทาง",
+    "merchant": "ร้านค้า"
   },
   "bizStatus": {
     "wait_pay": "ซึ่งรอคอย",
@@ -326,6 +327,9 @@
       "uploadHint": "รองรับ jpg / png สูงสุด 3 รูป",
       "replySyncHint": "คำตอบจะซิงค์ไปยัง {platform}",
       "replyUnsupported": "ช่องทางนี้ไม่รองรับการตอบกลับออนไลน์",
+      "upgradeContent": "เนื้อหาเพิ่มเติมจากลูกค้า",
+      "viewComplain": "ดูรายละเอียดข้อร้องเรียนช่องทาง",
+      "negoUnsupported": "Alipay ไม่รองรับการซิงค์ประวัติการเจรจา โปรดดูข้อความของลูกค้าในพอร์ทัลผู้ขาย Alipay",
       "doneTip": "ข้อร้องเรียนนี้เสร็จสิ้นแล้ว หากต้องการสื่อสารต่อ กรุณาติดต่อช่องทางเพื่อเปิดใหม่",
       "lastSync": "ซิงค์ล่าสุด",
       "notifyCount": "บันทึกคอลแบ็ก (ล่าสุด {count})",
@@ -357,7 +361,9 @@
       "overdue": "เกินกำหนด",
       "replyCount": "จำนวนการตอบกลับ",
       "syncTime": "เวลาซิงค์",
-      "finishTime": "เวลาสิ้นสุด"
+      "finishTime": "เวลาสิ้นสุด",
+      "complaintAmount": "จำนวนเงินข้อร้องเรียน",
+      "tradeAmount": "จำนวนเงินธุรกรรม"
     },
     "placeholder": {
       "complaintNo": "กรอกเลขที่ข้อร้องเรียนแพลตฟอร์ม",
@@ -366,6 +372,16 @@
     "platform": {
       "alipay": "Alipay",
       "wechat": "WeChat"
+    },
+    "type": {
+      "refund": "ปัญหาการคืนเงิน",
+      "serviceNotWork": "บริการไม่สามารถใช้งานได้",
+      "multiplePayment": "ชำระเงินซ้ำ",
+      "productNotReceived": "ไม่ได้รับสินค้า",
+      "productQuality": "ปัญหาคุณภาพสินค้า",
+      "serviceNotAsDescribed": "บริการไม่ตรงตามคำอธิบาย",
+      "unauthorizedPayment": "ชำระเงินโดยไม่ได้รับอนุญาต",
+      "others": "ปัญหาอื่นๆ"
     },
     "status": {
       "pending": "รอดำเนินการ",

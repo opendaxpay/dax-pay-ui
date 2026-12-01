@@ -91,7 +91,8 @@
     "receiverType": "受取人タイプ",
     "receiverAccount": "受取人アカウント",
     "allocStatus": "精算状態",
-    "outTerminalNo": "チャネル端末番号"
+    "outTerminalNo": "チャネル端末番号",
+    "merchant": "加盟店"
   },
   "bizStatus": {
     "wait_pay": "待っている",
@@ -326,6 +327,9 @@
       "uploadHint": "jpg / png 対応、最大 3 枚",
       "replySyncHint": "返信は {platform} に同期されます",
       "replyUnsupported": "このチャネルはオンライン返信に対応していません",
+      "upgradeContent": "お客様の補足内容",
+      "viewComplain": "チャネル側の苦情詳細を表示",
+      "negoUnsupported": "Alipay は協議記録の同期に対応していません。お客様のメッセージは Alipay マーチャントポータルでご確認ください。",
       "doneTip": "このクレームは完了しています。継続してやり取りする場合はチャネルに再開を依頼してください。",
       "lastSync": "最終同期",
       "notifyCount": "コールバック記録（最新 {count} 件）",
@@ -357,7 +361,9 @@
       "overdue": "期限超過",
       "replyCount": "返信回数",
       "syncTime": "同期日時",
-      "finishTime": "完了日時"
+      "finishTime": "完了日時",
+      "complaintAmount": "クレーム金額",
+      "tradeAmount": "取引金額"
     },
     "placeholder": {
       "complaintNo": "プラットフォームクレーム番号を入力",
@@ -366,6 +372,16 @@
     "platform": {
       "alipay": "Alipay",
       "wechat": "WeChat"
+    },
+    "type": {
+      "refund": "返金の問題",
+      "serviceNotWork": "サービス未提供",
+      "multiplePayment": "二重支払い",
+      "productNotReceived": "商品未着",
+      "productQuality": "商品品質の問題",
+      "serviceNotAsDescribed": "サービス内容が説明と相違",
+      "unauthorizedPayment": "未承認の支払い",
+      "others": "その他の問題"
     },
     "status": {
       "pending": "未対応",
