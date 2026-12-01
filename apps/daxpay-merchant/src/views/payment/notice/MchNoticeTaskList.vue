@@ -261,7 +261,7 @@
     <a-drawer
       v-model:open="taskDrawerVisible"
       :title="$t('payment.notice.mchNotice.taskDetail')"
-      default-size="1080"
+      :default-size="1080"
       destroy-on-hidden
     >
       <a-spin :spinning="taskDetailLoading">
@@ -322,7 +322,7 @@
     <a-drawer
       v-model:open="recordDrawerVisible"
       :title="$t('payment.notice.mchNotice.records')"
-      default-size="1080"
+      :default-size="1080"
       destroy-on-hidden
     >
       <div class="mb-4 space-y-2 text-sm">

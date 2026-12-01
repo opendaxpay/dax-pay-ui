@@ -307,7 +307,11 @@
           <template #buttons>
             <a-space>
               <!-- 立即同步: 打开同步弹窗选择同步范围(异步执行) -->
-              <a-button v-if="hasPermission(PermCodes.Trade.Complaint.MANAGE)" @click="handleOpenSync">
+              <a-button
+                v-if="hasPermission(PermCodes.Trade.Complaint.MANAGE)"
+                type="primary"
+                @click="handleOpenSync"
+              >
                 {{ $t('payment.order.complaint.action.syncNow') }}
               </a-button>
               <!-- 同步记录: 查看每轮同步的通道商户拉取结果 -->

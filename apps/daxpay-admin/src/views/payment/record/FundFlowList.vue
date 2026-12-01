@@ -331,7 +331,7 @@
     <a-drawer
       v-model:open="drawerVisible"
       :title="$t('payment.record.fundFlow.detail')"
-      default-size="720"
+      :default-size="720"
       destroy-on-hidden
     >
       <!-- 头部: 流水类型 + 金额(退款红色调) + 币种 + 资金完成时间 -->

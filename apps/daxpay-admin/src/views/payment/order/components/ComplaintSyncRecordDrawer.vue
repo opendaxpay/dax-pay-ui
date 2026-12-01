@@ -325,7 +325,7 @@
   <a-drawer
     v-model:open="open"
     :title="$t('payment.order.complaint.sync.record.title')"
-    default-size="1080"
+    :default-size="1080"
     destroy-on-hidden
   >
     <!-- 轮次列表视图 -->
