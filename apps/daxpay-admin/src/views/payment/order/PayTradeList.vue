@@ -7,6 +7,7 @@
   import { $t } from '@vben/locales';
 
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
+  import { TradeStatusTag } from '@daxpay/ui-biz/components/trade-status-tag';
   import { ALLOC_PROGRESS_TAG_COLOR, FUND_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { buildExportFileName, confirmExport } from '@daxpay/ui-biz/utils/export-download';
@@ -208,21 +209,11 @@
     return resolveTagColor(ALLOC_PROGRESS_TAG_COLOR, status);
   }
 
-  // 异常单类型 → 词条(类型码由后端下发, 文案随语言切换)
-  const ABNORMAL_TYPE_KEY: Record<string, string> = {
-    close_paid: 'payment.order.abnormalOrder.typeClosePaid',
-    fail_paid: 'payment.order.abnormalOrder.typeFailPaid',
-    cancel_paid: 'payment.order.abnormalOrder.typeCancelPaid',
-    amount_mismatch: 'payment.order.abnormalOrder.typeAmountMismatch',
-    success_conflict: 'payment.order.abnormalOrder.typeSuccessConflict',
-  };
-
   /**
-   * 异常单类型展示名(未知类型原样展示)
+   * 跳转异常订单页处置(警示单标签悬停提示的「去处置」入口, 按交易号预填查询)
    */
-  function abnormalTypeLabel(code?: string) {
-    const key = code ? ABNORMAL_TYPE_KEY[code] : undefined;
-    return key ? $t(key) : code || '-';
+  function openAbnormal(row: PayTradeResult) {
+    router.push({ path: '/trade/abnormal-order', query: row.tradeNo ? { tradeNo: row.tradeNo } : {} });
   }
 
   /**
@@ -335,14 +326,18 @@
           </vxe-column>
           <vxe-column field="status" :title="$t('payment.order.field.fundStatus')" :min-width="140" align="center">
             <template #default="{ row }">
-              <span style="display: inline-flex; align-items: center; gap: 4px">
-                <a-tag :color="statusColor(row.status)">
-                  {{ $t(`payment.order.fundStatus.${row.status}`) }}
-                </a-tag>
-                <a-tooltip v-if="row.abnormalFlag" :title="abnormalTypeLabel(row.abnormalType)">
-                  <a-tag color="red">{{ $t('payment.order.abnormalOrder.listTag') }}</a-tag>
-                </a-tooltip>
-              </span>
+              <!-- 资金状态; 待处理异常单时为警示单标签(图标 + 虚线框), 悬停提示内可「去处置」 -->
+              <TradeStatusTag
+                :color="statusColor(row.status)"
+                :label="$t(`payment.order.fundStatus.${row.status}`)"
+                :abnormal-type="row.abnormalType"
+              >
+                <template v-if="row.abnormalType" #action>
+                  <a class="vben-link" @click="openAbnormal(row)">
+                    {{ $t('payment.order.abnormalOrder.jumpHandle') }}
+                  </a>
+                </template>
+              </TradeStatusTag>
             </template>
           </vxe-column>
           <!-- 分账状态(仅分账订单有值; unsupported=请求分账但产品不支持已降级) -->

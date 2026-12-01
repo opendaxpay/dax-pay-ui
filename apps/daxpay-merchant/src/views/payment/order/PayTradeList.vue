@@ -6,6 +6,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { TradeStatusTag } from '@daxpay/ui-biz/components/trade-status-tag';
   import { ALLOC_PROGRESS_TAG_COLOR, FUND_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { buildExportFileName, confirmExport } from '@daxpay/ui-biz/utils/export-download';
@@ -195,28 +196,6 @@
     return resolveTagColor(ALLOC_PROGRESS_TAG_COLOR, status);
   }
 
-  // 异常单类型 → 词条(列表状态列异常标签的悬浮说明)
-  const ABNORMAL_TYPE_KEY: Record<string, string> = {
-    // 关单后收款
-    close_paid: 'payment.order.abnormalOrder.typeClosePaid',
-    // 失败后收款
-    fail_paid: 'payment.order.abnormalOrder.typeFailPaid',
-    // 撤销后收款
-    cancel_paid: 'payment.order.abnormalOrder.typeCancelPaid',
-    // 金额不一致
-    amount_mismatch: 'payment.order.abnormalOrder.typeAmountMismatch',
-    // 成功后状态冲突
-    success_conflict: 'payment.order.abnormalOrder.typeSuccessConflict',
-  };
-
-  /**
-   * 异常单类型展示名(未知类型回退原始编码)
-   */
-  function abnormalTypeLabel(code?: string) {
-    const key = code ? ABNORMAL_TYPE_KEY[code] : undefined;
-    return key ? $t(key) : code || '-';
-  }
-
   /**
    * 查看详情(默认落到概览页签)
    *
@@ -306,13 +285,12 @@
           </vxe-column>
           <vxe-column field="status" :title="$t('payment.order.field.fundStatus')" :min-width="150" align="center">
             <template #default="{ row }">
-              <!-- 原资金状态标签 + 待处理异常标识(商户端只读, 处置在运营端) -->
-              <span style="display: inline-flex; align-items: center; gap: 4px">
-                <a-tag :color="statusColor(row.status)">{{ $t(`payment.order.fundStatus.${row.status}`) }}</a-tag>
-                <a-tooltip v-if="row.abnormalFlag" :title="abnormalTypeLabel(row.abnormalType)">
-                  <a-tag color="red">{{ $t('payment.order.abnormalOrder.listTag') }}</a-tag>
-                </a-tooltip>
-              </span>
+              <!-- 资金状态; 待处理异常单时为警示单标签(图标 + 虚线框), 商户端只读、处置在运营端 -->
+              <TradeStatusTag
+                :color="statusColor(row.status)"
+                :label="$t(`payment.order.fundStatus.${row.status}`)"
+                :abnormal-type="row.abnormalType"
+              />
             </template>
           </vxe-column>
           <!-- 分账状态(仅分账订单有值; unsupported=请求分账但产品不支持已降级) -->

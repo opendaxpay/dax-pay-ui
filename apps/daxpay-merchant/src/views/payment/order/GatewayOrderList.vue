@@ -6,6 +6,7 @@
 
   import { $t } from '@vben/locales';
 
+  import { TradeStatusTag } from '@daxpay/ui-biz/components/trade-status-tag';
   import { BIZ_STATUS_TAG_COLOR, resolveTagColor } from '@daxpay/ui-biz/enums/payment';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
   import { buildExportFileName, confirmExport } from '@daxpay/ui-biz/utils/export-download';
@@ -178,28 +179,6 @@
     return resolveTagColor(BIZ_STATUS_TAG_COLOR, status);
   }
 
-  // 异常单类型 → 词条(列表状态列异常标签的悬浮说明)
-  const ABNORMAL_TYPE_KEY: Record<string, string> = {
-    // 关单后收款
-    close_paid: 'payment.order.abnormalOrder.typeClosePaid',
-    // 失败后收款
-    fail_paid: 'payment.order.abnormalOrder.typeFailPaid',
-    // 撤销后收款
-    cancel_paid: 'payment.order.abnormalOrder.typeCancelPaid',
-    // 金额不一致
-    amount_mismatch: 'payment.order.abnormalOrder.typeAmountMismatch',
-    // 成功后状态冲突
-    success_conflict: 'payment.order.abnormalOrder.typeSuccessConflict',
-  };
-
-  /**
-   * 异常单类型展示名(未知类型回退原始编码)
-   */
-  function abnormalTypeLabel(code?: string) {
-    const key = code ? ABNORMAL_TYPE_KEY[code] : undefined;
-    return key ? $t(key) : code || '-';
-  }
-
   /**
    * 支付产品展示名
    */
@@ -291,13 +270,12 @@
           </vxe-column>
           <vxe-column field="status" :title="$t('payment.order.field.bizStatus')" :min-width="150" align="center">
             <template #default="{ row }">
-              <!-- 原状态标签 + 待处理异常标识(商户端只读, 处置在运营端) -->
-              <span style="display: inline-flex; align-items: center; gap: 4px">
-                <a-tag :color="statusColor(row.status)">{{ $t(`payment.order.bizStatus.${row.status}`) }}</a-tag>
-                <a-tooltip v-if="row.abnormalFlag" :title="abnormalTypeLabel(row.abnormalType)">
-                  <a-tag color="red">{{ $t('payment.order.abnormalOrder.listTag') }}</a-tag>
-                </a-tooltip>
-              </span>
+              <!-- 业务状态; 待处理异常单时为警示单标签(图标 + 虚线框), 商户端只读、处置在运营端 -->
+              <TradeStatusTag
+                :color="statusColor(row.status)"
+                :label="$t(`payment.order.bizStatus.${row.status}`)"
+                :abnormal-type="row.abnormalType"
+              />
             </template>
           </vxe-column>
           <vxe-column field="product" :title="$t('payment.order.field.product')" :min-width="140" show-overflow>
