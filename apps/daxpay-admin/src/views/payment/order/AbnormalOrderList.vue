@@ -1,11 +1,10 @@
 <script lang="ts" setup>
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
-  import { computed, onMounted, ref } from 'vue';
-  import { useRoute } from 'vue-router';
+  import { computed, onMounted, ref, watch } from 'vue';
+  import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
-  import { formatDateTime } from '@vben/utils';
 
   import { NameNoCell } from '@daxpay/ui-biz/components/name-no-cell';
   import { useActionColumnWidth } from '@daxpay/ui-biz/hooks/useActionColumnWidth';
@@ -22,6 +21,8 @@
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
 
+  import AbnormalOrderDetailDrawer from './AbnormalOrderDetailDrawer.vue';
+
   defineOptions({ name: 'AbnormalOrderList' });
 
   const { confirm, message } = useMessage();
@@ -33,6 +34,7 @@
   const loading = ref(false);
   const actionLoading = ref(false);
   const route = useRoute();
+  const router = useRouter();
   const xTable = ref<VxeTableInstance>();
   const xToolbar = ref<VxeToolbarInstance>();
   const queryForm = ref<AbnormalOrderQuery>({});
@@ -47,6 +49,16 @@
   const remarkText = ref('');
   const remarkSubmitting = ref(false);
   const remarkTarget = ref<AbnormalOrderResult>();
+  // 备注弹窗挂起的处置结果回填(抽屉底部按钮等待提交/取消后关抽屉)
+  let remarkPendingResolve: ((ok: boolean) => void) | null = null;
+
+  // 待处置但有处置权限时的底部提示(抽屉左侧灰字)
+  const drawerPendingTip = computed(() => {
+    if (hasPermission(PermCodes.Trade.AbnormalOrder.MANAGE)) {
+      return $t('payment.order.abnormalOrder.footManageTip');
+    }
+    return $t('payment.order.abnormalOrder.footNoPermTip');
+  });
 
   // 异常类型选项(前端枚举, 不依赖后端字典)
   const abnormalTypeOptions = computed(() => [
@@ -163,15 +175,6 @@
     return status || '-';
   }
 
-  function formatNotifyInfo(raw?: string) {
-    if (!raw) return '-';
-    try {
-      return JSON.stringify(JSON.parse(raw), null, 2);
-    } catch {
-      return raw;
-    }
-  }
-
   async function queryPage() {
     loading.value = true;
     try {
@@ -214,26 +217,32 @@
     return toNumber(row.channelAmount) !== toNumber(row.amount);
   }
 
-  // 确认成功: 高危资金操作, 强提示先核实通道状态
-  function handleConfirmSuccess(row: AbnormalOrderResult) {
-    // 金额不一致: 必须填写处置备注, 走专用弹窗
+  // 确认成功: 高危资金操作, 强提示先核实通道状态; 返回是否处置成功(供抽屉关闭判定)
+  function handleConfirmSuccess(row: AbnormalOrderResult): Promise<boolean> {
+    // 金额不一致: 必须填写处置备注, 走专用弹窗, 提交(或取消)后回填结果
     if (hasChannelAmountMismatch(row)) {
       remarkTarget.value = row;
       remarkText.value = '';
       remarkVisible.value = true;
-      return;
+      return new Promise((resolve) => {
+        remarkPendingResolve = resolve;
+      });
     }
-    confirm({
-      title: $t('payment.order.abnormalOrder.confirmSuccessTitle'),
-      content: $t('payment.order.abnormalOrder.confirmSuccessContent'),
-      okText: $t('payment.order.abnormalOrder.confirmSuccess'),
-      cancelText: $t('common.cancel'),
-      onOk: async () => {
-        await AbnormalOrderApi.confirmSuccess(row.id!);
-        // 确认成功已发起
-        message.success($t('payment.order.abnormalOrder.confirmSuccessDone'));
-        queryPage();
-      },
+    return new Promise((resolve) => {
+      confirm({
+        title: $t('payment.order.abnormalOrder.confirmSuccessTitle'),
+        content: $t('payment.order.abnormalOrder.confirmSuccessContent'),
+        okText: $t('payment.order.abnormalOrder.confirmSuccess'),
+        cancelText: $t('common.cancel'),
+        onOk: async () => {
+          await AbnormalOrderApi.confirmSuccess(row.id!);
+          // 确认成功已发起
+          message.success($t('payment.order.abnormalOrder.confirmSuccessDone'));
+          queryPage();
+          resolve(true);
+        },
+        onCancel: () => resolve(false),
+      });
     });
   }
 
@@ -257,25 +266,61 @@
       // 确认成功已发起
       message.success($t('payment.order.abnormalOrder.confirmSuccessDone'));
       queryPage();
+      resolveRemarkPending(true);
     } finally {
       remarkSubmitting.value = false;
     }
   }
 
-  // 忽略
-  function handleIgnore(row: AbnormalOrderResult) {
-    confirm({
-      title: $t('payment.order.abnormalOrder.ignoreTitle'),
-      content: $t('payment.order.abnormalOrder.ignoreContent'),
-      okText: $t('payment.order.abnormalOrder.ignore'),
-      cancelText: $t('common.cancel'),
-      onOk: async () => {
-        await AbnormalOrderApi.ignore(row.id!);
-        // 已忽略
-        message.success($t('payment.order.abnormalOrder.ignoreDone'));
-        queryPage();
-      },
+  /**
+   * 备注弹窗关闭/取消(未提交)时回填失败结果, 避免抽屉等待悬挂
+   */
+  function handleRemarkCancel() {
+    resolveRemarkPending(false);
+  }
+
+  /**
+   * 回填备注弹窗的处置结果
+   */
+  function resolveRemarkPending(ok: boolean) {
+    remarkPendingResolve?.(ok);
+    remarkPendingResolve = null;
+  }
+
+  // 忽略; 返回是否处置成功(供抽屉关闭判定)
+  function handleIgnore(row: AbnormalOrderResult): Promise<boolean> {
+    return new Promise((resolve) => {
+      confirm({
+        title: $t('payment.order.abnormalOrder.ignoreTitle'),
+        content: $t('payment.order.abnormalOrder.ignoreContent'),
+        okText: $t('payment.order.abnormalOrder.ignore'),
+        cancelText: $t('common.cancel'),
+        onOk: async () => {
+          await AbnormalOrderApi.ignore(row.id!);
+          // 已忽略
+          message.success($t('payment.order.abnormalOrder.ignoreDone'));
+          queryPage();
+          resolve(true);
+        },
+        onCancel: () => resolve(false),
+      });
     });
+  }
+
+  /**
+   * 清除一次性预填参数 tradeNo(消费后清参)
+   *
+   * 仅在菜单开启 query_sync(页签按 path 记账, meta.fullPathKey=false)时清理:
+   * 清参会改变 fullPath, 页签 key 若含 query 会裂出独立页签, 且 keep-alive 实例名变化导致整页重挂(预填丢失);
+   * 按 path 记账时页签 key 稳定, 清参只影响地址栏, 组件实例与查询表单保持。
+   */
+  function clearTradeNoQuery() {
+    if (route.meta.fullPathKey !== false || !route.query.tradeNo) {
+      return;
+    }
+    const restQuery = { ...route.query };
+    delete restQuery.tradeNo;
+    void router.replace({ path: route.path, query: restQuery });
   }
 
   onMounted(() => {
@@ -284,9 +329,24 @@
     const routeTradeNo = route.query.tradeNo;
     if (typeof routeTradeNo === 'string' && routeTradeNo) {
       queryForm.value.tradeNo = routeTradeNo;
+      // 预填只消费一次: 读入后清掉 URL 参数, 避免页签切换/刷新一直带着该筛选条件
+      clearTradeNoQuery();
     }
     queryPage();
   });
+
+  // 同路由 query 变化时(keep-alive 复用组件不再走 onMounted)重新预填并查询
+  watch(
+    () => route.query.tradeNo,
+    (tradeNo) => {
+      if (typeof tradeNo === 'string' && tradeNo) {
+        queryForm.value.tradeNo = tradeNo;
+        pageConfig.value.currentPage = 1;
+        clearTradeNoQuery();
+        queryPage();
+      }
+    },
+  );
 </script>
 
 <template>
@@ -403,48 +463,15 @@
       </a-card>
     </div>
 
-    <a-drawer
+    <!-- 异常订单详情抽屉(处置动作注入, 复用确认弹窗与 API; 成功后抽屉自行关闭) -->
+    <AbnormalOrderDetailDrawer
       v-model:open="drawerVisible"
-      :title="$t('payment.order.abnormalOrder.detail')"
-      default-size="720"
-      destroy-on-hidden
-    >
-      <div class="mb-4 space-y-2 text-sm">
-        <div>{{ $t('payment.order.field.tradeNo') }}: {{ detail.tradeNo || '-' }}</div>
-        <div>{{ $t('payment.order.field.bizOrderNo') }}: {{ detail.bizOrderNo || '-' }}</div>
-        <div>{{ $t('payment.order.field.title') }}: {{ detail.title || '-' }}</div>
-        <div>{{ $t('payment.order.field.amount') }}: {{ formatAmount(detail.amount) }}</div>
-        <div>
-          {{ $t('payment.order.abnormalOrder.abnormalType') }}:
-          <a-tag color="error">{{ abnormalTypeLabel(detail.abnormalType) }}</a-tag>
-        </div>
-        <div> {{ $t('payment.order.field.fundStatus') }}: {{ fundStatusLabel(detail.tradeStatus) }} </div>
-        <div> {{ $t('payment.order.abnormalOrder.sourceLabel') }}: {{ sourceLabel(detail.source) }} </div>
-        <div>{{ $t('payment.order.field.outOrderNo') }}: {{ detail.outOrderNo || '-' }}</div>
-        <div>
-          {{ $t('payment.order.abnormalOrder.channelStatusLabel') }}:
-          {{ fundStatusLabel(detail.channelStatus) }}
-        </div>
-        <div>
-          {{ $t('payment.order.abnormalOrder.handleStatusLabel') }}:
-          {{ handleStatusLabel(detail.handleStatus) }}
-        </div>
-        <div v-if="detail.handler"> {{ $t('payment.order.abnormalOrder.handler') }}: {{ detail.handler }} </div>
-        <div v-if="detail.handleTime">
-          {{ $t('payment.order.abnormalOrder.handleTime') }}:
-          {{ formatDateTime(detail.handleTime) || '-' }}
-        </div>
-        <div v-if="detail.handleRemark">
-          {{ $t('payment.order.abnormalOrder.handleRemark') }}: {{ detail.handleRemark }}
-        </div>
-      </div>
-      <template v-if="detail.callbackNotifyInfo">
-        <div class="mb-2 text-sm font-medium">{{ $t('payment.order.abnormalOrder.notifyInfo') }}</div>
-        <pre class="max-h-[50vh] overflow-auto rounded bg-muted p-3 text-xs whitespace-pre-wrap break-all">{{
-          formatNotifyInfo(detail.callbackNotifyInfo)
-        }}</pre>
-      </template>
-    </a-drawer>
+      :record="detail"
+      :pending-tip="drawerPendingTip"
+      :confirm-handler="handleConfirmSuccess"
+      :ignore-handler="handleIgnore"
+      show-merchant
+    />
 
     <!-- 金额不一致的异常单确认成功: 必须填写处置备注 -->
     <a-modal
@@ -455,6 +482,7 @@
       :ok-text="$t('payment.order.abnormalOrder.confirmSuccess')"
       :cancel-text="$t('common.cancel')"
       @ok="submitRemarkConfirm"
+      @cancel="handleRemarkCancel"
     >
       <div class="mb-2 flex items-center justify-between text-sm">
         <span>{{ $t('payment.order.field.amount') }}</span>

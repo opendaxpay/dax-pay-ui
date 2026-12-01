@@ -1,11 +1,10 @@
 <script lang="ts" setup>
   import type { VxeTableInstance, VxeToolbarInstance } from 'vxe-table';
 
-  import { computed, onMounted, ref } from 'vue';
-  import { useRoute } from 'vue-router';
+  import { computed, onMounted, ref, watch } from 'vue';
+  import { useRoute, useRouter } from 'vue-router';
 
   import { $t } from '@vben/locales';
-  import { formatDateTime } from '@vben/utils';
 
   import { formatFen as formatAmount } from '@daxpay/ui-biz/utils/pay-amount';
 
@@ -16,9 +15,12 @@
   } from '#/api/payment/order/abnormal-order.api';
   import { BQuery, type QueryField } from '#/components/query';
 
+  import AbnormalOrderDetailDrawer from './AbnormalOrderDetailDrawer.vue';
+
   defineOptions({ name: 'AbnormalOrderList' });
 
   const route = useRoute();
+  const router = useRouter();
   const loading = ref(false);
   const xTable = ref<VxeTableInstance>();
   const xToolbar = ref<VxeToolbarInstance>();
@@ -28,6 +30,9 @@
 
   const drawerVisible = ref(false);
   const detail = ref<AbnormalOrderResult>({});
+
+  // 待处理时抽屉底部提示(商户端只读, 由平台运营人员处置)
+  const drawerPendingTip = computed(() => $t('payment.order.abnormalOrder.footMerchantTip'));
 
   // 异常类型选项(前端枚举, 不依赖后端字典)
   const abnormalTypeOptions = computed(() => [
@@ -138,15 +143,6 @@
     return status || '-';
   }
 
-  function formatNotifyInfo(raw?: string) {
-    if (!raw) return '-';
-    try {
-      return JSON.stringify(JSON.parse(raw), null, 2);
-    } catch {
-      return raw;
-    }
-  }
-
   async function queryPage() {
     loading.value = true;
     try {
@@ -179,15 +175,46 @@
     }
   }
 
+  /**
+   * 清除一次性预填参数 tradeNo(消费后清参)
+   *
+   * 仅在菜单开启 query_sync(页签按 path 记账, meta.fullPathKey=false)时清理:
+   * 清参会改变 fullPath, 页签 key 若含 query 会裂出独立页签, 且 keep-alive 实例名变化导致整页重挂(预填丢失);
+   * 按 path 记账时页签 key 稳定, 清参只影响地址栏, 组件实例与查询表单保持。
+   */
+  function clearTradeNoQuery() {
+    if (route.meta.fullPathKey !== false || !route.query.tradeNo) {
+      return;
+    }
+    const restQuery = { ...route.query };
+    delete restQuery.tradeNo;
+    void router.replace({ path: route.path, query: restQuery });
+  }
+
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
     // 详情页「去处置」跳转: 按路由携带的交易号预填查询(空则查全部)
     const routeTradeNo = route.query.tradeNo;
     if (typeof routeTradeNo === 'string' && routeTradeNo) {
       queryForm.value.tradeNo = routeTradeNo;
+      // 预填只消费一次: 读入后清掉 URL 参数, 避免页签切换/刷新一直带着该筛选条件
+      clearTradeNoQuery();
     }
     queryPage();
   });
+
+  // 同路由 query 变化时(keep-alive 复用组件不再走 onMounted)重新预填并查询
+  watch(
+    () => route.query.tradeNo,
+    (tradeNo) => {
+      if (typeof tradeNo === 'string' && tradeNo) {
+        queryForm.value.tradeNo = tradeNo;
+        pageConfig.value.currentPage = 1;
+        clearTradeNoQuery();
+        queryPage();
+      }
+    },
+  );
 </script>
 
 <template>
@@ -269,47 +296,7 @@
       </a-card>
     </div>
 
-    <a-drawer
-      v-model:open="drawerVisible"
-      :title="$t('payment.order.abnormalOrder.detail')"
-      default-size="720"
-      destroy-on-hidden
-    >
-      <div class="mb-4 space-y-2 text-sm">
-        <div>{{ $t('payment.order.field.tradeNo') }}: {{ detail.tradeNo || '-' }}</div>
-        <div>{{ $t('payment.order.field.bizOrderNo') }}: {{ detail.bizOrderNo || '-' }}</div>
-        <div>{{ $t('payment.order.field.title') }}: {{ detail.title || '-' }}</div>
-        <div>{{ $t('payment.order.field.amount') }}: {{ formatAmount(detail.amount) }}</div>
-        <div>
-          {{ $t('payment.order.abnormalOrder.abnormalType') }}:
-          <a-tag color="error">{{ abnormalTypeLabel(detail.abnormalType) }}</a-tag>
-        </div>
-        <div> {{ $t('payment.order.field.fundStatus') }}: {{ fundStatusLabel(detail.tradeStatus) }} </div>
-        <div> {{ $t('payment.order.abnormalOrder.sourceLabel') }}: {{ sourceLabel(detail.source) }} </div>
-        <div>{{ $t('payment.order.field.outOrderNo') }}: {{ detail.outOrderNo || '-' }}</div>
-        <div>
-          {{ $t('payment.order.abnormalOrder.channelStatusLabel') }}:
-          {{ fundStatusLabel(detail.channelStatus) }}
-        </div>
-        <div>
-          {{ $t('payment.order.abnormalOrder.handleStatusLabel') }}:
-          {{ handleStatusLabel(detail.handleStatus) }}
-        </div>
-        <div v-if="detail.handler"> {{ $t('payment.order.abnormalOrder.handler') }}: {{ detail.handler }} </div>
-        <div v-if="detail.handleTime">
-          {{ $t('payment.order.abnormalOrder.handleTime') }}:
-          {{ formatDateTime(detail.handleTime) || '-' }}
-        </div>
-        <div v-if="detail.handleRemark">
-          {{ $t('payment.order.abnormalOrder.handleRemark') }}: {{ detail.handleRemark }}
-        </div>
-      </div>
-      <template v-if="detail.callbackNotifyInfo">
-        <div class="mb-2 text-sm font-medium">{{ $t('payment.order.abnormalOrder.notifyInfo') }}</div>
-        <pre class="max-h-[50vh] overflow-auto rounded bg-muted p-3 text-xs whitespace-pre-wrap break-all">{{
-          formatNotifyInfo(detail.callbackNotifyInfo)
-        }}</pre>
-      </template>
-    </a-drawer>
+    <!-- 异常订单详情抽屉(商户端只读: 无处置按钮, 不显示商户行) -->
+    <AbnormalOrderDetailDrawer v-model:open="drawerVisible" :record="detail" :pending-tip="drawerPendingTip" />
   </div>
 </template>
