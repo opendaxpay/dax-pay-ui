@@ -18,7 +18,6 @@
     ChannelMerchantApi,
     type ChannelMerchantResult,
   } from '#/api/payment/global/channel-merchant/channel-merchant.api';
-  import { ComplaintApi } from '#/api/payment/order/complaint.api';
   import RouteQueryMissingState from '#/components/route/RouteQueryMissingState.vue';
   import { PermCodes } from '#/constants/perm-codes';
   import { ProductEnum, productI18nMap, productNameMap } from '#/enums/payment';
@@ -26,7 +25,9 @@
   import { useMessage } from '#/hooks/useMessage';
   import { usePermission } from '#/hooks/usePermission';
   import { normalizeRouteQueryValue, useRequiredRouteQuery } from '#/hooks/useRequiredRouteQuery';
-  import { getProductConsole } from '#/views/payment/shared/productConsoleRegistry';
+  import ComplaintSyncModal from '#/views/payment/order/components/ComplaintSyncModal.vue';
+  import { setPendingComplaintSyncTask } from '#/views/payment/order/composables/useComplaintSyncFocus';
+  import { getProductConsole, supportsComplaint } from '#/views/payment/shared/productConsoleRegistry';
 
   import ChannelMerchantGlobalReferenceDrawer from '../../channel-merchant-global/ChannelMerchantReferenceDrawer.vue';
   import ChannelMerchantReferenceDrawer from '../ChannelMerchantReferenceDrawer.vue';
@@ -82,7 +83,7 @@
 
   const route = useRoute();
   const router = useRouter();
-  const { confirm, message: msg } = useMessage();
+  const { message: msg } = useMessage();
   const { openDeleteConfirm } = useDeleteConfirm();
   const { hasPermission } = usePermission();
 
@@ -142,6 +143,21 @@
 
   /** 引用明细抽屉开关(工作台磁贴入口) */
   const referenceDrawerOpen = ref(false);
+
+  /** 同步投诉弹窗开关(锁定当前通道商户, 与投诉子页的「立即同步」共用同一弹窗) */
+  const syncModalOpen = ref(false);
+
+  // 同步投诉弹窗的锁定对象(当前通道商户)
+  const syncLock = computed(() => {
+    const record = channelMerchant.value;
+    const channelMchNo = record.channelMchNo || '';
+    if (!channelMchNo) return undefined;
+    return {
+      channelMchName: record.channelMerchantName || channelMchNo,
+      channelMchNo,
+      mchNo: mchNo.value || record.mchNo,
+    };
+  });
 
   /**
    * 引用明细抽屉组件: 按入口选择对应 API 的实现
@@ -229,31 +245,56 @@
   /**
    * 同步该通道商户近 7 天投诉
    *
-   * 异步执行, 提交后跳转投诉列表页并带上轮次ID, 由投诉页自动打开同步记录定位本轮结果。
+   * 打开锁定当前通道商户的同步弹窗(与投诉子页共用), 确认后在弹窗内提交;
+   * 提交成功由 handleComplaintSynced 跳投诉子页并定位本轮同步记录。
    */
   function handleSyncComplaint() {
+    syncModalOpen.value = true;
+  }
+
+  /**
+   * 同步提交成功: 任务号走内存中转(不进 URL), 跳该通道商户的投诉子页
+   *
+   * 任务号放 URL 会让投诉页的页签 key 变化、重建页面实例; 目标页打开同步记录后清除标记。
+   */
+  function handleComplaintSynced(taskId: string) {
     const record = channelMerchant.value;
-    const channelMerchantName = record.channelMerchantName || record.channelMchNo || '';
-    confirm({
-      title: $t('payment.order.complaint.sync.rowSync.title'),
-      content: $t('payment.order.complaint.sync.rowSync.confirm', { name: channelMerchantName }),
-      okText: $t('payment.order.complaint.sync.start'),
-      cancelText: $t('common.cancelText'),
-      onOk: async () => {
-        const { data } = await ComplaintApi.syncNow({
-          mchNo: mchNo.value || record.mchNo || '',
-          channelMchNo: record.channelMchNo!,
-        });
-        msg.success($t('payment.order.complaint.sync.triggered'));
-        if (data) {
-          router.push({ path: '/trade/complaint', query: { syncTaskId: String(data) } });
-        }
+    if (!record.channelMchNo) {
+      return;
+    }
+    setPendingComplaintSyncTask(record.channelMchNo, taskId);
+    router.push({
+      path: '/trade/complaint/channel',
+      query: {
+        mchNo: mchNo.value || record.mchNo || '',
+        channelMchNo: record.channelMchNo,
+        channelMchName: record.channelMerchantName || record.channelMchNo,
       },
     });
   }
 
   /**
-   * 其他操作分组: 引用明细 + 同步投诉
+   * 查看该通道商户的投诉工单
+   *
+   * 跳投诉工单锁定子页, 带上通道商户上下文(与产品面板「投诉工单」磁贴同一落点)。
+   */
+  function handleViewComplaint() {
+    const record = channelMerchant.value;
+    if (!record.channelMchNo) {
+      return;
+    }
+    router.push({
+      path: '/trade/complaint/channel',
+      query: {
+        mchNo: mchNo.value || record.mchNo || '',
+        channelMchNo: record.channelMchNo,
+        channelMchName: record.channelMerchantName || record.channelMchNo,
+      },
+    });
+  }
+
+  /**
+   * 其他操作分组: 引用明细 + 查看/同步投诉
    *
    * 从通道商户列表操作列移入工作台磁贴(列表只保留「管理」), 与上方各通道功能分组同款几何。
    */
@@ -266,8 +307,17 @@
         description: $t('payment.merchant.channelMerchant.cardReferenceDesc'),
       },
     ];
-    // 同步投诉: 同步该通道商户近 7 天投诉, 需投诉管理权限
-    if (hasPermission(PermCodes.Trade.Complaint.MANAGE)) {
+    // 查看投诉: 跳该通道商户的投诉工单子页, 需投诉查看权限
+    if (hasPermission(PermCodes.Trade.Complaint.VIEW)) {
+      cards.push({
+        key: 'viewComplaint',
+        title: $t('payment.order.complaint.title'),
+        icon: 'ant-design:message-outlined',
+        description: $t('payment.order.complaint.cardDesc'),
+      });
+    }
+    // 同步投诉: 仅通道已接入投诉(注册了投诉策略)的产品显示, 需投诉管理权限
+    if (hasPermission(PermCodes.Trade.Complaint.MANAGE) && supportsComplaint(resolvedProduct.value)) {
       cards.push({
         key: 'syncComplaint',
         title: $t('payment.order.complaint.sync.rowSync.title'),
@@ -288,6 +338,10 @@
   function handleActionSelect(key: string) {
     if (key === 'reference') {
       referenceDrawerOpen.value = true;
+      return;
+    }
+    if (key === 'viewComplaint') {
+      handleViewComplaint();
       return;
     }
     if (key === 'syncComplaint') {
@@ -499,5 +553,8 @@
       :channel-mch-no="channelMerchant.channelMchNo"
       :channel-merchant-name="channelMerchant.channelMerchantName"
     />
+
+    <!-- 同步投诉弹窗(锁定当前通道商户, 与投诉子页「立即同步」共用) -->
+    <ComplaintSyncModal v-model:open="syncModalOpen" :lock="syncLock" @synced="handleComplaintSynced" />
   </div>
 </template>

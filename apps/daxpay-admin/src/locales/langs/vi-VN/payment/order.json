@@ -462,7 +462,6 @@
       },
       "rowSync": {
         "title": "Đồng bộ khiếu nại",
-        "confirm": "Sẽ đồng bộ khiếu nại 7 ngày gần nhất của merchant kênh \"{name}\". Tiếp tục?",
         "goRecord": "Xem lịch sử đồng bộ"
       }
     },

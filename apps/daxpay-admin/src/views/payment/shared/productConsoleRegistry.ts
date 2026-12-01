@@ -31,6 +31,8 @@ export interface ProductConsoleEntry {
   merchantParamGroups?: MerchantParamCode[];
   /// 通道商户工作台组件; 缺省表示该产品暂无商户工作台
   manageComponent?: Component;
+  /// 是否接入投诉(通道已注册投诉策略): 工作台据此显隐「同步投诉」磁贴
+  complaint?: boolean;
   /// 平台级配置形态
   platformConfig: PlatformConfigKind;
 }
@@ -68,6 +70,7 @@ export const productConsoleRegistry: Record<string, ProductConsoleEntry> = {
       () => import('#/views/payment/channel/wechat/manage/mch/WechatChannelMerchantManage.vue'),
     ),
     merchantParamGroups: ['mchIdentity', 'signKey', 'appId'],
+    complaint: true,
     platformConfig: 'isvKey',
   },
   [ProductEnum.ALIPAY_ISV]: {
@@ -77,6 +80,7 @@ export const productConsoleRegistry: Record<string, ProductConsoleEntry> = {
       () => import('#/views/payment/channel/alipay/manage/mch/AlipayChannelMerchantManage.vue'),
     ),
     merchantParamGroups: ['mchIdentity', 'signKey', 'appId'],
+    complaint: true,
     platformConfig: 'isvKey',
   },
   [ProductEnum.DOUGONG_PAY]: {
@@ -260,6 +264,7 @@ export const productConsoleRegistry: Record<string, ProductConsoleEntry> = {
     createComponent: asyncPage(() => import('#/views/payment/channel/alipay/config/AlipayDirectMchCreateConfig.vue')),
     manageComponent: asyncPage(() => import('#/views/payment/channel/alipay/manage/mch/AlipayMchManage.vue')),
     merchantParamGroups: ['mchIdentity', 'appId', 'signKey'],
+    complaint: true,
     platformConfig: 'none',
   },
   [ProductEnum.WECHAT_PAY]: {
@@ -267,6 +272,7 @@ export const productConsoleRegistry: Record<string, ProductConsoleEntry> = {
     createComponent: asyncPage(() => import('#/views/payment/channel/wechat/config/WechatDirectMchCreateConfig.vue')),
     manageComponent: asyncPage(() => import('#/views/payment/channel/wechat/manage/mch/WechatDirectMchManage.vue')),
     merchantParamGroups: ['mchIdentity', 'appId', 'cert'],
+    complaint: true,
     platformConfig: 'none',
   },
   [ProductEnum.DOUYIN_PAY]: {
@@ -468,4 +474,9 @@ export function getProductConsole(product?: string): ProductConsoleEntry {
     return DEFAULT_ENTRY;
   }
   return productConsoleRegistry[product] ?? DEFAULT_ENTRY;
+}
+
+/// 产品是否具备投诉能力(未登记视为不具备)
+export function supportsComplaint(product?: string): boolean {
+  return !!getProductConsole(product).complaint;
 }

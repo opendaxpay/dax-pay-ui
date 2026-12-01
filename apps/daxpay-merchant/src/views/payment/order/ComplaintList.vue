@@ -160,6 +160,9 @@
   const scope = useContextScope({
     routePath: ['/trade/complaint', '/trade/complaint/channel'],
     entryKeys: ['channelMchNo'],
+    // 页签标题取通道商户名(工作台磁贴把 channelMchName 带在 URL 上, 缺失时回落编号)
+    labelKey: 'channelMchNo',
+    nameParams: { channelMchNo: 'channelMchName' },
     queryForm,
     reload: () => {
       pageConfig.value.currentPage = 1;
@@ -196,11 +199,8 @@
     });
   }
 
-  // 子页锁定对象名(工作台磁贴带 channelMchName 进入; 缺失时回落通道商户号)
-  const scopeName = computed(() => {
-    const name = route.query.channelMchName;
-    return typeof name === 'string' && name ? name : scope.lockedValues.value.channelMchNo || '';
-  });
+  // 子页锁定对象名(URL 带入的通道商户名 → 名称解析 → 通道商户号)
+  const scopeName = computed(() => scope.scopeName('channelMchNo'));
 
   function handleBack() {
     // 优先回来源工作台; 直接打开子页(无历史)时回通道商户列表兜底

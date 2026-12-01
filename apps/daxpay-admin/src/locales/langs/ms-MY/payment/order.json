@@ -462,7 +462,6 @@
       },
       "rowSync": {
         "title": "Segerak Aduan",
-        "confirm": "Aduan 7 hari lepas bagi pedagang saluran \"{name}\" akan disegerakkan. Teruskan?",
         "goRecord": "Lihat Sejarah Segerak"
       }
     },

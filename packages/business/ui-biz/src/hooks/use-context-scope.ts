@@ -61,6 +61,10 @@ export interface UseContextScopeOptions {
   entryKeys: string[];
   /** URL 同时带多个上下文键时只取第一个有值的(互斥主体, 如业务日志的商户/门店二选一) */
   firstKeyOnly?: boolean;
+  /** 页签标题主体名取哪个上下文键(缺省按 storeNo > appId > mchNo > entryKeys 顺序取最深一层) */
+  labelKey?: string;
+  /** 随 URL 带入的展示名参数名(上下文键 → query 参数名, 如 channelMchNo → channelMchName) */
+  nameParams?: Record<string, string>;
   /** 与本页查询区共享的查询条件对象(锁定值在此写入回显) */
   queryForm: Ref<Record<string, any>>;
   /** 上下文值变化后的重查回调(同页签被另一上下文激活时触发) */
@@ -108,7 +112,7 @@ export interface ContextScopeHandle {
   presetMchNo: Ref<string>;
   /** 重置: 只保留当前锁定字段的值(不退出作用域) */
   resetQuery: () => void;
-  /** 页签标题用的主体名: 取最深一层锁定键(未锁定为空串) */
+  /** 页签标题用的主体名: 取最深一层锁定键(未锁定为空串); 传 labelKey 时固定取该键 */
   scopeLabel: ComputedRef<string>;
   /** 某上下文键的主体名(解析失败回落编号, 未锁定为空串) */
   scopeName: (key: string) => string;
@@ -125,6 +129,8 @@ export interface ContextScopeHandle {
  * 且 keep_alive=true(各页签各自保缓存)。
  *
  * - 锁定只来自 URL 带入: 页内手动筛选只是普通查询, 不进提示条、不改标题
+ * - 页签标题主体名缺省取最深一层锁定键; `labelKey` 可固定主体键(如通道商户子页取通道商户),
+ *   `nameParams` 可从 URL 直接带入展示名(不必再调名称解析)
  * - 页面内不得再改 URL(router.replace/push 改 query 会裂出新页签并重建实例)
  * - 「查看全部」用 [ContextScopeHandle#exitScope] 打开新页签, 当前页签不动
  *
@@ -180,6 +186,10 @@ export function useContextScope(options: UseContextScopeOptions): ContextScopeHa
   );
 
   const scopeLabel = computed(() => {
+    // 显式指定主体键且该键已锁定时固定取它(如投诉子页取通道商户名); 未锁定仍按优先级推断
+    if (options.labelKey && scopeValues.value[options.labelKey]) {
+      return scopeName(options.labelKey);
+    }
     const key = [...SCOPE_LABEL_PRIORITY, ...options.entryKeys].find(
       (item) => !!scopeValues.value[item],
     );
@@ -225,7 +235,10 @@ export function useContextScope(options: UseContextScopeOptions): ContextScopeHa
     const next: Record<string, string> = {};
     for (const key of options.entryKeys) {
       if (values[key]) {
-        next[key] = values[key];
+        // 优先用 URL 带入的展示名(如工作台磁贴带 channelMchName), 缺失时回落编号
+        const param = options.nameParams?.[key];
+        const rawName = param ? String(scopeQuery.value?.[param] ?? '').trim() : '';
+        next[key] = rawName || values[key];
       }
     }
     nameMap.value = next;

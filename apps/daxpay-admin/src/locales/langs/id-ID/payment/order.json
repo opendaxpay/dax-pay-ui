@@ -462,7 +462,6 @@
       },
       "rowSync": {
         "title": "Sinkronisasi Keluhan",
-        "confirm": "Keluhan 7 hari terakhir dari merchant channel \"{name}\" akan disinkronkan. Lanjutkan?",
         "goRecord": "Lihat Riwayat Sinkronisasi"
       }
     },

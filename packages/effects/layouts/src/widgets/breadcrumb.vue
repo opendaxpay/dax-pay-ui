@@ -31,6 +31,17 @@ const breadcrumbs = computed((): IBreadcrumb[] => {
 
   const resultBreadcrumb: IBreadcrumb[] = [];
 
+  // 追加一级面包屑: 与上一条标题相同时跳过(子页沿用上级菜单名称时只保留一条, 只处理连续重复)
+  const pushCrumb = (crumb: IBreadcrumb) => {
+    if (
+      crumb.title &&
+      resultBreadcrumb[resultBreadcrumb.length - 1]?.title === crumb.title
+    ) {
+      return;
+    }
+    resultBreadcrumb.push(crumb);
+  };
+
   // 优先使用叶子路由自定义面包屑链（子页面路由提升后补全完整层级）
   const leaf = matched[matched.length - 1];
   if (leaf?.meta?.customBreadcrumb?.length) {
@@ -38,7 +49,7 @@ const breadcrumbs = computed((): IBreadcrumb[] => {
       if (!item.path) {
         continue;
       }
-      resultBreadcrumb.push({
+      pushCrumb({
         icon: item.icon as any,
         path: item.path || route.path,
         title: item.title ? $t(item.title) : '',
@@ -65,7 +76,7 @@ const breadcrumbs = computed((): IBreadcrumb[] => {
       continue;
     }
 
-    resultBreadcrumb.push({
+    pushCrumb({
       icon,
       path: path || route.path,
       title: title ? $t((title || name) as string) : '',

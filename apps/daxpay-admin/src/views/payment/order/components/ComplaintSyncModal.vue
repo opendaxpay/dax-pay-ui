@@ -11,8 +11,16 @@
   defineOptions({ name: 'ComplaintSyncModal' });
 
   const props = defineProps<{
-    /** 默认锁定的通道商户号(从通道商户子页打开时带入, 缺省为全量同步) */
-    defaultChannelMchNo?: string;
+    /**
+     * 锁定的同步对象(从通道商户子页打开时带入)
+     *
+     * 有值时同步范围不可切换, 只同步该通道商户; 缺省为全局入口, 范围可选
+     */
+    lock?: {
+      channelMchName?: string;
+      channelMchNo: string;
+      mchNo?: string;
+    };
   }>();
 
   const emit = defineEmits<{ synced: [taskId: string] }>();
@@ -24,6 +32,8 @@
 
   // 同步范围: all 全部启用通道商户 / one 指定通道商户
   const mode = ref<'all' | 'one'>('all');
+  // 是否锁定到带入的通道商户(锁定时不展示范围选择)
+  const locked = computed(() => !!props.lock?.channelMchNo);
   // 指定范围内的通道商户(提交时同时带出 mchNo)
   const selectedChannelMchNo = ref<string>();
   const candidates = ref<ComplaintSyncCandidate[]>([]);
@@ -42,8 +52,22 @@
     candidates.value.find((item) => item.channelMchNo === selectedChannelMchNo.value),
   );
 
+  // 锁定对象的展示名: 通道商户名 (通道商户号), 名称缺失时只显示编号
+  const lockedTargetLabel = computed(() => {
+    const lock = props.lock;
+    return lock?.channelMchName ? `${lock.channelMchName} (${lock.channelMchNo})` : (lock?.channelMchNo ?? '');
+  });
+
+  // 本次提交的同步对象: 锁定时为带入的通道商户(不经候选列表), 否则取所选候选; 全量同步为 undefined
+  const syncTarget = computed(() => {
+    if (locked.value) {
+      return { channelMchNo: props.lock?.channelMchNo, mchNo: props.lock?.mchNo };
+    }
+    return mode.value === 'one' ? selectedCandidate.value : undefined;
+  });
+
   // 指定范围但未选通道商户时禁止提交
-  const submitDisabled = computed(() => mode.value === 'one' && !selectedCandidate.value);
+  const submitDisabled = computed(() => mode.value === 'one' && !syncTarget.value);
 
   async function loadCandidates() {
     candidateLoading.value = true;
@@ -59,9 +83,13 @@
     if (!visible) {
       return;
     }
-    // 从通道商户子页打开时默认锁定该通道商户, 避免误触发全量同步; 其它入口保持全量范围
-    mode.value = props.defaultChannelMchNo ? 'one' : 'all';
-    selectedChannelMchNo.value = props.defaultChannelMchNo;
+    // 从通道商户子页打开时锁定该通道商户, 不提供范围选择; 其它入口保持范围可选(默认全量)
+    mode.value = locked.value ? 'one' : 'all';
+    selectedChannelMchNo.value = undefined;
+    // 锁定对象不经候选列表, 无需加载
+    if (locked.value) {
+      return;
+    }
     loadCandidates().catch(() => {
       // 候选加载失败由全局拦截器提示, 不影响全量同步提交
     });
@@ -71,11 +99,11 @@
     if (submitDisabled.value) {
       return;
     }
-    const candidate = mode.value === 'one' ? selectedCandidate.value : undefined;
+    const target = syncTarget.value;
     submitting.value = true;
     try {
       const { data } = await ComplaintApi.syncNow(
-        candidate ? { mchNo: candidate.mchNo, channelMchNo: candidate.channelMchNo } : undefined,
+        target ? { channelMchNo: target.channelMchNo, mchNo: target.mchNo } : undefined,
       );
       message.success($t('payment.order.complaint.sync.triggered'));
       open.value = false;
@@ -99,27 +127,35 @@
     :cancel-text="$t('common.cancelText')"
     @ok="handleSubmit"
   >
-    <!-- 同步范围: 全部启用通道商户 / 指定通道商户 -->
-    <div class="mb-4">
-      <div class="mb-2 text-sm text-muted-foreground">{{ $t('payment.order.complaint.sync.scope') }}</div>
-      <a-radio-group v-model:value="mode" button-style="solid">
-        <a-radio-button value="all">{{ $t('payment.order.complaint.sync.scopeAll') }}</a-radio-button>
-        <a-radio-button value="one">{{ $t('payment.order.complaint.sync.scopeOne') }}</a-radio-button>
-      </a-radio-group>
+    <!-- 锁定对象(通道商户子页进入): 只读展示, 不提供范围选择 -->
+    <div v-if="locked" class="mb-4">
+      <div class="mb-2 text-sm text-muted-foreground">{{ $t('payment.order.field.channelMch') }}</div>
+      <div class="text-sm font-medium">{{ lockedTargetLabel }}</div>
     </div>
 
-    <!-- 指定通道商户时才展示下拉, 数据源为启用中的通道商户 -->
-    <div v-if="mode === 'one'" class="mb-4">
-      <a-select
-        v-model:value="selectedChannelMchNo"
-        show-search
-        option-filter-prop="label"
-        :options="candidateOptions"
-        :loading="candidateLoading"
-        :placeholder="$t('payment.order.complaint.sync.channelMerchantPlaceholder')"
-        class="w-full"
-      />
-    </div>
+    <!-- 同步范围: 全部启用通道商户 / 指定通道商户(含下拉, 锁定时整段不渲染) -->
+    <template v-else>
+      <div class="mb-4">
+        <div class="mb-2 text-sm text-muted-foreground">{{ $t('payment.order.complaint.sync.scope') }}</div>
+        <a-radio-group v-model:value="mode" button-style="solid">
+          <a-radio-button value="all">{{ $t('payment.order.complaint.sync.scopeAll') }}</a-radio-button>
+          <a-radio-button value="one">{{ $t('payment.order.complaint.sync.scopeOne') }}</a-radio-button>
+        </a-radio-group>
+      </div>
+
+      <!-- 指定通道商户时才展示下拉, 数据源为启用中的通道商户 -->
+      <div v-if="mode === 'one'" class="mb-4">
+        <a-select
+          v-model:value="selectedChannelMchNo"
+          show-search
+          option-filter-prop="label"
+          :options="candidateOptions"
+          :loading="candidateLoading"
+          :placeholder="$t('payment.order.complaint.sync.channelMerchantPlaceholder')"
+          class="w-full"
+        />
+      </div>
+    </template>
 
     <!-- 拉取时间窗由系统固定, 仅展示不可编辑 -->
     <div class="mb-4 rounded-lg bg-muted/40 px-4 py-3">

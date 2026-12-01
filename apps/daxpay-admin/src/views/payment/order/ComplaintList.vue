@@ -22,6 +22,7 @@
 
   import ComplaintSyncModal from './components/ComplaintSyncModal.vue';
   import ComplaintSyncRecordDrawer from './components/ComplaintSyncRecordDrawer.vue';
+  import { useComplaintSyncFocus } from './composables/useComplaintSyncFocus';
   import { useOrderLabels } from './composables/useOrderLabels';
 
   defineOptions({ name: 'ComplaintList' });
@@ -181,6 +182,9 @@
   const scope = useContextScope({
     routePath: ['/trade/complaint', '/trade/complaint/channel'],
     entryKeys: ['mchNo', 'channelMchNo'],
+    // 页签标题取通道商户名(工作台磁贴把 channelMchName 带在 URL 上, 缺失时回落编号)
+    labelKey: 'channelMchNo',
+    nameParams: { channelMchNo: 'channelMchName' },
     queryForm,
     resolveMerchant: (mchNo) => MerchantApi.findByMchNo(mchNo).then((res) => res.data),
     reload: () => {
@@ -190,8 +194,34 @@
   });
   // 作用域状态取成顶层绑定: ComputedRef 嵌在普通对象上不会被模板自动解包
   const { active: scopeActive } = scope;
-  // 子页同步范围默认锁定当前通道商户, 避免在单商户子页误触发全量同步
-  const lockedChannelMchNo = computed(() => scope.lockedValues.value.channelMchNo || '');
+
+  // 工作台同步后跳入本页: 与本页作用域匹配的轮次到达时打开同步记录并定位(任务号走内存中转, 不进 URL)
+  useComplaintSyncFocus(
+    () => scope.lockedValues.value.channelMchNo || '',
+    (taskId) => {
+      initialSyncTaskId.value = taskId;
+      syncRecordOpen.value = true;
+    },
+  );
+
+  // 同步入口: 主页面始终显示; 通道商户子页按「同步候选」判断该通道是否具备投诉能力
+  const syncCapable = ref(false);
+  function loadSyncCapability() {
+    const channelMchNo = scope.lockedValues.value.channelMchNo;
+    if (!scopeActive.value || !channelMchNo || !hasPermission(PermCodes.Trade.Complaint.MANAGE)) {
+      syncCapable.value = true;
+      return;
+    }
+    ComplaintApi.syncCandidates()
+      .then(({ data }) => {
+        syncCapable.value = (data ?? []).some((item) => item.channelMchNo === channelMchNo);
+      })
+      .catch(() => {
+        // 候选加载失败不阻断入口, 提交时由后端校验兜底
+        syncCapable.value = true;
+      });
+  }
+  loadSyncCapability();
 
   function resetQuery() {
     scope.resetQuery();
@@ -241,10 +271,20 @@
     });
   }
 
-  // 子页锁定对象名(工作台磁贴带 channelMchName 进入; 缺失时回落通道商户号)
-  const scopeName = computed(() => {
-    const name = route.query.channelMchName;
-    return typeof name === 'string' && name ? name : scope.lockedValues.value.channelMchNo || '';
+  // 子页锁定对象名(URL 带入的通道商户名 → 名称解析 → 通道商户号)
+  const scopeName = computed(() => scope.scopeName('channelMchNo'));
+
+  // 同步弹窗的锁定对象: 子页锁定到当前通道商户, 不提供范围选择; 菜单直连的主页面为 undefined, 范围可选
+  const syncLock = computed(() => {
+    const channelMchNo = scope.lockedValues.value.channelMchNo;
+    if (!channelMchNo) {
+      return undefined;
+    }
+    return {
+      channelMchName: scopeName.value,
+      channelMchNo,
+      mchNo: scope.lockedValues.value.mchNo,
+    };
   });
 
   function handleBack() {
@@ -258,13 +298,6 @@
 
   onMounted(() => {
     xTable.value?.connectToolbar(xToolbar.value as VxeToolbarInstance);
-    // 从通道商户页触发同步后跳转进入: 自动打开同步记录并定位本轮, 随后清除 query 防止刷新重复触发
-    const syncTaskId = route.query.syncTaskId;
-    if (typeof syncTaskId === 'string' && syncTaskId) {
-      initialSyncTaskId.value = syncTaskId;
-      syncRecordOpen.value = true;
-      router.replace({ query: { ...route.query, syncTaskId: undefined } });
-    }
     // 支付详情投诉区块「查看全部」跳转: 按路由携带的资金交易号预填查询
     const routeTradeNo = route.query.tradeNo;
     if (typeof routeTradeNo === 'string' && routeTradeNo) {
@@ -306,9 +339,9 @@
         <vxe-toolbar ref="xToolbar" custom refresh :refresh-options="{ queryMethod: queryPage }">
           <template #buttons>
             <a-space>
-              <!-- 立即同步: 打开同步弹窗选择同步范围(异步执行) -->
+              <!-- 立即同步: 打开同步弹窗选择同步范围(异步执行); 通道商户子页仅该通道已接入投诉时显示 -->
               <a-button
-                v-if="hasPermission(PermCodes.Trade.Complaint.MANAGE)"
+                v-if="hasPermission(PermCodes.Trade.Complaint.MANAGE) && (!scopeActive || syncCapable)"
                 type="primary"
                 @click="handleOpenSync"
               >
@@ -429,12 +462,8 @@
       </a-card>
     </div>
 
-    <!-- 同步投诉弹窗: 选择全部/指定通道商户范围(子页默认锁定当前通道商户) -->
-    <ComplaintSyncModal
-      v-model:open="syncModalOpen"
-      :default-channel-mch-no="lockedChannelMchNo || undefined"
-      @synced="handleSynced"
-    />
+    <!-- 同步投诉弹窗: 主页面可选全部/指定通道商户, 通道商户子页锁定当前通道商户(不可切换范围) -->
+    <ComplaintSyncModal v-model:open="syncModalOpen" :lock="syncLock" @synced="handleSynced" />
     <!-- 同步记录抽屉: 轮次列表 + 单轮通道商户明细 -->
     <ComplaintSyncRecordDrawer v-model:open="syncRecordOpen" :initial-task-id="initialSyncTaskId" />
   </div>

@@ -462,7 +462,6 @@
       },
       "rowSync": {
         "title": "Sync Complaints",
-        "confirm": "This will sync complaints from the last 7 days for channel merchant \"{name}\". Continue?",
         "goRecord": "View Sync Records"
       }
     },

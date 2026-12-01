@@ -129,6 +129,14 @@
   const scope = useContextScope({
     routePath: props.routePath,
     entryKeys: ['mchNo', 'channelMchNo'],
+    labelKey: 'channelMchNo',
+    // 通道商户名由候选接口解析(分账子页的 URL 不带名称), 解析失败回落编号
+    resolveName: {
+      channelMchNo: async (value, values) => {
+        const list = await props.adapter.loadChannelMchOptions(values.mchNo || undefined);
+        return list.find((option) => option.channelMchNo === value)?.channelMerchantName ?? undefined;
+      },
+    },
     queryForm,
     resolveMerchant: props.adapter.merchantLoader
       ? async (mchNo: string) => {
